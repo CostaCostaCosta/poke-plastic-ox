@@ -327,6 +327,7 @@
 #define B_SHOW_CATEGORY_ICON                TRUE  // If set to TRUE, it will show an icon in the summary and move relearner showing the move's category.
 #define B_HIDE_HEALTHBOX_IN_ANIMS           TRUE  // If set to TRUE, hides healthboxes during move animations.
 #define B_QUIET_REPEAT_RESIDUALS            TRUE  // Plastic Ox: if TRUE, sandstorm/hail damage and Leftovers/Black Sludge healing print their message only the first time for each battler since it switched in (later turns only move the HP bar; a weather tick that makes the battler faint always prints), and the "weather continues" message and animation play only on the first end of turn of each weather. FALSE in tests (include/config/test.h).
+#define B_SHOW_ITEM_INDICATOR               TRUE  // Plastic Ox: once a Pokémon's Leftovers has healed it, show a small Leftovers icon beside its healthbox for the rest of the battle.
 #define B_SHOW_WEATHER_INDICATOR            TRUE  // If TRUE, shows an icon for the current weather while the player chooses an action (upstream PR #10911). With B_QUIET_REPEAT_RESIDUALS, the end-of-turn "weather continues" message is then never printed.
 #define B_INSTANT_WEATHER_INDICATORS        FALSE // If TRUE, the weather indicator appears at once instead of sliding in.
 #define B_WAIT_TIME_MULTIPLIER              16    // This determines how long text pauses in battle last. Vanilla is 16. Lower values result in faster battles.

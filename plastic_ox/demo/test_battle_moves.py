@@ -6,6 +6,9 @@
   action menu (no hang in the effect script or the animation).
 * Weather indicator: after Sandstorm, the action menu shows the weather
   indicator (B_SHOW_WEATHER_INDICATOR) instead of a per-turn weather line.
+* Item indicator: both sides hold Leftovers; no icon shows before the first
+  heal, and once Leftovers has healed, each healthbox shows the Leftovers
+  icon (B_SHOW_ITEM_INDICATOR).
 """
 import struct
 import sys
@@ -67,6 +70,43 @@ def weather_indicator_active(g):
     return False
 
 
+def item_indicators(g):
+    """(visible, total) item-indicator sprites in use."""
+    func = g.syms['SpriteCb_ItemIndicator'] | 1
+    visible = total = 0
+    for i in range(64):
+        spr = g.syms['gSprites'] + i * 0x44
+        if not g.u8(spr + 0x3E) & 1 or (g.u32(spr + 0x1C) | 1) != func:
+            continue
+        total += 1
+        visible += not g.u8(spr + 0x3E) & 4
+    return visible, total
+
+
+def leftovers_turn(g, setup):
+    """Advance to the next action menu; on the first, give both battlers
+    Leftovers and leave them below max HP."""
+    lay = [g.u32(g.syms['gMetamonTestLayout'] + i * 4) for i in range(16)]
+    base = g.syms['gBattleMons']
+    for _ in range(1500):
+        if g.controller('HandleInputChooseAction'):
+            if setup:
+                for b in (0, 1):
+                    mon = base + b * lay[6]
+                    g.write(mon + lay[8], const('ITEM_LEFTOVERS', 'items.h'), 2)
+                    g.write(mon + lay[11], 500, 2)
+                    g.write(mon + lay[10], 300, 2)
+                    for slot in range(4):
+                        g.write(mon + lay[7] + slot * 2, const('MOVE_SPLASH', 'moves.h'), 2)
+                        g.write(mon + lay[12] + slot, 30)
+            return
+        if g.controller('HandleInputChooseMove'):
+            g.write(g.syms['gMoveSelectionCursor'], 0)
+        g.tap(K.KEY_A, hold=1, wait=4)
+    shot(g, 'battle_item_indicator_hang')
+    raise AssertionError('never reached the action menu')
+
+
 def main():
     g = game()
     charge = const('MOVE_CHARGE', 'moves.h')
@@ -82,6 +122,26 @@ def main():
     shot(g, 'battle_weather_indicator')
     assert weather_indicator_active(g), 'no weather indicator on the action menu during Sandstorm'
     print('PASS weather indicator shown on the action menu during Sandstorm', flush=True)
+
+    g = game()
+    start_wild(g, const('SPECIES_PIKACHU', 'species.h'), 30)
+    leftovers_turn(g, setup=True)
+    g.frame(10)
+    visible, total = item_indicators(g)
+    assert total == 2, f'expected an item indicator sprite per battler, found {total}'
+    assert visible == 0, 'item indicator shown before Leftovers was revealed'
+    g.write(g.syms['gActionSelectionCursor'], 0)
+    g.tap(K.KEY_A, hold=1, wait=4)  # Fight; leftovers_turn picks Splash
+    for _ in range(20):
+        if not g.controller('HandleInputChooseAction'):
+            break
+        g.frame(4)
+    leftovers_turn(g, setup=False)
+    g.frame(10)
+    shot(g, 'battle_item_indicator')
+    visible, total = item_indicators(g)
+    assert visible == 2, f'Leftovers healed but {visible}/2 item indicators are visible'
+    print('PASS Leftovers icon appears on both healthboxes once Leftovers has healed', flush=True)
 
 
 if __name__ == '__main__':

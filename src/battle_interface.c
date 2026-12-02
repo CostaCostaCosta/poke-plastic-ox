@@ -29,6 +29,7 @@
 #include "battle_debug.h"
 #include "item.h"
 #include "item_icon.h"
+#include "plastic_ox_item_indicator.h"
 #include "item_use.h"
 #include "test_runner.h"
 #include "constants/battle_anim.h"
@@ -687,6 +688,7 @@ u8 CreateBattlerHealthboxSprites(enum BattlerId battler)
     healthBarSpritePtr->invisible = TRUE;
 
     CreateIndicatorSprite(battler);
+    PoxCreateItemIndicatorSprite(battler);
 
     gBattleStruct->ballSpriteIds[0] = MAX_SPRITES;
     gBattleStruct->ballSpriteIds[1] = MAX_SPRITES;

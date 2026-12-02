@@ -10,6 +10,7 @@
 #include "item.h"
 #include "string_util.h"
 #include "data/hold_effects.h"
+#include "plastic_ox_item_indicator.h"
 #include "constants/berry.h"
 
 bool32 IsOnSwitchInActivation(enum HoldEffect holdEffect)          { return gHoldEffectsInfo[holdEffect].onSwitchIn; }
@@ -647,6 +648,7 @@ static enum ItemEffect TryLeftovers(enum BattlerId battler, enum HoldEffect hold
         else
             BattleScriptCall(BattleScript_LeftoversHeal_Ret);
         gBattleStruct->battlerState[battler].leftoversAnnounced = TRUE;
+        PoxRecordLeftoversRevealed(battler);
         effect = ITEM_HP_CHANGE;
     }
 
