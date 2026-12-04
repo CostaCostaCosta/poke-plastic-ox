@@ -37,6 +37,7 @@ from walklib import K  # noqa: E402
 import test_fly_key as fly  # noqa: E402
 
 pox_fixtures.SHOTS = ROOT / 'plastic_ox/demo/shots/ferry'
+pox_fixtures.SHOTS.mkdir(parents=True, exist_ok=True)   # shots/ is gitignored: absent in a fresh checkout
 TOWN, PIER, DOCK, EAST = 'LavenderTown_hns', 'PlasticOx_Harbor', 'BattleFrontier_OutsideWest', 'BattleFrontier_OutsideEast'
 GATE = 'BattleFrontier_ReceptionGate'
 SS_TICKET = const('ITEM_SS_TICKET', 'items.h')
