@@ -2,12 +2,16 @@
 #include "global.h"
 #include "battle_main.h"
 #include "event_data.h"
+#include "item.h"
+#include "load_save.h"
+#include "overworld.h"
 #include "plastic_ox_frontier.h"
 #include "pokemon.h"
 #include "random.h"
 #include "string_util.h"
 #include "constants/abilities.h"
 #include "constants/items.h"
+#include "constants/map_groups.h"
 #include "constants/moves.h"
 #include "constants/opponents.h"
 #include "constants/species.h"
@@ -213,4 +217,35 @@ u8 PoxFrontier_CreateParty(struct Pokemon *party)
         CalculateMonStats(&party[i]);
     }
     return PARTY_SIZE;
+}
+
+// The item id OAK's FRONTIER INVITE had before the S.S. TICKET replaced it.
+// Only saves older than migration version 3 can hold it.
+#define LEGACY_ITEM_FRONTIER_INVITE 893
+// Where a save made in the old indoor terminal resumes: on the pier's stem.
+#define HARBOR_PIER_X 14
+#define HARBOR_PIER_Y 9
+
+void PoxFerry_MigrateSave(void)
+{
+    struct BagPocket *pocket = &gBagPockets[POCKET_KEY_ITEMS];
+    u32 i;
+
+    for (i = 0; i < pocket->capacity; i++)
+    {
+        if (BagPocket_GetSlotData(pocket, i).itemId == LEGACY_ITEM_FRONTIER_INVITE)
+            BagPocket_SetSlotItemIdAndCount(pocket, i, ITEM_NONE, 0);
+    }
+    CompactItemsInBagPocket(POCKET_KEY_ITEMS);
+    if (FlagGet(FLAG_POX_SS_TICKET) && !CheckBagHasItem(ITEM_SS_TICKET, 1))
+        AddBagItem(ITEM_SS_TICKET, 1);
+
+    // PlasticOx_Harbor kept its map number but not its layout; the old room's
+    // coordinates are open water now.
+    if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_PLASTIC_OX_HARBOR)
+     && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_PLASTIC_OX_HARBOR))
+    {
+        SetContinueGameWarp(MAP_GROUP(MAP_PLASTIC_OX_HARBOR), MAP_NUM(MAP_PLASTIC_OX_HARBOR), WARP_ID_NONE, HARBOR_PIER_X, HARBOR_PIER_Y);
+        SetContinueGameWarpStatus();
+    }
 }

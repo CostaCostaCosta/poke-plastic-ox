@@ -60,7 +60,7 @@ def prepare(spawn):
     # A single fixture partner; no HM moves are needed for any route walk.
     run_code(g, opcode(g,'callnative')+struct.pack('<I',g.syms['ScrCmd_createmon']|1)+struct.pack('<BBHHI',0,6,376,64,0))
     run_code(g,opcode(g,'setflag')+struct.pack('<H',0xB7F)+opcode(g,'clearflag')+struct.pack('<H',0xB7F))
-    # The POX_EXT block too: FLAG_POX_FRONTIER_INVITE (the ferry gate) lives there.
+    # The POX_EXT block too: FLAG_POX_SS_TICKET (the ferry gate) lives there.
     run_code(g,opcode(g,'setflag')+struct.pack('<H',0xF7F)+opcode(g,'clearflag')+struct.pack('<H',0xF7F))
     g.warp(*spawn)
     return g
@@ -262,14 +262,17 @@ def battles():
     assert struct.unpack_from('<I',data,offsets[3]+8)[0]&(1<<15),'Champion ribbon not saved'
     shot(g,'continue')
     g.tap(K.KEY_DOWN,hold=16,wait=30)
-    # The ferry needs OAK's FRONTIER INVITE (test_frontier.py covers the hand-off).
+    # The ferry needs OAK's S.S. TICKET (test_frontier.py covers the hand-off,
+    # test_ferry.py the whole trip): with it, Lavender's south road is open and
+    # runs over the seam onto the pier.
     g.flag('FLAG_POX_TRIGGERS_ENABLED',True)
-    g.flag('FLAG_POX_FRONTIER_INVITE',True)
-    from test_region_walk import PORTS
-    port=PORTS['lavender_harbor_a']
-    g.warp(port['source'],*port['approach'])
-    g.tap({'N':K.KEY_UP,'S':K.KEY_DOWN,'E':K.KEY_RIGHT,'W':K.KEY_LEFT}[port['direction']],hold=16,wait=240)
-    assert current(g)==port['destination'],'Champion save did not unlock ferry'
+    g.flag('FLAG_POX_SS_TICKET',True)
+    g.warp('LavenderTown_hns',14,23)
+    for _ in range(12):
+        g.tap(K.KEY_DOWN,hold=17,wait=4)
+        if current(g)=='PlasticOx_Harbor':break
+    g.frame(120)
+    assert current(g)=='PlasticOx_Harbor','Champion save did not unlock ferry'
     shot(g,'postgame_ferry')
     print('PASS: Wallace→Lance→Steven→Blue→Bill, six opponents each, persistent HP/status/PP, held items, HoF record/ribbon, credits, flash Continue at Indigo and unlocked ferry',flush=True)
     # Lose at each stage. Earlier wins and all trainer flags must be cleared

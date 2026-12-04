@@ -76,7 +76,7 @@ League still requires all eight badges if Clair is defeated before Bruno.
 | 15 | Meteor Falls/Blackthorn | Space Center complete → northern OU region → Clair OU/badge 8, even before Bruno/Silph. No renewed villain crisis; dialogue must support Silph still being unresolved. Downhill return available. |
 | 16 | Ecruteak west/Victory Road | All eight badges open League road; exploration and trainers, no direct Blackthorn transport. |
 | 17 | League | Wallace → Steven → Lance → Blue → Champion Bill. Bill's infrastructure role explained only after winning his battle; defeat/retry and Hall of Fame work. |
-| 18 | Lavender harbor | Champion unlock, round-trip ferry/Frontier hub, no pre-Champion entry. Full island content tracked separately in PLAN. |
+| 18 | Lavender harbor | Champion unlock (OAK's S.S. TICKET), south road walked to the pier, the CAPTAIN's round-trip ferry to the Frontier hub, no pre-Champion entry (`ferry.py`, `test_ferry.py`). Full island content tracked separately in PLAN. |
 
 The four later Eevee sites retain existing alpha placements as a planning
 choice; v7 fixes only the Cottage as first available and five gifts total.

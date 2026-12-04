@@ -15,6 +15,7 @@
 #include "event_data.h"
 #include "event_object_movement.h"
 #include "plastic_ox_contest.h"
+#include "plastic_ox_frontier.h"
 #include "event_scripts.h"
 #include "fake_rtc.h"
 #include "field_camera.h"
@@ -90,7 +91,7 @@
 #include "constants/weather.h"
 #include "constants/vars.h"
 
-#define POX_SAVE_MIGRATION_VERSION 2
+#define POX_SAVE_MIGRATION_VERSION 3
 
 STATIC_ASSERT((B_FLAG_FOLLOWERS_DISABLED == 0 || OW_FOLLOWERS_ENABLED), FollowersFlagAssignedWithoutEnablingThem);
 
@@ -2240,6 +2241,10 @@ void CB2_ContinueSavedGame(void)
     // Version 2: saves from before the fly map get their visited towns back.
     if (VarGet(VAR_POX_SAVE_MIGRATION_VERSION) < 2)
         PoxFlyMap_BackfillVisited();
+    // Version 3: the ferry rework. OAK's FRONTIER INVITE became the S.S. TICKET,
+    // and the indoor harbor terminal became an outdoor pier on the same map.
+    if (VarGet(VAR_POX_SAVE_MIGRATION_VERSION) < 3)
+        PoxFerry_MigrateSave();
     VarSet(VAR_POX_SAVE_MIGRATION_VERSION, POX_SAVE_MIGRATION_VERSION);
     PoxFlyMap_MarkVisited();
     ClearDiveAndHoleWarps();

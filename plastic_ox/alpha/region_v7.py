@@ -33,7 +33,7 @@ ANCHORS = {
     'Route19_Frlg':(12,8), 'SaffronCity_hns':(16,23), 'Route34_hns':(36,40),
     'Route115':(27,38), 'MeteorFalls_1F_1R':(6,38), 'BlackthornCity_hns':(27,49),
     'Route45_hns':(15,5), 'Route46_hns':(20,12), 'VictoryRoad_1F':(15,39),
-    'IndigoPlateau_hns':(11,7), 'PlasticOx_Harbor':(11,13),
+    'IndigoPlateau_hns':(11,7), 'PlasticOx_Harbor':(14,9),
     'PlasticOx_Route20West':(50,12), 'PlasticOx_Route20East':(15,12),
     'BattleFrontier_OutsideWest':(26,66),
 }
@@ -51,7 +51,6 @@ LANE_PORTALS = {
     'route110_lavender','lavender_route8',
     'route7_route103','oldale_route103','route103_cinnabar',
     'mossdeep_route127','route34_route115','blackthorn_route45','route46_route45',
-    'lavender_harbor','harbor_frontier',
 }
 
 # Native Hoenn camera seams. The trail keeps its story gate as a set of
@@ -183,9 +182,8 @@ TRAILS = [
     ('route46_route45','Route46_hns','E','Route45_hns','W',SPACE),
     ('ecruteak_league','EcruteakCity_hns','W','VictoryRoad_1F',(15,39),BADGES),
     ('victory_indigo','VictoryRoad_1F',(39,6),'IndigoPlateau_hns','S',BADGES),
-    # Postgame: OAK's FRONTIER INVITE (frontier.py), not the Hall of Fame alone.
-    ('lavender_harbor','LavenderTown_hns','S','PlasticOx_Harbor',(11,13),['FLAG_POX_FRONTIER_INVITE']),
-    ('harbor_frontier','PlasticOx_Harbor',(19,14),'BattleFrontier_OutsideWest',(26,66),['FLAG_POX_FRONTIER_INVITE']),
+    # Postgame: Lavender's south road, the pier and the ferry are ferry.py's.
+    # They are a map connection and two NPCs, not portals.
 ]
 
 
@@ -463,7 +461,8 @@ def apply_region(read, put):
     ports={k:v for k,v in ports.items() if not k.startswith(('cherry_route1','route1_route31','ilex_route104',
                                                              'lavender_route8','route8_saffron','route7_saffron','route2_rustboro',
                                                              'route24_route25','route35_park','park_route36','ecruteak_route119',
-                                                             'underground_west','route45_route46'))}
+                                                             'underground_west','route45_route46',
+                                                             'lavender_harbor','harbor_frontier'))}
     # Route 46 meets Route 45 at their native seam (route46_route45); the old
     # one-way portal in Route 45's south-west pocket is retired.
     d=load('Route45_hns')
@@ -651,7 +650,7 @@ def apply_region(read, put):
             body=f'{script}::\n\tgoto_if_unset FLAG_POX_TRIGGERS_ENABLED, {script}_Open\n'
             for flag in requirements:
                 body+=f'\tgoto_if_unset {flag}, {script}_Closed\n'
-            closed_text={'PoxRegion_route119_fortree_a':'Pox_Text_WI_CrossingClosed','PoxRegion_lavender_harbor_a':'PoxFrontier_Text_HarborClosed','PoxRegion_harbor_frontier_a':'PoxFrontier_Text_HarborClosed',
+            closed_text={'PoxRegion_route119_fortree_a':'Pox_Text_WI_CrossingClosed',
                          'PoxRegion_rustboro_route44_a':'PoxRegion_Route44BadgeText'}.get(script,'PoxRegion_ClosedText')
             body+=(f'{script}_Open::\n\tend\n{script}_Closed::\n\tlockall\n\tmsgbox {closed_text}, MSGBOX_DEFAULT\n'
                    f'\tapplymovement OBJ_EVENT_ID_PLAYER, {script}_StepBack\n\twaitmovement 0\n\treleaseall\n\tend\n'
@@ -665,7 +664,7 @@ def apply_region(read, put):
         body+=f'{script}_Open::\n\twarp {mid(destination)}, {landing[0]}, {landing[1]}\n\twaitstate\n\treleaseall\n\tend\n'
         # Rejection returns to the adjacent approach, never across the gate.
         # Gates with an authored refusal (a person at the barrier) name it here.
-        closed_text={'PoxRegion_route119_fortree_a':'Pox_Text_WI_CrossingClosed','PoxRegion_lavender_harbor_a':'PoxFrontier_Text_HarborClosed','PoxRegion_harbor_frontier_a':'PoxFrontier_Text_HarborClosed'}.get(script,'PoxRegion_ClosedText')
+        closed_text={'PoxRegion_route119_fortree_a':'Pox_Text_WI_CrossingClosed'}.get(script,'PoxRegion_ClosedText')
         body+=f'{script}_Closed::\n\tmsgbox {closed_text}, MSGBOX_DEFAULT\n\twarp {mid(name)}, {p["approach"][0]}, {p["approach"][1]}\n\twaitstate\n\treleaseall\n\tend'
         scripts.append(body)
         records.append(dict(id=key,source=name,destination=destination,**p,landing=landing,requires=requirements,label=label))
@@ -758,8 +757,9 @@ def apply_region(read, put):
         trainer_type='TRAINER_TYPE_NONE',trainer_sight_or_berry_tree_id='0',
         script='Route36_EventScript_Sleeper',flag='FLAG_POX_ROUTE36_SLEEPER_MOVED'))
     save('Route36_hns',d)
-    # Permanently close Lavender's unused southern road.
-    # Cover all three walkable tiles; local scripts own the closure dialogue.
+    # Close Lavender's southern road for the main game. Three people cover the
+    # three walkable tiles; lavender.py casts them and ferry.py moves them
+    # aside once OAK's S.S. TICKET opens the pier.
     for name, y, xs, script in [
         ('LavenderTown_hns', 24, (13, 14, 15), 'LavenderTown_EventScript_SouthRoadClosed'),
     ]:
@@ -1012,3 +1012,5 @@ def apply_region(read, put):
     install_saffron(read, put)
     from frontier import install as install_frontier
     install_frontier(read, put)
+    from ferry import install as install_ferry
+    install_ferry(read, put)

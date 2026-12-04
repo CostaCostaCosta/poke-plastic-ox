@@ -2047,3 +2047,4 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 
 	.include "data/scripts/plastic_ox_saffron.inc"
 	.include "data/scripts/plastic_ox_frontier.inc"
+	.include "data/scripts/plastic_ox_ferry.inc"
