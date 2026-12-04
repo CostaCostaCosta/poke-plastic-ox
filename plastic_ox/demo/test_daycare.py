@@ -10,10 +10,9 @@ the real ROM and with real input:
   * the keeper speaks his own idle line with an empty day-care;
   * the lady takes two Pokémon (Ditto + Zigzagoon) through the party menu;
   * the old man reports their compatibility;
-  * an egg is produced by walking (the step counter is poked to 0xFE so the
-    next real step runs the egg roll) and the old man hands it over;
-  * the egg hatches from walking (the egg-cycle counter is poked so each
-    real step finishes a cycle);
+  * Plastic Ox fast breeding: a compatible pair always produces an egg
+    within 100 real steps (no RAM pokes), and the old man hands it over;
+  * the egg hatches after exactly 100 real steps (no RAM pokes);
   * deposited Pokémon gain levels from steps and are bought back for money.
 
     plastic_ox/bin/pox-mgba-python plastic_ox/demo/test_daycare.py
@@ -81,11 +80,14 @@ def pos(g):
 
 
 def step(g):
-    """One real step back and forth along the yard's path."""
+    """One real step (a tile moved, not just a turn) along the yard's path."""
     x, y = pos(g)
     key = K.KEY_LEFT if x > 34 else K.KEY_RIGHT
-    g.tap(key, hold=6, wait=24)
-    g.frame(16)
+    for _ in range(3):
+        g.tap(key, hold=6, wait=24)
+        g.frame(16)
+        if pos(g) != (x, y) or g.u8(g.syms['sGlobalScriptContextStatus']) != 2:
+            return
 
 
 def text_log(res):
@@ -243,21 +245,21 @@ def main():
     navigate(g, (32, 34))
     res = talk(g, K.KEY_LEFT)
     log = text_log(res).replace('{page}', ' ').replace('\\n', ' ')
-    assert any(s in log for s in ('get along', 'like each other', 'prefer', 'play')), log
+    assert any(s in log for s in ('inseparable', 'get along', 'keep their distance')), log
     print('ok  keeper reports compatibility:', res['text'][-1][:60])
 
     # SaveBlock1 moves on every map load, so locate the day-care afresh here.
     dc = find_daycare(g, p0, p1)
-    # Egg roll: each time, prime the step counter so the next real step rolls.
+    # Fast breeding: the egg arrives within 100 real steps, unprimed.
     g.tap(K.KEY_DOWN, hold=2, wait=10)
-    for tries in range(120):
-        g.write(dc['steps'][1], (g.u32(dc['steps'][1]) & ~0xFF) | 0xFE, 4)
+    walked = 0
+    while not g.u32(dc['offspring']) and walked < 120:
         step(g)
-        if g.u32(dc['offspring']):
-            break
-    assert g.u32(dc['offspring']), 'no egg after %d rolls' % tries
+        walked += 1
+    assert g.u32(dc['offspring']), 'no egg after %d steps' % walked
+    assert walked <= 100, walked
     assert g.flag('FLAG_PENDING_DAYCARE_EGG')
-    print('ok  egg produced by walking after', tries + 1, 'rolls')
+    print('ok  egg produced after', walked, 'real steps (<= 100)')
 
     navigate(g, (32, 34))
     settle(g)
@@ -270,8 +272,7 @@ def main():
 
     # Hatch: every real step ends an egg cycle.
     hatched = False
-    for _ in range(400):
-        g.write(dc['counter'], 255, 4)
+    for n in range(1, 130):
         step(g)
         if g.u8(g.syms['sGlobalScriptContextStatus']) != 2:
             drive(g, max_taps=1500)
@@ -279,7 +280,18 @@ def main():
             hatched = not is_egg(g, 2)
             break
     assert hatched, 'egg never hatched'
-    print('ok  egg hatched from walking; species', g.party_species(2))
+    assert 95 <= n <= 101, n
+    print('ok  egg hatched after', n, 'real steps; species', g.party_species(2))
+
+    # Fast breeding keeps going: a second egg was laid during the hatch walk.
+    assert g.flag('FLAG_PENDING_DAYCARE_EGG'), 'no second egg during the 100-step hatch walk'
+    navigate(g, (32, 34))
+    settle(g)
+    g.clear_text()
+    g.tap(K.KEY_LEFT, hold=2, wait=16)
+    drive(g)
+    assert g.count() == 4 and is_egg(g, 3), g.count()
+    print('ok  second egg laid during the hatch walk and collected')
 
     # Level gain and paid retrieval.
     run_code(g, opcode(g, 'addmoney') + struct.pack('<IB', 50000, 0))
@@ -293,10 +305,10 @@ def main():
     g.tap(K.KEY_UP, hold=2, wait=16)
     seen = drive(g, b_on=())
     log = ' | '.join(seen)
-    assert g.count() == 5, (g.count(), log)
+    assert g.count() == 6, (g.count(), log)
     assert 'grown' in log.lower(), log
     assert any(c in log for c in ('¥', '$')), log
-    levels = [party_level(g, i) for i in (3, 4)]
+    levels = [party_level(g, i) for i in (4, 5)]
     assert all(l > 20 for l in levels), (levels, log)
     print('ok  both Pokemon bought back, levels now', levels)
     leave(g, route34)

@@ -279,8 +279,10 @@ Route117_Text_DoYouWantEgg:
 	.string "We were raising your POKéMON,\n"
 	.string "and my goodness, were we surprised!\p"
 	.string "Your POKéMON had an EGG!\p"
-	.string "We don't know how it got there,\n"
-	.string "but your POKéMON had it.\p"
+	.string "Our yard is famous for it. A good\n"
+	.string "pair makes an EGG every hundred\l"
+	.string "steps or so, and those EGGS hatch\l"
+	.string "after about a hundred more.\p"
 	.string "You do want it, yes?$"
 
 Route117_Text_YourMonIsDoingFine:
