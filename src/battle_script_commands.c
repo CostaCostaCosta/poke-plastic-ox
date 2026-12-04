@@ -3825,6 +3825,8 @@ static bool32 BattleTypeAllowsExp(void)
 {
     if (FlagGet(FLAG_POX_LEAGUE_CHALLENGE)) // Plastic Ox: no exp during the League run
         return FALSE;
+    else if (PoxFrontier_IsActive()) // nor at the Frontier, where levels are borrowed
+        return FALSE;
     else if (RECORDED_WILD_BATTLE)
         return TRUE;
     else if (gBattleTypeFlags &
@@ -5934,6 +5936,12 @@ static void Cmd_getmoneyreward(void)
         if (gBattleTypeFlags & BATTLE_TYPE_TWO_OPPONENTS)
             money += GetTrainerMoneyToGive(TRAINER_BATTLE_PARAM.opponentB);
         AddMoney(&gSaveBlock1Ptr->money, money);
+    }
+    else if (PoxFrontier_IsActive())
+    {
+        // Frontier losses cost nothing and go on the FRONTIER PASS instead
+        // (PoxFrontier_RecordLoss), not the trainer card's whiteouts.
+        money = 0;
     }
     else
     {

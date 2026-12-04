@@ -518,7 +518,7 @@ static const struct SpriteTemplate sSpriteTemplate_PlayerHead =
 
 static const u8 *const sPassAreaDescriptions[CURSOR_AREA_COUNT + 1] =
 {
-    [CURSOR_AREA_NOTHING]        = gText_ThereIsNoBattleRecord, // NOTHING is re-used for CURSOR_AREA_RECORD when no Record is present
+    [CURSOR_AREA_NOTHING]        = COMPOUND_STRING("Battles lost at the BATTLE FRONTIER."), // NOTHING is re-used for CURSOR_AREA_RECORD when no Record is present
     [CURSOR_AREA_MAP]            = gText_CheckFrontierMap,
     [CURSOR_AREA_CARD]           = gText_CheckTrainerCard,
     [CURSOR_AREA_RECORD]         = gText_ViewRecordedBattle,
@@ -624,7 +624,7 @@ static u32 AllocateFrontierPassData(MainCallback callback)
     }
 
     sPassData->battlePoints = gSaveBlock2Ptr->frontier.battlePoints;
-    sPassData->hasBattleRecord = CanCopyRecordedBattleSaveData();
+    sPassData->hasBattleRecord = FALSE; // Plastic Ox: no battle replays; the slot shows Frontier losses
     sPassData->areaToShow = CURSOR_AREA_NOTHING;
     sPassData->trainerStars = CountPlayerTrainerStars();
     for (i = 0; i < NUM_FRONTIER_FACILITIES; i++)
@@ -1154,8 +1154,12 @@ static void ShowAndPrintWindows(void)
     x = GetStringCenterAlignXOffset(FONT_NORMAL, gText_SymbolsEarned, 96);
     AddTextPrinterParameterized3(WINDOW_EARNED_SYMBOLS, FONT_NORMAL, x, 5, sTextColors[0], 0, gText_SymbolsEarned);
 
-    x = GetStringCenterAlignXOffset(FONT_NORMAL, gText_BattleRecord, 96);
-    AddTextPrinterParameterized3(WINDOW_BATTLE_RECORD, FONT_NORMAL, x, 5, sTextColors[0], 0, gText_BattleRecord);
+    // Plastic Ox: the battle record slot counts Frontier losses, which stay off
+    // the trainer card's whiteouts.
+    AddTextPrinterParameterized3(WINDOW_BATTLE_RECORD, FONT_NORMAL, 5, 5, sTextColors[0], 0, COMPOUND_STRING("LOSSES"));
+    ConvertIntToDecimalStringN(gStringVar4, VarGet(VAR_POX_FRONTIER_LOSSES), STR_CONV_MODE_LEFT_ALIGN, 4);
+    x = GetStringRightAlignXOffset(FONT_NORMAL, gStringVar4, 91);
+    AddTextPrinterParameterized3(WINDOW_BATTLE_RECORD, FONT_NORMAL, x, 5, sTextColors[0], 0, gStringVar4);
 
     AddTextPrinterParameterized3(WINDOW_BATTLE_POINTS, FONT_SMALL_NARROW, 5, 4, sTextColors[0], 0, gText_BattlePoints);
     ConvertIntToDecimalStringN(gStringVar4, sPassData->battlePoints, STR_CONV_MODE_LEFT_ALIGN, 5);

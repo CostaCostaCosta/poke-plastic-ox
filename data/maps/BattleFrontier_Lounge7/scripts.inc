@@ -374,23 +374,16 @@ BattleFrontier_Lounge7_Text_RightTutorWelcomeBack:
 	.string "yet pretty POKéMON moves?$"
 
 BattleFrontier_Lounge7_Text_ThinkLadiesDontGetAlong:
-	.string "Those ladies, the way they bad-mouth\n"
-	.string "each other, you probably think that\l"
-	.string "they don't get along.\p"
-	.string "But if that were true, they wouldn't\n"
-	.string "stay out here together, would they?$"
+	.string "Those two salesmen squabble over\n"
+	.string "every customer who walks in.\p"
+	.string "Desks or plants, it all ends up\n"
+	.string "in somebody's SECRET BASE anyway.$"
 
 BattleFrontier_Lounge7_Text_LadiesWereStrongAndBeautiful:
-	.string "When I was just a wee YOUNGSTER,\n"
-	.string "those ladies were strong and beautiful.\p"
-	.string "They were idols among us TRAINERS.\p"
-	.string "Even now, age hasn't dulled their\n"
-	.string "abilities.\p"
-	.string "In fact, their POKéMON moves have\n"
-	.string "grown even more polished.\p"
-	.string "But… For some reason, I can't help\n"
-	.string "but feel this…\p"
-	.string "Time is so cruel…$"
+	.string "I spent a month of wins on one\n"
+	.string "tent.\p"
+	.string "My grandchildren play in it every\n"
+	.string "weekend. Worth every point.$"
 
 BattleFrontier_Lounge7_Text_SoftboiledDesc::
 	.string "Recovers up to\n"
