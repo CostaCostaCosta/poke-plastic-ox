@@ -99,6 +99,11 @@ def static():
             assert sum(m['evs'].values())<=510 and max(m['evs'].values())<=252
             assert len(m['ivs'])==6 and all(0<=v<=31 for v in m['ivs'].values())
             assert m['item'] and m['nature'] and m['ability']
+    inc=(ROOT/'data/scripts/plastic_ox_league.inc').read_text()
+    bill=re.search(r'^PoxLeague_Text_Bill::\n\t\.string "(.*)\$"',inc,re.M)[1]
+    # BILL sets the scene before the bible's reveal line, which stays the last page.
+    assert 'HALL OF FAME' in bill and bill.endswith('\\pCHAMPION BILL would like to\\nbattle.'),bill
+    assert all(len(l)<=36 for l in re.split(r'\\[npl]',bill)),bill
     print('PASS: dry bidirectional route, six reachable trainers, canonical rosters/levels, Gen III moves/EVs/IVs',flush=True)
 
 
@@ -240,7 +245,8 @@ def battles():
     else:raise AssertionError('Bill did not reach GameClear')
     assert current(g)=='PlasticOx_HallOfFame'
     ptr=int(g.state()['ptr'],16)
-    assert (g.u8(ptr+12),g.u8(ptr+13))==IDS['IndigoPlateau_hns']
+    # A whiteout after the Hall goes home (MOM downstairs), not to Indigo.
+    assert (g.u8(ptr+12),g.u8(ptr+13))==IDS['PalletTown_PlayersHouse_2F_Frlg']
     # Let the actual HoF task register the party and save before credits.
     recorded=False
     for tick in range(1800):
@@ -256,7 +262,8 @@ def battles():
     shot(g,'credits');g.frame(120)
     g.core.reset();g.frame(400);g.tap(K.KEY_START,wait=100);g.tap(K.KEY_A,wait=500)
     assert g.u32(g.syms['gMain']+4)&~1 == g.syms['CB2_Overworld']&~1
-    assert current(g)=='IndigoPlateau_hns',g.describe()
+    # The new Champion wakes up in their own room after the credits.
+    assert current(g)=='PalletTown_PlayersHouse_2F_Frlg',g.describe()
     assert g.flag('FLAG_SYS_GAME_CLEAR')
     data,offsets=secure(g,g.syms['gParties'])
     assert struct.unpack_from('<I',data,offsets[3]+8)[0]&(1<<15),'Champion ribbon not saved'
@@ -271,7 +278,7 @@ def battles():
     g.tap({'N':K.KEY_UP,'S':K.KEY_DOWN,'E':K.KEY_RIGHT,'W':K.KEY_LEFT}[port['direction']],hold=16,wait=240)
     assert current(g)==port['destination'],'Champion save did not unlock ferry'
     shot(g,'postgame_ferry')
-    print('PASS: Wallace→Lance→Steven→Blue→Bill, six opponents each, persistent HP/status/PP, held items, HoF record/ribbon, credits, flash Continue at Indigo and unlocked ferry',flush=True)
+    print('PASS: Wallace→Lance→Steven→Blue→Bill, six opponents each, persistent HP/status/PP, held items, HoF record/ribbon, credits, Continue in the player\'s room and unlocked ferry',flush=True)
     # Lose at each stage. Earlier wins and all trainer flags must be cleared
     # when the nurse receives the blacked-out player.
     name_length=int(re.search(r'#define POKEMON_NAME_LENGTH (\d+)',(ROOT/'include/constants/global.h').read_text())[1])

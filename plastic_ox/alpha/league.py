@@ -157,7 +157,7 @@ def install(read, put):
         'LANCE: I spent too long sparring with that system. It never tired, and the roads moved while I was busy getting sharper. You were the one out there fixing it.|I will not talk long. When the opening comes, commit to it. So will I.',
         'STEVEN: Every battle I fought against the system fed its next prediction. It taught me more about cover than any cave did, and I never looked up to see what it was costing the region.|Six strong POKéMON are not a team until each one covers the others. Find the turn where I have to step out from behind mine.',
         'BLUE: We all trained against the system. That is where the four of us were while you were walking the roads and breaking into SILPH.|LANCE never let you breathe. STEVEN never let you in. I watched both, and I am not copying either. Let\'s go!',
-        'CHAMPION BILL would like to battle.'
+        'BILL: Hey. You made it all the way up. Catch your breath, those stairs are a lot.|Yes, it\'s me. BILL. You\'ve been in my SEA COTTAGE, I hear. How\'s the EEVEE?|I\'ve held this room for a while now. STEVEN told you the builder waits in the last room. You must have questions, and you\'ll get honest answers once this is over, whichever way it goes.|This is the last battle of the LEAGUE. Win it, and your team goes into the HALL OF FAME.|CHAMPION BILL would like to battle.'
     ]
     E4_AFTER = {
         'Wallace': 'WALLACE: The next room is yours. Its keeper does not wait for anyone, so let your team catch its breath here.',
@@ -201,9 +201,9 @@ def install(read, put):
     hof.update(id='MAP_PLASTIC_OX_HALL_OF_FAME',name='PlasticOx_HallOfFame',region_map_section='MAPSEC_INDIGO_PLATEAU',object_events=[obj('HallGuide',6,7,'MAN_3')],warp_events=[],coord_events=[],bg_events=[])
     save('PlasticOx_HallOfFame',hof)
     put('data/maps/PlasticOx_HallOfFame/scripts.inc','PlasticOx_HallOfFame_MapScripts::\n\tmap_script MAP_SCRIPT_ON_FRAME_TABLE, PoxLeague_HallTable\n\t.byte 0\nPoxLeague_HallTable::\n\tmap_script_2 VAR_TEMP_1, 0, PoxLeague_Hall\n\t.2byte 0\n')
-    emit('PoxLeague_Hall::\n\tlockall\n'+checks(BADGES+FLAGS)+'\tsetvar VAR_TEMP_1, 1\n\tclearflag FLAG_POX_RED_RESTING\n\tapplymovement LOCALID_PLAYER, Common_Movement_WalkUp4\n\twaitmovement 0\n\tmsgbox PoxLeague_Text_Hall, MSGBOX_DEFAULT\n\tclosemessage\n\tdofieldeffect FLDEFF_HALL_OF_FAME_RECORD\n\twaitfieldeffect FLDEFF_HALL_OF_FAME_RECORD\n\tsetrespawn HEAL_LOCATION_POX_INDIGO\n\tfadescreenspeed FADE_TO_BLACK, 24\n\tspecial GameClear\n\tend')
+    emit('PoxLeague_Hall::\n\tlockall\n'+checks(BADGES+FLAGS)+'\tsetvar VAR_TEMP_1, 1\n\tclearflag FLAG_POX_RED_RESTING\n\tapplymovement LOCALID_PLAYER, Common_Movement_WalkUp4\n\twaitmovement 0\n\tmsgbox PoxLeague_Text_Hall, MSGBOX_DEFAULT\n\tclosemessage\n\tdofieldeffect FLDEFF_HALL_OF_FAME_RECORD\n\twaitfieldeffect FLDEFF_HALL_OF_FAME_RECORD\n\tsetrespawn HEAL_LOCATION_POX_PLAYERS_ROOM\n\tfadescreenspeed FADE_TO_BLACK, 24\n\tspecial GameClear\n\tend')
     talk('HallGuide','I write the names exactly as they stand. No titles, no speeches. That is the whole ceremony.')
-    text('Hall','REGISTRAR: Every POKéMON beside you goes into the book exactly as it stands today.|Welcome to the HALL OF FAME, CHAMPION. The ferry south of LAVENDER will take you on from here.')
+    text('Hall','REGISTRAR: Every POKéMON beside you goes into the book exactly as it stands today.|Welcome to the HALL OF FAME, CHAMPION. Go home and rest. PROF. OAK will want to hear about this.')
 
     groups=json.loads(read('data/maps/map_groups.json'))
     for name in ['PlasticOx_HallOfFame','PlasticOx_LeagueRestHouse1','PlasticOx_LeagueRestHouse2']:

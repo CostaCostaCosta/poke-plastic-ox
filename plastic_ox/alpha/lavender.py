@@ -302,6 +302,8 @@ def install(read, put):
             role = {'': ('Clerk', 'OBJ_EVENT_GFX_SAILOR'), '_2': ('Fisherman', 'OBJ_EVENT_GFX_FISHERMAN'),
                     '_3': ('Kid', 'OBJ_EVENT_GFX_BOY_1')}[s[len('LavenderTown_EventScript_SouthRoadClosed'):]]
             o['script'], o['graphics_id'] = P + role[0], role[1]
+            # They hold the south road to the harbor until OAK's FRONTIER INVITE (frontier.py).
+            o['flag'] = 'FLAG_POX_FRONTIER_INVITE'
         keep.append(o)
     keep += [npc('OBJ_EVENT_GFX_OLD_WOMAN', 17, 7, 'Caretaker'),
              npc('OBJ_EVENT_GFX_WOMAN_2', 12, 10, 'Neighbour'),

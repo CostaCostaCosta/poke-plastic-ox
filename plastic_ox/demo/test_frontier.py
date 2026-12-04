@@ -133,6 +133,20 @@ def handoff():
     shot(g, 'frontier_oak')
     print('ok  OAK gives the FRONTIER INVITE and sends the player south of LAVENDER TOWN', flush=True)
 
+    # The harbor crew blocking Lavender's south road (x 13..15, row 24) is gone.
+    import json
+    crew = [o for o in json.loads((ROOT / 'data/maps/LavenderTown_hns/map.json').read_text())['object_events']
+            if o['script'] in ('PoxLavender_Clerk', 'PoxLavender_Fisherman', 'PoxLavender_Kid')]
+    assert len(crew) == 3 and all(o['flag'] == 'FLAG_POX_FRONTIER_INVITE' for o in crew), crew
+    g.warp('LavenderTown_hns', 14, 22)
+    settle(g)
+    g.clear_text()
+    for _ in range(5):
+        g.tap(K.KEY_DOWN, hold=16, wait=40)
+    drive(g, idle, taps=300)
+    g.frame(120)
+    assert at(g, 'PlasticOx_Harbor'), ('walked south past the crew', g.describe())
+    shot(g, 'frontier_lavender_south')
     p, _ = cross_port(g, 'lavender_harbor_a')
     assert at(g, p['destination']), g.describe()
     p, _ = cross_port(g, 'harbor_frontier_a')

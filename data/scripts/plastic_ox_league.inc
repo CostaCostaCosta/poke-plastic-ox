@@ -648,7 +648,7 @@ PoxLeague_BillToHall::
 	end
 
 PoxLeague_Text_Bill::
-	.string "CHAMPION BILL would like to\nbattle.$"
+	.string "BILL: Hey. You made it all the\nway up. Catch your breath, those\lstairs are a lot.\pYes, it's me. BILL. You've been\nin my SEA COTTAGE, I hear. How's\lthe EEVEE?\pI've held this room for a while\nnow. STEVEN told you the builder\lwaits in the last room. You must\lhave questions, and you'll get\lhonest answers once this is\lover, whichever way it goes.\pThis is the last battle of the\nLEAGUE. Win it, and your team\lgoes into the HALL OF FAME.\pCHAMPION BILL would like to\nbattle.$"
 
 PoxLeague_Text_BillDefeat::
 	.string "BILL: ...Ha. That's it, then.\nYou won, fair and square.$"
@@ -686,7 +686,7 @@ PoxLeague_Hall::
 	closemessage
 	dofieldeffect FLDEFF_HALL_OF_FAME_RECORD
 	waitfieldeffect FLDEFF_HALL_OF_FAME_RECORD
-	setrespawn HEAL_LOCATION_POX_INDIGO
+	setrespawn HEAL_LOCATION_POX_PLAYERS_ROOM
 	fadescreenspeed FADE_TO_BLACK, 24
 	special GameClear
 	end
@@ -702,4 +702,4 @@ PoxLeague_Text_HallGuide::
 	.string "I write the names exactly as\nthey stand. No titles, no\lspeeches. That is the whole\lceremony.$"
 
 PoxLeague_Text_Hall::
-	.string "REGISTRAR: Every POKéMON beside\nyou goes into the book exactly\las it stands today.\pWelcome to the HALL OF FAME,\nCHAMPION. The ferry south of\lLAVENDER will take you on from\lhere.$"
+	.string "REGISTRAR: Every POKéMON beside\nyou goes into the book exactly\las it stands today.\pWelcome to the HALL OF FAME,\nCHAMPION. Go home and rest.\lPROF. OAK will want to hear\labout this.$"

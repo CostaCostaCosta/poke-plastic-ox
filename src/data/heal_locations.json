@@ -365,6 +365,16 @@
       "map": "MAP_SAFFRON_CITY_HNS",
       "x": 18,
       "y": 39
+    },
+    {
+      "id": "HEAL_LOCATION_POX_PLAYERS_ROOM",
+      "map": "MAP_PALLET_TOWN_PLAYERS_HOUSE_2F",
+      "x": 6,
+      "y": 6,
+      "respawn_map": "MAP_PALLET_TOWN_PLAYERS_HOUSE_1F",
+      "respawn_npc": "LOCALID_PLAYERS_HOUSE_1F_MOM",
+      "respawn_x": 8,
+      "respawn_y": 5
     }
   ]
 }

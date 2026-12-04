@@ -95,6 +95,9 @@ PINNED_PORTS = {
     # Blackthorn's south road (x 20..23) runs onto Route 45's sand (x 26..29).
     'blackthorn_route45_a': {'tile': [21, 59], 'approach': [21, 58], 'direction': 'S'},
     'route46_route45_a': {'tile': [26, 12], 'approach': [25, 12], 'direction': 'E'},
+    # Lavender's south road (x 13..15, between the walls at x 12 and 16) runs
+    # past the harbor crew at row 24; the harbor portal sits below them.
+    'lavender_harbor_a': {'tile': [14, 27], 'approach': [14, 26], 'direction': 'S'},
 }
 
 # Saffron's gatehouses. East and west, as in FRLG: an arrow doorway on each

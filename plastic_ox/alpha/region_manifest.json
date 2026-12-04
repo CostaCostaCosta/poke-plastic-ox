@@ -542,14 +542,14 @@
       "source": "LavenderTown_hns",
       "destination": "PlasticOx_Harbor",
       "tile": [
-        19,
-        22
+        14,
+        27
       ],
       "approach": [
-        18,
-        22
+        14,
+        26
       ],
-      "direction": "E",
+      "direction": "S",
       "landing": [
         10,
         13
@@ -573,8 +573,8 @@
       ],
       "direction": "E",
       "landing": [
-        18,
-        22
+        14,
+        26
       ],
       "requires": [
         "FLAG_POX_FRONTIER_INVITE"

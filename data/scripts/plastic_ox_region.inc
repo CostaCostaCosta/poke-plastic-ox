@@ -552,23 +552,17 @@ PoxRegion_lavender_harbor_a_Open::
 	end
 PoxRegion_lavender_harbor_a_Closed::
 	msgbox PoxFrontier_Text_HarborClosed, MSGBOX_DEFAULT
-	warp MAP_LAVENDER_TOWN_HNS, 18, 22
+	warp MAP_LAVENDER_TOWN_HNS, 14, 26
 	waitstate
 	releaseall
 	end
-
-PoxRegion_lavender_harbor_a_Sign::
-	msgbox PoxRegion_lavender_harbor_a_Text, MSGBOX_SIGN
-	end
-PoxRegion_lavender_harbor_a_Text::
-	.string "Harbor\nMarked passage ahead.\pYou are leaving LAVENDER TOWN.$"
 
 PoxRegion_lavender_harbor_b::
 	lockall
 	goto_if_unset FLAG_POX_TRIGGERS_ENABLED, PoxRegion_lavender_harbor_b_Open
 	goto_if_unset FLAG_POX_FRONTIER_INVITE, PoxRegion_lavender_harbor_b_Closed
 PoxRegion_lavender_harbor_b_Open::
-	warp MAP_LAVENDER_TOWN_HNS, 18, 22
+	warp MAP_LAVENDER_TOWN_HNS, 14, 26
 	waitstate
 	releaseall
 	end

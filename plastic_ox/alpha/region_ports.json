@@ -353,14 +353,14 @@
   },
   "lavender_harbor_a": {
     "tile": [
-      19,
-      22
+      14,
+      27
     ],
     "approach": [
-      18,
-      22
+      14,
+      26
     ],
-    "direction": "E"
+    "direction": "S"
   },
   "goldenrod_route35_b": {
     "tile": [

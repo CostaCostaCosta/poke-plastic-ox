@@ -67,7 +67,7 @@ original beat).
 | FUJI's neighbour | town `(12,10)` | before / after rescue | worried / relieved |
 | Mourner | town `(8,21)` | always | visits a NIDORINO buried thirty years ago |
 | Cinnabar road | town `(15,17)` `Pox_CinnabarRoad` | always | Route 8 / Underground / Route 103 directions |
-| South road barrier | town `(13..15,24)` | always | ferry clerk, fisherman, kid; three different lines |
+| South road barrier | town `(13..15,24)` | until `FLAG_POX_FRONTIER_INVITE` | ferry clerk, fisherman, kid; three different lines. Hidden once OAK gives the invite; the harbor portal is the road itself at `(13..15,27)` |
 | Doors | town `(22,6)` tower, `(8,13)` FUJI's house, `(10,19)` House1, `(22,19)` Soul House | always | real warps to the interiors and back |
 | Soul House | `PlasticOx_FujiHouse` (HNS generic house) | before / after `FLAG_POX_FUJI_RESCUED` | keeper (names, somewhere to sit / FUJI swept the step) and a visitor |
 | Tower floors | `PokemonTower_1F..6F_Frlg` | always | mourners (1F GROWLITHE mourner is an old woman: fifty years of visits) and channelers who speak in fragments (no channeler battles); 5F purified zone heals; item balls on their own POX_EXT flags |
