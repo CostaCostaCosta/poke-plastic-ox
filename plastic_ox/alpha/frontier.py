@@ -26,6 +26,8 @@ This module installs:
 * the attendants in each house lobby, hiding the vanilla doubles/multis desks;
 * data/scripts/plastic_ox_frontier.inc;
 * hooks in OAK's lab, MOM's house and Pallet's arrival;
+* saves around every battle: switching off mid-battle counts as a loss
+  (src/plastic_ox_reset_loss.c);
 * the RECEPTION GATE's first visit: SCOTT hands over the FRONTIER PASS (the old
   pass desk hands one to a player who arrived before the pass came back);
 * Lounge 7's two move tutors become SECRET BASE salesmen, and the Exchange
@@ -169,6 +171,7 @@ def house_script(i, house):
 \tspecialvar VAR_RESULT, PoxFrontier_CheckRules
 \tgoto_if_ne VAR_RESULT, 0, {t}_Refuse
 \tsetvar VAR_0x8004, {i}
+\tspecial PoxFrontier_SaveBeforeBattle
 \tspecial PoxFrontier_Begin
 \tmsgbox {t}_Text_Begin, MSGBOX_DEFAULT
 {t}_Battle::
@@ -181,6 +184,7 @@ def house_script(i, house):
 \tspecialvar VAR_RESULT, PoxFrontier_RecordWin
 \tspecial PoxFrontier_End
 \tsetflag FLAG_POX_FRONTIER_CLEARED_{key}
+\tspecial PoxFrontier_SaveAfterBattle
 \tgoto_if_eq VAR_RESULT, 1, {t}_Silver  @ POX_FRONTIER_SYMBOL_SILVER
 \tgoto_if_eq VAR_RESULT, 2, {t}_Gold  @ POX_FRONTIER_SYMBOL_GOLD
 \tmsgbox {t}_Text_Won, MSGBOX_DEFAULT
@@ -197,6 +201,7 @@ def house_script(i, house):
 {end}{t}_Lost::
 \tspecial PoxFrontier_RecordLoss
 \tspecial PoxFrontier_End
+\tspecial PoxFrontier_SaveAfterBattle
 \tmsgbox {t}_Text_Lost, MSGBOX_DEFAULT
 {end}{t}_Declined::
 \tmsgbox {t}_Text_Declined, MSGBOX_DEFAULT

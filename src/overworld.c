@@ -1,4 +1,5 @@
 #include "global.h"
+#include "plastic_ox_reset_loss.h"
 #include "overworld.h"
 #include "region_map.h"
 #include "battle_pyramid.h"
@@ -2246,6 +2247,7 @@ void CB2_ContinueSavedGame(void)
     if (VarGet(VAR_POX_SAVE_MIGRATION_VERSION) < 3)
         PoxFerry_MigrateSave();
     VarSet(VAR_POX_SAVE_MIGRATION_VERSION, POX_SAVE_MIGRATION_VERSION);
+    PoxResetLoss_OnContinue();
     PoxFlyMap_MarkVisited();
     ClearDiveAndHoleWarps();
     trainerHillMapId = GetCurrentTrainerHillMapId();

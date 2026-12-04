@@ -7,6 +7,7 @@
 #include "load_save.h"
 #include "overworld.h"
 #include "plastic_ox_frontier.h"
+#include "plastic_ox_reset_loss.h"
 #include "pokemon.h"
 #include "random.h"
 #include "string_util.h"
@@ -290,6 +291,31 @@ void PoxFrontier_RecordLoss(void)
     VarSet(sStreakVars[sTier], 0);
     if (losses < POX_FRONTIER_MAX_STREAK)
         VarSet(VAR_POX_FRONTIER_LOSSES, losses + 1);
+}
+
+// A challenge the save started but never finished (the player switched off
+// mid-battle): the house's streak ends and the loss goes on the FRONTIER PASS.
+void PoxFrontier_CountAbandonedLoss(u8 tier)
+{
+    u16 losses = VarGet(VAR_POX_FRONTIER_LOSSES);
+
+    if (tier < POX_FRONTIER_TIER_COUNT)
+        VarSet(sStreakVars[tier], 0);
+    if (losses < POX_FRONTIER_MAX_STREAK)
+        VarSet(VAR_POX_FRONTIER_LOSSES, losses + 1);
+}
+
+// Special: record the game before the battle (the party still at its own
+// levels), marked as a pending loss for the tier in VAR_0x8004.
+void PoxFrontier_SaveBeforeBattle(void)
+{
+    PoxResetLoss_Save(POX_PENDING_FRONTIER | ScriptTier());
+}
+
+// Special: record the game after the battle, with the result counted.
+void PoxFrontier_SaveAfterBattle(void)
+{
+    PoxResetLoss_Save(0);
 }
 
 // Special: the challenge is over. The party goes back to its own levels, healed.

@@ -327,6 +327,7 @@ PoxFrontier_LC_Attendant::
 	specialvar VAR_RESULT, PoxFrontier_CheckRules
 	goto_if_ne VAR_RESULT, 0, PoxFrontier_LC_Refuse
 	setvar VAR_0x8004, 0
+	special PoxFrontier_SaveBeforeBattle
 	special PoxFrontier_Begin
 	msgbox PoxFrontier_LC_Text_Begin, MSGBOX_DEFAULT
 PoxFrontier_LC_Battle::
@@ -339,6 +340,7 @@ PoxFrontier_LC_Battle::
 	specialvar VAR_RESULT, PoxFrontier_RecordWin
 	special PoxFrontier_End
 	setflag FLAG_POX_FRONTIER_CLEARED_LC
+	special PoxFrontier_SaveAfterBattle
 	goto_if_eq VAR_RESULT, 1, PoxFrontier_LC_Silver  @ POX_FRONTIER_SYMBOL_SILVER
 	goto_if_eq VAR_RESULT, 2, PoxFrontier_LC_Gold  @ POX_FRONTIER_SYMBOL_GOLD
 	msgbox PoxFrontier_LC_Text_Won, MSGBOX_DEFAULT
@@ -361,6 +363,7 @@ PoxFrontier_LC_Gold::
 PoxFrontier_LC_Lost::
 	special PoxFrontier_RecordLoss
 	special PoxFrontier_End
+	special PoxFrontier_SaveAfterBattle
 	msgbox PoxFrontier_LC_Text_Lost, MSGBOX_DEFAULT
 	release
 	end
@@ -450,6 +453,7 @@ PoxFrontier_PU_Attendant::
 	specialvar VAR_RESULT, PoxFrontier_CheckRules
 	goto_if_ne VAR_RESULT, 0, PoxFrontier_PU_Refuse
 	setvar VAR_0x8004, 1
+	special PoxFrontier_SaveBeforeBattle
 	special PoxFrontier_Begin
 	msgbox PoxFrontier_PU_Text_Begin, MSGBOX_DEFAULT
 PoxFrontier_PU_Battle::
@@ -462,6 +466,7 @@ PoxFrontier_PU_Battle::
 	specialvar VAR_RESULT, PoxFrontier_RecordWin
 	special PoxFrontier_End
 	setflag FLAG_POX_FRONTIER_CLEARED_PU
+	special PoxFrontier_SaveAfterBattle
 	goto_if_eq VAR_RESULT, 1, PoxFrontier_PU_Silver  @ POX_FRONTIER_SYMBOL_SILVER
 	goto_if_eq VAR_RESULT, 2, PoxFrontier_PU_Gold  @ POX_FRONTIER_SYMBOL_GOLD
 	msgbox PoxFrontier_PU_Text_Won, MSGBOX_DEFAULT
@@ -484,6 +489,7 @@ PoxFrontier_PU_Gold::
 PoxFrontier_PU_Lost::
 	special PoxFrontier_RecordLoss
 	special PoxFrontier_End
+	special PoxFrontier_SaveAfterBattle
 	msgbox PoxFrontier_PU_Text_Lost, MSGBOX_DEFAULT
 	release
 	end
@@ -573,6 +579,7 @@ PoxFrontier_NU_Attendant::
 	specialvar VAR_RESULT, PoxFrontier_CheckRules
 	goto_if_ne VAR_RESULT, 0, PoxFrontier_NU_Refuse
 	setvar VAR_0x8004, 2
+	special PoxFrontier_SaveBeforeBattle
 	special PoxFrontier_Begin
 	msgbox PoxFrontier_NU_Text_Begin, MSGBOX_DEFAULT
 PoxFrontier_NU_Battle::
@@ -585,6 +592,7 @@ PoxFrontier_NU_Battle::
 	specialvar VAR_RESULT, PoxFrontier_RecordWin
 	special PoxFrontier_End
 	setflag FLAG_POX_FRONTIER_CLEARED_NU
+	special PoxFrontier_SaveAfterBattle
 	goto_if_eq VAR_RESULT, 1, PoxFrontier_NU_Silver  @ POX_FRONTIER_SYMBOL_SILVER
 	goto_if_eq VAR_RESULT, 2, PoxFrontier_NU_Gold  @ POX_FRONTIER_SYMBOL_GOLD
 	msgbox PoxFrontier_NU_Text_Won, MSGBOX_DEFAULT
@@ -607,6 +615,7 @@ PoxFrontier_NU_Gold::
 PoxFrontier_NU_Lost::
 	special PoxFrontier_RecordLoss
 	special PoxFrontier_End
+	special PoxFrontier_SaveAfterBattle
 	msgbox PoxFrontier_NU_Text_Lost, MSGBOX_DEFAULT
 	release
 	end
@@ -696,6 +705,7 @@ PoxFrontier_RU_Attendant::
 	specialvar VAR_RESULT, PoxFrontier_CheckRules
 	goto_if_ne VAR_RESULT, 0, PoxFrontier_RU_Refuse
 	setvar VAR_0x8004, 3
+	special PoxFrontier_SaveBeforeBattle
 	special PoxFrontier_Begin
 	msgbox PoxFrontier_RU_Text_Begin, MSGBOX_DEFAULT
 PoxFrontier_RU_Battle::
@@ -708,6 +718,7 @@ PoxFrontier_RU_Battle::
 	specialvar VAR_RESULT, PoxFrontier_RecordWin
 	special PoxFrontier_End
 	setflag FLAG_POX_FRONTIER_CLEARED_RU
+	special PoxFrontier_SaveAfterBattle
 	goto_if_eq VAR_RESULT, 1, PoxFrontier_RU_Silver  @ POX_FRONTIER_SYMBOL_SILVER
 	goto_if_eq VAR_RESULT, 2, PoxFrontier_RU_Gold  @ POX_FRONTIER_SYMBOL_GOLD
 	msgbox PoxFrontier_RU_Text_Won, MSGBOX_DEFAULT
@@ -730,6 +741,7 @@ PoxFrontier_RU_Gold::
 PoxFrontier_RU_Lost::
 	special PoxFrontier_RecordLoss
 	special PoxFrontier_End
+	special PoxFrontier_SaveAfterBattle
 	msgbox PoxFrontier_RU_Text_Lost, MSGBOX_DEFAULT
 	release
 	end
@@ -819,6 +831,7 @@ PoxFrontier_UU_Attendant::
 	specialvar VAR_RESULT, PoxFrontier_CheckRules
 	goto_if_ne VAR_RESULT, 0, PoxFrontier_UU_Refuse
 	setvar VAR_0x8004, 4
+	special PoxFrontier_SaveBeforeBattle
 	special PoxFrontier_Begin
 	msgbox PoxFrontier_UU_Text_Begin, MSGBOX_DEFAULT
 PoxFrontier_UU_Battle::
@@ -831,6 +844,7 @@ PoxFrontier_UU_Battle::
 	specialvar VAR_RESULT, PoxFrontier_RecordWin
 	special PoxFrontier_End
 	setflag FLAG_POX_FRONTIER_CLEARED_UU
+	special PoxFrontier_SaveAfterBattle
 	goto_if_eq VAR_RESULT, 1, PoxFrontier_UU_Silver  @ POX_FRONTIER_SYMBOL_SILVER
 	goto_if_eq VAR_RESULT, 2, PoxFrontier_UU_Gold  @ POX_FRONTIER_SYMBOL_GOLD
 	msgbox PoxFrontier_UU_Text_Won, MSGBOX_DEFAULT
@@ -853,6 +867,7 @@ PoxFrontier_UU_Gold::
 PoxFrontier_UU_Lost::
 	special PoxFrontier_RecordLoss
 	special PoxFrontier_End
+	special PoxFrontier_SaveAfterBattle
 	msgbox PoxFrontier_UU_Text_Lost, MSGBOX_DEFAULT
 	release
 	end
@@ -942,6 +957,7 @@ PoxFrontier_UBERS_Attendant::
 	specialvar VAR_RESULT, PoxFrontier_CheckRules
 	goto_if_ne VAR_RESULT, 0, PoxFrontier_UBERS_Refuse
 	setvar VAR_0x8004, 5
+	special PoxFrontier_SaveBeforeBattle
 	special PoxFrontier_Begin
 	msgbox PoxFrontier_UBERS_Text_Begin, MSGBOX_DEFAULT
 PoxFrontier_UBERS_Battle::
@@ -954,6 +970,7 @@ PoxFrontier_UBERS_Battle::
 	specialvar VAR_RESULT, PoxFrontier_RecordWin
 	special PoxFrontier_End
 	setflag FLAG_POX_FRONTIER_CLEARED_UBERS
+	special PoxFrontier_SaveAfterBattle
 	goto_if_eq VAR_RESULT, 1, PoxFrontier_UBERS_Silver  @ POX_FRONTIER_SYMBOL_SILVER
 	goto_if_eq VAR_RESULT, 2, PoxFrontier_UBERS_Gold  @ POX_FRONTIER_SYMBOL_GOLD
 	msgbox PoxFrontier_UBERS_Text_Won, MSGBOX_DEFAULT
@@ -976,6 +993,7 @@ PoxFrontier_UBERS_Gold::
 PoxFrontier_UBERS_Lost::
 	special PoxFrontier_RecordLoss
 	special PoxFrontier_End
+	special PoxFrontier_SaveAfterBattle
 	msgbox PoxFrontier_UBERS_Text_Lost, MSGBOX_DEFAULT
 	release
 	end
@@ -1065,6 +1083,7 @@ PoxFrontier_OU_Attendant::
 	specialvar VAR_RESULT, PoxFrontier_CheckRules
 	goto_if_ne VAR_RESULT, 0, PoxFrontier_OU_Refuse
 	setvar VAR_0x8004, 6
+	special PoxFrontier_SaveBeforeBattle
 	special PoxFrontier_Begin
 	msgbox PoxFrontier_OU_Text_Begin, MSGBOX_DEFAULT
 PoxFrontier_OU_Battle::
@@ -1077,6 +1096,7 @@ PoxFrontier_OU_Battle::
 	specialvar VAR_RESULT, PoxFrontier_RecordWin
 	special PoxFrontier_End
 	setflag FLAG_POX_FRONTIER_CLEARED_OU
+	special PoxFrontier_SaveAfterBattle
 	goto_if_eq VAR_RESULT, 1, PoxFrontier_OU_Silver  @ POX_FRONTIER_SYMBOL_SILVER
 	goto_if_eq VAR_RESULT, 2, PoxFrontier_OU_Gold  @ POX_FRONTIER_SYMBOL_GOLD
 	msgbox PoxFrontier_OU_Text_Won, MSGBOX_DEFAULT
@@ -1099,6 +1119,7 @@ PoxFrontier_OU_Gold::
 PoxFrontier_OU_Lost::
 	special PoxFrontier_RecordLoss
 	special PoxFrontier_End
+	special PoxFrontier_SaveAfterBattle
 	msgbox PoxFrontier_OU_Text_Lost, MSGBOX_DEFAULT
 	release
 	end
