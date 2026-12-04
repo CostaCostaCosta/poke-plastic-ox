@@ -1,5 +1,5 @@
 {
-  "source_sha256": "77b2f8e712c7fbca7fef6fa4a3f8abe90fc2901191a0077af08a3b5ad2494d61",
+  "source_sha256": "4a8cb9295b9dc73e11a4d3d73f4ca1a3c5eabcb5362b71322ed5c9d2c356cfcd",
   "schema": "7c511a49e859963942c7fff3e7b3ce6f6a9cfea7e51b62a744f467b00e89d4ea",
   "export_bytes": 1040166,
   "aligned_tensor_bytes": 1038928,
@@ -17,5 +17,10 @@
     "actor": 5760
   },
   "macs_per_decision": 1235584,
-  "note": "MAC counts exclude embeddings, quantization, nonlinearities and observation encoding."
+  "note": "MAC counts exclude embeddings, quantization, nonlinearities and observation encoding.",
+  "rom": {
+    "current_used_bytes": 28521124,
+    "limit_bytes": 33554432,
+    "headroom_after_weights": 3994380
+  }
 }
