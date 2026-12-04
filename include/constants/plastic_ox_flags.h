@@ -385,6 +385,12 @@
 #define FLAG_POX_RANG_CLEAR_BELL (POX_EXT_FLAGS_START + 16)
 // Ilex Forest shrine: the GS BALL was handed to the Celebi sage (Celebi shows until caught).
 #define FLAG_POX_CELEBI_GS_BALL_GIVEN (POX_EXT_FLAGS_START + 17)
+// Pokémon Mansion B1F: ENTEI caught after its sage (TRAINER_PLASTIC_OX_ENTEI_SAGE).
+// Hides ENTEI. Replaces FLAG_POX_ENTEI (0x031), which new_game.c sets on every new game.
+#define FLAG_POX_CAUGHT_ENTEI (POX_EXT_FLAGS_START + 42)
+// Seafoam Islands B4F: ARTICUNO caught after its sage (TRAINER_PLASTIC_OX_ARTICUNO_SAGE).
+// Hides ARTICUNO. Replaces FLAG_POX_HIDE_ARTICUNO (0x04D) for the sage.
+#define FLAG_POX_CAUGHT_ARTICUNO (POX_EXT_FLAGS_START + 43)
 
 // Names for the legendary sages' own trainer-win flags, TRAINER_FLAG(id) =
 // POX_SAGE_TRAINER_FLAGS_START + id - 938. Not new IDs: the battle sets them.
