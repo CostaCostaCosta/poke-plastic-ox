@@ -43,6 +43,8 @@ bool32 PoxFrontier_IsTrainer(u16 trainerNum);
 // The Lounge 7 secret base salesmen's menus (SCROLL_MULTI_BF_SECRET_BASE_*).
 u16 PoxFrontier_DecorAt(u32 menu, u32 selection);
 const u8 *PoxFrontier_DecorDescription(u32 menu);
+// A Frontier battle abandoned by switching off (plastic_ox_reset_loss.c).
+void PoxFrontier_CountAbandonedLoss(u8 tier);
 // Fills party with the team chosen by PoxFrontier_NextOpponent; returns its size.
 u8 PoxFrontier_CreateParty(struct Pokemon *party);
 // One-time fix-up for saves from before the ferry rework (CB2_ContinueSavedGame):
