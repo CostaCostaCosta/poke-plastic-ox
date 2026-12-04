@@ -501,7 +501,7 @@ Each chamber's back wall opens only for the player carrying its tablet:
 - **ANCIENT ROCK TABLET** and **ANCIENT ICE TABLET**: the player takes one of the two at Mt. Moon, and earns the other with a clean run on Route 110's Cycling Road.
 - **ANCIENT STEEL TABLET**: the round-two prize of the Underground Path tournament.
 
-Regirock is in the north chamber, on the main site. Registeel (south-west) and Regice (south-east) are across the pond and need Surf. Behind the wall, the sage and the Regi follow the standard sage + legendary mechanic: beat the sage and the Regi can be caught on the first try. The sages will not battle before the fifth badge for Regirock, or the sixth for Regice and Registeel. Afterwards each sage goes home to the Ecruteak sage office and counts toward the five the Tin Tower keeper waits for.
+Regirock is in the north chamber, on the main site. Registeel (south-west) and Regice (south-east) are across the pond and need Surf. Behind the wall, the sage and the Regi follow the standard sage + legendary mechanic: beat the sage and the Regi can be caught on the first try. The sages will not battle before the fifth badge for Regirock and Regice, or the sixth for Registeel. Afterwards each sage goes home to the Ecruteak sage office and counts toward the five the Tin Tower keeper waits for.
 
 Under the chambers is a hall of statues where Unown drift, reached by the stair in the middle of the site or through the dark opening at the back of each Regi's room, which drops into it once the Regi has gone. The fourth, west chamber holds no Regi and stands open. The research centre on the site is staffed by ordinary archivists who are behind on their filing.
 

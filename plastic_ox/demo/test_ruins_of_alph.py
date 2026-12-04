@@ -41,7 +41,7 @@ LANES = (55, 56, 57)
 REGIS = [
     ('Regirock', 'ITEM_ANCIENT_ROCK_TABLET', 5, (28, 11), (20, 9), (21, 1), (20, 43), (20, 39)),
     ('Registeel', 'ITEM_ANCIENT_STEEL_TABLET', 6, (7, 40), (4, 26), (5, 18), (4, 60), (4, 56)),
-    ('Regice', 'ITEM_ANCIENT_ICE_TABLET', 6, (34, 42), (20, 26), (21, 18), (20, 60), (20, 56)),
+    ('Regice', 'ITEM_ANCIENT_ICE_TABLET', 5, (34, 42), (20, 26), (21, 18), (20, 60), (20, 56)),
 ]
 # (cave, Route 127 mouth)
 OLD_CAVES = [('DesertRuins', (28, 5)), ('IslandCave', (29, 33)), ('AncientTomb', (69, 12))]

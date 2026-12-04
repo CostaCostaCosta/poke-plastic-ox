@@ -11,6 +11,7 @@ import subprocess
 
 from test_story import StoryGame, ROOT
 from test_sudowoodo_v1 import const, give_item, bag
+from test_route110_seams import talk
 
 ICE = const('ITEM_ANCIENT_ICE_TABLET', 'items.h')
 ROCK = const('ITEM_ANCIENT_ROCK_TABLET', 'items.h')
@@ -57,7 +58,24 @@ def main():
         got = finish_run(items, frames, hits)
         assert got == expected, (items, frames, hits, got, expected)
         print('PASS', items, frames, hits, got, flush=True)
+    hint()
     print('Route 110 cycling tablet reward PASS')
+
+
+def hint():
+    """The challenge man names 12.10 s and the tablet while it is still owed."""
+    from walklib import K
+    for items, expect in [([ICE], True), ([ROCK], True), ([ICE, ROCK], False), ([], False)]:
+        g = StoryGame()
+        for item in items:
+            give_item(g, item)
+        g.warp('Route110', 27, 93)   # below LOCALID_CHALLENGE_BIKER (27,92)
+        g.frame(60)
+        r = talk(g, K.KEY_UP)
+        assert r['dialogue'], r
+        said = ' '.join(r['text']).replace('。', '.')
+        assert ('12.10' in said and 'tablet' in said) == expect, (items, r['text'])
+        print('PASS hint', items, expect, flush=True)
 
 
 if __name__ == '__main__':

@@ -11,7 +11,7 @@ def install(read, put):
     data = json.loads(read(path))
     bird = next(o for o in data['object_events'] if o['graphics_id'] == 'OBJ_EVENT_GFX_ARTICUNO')
     bird.update(local_id='LOCALID_POX_ARTICUNO', script='PoxSeafoam_ArticunoSage',
-                movement_range_x=0, movement_range_y=0)
+                flag='FLAG_POX_CAUGHT_ARTICUNO', movement_range_x=0, movement_range_y=0)
     sage = dict(bird, local_id='LOCALID_POX_ARTICUNO_SAGE',
                 graphics_id='OBJ_EVENT_GFX_SAGE_HNS', x=10, y=2,
                 flag='FLAG_POX_BEAT_ARTICUNO_SAGE')

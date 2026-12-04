@@ -8,7 +8,7 @@ depth: full
 wiki: cinnabarisland-frlg
 maps: [CinnabarIsland_Frlg]
 also_maps: [PlasticOx_BlaineGym, PlasticOx_Mansion, CinnabarIsland_Gym_Frlg, PokemonMansion_1F_Frlg, PokemonMansion_2F_Frlg, PokemonMansion_3F_Frlg, PokemonMansion_B1F_Frlg, CinnabarIsland_PokemonCenter_1F_Frlg, CinnabarIsland_Mart_Frlg, CinnabarIsland_PokemonLab_Entrance_Frlg, CinnabarIsland_PokemonLab_Lounge_Frlg, CinnabarIsland_PokemonLab_ResearchRoom_Frlg]
-flags: [FLAG_POX_STORY_FUJI, FLAG_POX_MANSION_KEY, FLAG_POX_ARCHIVE_1, FLAG_POX_ARCHIVE_2, FLAG_POX_STORY_MANSION, FLAG_POX_ENTEI, FLAG_BADGE05_GET]
+flags: [FLAG_POX_STORY_FUJI, FLAG_POX_MANSION_KEY, FLAG_POX_ARCHIVE_1, FLAG_POX_ARCHIVE_2, FLAG_POX_STORY_MANSION, FLAG_POX_CAUGHT_ENTEI, FLAG_BADGE05_GET]
 badges: [5]
 trainers: [TRAINER_PLASTIC_OX_BLAINE, TRAINER_PLASTIC_OX_ENTEI_SAGE]
 items: [ITEM_SECRET_KEY, ITEM_HM04, ITEM_HM06, ITEM_MOON_STONE, ITEM_STRENGTH_KEY]
@@ -29,7 +29,7 @@ A bare volcanic island at the end of the southern water road: one street, a gym,
 4. **The key comes with an errand he will not explain.** `ITEM_SECRET_KEY` plus `ITEM_HM04` and `ITEM_HM06`; his line says Fuji sent the player and the old records may explain him. He is a firefighter by temperament, not a theorist.
 5. **The mansion door is locked in code.** `TryLockedMansionWarp` in `src/field_control_avatar.c` refuses the `(8,3)` warp without `ITEM_SECRET_KEY` and runs `PoxCinnabar_MansionLocked`. The woman at `(14,6)` says the same thing in fiction: statues, switches, a sage in the basement.
 6. **The archives are the story and they are scattered.** `Pox_Archive1` on 2F `(25,4)`, `Pox_Archive2` on 3F `(8,16)`, `Pox_Archive3` on B1F `(21,27)`, chained by `FLAG_POX_ARCHIVE_1` / `FLAG_POX_ARCHIVE_2` and sealed with `FLAG_POX_STORY_MANSION`. Step 9: states are stored, reconciled, reconstructed — and someone once wired that to a network. Archive 3 names the Burned Tower, which is the whole point of coming here.
-7. **Entei is in the basement and is not a boss.** `PoxCinnabar_EnteiSage` at `(5,7)` / `(6,7)`; the sage's six-Pokémon team ends with an Entei, then a second, scripted `SPECIES_ENTEI` appears at Lv.45 and any ball catches it. `FLAG_POX_ENTEI` removes both objects. The sage is the only NPC on the island who explains why legendaries are being followed.
+7. **Entei is in the basement and is not a boss.** `PoxCinnabar_EnteiSage` at `(5,7)` / `(6,7)`; the sage's six-Pokémon team ends with an Entei, then a second, scripted `SPECIES_ENTEI` appears at Lv.45 and any ball catches it. `FLAG_POX_CAUGHT_ENTEI` removes Entei; the sage leaves once beaten. The sage is the only NPC on the island who explains why legendaries are being followed.
 8. **The sea is open.** Since 2026-11-28 the east edge is a map connection to `MAP_PLASTIC_OX_ROUTE20_WEST` (offset 0, `south_isles.SEAMS`): surf off the quay `(22,10)` and keep swimming, before or after BLAINE. The old `PoxRegion_cinnabar_sea_a` portal and its `FLAG_POX_STORY_MANSION` refusal are gone. The quay sign at `(22,9)` (`PoxIsles_EastQuaySign`) says the ferry is off and swimmers should hold for the black rock. Seafoam itself still needs STRENGTH, which the Mansion provides.
 
 **Must not:** name Bill, Silph, the adaptive system or "convergence"; let Blaine explain the archives; turn Entei into a Rocket operation or a Mewtwo reference; open the sea before the third archive; give the player a working ferry.

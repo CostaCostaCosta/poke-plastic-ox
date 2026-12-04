@@ -35,7 +35,7 @@ def static():
     for tid, block in parse(PARTIES.read_text()).items():
         mons = [parse_mon(c) for c in block.strip().split('\n\n')[1:]]
         assert len(mons) == 6
-        stage = int(tid[-1]) if 'TOURNAMENT_' in tid else 2 if 'REGIROCK' in tid else 3
+        stage = int(tid[-1]) if 'TOURNAMENT_' in tid else 2 if 'REGIROCK' in tid or 'REGICE' in tid else 3
         max_tier = {1: 'UU', 2: 'UUBL', 3: 'OU', 4: 'OU'}[stage]
         level = {1: 42, 2: 50, 3: 55, 4: 75}[stage]
         for m in mons:
@@ -238,20 +238,21 @@ def downstream():
     # Each Regi chamber is opened by its own tablet (see test_ruins_of_alph.py).
     for tablet in ['ROCK','ICE','STEEL']:
         give_item(g,const('ITEM_ANCIENT_'+tablet+'_TABLET','items.h'))
-    g.flag('FLAG_BADGE06_GET',False)
+    g.flag('FLAG_BADGE05_GET',False);g.flag('FLAG_BADGE06_GET',False)
     for name in ['Regice','Registeel']:
         g.run('PoxTournament_'+name)
         assert not in_battle(g) and not trainer_flag(g,name.upper()+'_SAGE')
     # The sages stand in the Ruins of Alph back rooms; talk from the tile below each.
     chambers='RuinsOfAlph_PuzzleAndRewardChambers_hns'
     for name,x,y in [('Regirock',20,40),('Regice',20,57),('Registeel',4,57)]:
-        if name!='Regirock':g.flag('FLAG_BADGE06_GET',True)
+        g.flag('FLAG_BADGE05_GET',True)
+        if name=='Registeel':g.flag('FLAG_BADGE06_GET',True)
         r=interact(chambers,x,y);assert r['battle'],(name,r,g.state());assert wait_for_battle(g)
         assert g.u16(g.syms['gTrainerBattleParameter']+2)==g.const('TRAINER_PLASTIC_OX_'+name.upper()+'_SAGE')
         # The loss whites out home; settle() taps through the arrival script.
         finish_trainer(g,False);assert settle(g)
         assert not trainer_flag(g,name.upper()+'_SAGE')
-    print('PASS: per-Regi tablets, UUBL Regirock and OU-only Regice/Registeel sages',flush=True)
+    print('PASS: per-Regi tablets, UUBL Regirock/Regice and OU-only Registeel sages',flush=True)
 
 
 if __name__ == '__main__':

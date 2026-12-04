@@ -75,4 +75,4 @@ A sealed power plant under Route 110 with an old generator still running hot and
 ## Open questions
 
 - Should the sage get a post-catch line here before leaving, or does their appearance in the Ecruteak office cover it?
-- Is badge 6 the right gate, given that the Raikou sage's party is Lv.55 and Raikou is Lv.55 (the same as Regice/Registeel)?
+- Is badge 6 the right gate, given that the Raikou sage's party is Lv.55 and Raikou is Lv.55 (the same as Registeel)?
