@@ -196,9 +196,9 @@ def sail_to_frontier(g):
 def through_the_gate(g):
     walk_to(g, 26, 66)
     step_into(g, K.KEY_UP, GATE)
-    texts = drive(g, idle, taps=900)   # first visit: the greeter's welcome
+    texts = drive(g, idle, taps=900)   # first visit: the greeter's welcome, then SCOTT's pass
     assert said(texts, 'Welcome to the BATTLE FRONTIER') and said(texts, 'S.S. TICKET'), texts
-    assert not said(texts, 'FRONTIER PASS') and not said(texts, 'SCOTT'), texts
+    assert said(texts, 'SCOTT') and said(texts, 'FRONTIER PASS') and g.flag('FLAG_SYS_FRONTIER_PASS'), texts
     assert here(g) == (2, 11), g.describe()   # walked to the desk by the greeter
     g.frame(60)
     shot(g, 'ferry_gate')
@@ -234,8 +234,8 @@ def visit(g, tier, lobby, outdoor, door, desk, mat):
     foe = g.u16(g.syms['gBattleMons'] + g.u32(g.syms['gMetamonTestLayout'] + 6 * 4))
     assert foe in tier_species(tier), (tier, foe)
     finish_trainer(g, True)
-    texts = drive(g, idle, taps=300, no_at='next opponent')
-    assert said(texts, 'retired'), (tier, texts)
+    texts = drive(g, idle, taps=300)
+    assert said(texts, 'You won'), (tier, texts)   # a challenge is one battle
     assert current(g) == lobby, g.describe()
     # The engine leaves the last battle's type flags set; the walker reads them
     # as "a battle started under my feet".

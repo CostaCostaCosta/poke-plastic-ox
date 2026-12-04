@@ -4,6 +4,7 @@ BattleFrontier_ReceptionGate_MapScripts::
 	.byte 0
 
 BattleFrontier_ReceptionGate_OnTransition:
+	call PoxFrontier_GateTransition
 	setflag FLAG_LANDMARK_BATTLE_FRONTIER
 	end
 

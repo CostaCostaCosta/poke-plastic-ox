@@ -798,7 +798,7 @@ Possible uses include:
 - high-level rematches
 - legendary / Uber encounters
 - optional superbosses
-- rare items and tutors
+- SECRET BASE decorations bought with Battle Points (the Frontier pays BP, not items or move tutoring)
 - extreme team-building challenges
 - additional islands or facilities drawn from Generations I–III
 

@@ -467,19 +467,19 @@
 #define FLAG_POX_SS_TICKET (POX_EXT_FLAGS_START + 27)
 // MOM has sent the new Champion to OAK's lab (Pallet arrival or a talk at home).
 #define FLAG_POX_FRONTIER_MOM_TOLD (POX_EXT_FLAGS_START + 28)
-// Frontier: first seven-win LC round.
+// Frontier: first LC challenge won (the attendant greets a returning winner).
 #define FLAG_POX_FRONTIER_CLEARED_LC (POX_EXT_FLAGS_START + 29)
-// Frontier: first seven-win PU round.
+// Frontier: first PU challenge won (the attendant greets a returning winner).
 #define FLAG_POX_FRONTIER_CLEARED_PU (POX_EXT_FLAGS_START + 30)
-// Frontier: first seven-win NU round.
+// Frontier: first NU challenge won (the attendant greets a returning winner).
 #define FLAG_POX_FRONTIER_CLEARED_NU (POX_EXT_FLAGS_START + 31)
-// Frontier: first seven-win RU round.
+// Frontier: first RU challenge won (the attendant greets a returning winner).
 #define FLAG_POX_FRONTIER_CLEARED_RU (POX_EXT_FLAGS_START + 32)
-// Frontier: first seven-win UU round.
+// Frontier: first UU challenge won (the attendant greets a returning winner).
 #define FLAG_POX_FRONTIER_CLEARED_UU (POX_EXT_FLAGS_START + 33)
-// Frontier: first seven-win OU round.
+// Frontier: first OU challenge won (the attendant greets a returning winner).
 #define FLAG_POX_FRONTIER_CLEARED_OU (POX_EXT_FLAGS_START + 34)
-// Frontier: first seven-win UBERS round.
+// Frontier: first UBERS challenge won (the attendant greets a returning winner).
 #define FLAG_POX_FRONTIER_CLEARED_UBERS (POX_EXT_FLAGS_START + 35)
 // End Battle Frontier flags.
 
