@@ -64,8 +64,10 @@ def static_checks() -> None:
         assert len(tables) == 3, (m, len(tables))
         for t in tables:
             species = {s["species"] for s in t["land_mons"]["mons"]}
-            assert {"SPECIES_UNOWN", "SPECIES_WOBBUFFET"} <= species, (m, t["base_label"])
-    print(f"  ok  UNOWN and WOBBUFFET in all {len(CAVE_MAPS) * 3} cave land tables")
+            assert {"SPECIES_DITTO", "SPECIES_WOBBUFFET"} <= species, (m, t["base_label"])
+            assert not species & {"SPECIES_UNOWN", "SPECIES_MISMAGIUS", "SPECIES_AMBIPOM", "SPECIES_WEAVILE",
+                                  "SPECIES_MAMOSWINE", "SPECIES_ANNIHILAPE"}, (m, t["base_label"])
+    print(f"  ok  DITTO and WOBBUFFET, no Gen 4+, in all {len(CAVE_MAPS) * 3} cave land tables")
 
     party = (ROOT / "src/data/trainers.party").read_text()
     block = re.search(rf"^=== {RED} ===\n(.*?)(?=^=== |\Z)", party, re.M | re.S)[1]

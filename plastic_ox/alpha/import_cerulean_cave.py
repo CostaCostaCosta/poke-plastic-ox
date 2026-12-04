@@ -81,6 +81,15 @@ SUPER_ROD = ["SPECIES_SEAKING", "SPECIES_POLIWHIRL", "SPECIES_WHISCASH", "SPECIE
 # exclusive to the Ruins of Alph) and Wobbuffet: slot 4 (10%) and slot 6
 # (5%) are repeats of earlier slots in every donor table, so no species is lost.
 DITTO_SLOT, WOBBUFFET_SLOT = 4, 6
+# Plastic Ox is Gen 3 only: donor tables carry Gen 4+ evolutions, which become
+# their Gen 3 pre-evolution at the same level (audit_wild_species.py enforces).
+GEN3_ONLY = {
+    "SPECIES_MISMAGIUS": "SPECIES_MISDREAVUS",
+    "SPECIES_AMBIPOM": "SPECIES_AIPOM",
+    "SPECIES_WEAVILE": "SPECIES_SNEASEL",
+    "SPECIES_MAMOSWINE": "SPECIES_PILOSWINE",
+    "SPECIES_ANNIHILAPE": "SPECIES_PRIMEAPE",
+}
 
 
 def load(path: Path):
@@ -236,6 +245,9 @@ def import_encounters(donor: Path, maps: dict) -> None:
             entry = copy.deepcopy(by_label[source])
             entry["map"] = maps[name]["id"]
             entry["base_label"] = label
+            for table in entry.values():
+                for m in table.get("mons", []) if isinstance(table, dict) else []:
+                    m["species"] = GEN3_ONLY.get(m["species"], m["species"])
             land = entry["land_mons"]["mons"]
             lo = min(m["min_level"] for m in land if m["min_level"] >= 30)
             hi = max(m["max_level"] for m in land)
