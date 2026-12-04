@@ -25,5 +25,9 @@ bool32 PoxFrontier_IsActive(void);
 bool32 PoxFrontier_IsTrainer(u16 trainerNum);
 // Fills party with the team chosen by PoxFrontier_NextOpponent; returns its size.
 u8 PoxFrontier_CreateParty(struct Pokemon *party);
+// One-time fix-up for saves from before the ferry rework (CB2_ContinueSavedGame):
+// swaps OAK's retired FRONTIER INVITE for the S.S. TICKET and moves a save made
+// inside the old harbor terminal onto the pier that replaced it.
+void PoxFerry_MigrateSave(void);
 
 #endif // GUARD_PLASTIC_OX_FRONTIER_H

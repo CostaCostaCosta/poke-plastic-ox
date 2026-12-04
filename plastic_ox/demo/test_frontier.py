@@ -3,11 +3,12 @@
 
 Proves:
 * static: the compiled team table matches plastic_ox/frontier/, every house
-  lobby runs its own tier desk, the harbor gates need FLAG_POX_FRONTIER_INVITE;
-* a Champion without the invite is turned back at Lavender's south harbor;
+  lobby runs its own tier desk, the ferry asks for the S.S. TICKET;
+* a Champion without the ticket cannot get past Lavender's south road;
 * arriving in Pallet as Champion, MOM calls the player over to OAK (once);
-* OAK hands over the FRONTIER INVITE and points south of LAVENDER TOWN;
-* with the invite, Lavender south -> harbor -> Frontier walk through;
+* OAK hands over the S.S. TICKET and points south of LAVENDER TOWN;
+* with the ticket, the south road runs onto the pier (test_ferry.py sails it
+  and walks to every house);
 * a house refuses a party that breaks its tier (Little Cup, PU);
 * the BATTLE TOWER is the OU house: the fixture's OU party passes its desk and it
   runs a real seven-battle round: every opponent is a team from
@@ -53,10 +54,12 @@ def static_checks():
     for body in strings:
         for line in re.split(r'\\[np]', body):
             assert len(re.sub(r'\{\w+\}', 'XXXXXXX', line)) <= 36, line
-    region = (ROOT / 'data/scripts/plastic_ox_region.inc').read_text()
-    for gate in ('lavender_harbor_a', 'harbor_frontier_a'):
-        assert f'goto_if_unset FLAG_POX_FRONTIER_INVITE, PoxRegion_{gate}_Closed' in region, gate
-    print(f'ok  static: {len(SET_SPECIES)} sets, 7 houses, unique lines, invite-gated harbor', flush=True)
+    ferry = (ROOT / 'data/scripts/plastic_ox_ferry.inc').read_text()
+    for desk in ('Captain', 'FrontierAttendant'):
+        check = re.search(rf'PoxFerry_{desk}::\n(?:\t.*\n)*?\tcheckitem ITEM_SS_TICKET\n\tgoto_if_eq VAR_RESULT, FALSE, PoxFerry_\w+NoTicket\n', ferry)
+        assert check, desk
+    assert 'goto_if_unset FLAG_POX_SS_TICKET, PoxFerry_Return' in ferry   # Lavender's road crew
+    print(f'ok  static: {len(SET_SPECIES)} sets, 7 houses, unique lines, ticket-gated ferry', flush=True)
 
 
 def drive(g, until, taps=600, no_at=None):
@@ -78,17 +81,15 @@ def idle(g):
     return g.u8(g.syms['sGlobalScriptContextStatus']) == 2 and not in_battle(g)
 
 
-def cross_port(g, port_id):
-    import json
-    ports = {p['id']: p for p in json.loads((ROOT / 'plastic_ox/alpha/region_manifest.json').read_text())['transitions']}
-    p = ports[port_id]
-    g.warp(p['source'], *p['approach'])
+def south_road(g):
+    """Walk down Lavender's south road from the town's lower street."""
+    g.warp('LavenderTown_hns', 14, 23)
     settle(g)
-    g.clear_text()
-    g.tap({'N': K.KEY_UP, 'S': K.KEY_DOWN, 'E': K.KEY_RIGHT, 'W': K.KEY_LEFT}[p['direction']], hold=16, wait=60)
-    texts = drive(g, idle, taps=300)
+    for _ in range(12):
+        g.tap(K.KEY_DOWN, hold=17, wait=4)
+        if at(g, 'PlasticOx_Harbor'):
+            break
     g.frame(120)
-    return p, texts
 
 
 def champion():
@@ -106,10 +107,9 @@ def const_var(name):
 
 def handoff():
     g = champion()
-    p, texts = cross_port(g, 'lavender_harbor_a')
-    assert at(g, p['source']), g.describe()
-    assert any('invitation' in t for t in texts), texts
-    print('ok  Champion without the invite is turned back at the harbor', flush=True)
+    south_road(g)
+    assert at(g, 'LavenderTown_hns') and g.state()['y'] == 23, g.describe()
+    print('ok  Champion without the ticket: the south road is blocked', flush=True)
 
     g.warp('PalletTown_Frlg', 10, 9)
     texts = drive(g, idle, taps=300)
@@ -126,24 +126,22 @@ def handoff():
     settle(g)
     g.tap(K.KEY_UP, hold=2, wait=8)
     texts = drive(g, idle, taps=400)
-    invite = const('ITEM_FRONTIER_INVITE', 'items.h')
-    assert bag(g, invite) == 1, texts
-    assert g.flag('FLAG_POX_FRONTIER_INVITE')
+    ticket = const('ITEM_SS_TICKET', 'items.h')
+    assert bag(g, ticket) == 1, texts
+    assert g.flag('FLAG_POX_SS_TICKET')
     assert any('south of LAVENDER' in t for t in texts), texts
     shot(g, 'frontier_oak')
-    print('ok  OAK gives the FRONTIER INVITE and sends the player south of LAVENDER TOWN', flush=True)
+    print('ok  OAK gives the S.S. TICKET and sends the player south of LAVENDER TOWN', flush=True)
 
-    p, _ = cross_port(g, 'lavender_harbor_a')
-    assert at(g, p['destination']), g.describe()
-    p, _ = cross_port(g, 'harbor_frontier_a')
-    assert at(g, p['destination']), g.describe()
-    shot(g, 'frontier_arrival')
-    print('ok  with the invite: Lavender south -> harbor -> Battle Frontier', flush=True)
+    south_road(g)
+    assert at(g, 'PlasticOx_Harbor'), g.describe()
+    shot(g, 'frontier_pier')
+    print('ok  with the ticket: the south road runs onto the ferry pier', flush=True)
 
 
 def stand_at_desk(g, tier):
     lobby, _, stand = HOUSES[tier]
-    g.flag('FLAG_POX_FRONTIER_INVITE', True)
+    g.flag('FLAG_POX_SS_TICKET', True)
     g.warp(lobby, *stand)
     settle(g)
     assert at(g, lobby), g.describe()
@@ -211,7 +209,7 @@ def tier_battles():
     var8004 = 0x8004
     for i, tier in enumerate(['LC', 'PU', 'NU', 'RU', 'UU', 'UBERS']):
         g = champion()
-        g.flag('FLAG_POX_FRONTIER_INVITE', True)
+        g.flag('FLAG_POX_SS_TICKET', True)
         lobby = {'LC': 'BattleFrontier_BattlePyramidLobby', 'PU': 'BattleFrontier_BattlePikeLobby',
                  'NU': 'BattleFrontier_BattleFactoryLobby', 'RU': 'BattleFrontier_BattleArenaLobby',
                  'UU': 'BattleFrontier_BattlePalaceLobby', 'UBERS': 'BattleFrontier_BattleDomeLobby'}[tier]

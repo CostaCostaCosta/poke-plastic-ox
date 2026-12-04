@@ -457,8 +457,8 @@
 // End Saffron flags.
 
 // Battle Frontier (plastic_ox/alpha/frontier.py).
-// OAK gave the FRONTIER INVITE; opens Lavender's south harbor and the Frontier gangway.
-#define FLAG_POX_FRONTIER_INVITE (POX_EXT_FLAGS_START + 27)
+// OAK gave the S.S. TICKET; opens Lavender's south road and the ferry (ferry.py).
+#define FLAG_POX_SS_TICKET (POX_EXT_FLAGS_START + 27)
 // MOM has sent the new Champion to OAK's lab (Pallet arrival or a talk at home).
 #define FLAG_POX_FRONTIER_MOM_TOLD (POX_EXT_FLAGS_START + 28)
 // Frontier: first seven-win LC round.

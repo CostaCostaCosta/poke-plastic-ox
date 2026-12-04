@@ -8,7 +8,7 @@ depth: supporting
 wiki: battlefrontier-outsidewest
 maps: [BattleFrontier_OutsideWest]
 also_maps: [BattleFrontier_ReceptionGate, BattleFrontier_RankingHall]
-flags: [FLAG_POX_FRONTIER_INVITE, FLAG_SYS_GAME_CLEAR, FLAG_POX_TRIGGERS_ENABLED]
+flags: [FLAG_POX_SS_TICKET, FLAG_SYS_GAME_CLEAR, FLAG_POX_TRIGGERS_ENABLED]
 items: [ITEM_SS_TICKET]
 status: drafted
 ---
@@ -17,15 +17,15 @@ status: drafted
 
 ## Snapshot
 
-The postgame's front square: a paved resort plaza of fountains, scoreboards, and eleven doors, entered only from `PlasticOx_Harbor` at `(25,66)` once OAK has handed the Champion the FRONTIER INVITE (`FLAG_POX_FRONTIER_INVITE`). Nothing here advances the badge spine — the player arrives as Champion and is immediately just another competitor with a lanyard. The emotional note is *holiday crowd*: a place built entirely for people who came to compete, and therefore a place where nobody lives.
+The postgame's front square: a paved resort plaza of fountains, scoreboards, and eleven doors, reached only by the ferry from `PlasticOx_Harbor` (Lavender's pier), which lands on the dock at `(19,67)` once OAK has handed the Champion the S.S. TICKET (`FLAG_POX_SS_TICKET`). Nothing here advances the badge spine — the player arrives as Champion and is immediately just another competitor with a lanyard. The emotional note is *holiday crowd*: a place built entirely for people who came to compete, and therefore a place where nobody lives.
 
 ## Plot points
 
-1. **Champion-only arrival — reveal-ladder step 18.** `PoxRegion_harbor_frontier_a` at the harbor's `(16,14)` warps here to `(25,66)`; `PoxRegion_harbor_frontier_b` at `(26,66)` goes back. Both check `FLAG_POX_FRONTIER_INVITE` (and the build's `FLAG_POX_TRIGGERS_ENABLED`), and both fall back to a "guests only" message and a return warp. The hand-off: after the Hall of Fame, MOM calls the player over on reaching Pallet (or at home), and OAK gives ITEM_FRONTIER_INVITE (`plastic_ox/alpha/frontier.py`). There is no second entrance.
+1. **Champion-only arrival — reveal-ladder step 18.** The CAPTAIN on Lavender's pier (`PoxFerry_Captain`, `plastic_ox/alpha/ferry.py`) checks `ITEM_SS_TICKET` and sails here; the player steps onto the dock at `(19,67)`, in front of the attendant at `(19,68)` and the moored ferry. From the dock it is a plain walk east to the Reception Gate's south door `(26,65)`; nothing on the landing teleports. The hand-off: after the Hall of Fame, MOM calls the player over on reaching Pallet (or at home), and OAK gives the S.S. TICKET (`plastic_ox/alpha/frontier.py`). There is no second entrance.
 2. **The square is a wayfinding problem.** Three facility signs (Dome `(15,18)`, Pike `(45,30)`, Factory `(16,43)`), a Mart at `(51,51)`, lounges, Scott's house at `(44,5)`, Artisan Cave at `(39,55)`, and the Reception Gate at `(26,61)`/`(26,65)`. The hub's only narrative job is telling 25 strangers apart and pointing at doors.
 3. **The crowd is donor Emerald, unrewritten.** The Dome Ace fan trio at `(12,9)`, `(12,10)`, `(11,10)` argue about being noticed; `LOCALID_FRONTIER_MANIAC_1` and `_2` at `(13,44)`/`(14,44)` share one string verbatim; the man at `(8,5)` explains that the fans were "obliterated by this certain TRAINER at a tournament". All of it assumes a Hoenn celebrity circuit v7 does not have.
-4. **The harbor still sails to Hoenn.** The attendant at `(19,68)` checks `ITEM_SS_TICKET` and offers Slateport or Lilycove; that ticket is only granted by the unused Littleroot moving-in script. The `LOCALID_FRONTIER_SS_TIDAL` body at `(20,70)` carries no script.
-5. **Reception Gate and Ranking Hall are vanilla briefing rooms.** ReceptionGate's greeter, facility guide, rules guide and Frontier Pass guide (`0,11`, `8,11`, `8,4`, `0,4`) all still teach Emerald's rules; the Ranking Hall attendant at `(24,13)` still calls the records "immortal TRAINERS".
+4. **The dock sails one way: back.** The attendant at `(19,68)` (`PoxFerry_FrontierAttendant`) checks `ITEM_SS_TICKET`, asks once, boards the player on the ferry at `(20,70)` and lands them on Lavender's pier. Emerald's Slateport and Lilycove sailings are gone.
+5. **Reception Gate: a welcome, not a pass.** On the first visit the greeter waves the player to the desk and explains the place in three sentences (`PoxFrontier_GateFirstVisit`). Emerald's FRONTIER PASS hand-out, its desk and SCOTT's cameo are removed: the houses award no Symbols or points, so there is nothing for a pass to hold. The old pass desk at `(0,4)` talks about the houses' boards. The facility guide and rules guide (`8,11`, `8,4`) still teach Emerald's rules; the Ranking Hall attendant at `(24,13)` still calls the records "immortal TRAINERS".
 
 **Must not:** open before the Champion is recorded; let a Frontier NPC explain the convergence or Bill; treat Symbols as badges or as story progression; treat Slateport or Lilycove as reachable destinations without a decision; put a Rocket here; invent a Frontier Brain the rest of v7 does not support.
 
@@ -33,17 +33,17 @@ The postgame's front square: a paved resort plaza of fountains, scoreboards, and
 
 | Interaction | Where | Trigger / state | Current behavior | Target behavior |
 | --- | --- | --- | --- | --- |
-| Harbor gate | `(26,66)` `PoxRegion_harbor_frontier_b` | `FLAG_POX_FRONTIER_INVITE` | warps to `MAP_PLASTIC_OX_HARBOR`, `(15,14)`; otherwise "closed" and back to `(25,66)` | keep; the tile should read as a gangway, not a teleport |
-| Harbor sign | `(25,67)` `PoxRegion_harbor_frontier_b_Sign` | always | "Harbor / Marked passage ahead." | rewrite as a sailing board: destination, time, whether it runs |
+| Ferry landing | dock `(19,67)` | arriving from Lavender's pier | the player steps off facing the attendant; the ferry is moored at `(20,70)` | shipped 2026-12-04 |
 | Reception Gate doors | `(26,61)`, `(26,65)` | always | warp to `BattleFrontier_ReceptionGate` warps 1 and 0 | keep; the pair is a gate, so make one enter and one exit visually |
+| First visit | `BattleFrontier_ReceptionGate`, on entry | `VAR_HAS_ENTERED_BATTLE_FRONTIER` 0 | greeter waves the player to the desk: ticket is the only paperwork, seven houses, seven tiers | shipped 2026-12-04 (no FRONTIER PASS, no SCOTT) |
 | Reception greeter | `BattleFrontier_ReceptionGate` `(0,11)` | always | "The front lines of POKéMON battling!" | keep the welcome, cut the slogan |
-| Scott | `BattleFrontier_ReceptionGate` `(4,5)` | `FLAG_HIDE_BATTLE_FRONTIER_RECEPTION_GATE_SCOTT` | `0x0` — object exists, interacts with nothing | remove, or give him the Frontier Pass desk |
+| Boards desk | `BattleFrontier_ReceptionGate` `(0,4)` | always | each house keeps a board by its door; no card to stamp, no points | shipped 2026-12-04 (was the FRONTIER PASS guide) |
 | Facility guide | `BattleFrontier_ReceptionGate` `(8,11)` | always | lists facilities | keep; he is the only NPC who should enumerate doors |
 | Dome Ace fans | `(12,9)`, `(12,10)`, `(11,10)` | always | three-way celebrity quarrel | keep the quarrel, localise the idol or cut the title |
 | Maniac brothers | `(13,44)`, `(14,44)` | always | identical "big scary guy said he'd lend us POKéMON" text twice | give one brother the doubt and the other the plan |
 | Former trainers | `(8,5)` `LOCALID_FRONTIER_MAN_4` | always | fans were "obliterated by this certain TRAINER" | retarget: a local final they lost, not a vanished circuit |
 | Fisherman | `(31,31)` | always | would rather fish; "you can't catch anything here" | keep; it is the only line that admits the plaza is sterile |
-| Ferry attendant | `(19,68)` | `ITEM_SS_TICKET` | offers Slateport/Lilycove, warps to `MAP_SLATEPORT_CITY_HARBOR` | decide: rewrite to the v7 islands, or retire the counter |
+| Ferry attendant | `(19,68)` `PoxFerry_FrontierAttendant` | `ITEM_SS_TICKET` | "This sailing is for the pier at LAVENDER TOWN." YES boards and sails to `MAP_PLASTIC_OX_HARBOR` `(14,10)`; NO gets the last-sailing line | shipped 2026-12-04 |
 | Ranking Hall attendant | `BattleFrontier_RankingHall` `(24,13)` | always | "immortal TRAINERS who left great records" | keep; add what the player's own record would look like |
 
 ## Dialogue guidance
@@ -78,16 +78,17 @@ The postgame's front square: a paved resort plaza of fountains, scoreboards, and
 
 - Wiki page: `battlefrontier-outsidewest.html`.
 - Maps: `BattleFrontier_OutsideWest` (`MAP_BATTLE_FRONTIER_OUTSIDE_WEST`), `BattleFrontier_ReceptionGate` (`MAP_BATTLE_FRONTIER_RECEPTION_GATE`), `BattleFrontier_RankingHall` (`MAP_BATTLE_FRONTIER_RANKING_HALL`); 47 `BattleFrontier_*` maps exist behind the square's doors.
-- Scripts: `data/maps/BattleFrontier_OutsideWest/scripts.inc`, `data/maps/BattleFrontier_ReceptionGate/scripts.inc`, `data/maps/BattleFrontier_RankingHall/scripts.inc`, `data/scripts/plastic_ox_region.inc` (`PoxRegion_harbor_frontier_a`, `PoxRegion_harbor_frontier_b`).
-- Gates: `FLAG_POX_FRONTIER_INVITE` from OAK (after `FLAG_SYS_GAME_CLEAR`); `FLAG_POX_TRIGGERS_ENABLED` for the relaxed build.
+- Scripts: `data/maps/BattleFrontier_OutsideWest/scripts.inc`, `data/maps/BattleFrontier_ReceptionGate/scripts.inc`, `data/maps/BattleFrontier_RankingHall/scripts.inc`, `data/scripts/plastic_ox_ferry.inc` (the dock attendant), `data/scripts/plastic_ox_frontier.inc` (the Reception Gate welcome and the houses).
+- Gates: `FLAG_POX_SS_TICKET` from OAK (after `FLAG_SYS_GAME_CLEAR`) opens Lavender's south road; the CAPTAIN and the dock attendant check `ITEM_SS_TICKET`; `FLAG_POX_TRIGGERS_ENABLED` unset skips both for the relaxed build.
 - Houses (`plastic_ox/alpha/frontier.py`): each lobby's singles desk runs seven-battle rounds in one ADV tier against teams from `plastic_ox/frontier/` — Pyramid LC, Pike PU, Factory NU, Arena RU, Palace UU, Dome Ubers, Tower OU. The desk checks the party with the gym tier rules (Tower: the Saffron/Blackthorn OU check; Dome: clauses only); `FLAG_POX_FRONTIER_CLEARED_LC` … `FLAG_POX_FRONTIER_CLEARED_OU` / `_UBERS` record each first clear. The doubles/multis desks and the Pyramid hint giver are hidden.
-- Items: `ITEM_SS_TICKET` is the ferry's only check and is only granted by `PlayersHouse_1F_EventScript_*` in `data/scripts/players_house.inc`.
-- Known gaps: the entire crowd is unrewritten Emerald, including a duplicated Maniac string and a celebrity frame with no v7 owner; the SS Tidal still offers Slateport and Lilycove with an effectively unobtainable ticket; `LOCALID_FRONTIER_RECEPTION_SCOTT` is a scriptless object; the map's only Plastic Ox content is the harbor sign and the two gate triggers; the houses run Plastic Ox tier rounds (no Symbols, BP or prizes yet), but their lobby crowds and the battle rooms behind them are still vanilla Emerald.
+- Items: `ITEM_SS_TICKET` is the ferry's only check; OAK gives it (`PoxFrontier_Oak`). The FRONTIER INVITE item is retired; old saves trade it for the ticket on Continue.
+- Test: `plastic_ox/demo/test_ferry.py` walks dock → Reception Gate → all seven houses (West and East) → dock and sails both ways; `plastic_ox/demo/test_frontier.py` covers the rounds.
+- Known gaps: the entire crowd is unrewritten Emerald, including a duplicated Maniac string and a celebrity frame with no v7 owner; the Reception Gate's facility and rules guides still describe Emerald's facilities; the houses run Plastic Ox tier rounds (no Symbols, BP or prizes yet), but their lobby crowds and the battle rooms behind them are still vanilla Emerald.
 
 ## Open questions
 
 - Keep the Frontier as playable legacy Emerald content (facilities, Symbols, rental stock) or re-theme it as a v7 postgame hub with its own rewards? Nothing in v7 writes new content for it today.
-- Does the SS Tidal keep sailing to Slateport/Lilycove? If yes, those harbors need v7 entries; if no, the attendant must be rewritten and `ITEM_SS_TICKET` either made obtainable or the counter retired.
+- Resolved 2026-12-04: the ferry sails Lavender's pier ↔ this dock only, on OAK's S.S. TICKET. Further destinations join the CAPTAIN's chart (`plasticox-harbor.md`).
 - Who is the Dome Ace in this world? The fan trio only works if there is a named local competitor, and no v7 character is currently cast for it.
-- Remove `LOCALID_FRONTIER_RECEPTION_SCOTT`, or move the Frontier Pass desk onto him so the object earns its tile?
+- Resolved 2026-12-04: SCOTT's Reception Gate object and the FRONTIER PASS are removed. Scott's house at `(44,5)` is still vanilla.
 - Are the two Maniacs deliberately identical (twins finishing each other's sentences) or an import artefact to fix? Their text is byte-identical.

@@ -53,7 +53,9 @@ LEGS={
 # mouth, and Blackthorn's south road runs straight onto Route 45, whose foot
 # runs west onto Route 46's Dark Cave shelf.
  'north':('MossdeepCity',(28,17),[('seam','N','Route19_Frlg'),('warp',0),('warp',0),('warp',10),('warp',0),('seam','N','Route115'),('warp',0),('warp',0),('seam','S','Route45_hns'),('seam','W','Route46_hns'),('warp',2),('warp',0)]),
- 'postgame':('LavenderTown_hns',(9,7),['lavender_harbor_a','harbor_frontier_a','harbor_frontier_b','lavender_harbor_b']),
+ # Lavender's south road is a plain seam onto the ferry pier once OAK's S.S.
+ # TICKET is out; the sailing itself is test_ferry.py's.
+ 'postgame':('LavenderTown_hns',(9,7),[('seam','S','PlasticOx_Harbor'),('seam','N','LavenderTown_hns')]),
 }
 
 
@@ -156,7 +158,7 @@ def setup(spawn=None):
     for f in (0x082,0x4FA,0x4FF,0x91D,0x91E,0x91F):g.flag(f,True)
     g.write(g.syms['sWildEncountersDisabled'],1)
     # Touch the POX_EXT virtual flag block natively so its magic is set before
-    # gate flags stored there (FLAG_POX_FRONTIER_INVITE) are written directly.
+    # gate flags stored there (FLAG_POX_SS_TICKET) are written directly.
     table=g.syms['gScriptCmdTable']
     opof=lambda n:next(i for i in range((g.syms['gScriptCmdTableEnd']-table)//4) if g.u32(table+i*4)&~0x02000001==g.syms['ScrCmd_'+n]&~1)
     code=bytes([opof('setflag')])+struct.pack('<H',0xF7F)+bytes([opof('clearflag')])+struct.pack('<H',0xF7F)+bytes([2])
@@ -186,7 +188,9 @@ def setup(spawn=None):
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('leg',choices=LEGS);args=parser.parse_args()
-    name,xy,steps=LEGS[args.leg];g=setup((name,*xy));g.test_water=args.leg not in ('early','central','route2')
+    name,xy,steps=LEGS[args.leg];g=setup((name,*xy));g.test_water=args.leg not in ('early','central','route2','postgame')
+    if args.leg == 'postgame':
+        g.flag('FLAG_POX_SS_TICKET',True)  # the road crew stand aside on the next map load
     # The starter script leaves the player in Oak's lab; return to the leg's start.
     g.warp(name,*xy);g.frame(60)
     if args.leg == 'coast':

@@ -12,112 +12,7 @@ BattleFrontier_ReceptionGate_OnFrame:
 	.2byte 0
 
 BattleFrontier_ReceptionGate_EventScript_FirstTimeEntering::
-	lockall
-	setvar VAR_HAS_ENTERED_BATTLE_FRONTIER, 1
-	playse SE_PIN
-	applymovement LOCALID_FRONTIER_RECEPTION_GREETER, Common_Movement_ExclamationMark
-	waitmovement 0
-	applymovement LOCALID_FRONTIER_RECEPTION_GREETER, Common_Movement_Delay48
-	waitmovement 0
-	msgbox BattleFrontier_ReceptionGate_Text_FirstTimeHereThisWay, MSGBOX_DEFAULT
-	closemessage
-	applymovement LOCALID_PLAYER, BattleFrontier_ReceptionGate_Movement_PlayerApproachCounter
-	waitmovement 0
-	goto BattleFrontier_ReceptionGate_EventScript_ScottScene
-	end
-
-BattleFrontier_ReceptionGate_EventScript_ScottScene::
-	msgbox BattleFrontier_ReceptionGate_Text_WelcomeToBattleFrontier, MSGBOX_DEFAULT
-	msgbox BattleFrontier_ReceptionGate_Text_IssueFrontierPass, MSGBOX_DEFAULT
-	playfanfare MUS_OBTAIN_ITEM
-	message BattleFrontier_ReceptionGate_Text_ObtainedFrontierPass
-	waitfanfare
-	waitmessage
-	msgbox BattleFrontier_ReceptionGate_Text_PlacedTrainerCardInFrontierPass, MSGBOX_DEFAULT
-	setflag FLAG_SYS_FRONTIER_PASS
-	msgbox BattleFrontier_ReceptionGate_Text_EnjoyBattleFrontier, MSGBOX_DEFAULT
-	msgbox BattleFrontier_ReceptionGate_Text_IfItIsntPlayerYouCame, MSGBOX_DEFAULT
-	closemessage
-	applymovement LOCALID_FRONTIER_RECEPTION_GREETER, Common_Movement_WalkInPlaceFasterUp
-	applymovement LOCALID_FRONTIER_RECEPTION_GUIDE, Common_Movement_WalkInPlaceFasterUp
-	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterUp
-	waitmovement 0
-	playse SE_PIN
-	applymovement LOCALID_FRONTIER_RECEPTION_GREETER, Common_Movement_ExclamationMark
-	applymovement LOCALID_FRONTIER_RECEPTION_GUIDE, Common_Movement_ExclamationMark
-	applymovement LOCALID_PLAYER, Common_Movement_ExclamationMark
-	waitmovement 0
-	msgbox BattleFrontier_ReceptionGate_Text_OhMrScottGoodDay, MSGBOX_DEFAULT
-	closemessage
-	applymovement LOCALID_FRONTIER_RECEPTION_GREETER, BattleFrontier_ReceptionGate_Movement_GreeterFaceScott
-	applymovement LOCALID_FRONTIER_RECEPTION_GUIDE, BattleFrontier_ReceptionGate_Movement_FacilityGuideFaceScott
-	applymovement LOCALID_PLAYER, BattleFrontier_ReceptionGate_Movement_PlayerFaceScott
-	applymovement LOCALID_FRONTIER_RECEPTION_SCOTT, BattleFrontier_ReceptionGate_Movement_ScottEnter
-	waitmovement 0
-	msgbox BattleFrontier_ReceptionGate_Text_ScottGreatToSeeYouHere, MSGBOX_DEFAULT
-	closemessage
-	applymovement LOCALID_FRONTIER_RECEPTION_SCOTT, BattleFrontier_ReceptionGate_Movement_ScottExit
-	waitmovement 0
-	removeobject LOCALID_FRONTIER_RECEPTION_SCOTT
-	releaseall
-	end
-
-BattleFrontier_ReceptionGate_Movement_PlayerApproachCounter:
-	walk_up
-	walk_up
-	walk_left
-	walk_left
-	step_end
-
-BattleFrontier_ReceptionGate_Movement_PlayerFaceScott:
-	delay_16
-	delay_16
-	delay_16
-	delay_8
-	walk_in_place_faster_right
-	step_end
-
-@ Unused
-BattleFrontier_ReceptionGate_Movement_WalkDown:
-	walk_down
-	walk_down
-	step_end
-
-BattleFrontier_ReceptionGate_Movement_ScottEnter:
-	walk_down
-	walk_down
-	walk_down
-	walk_down
-	walk_down
-	walk_down
-	walk_left
-	step_end
-
-BattleFrontier_ReceptionGate_Movement_ScottExit:
-	walk_right
-	walk_up
-	walk_up
-	walk_up
-	walk_up
-	walk_up
-	walk_up
-	step_end
-
-BattleFrontier_ReceptionGate_Movement_GreeterFaceScott:
-	delay_16
-	delay_16
-	delay_16
-	delay_8
-	walk_in_place_faster_right
-	step_end
-
-BattleFrontier_ReceptionGate_Movement_FacilityGuideFaceScott:
-	delay_16
-	delay_16
-	delay_16
-	delay_8
-	walk_in_place_faster_left
-	step_end
+	goto PoxFrontier_GateFirstVisit
 
 BattleFrontier_ReceptionGate_EventScript_Greeter::
 	lock
@@ -254,89 +149,13 @@ BattleFrontier_ReceptionGate_EventScript_ExitRulesGuide::
 	release
 	end
 
-BattleFrontier_ReceptionGate_EventScript_FrontierPassGuide::
-	lock
-	faceplayer
-	msgbox BattleFrontier_ReceptionGate_Text_YourGuideToFrontierPass, MSGBOX_DEFAULT
-	goto BattleFrontier_ReceptionGate_EventScript_ChooseFrontierPassInfoToLearnAbout
-	end
-
-BattleFrontier_ReceptionGate_EventScript_ChooseFrontierPassInfoToLearnAbout::
-	message BattleFrontier_ReceptionGate_Text_LearnAboutWhich1
-	waitmessage
-	multichoice 16, 4, MULTI_FRONTIER_PASS_INFO, FALSE
-	switch VAR_RESULT
-	case 0, BattleFrontier_ReceptionGate_EventScript_Symbols
-	case 1, BattleFrontier_ReceptionGate_EventScript_RecordBattle
-	case 2, BattleFrontier_ReceptionGate_EventScript_BattlePoints
-	case 3, BattleFrontier_ReceptionGate_EventScript_ExitFrontierPassGuide
-	case MULTI_B_PRESSED, BattleFrontier_ReceptionGate_EventScript_ExitFrontierPassGuide
-	end
-
-BattleFrontier_ReceptionGate_EventScript_Symbols::
-	msgbox BattleFrontier_ReceptionGate_Text_SymbolsInfo, MSGBOX_DEFAULT
-	goto BattleFrontier_ReceptionGate_EventScript_ChooseFrontierPassInfoToLearnAbout
-	end
-
-BattleFrontier_ReceptionGate_EventScript_RecordBattle::
-	msgbox BattleFrontier_ReceptionGate_Text_RecordedBattleInfo, MSGBOX_DEFAULT
-	goto BattleFrontier_ReceptionGate_EventScript_ChooseFrontierPassInfoToLearnAbout
-	end
-
-BattleFrontier_ReceptionGate_EventScript_BattlePoints::
-	msgbox BattleFrontier_ReceptionGate_Text_BattlePointsInfo, MSGBOX_DEFAULT
-	goto BattleFrontier_ReceptionGate_EventScript_ChooseFrontierPassInfoToLearnAbout
-	end
-
-BattleFrontier_ReceptionGate_EventScript_ExitFrontierPassGuide::
-	msgbox BattleFrontier_ReceptionGate_Text_EnjoyBattleFrontier, MSGBOX_DEFAULT
-	release
-	end
-
-BattleFrontier_ReceptionGate_Text_FirstTimeHereThisWay:
-	.string "Is it your first time here?\n"
-	.string "Please step this way!$"
-
 BattleFrontier_ReceptionGate_Text_WelcomeToBattleFrontier:
 	.string "The front lines of POKéMON battling!\n"
 	.string "Welcome to the BATTLE FRONTIER!$"
 
-BattleFrontier_ReceptionGate_Text_IssueFrontierPass:
-	.string "For a first-time visitor, we issue\n"
-	.string "the FRONTIER PASS.\p"
-	.string "It's for use at all the facilities\n"
-	.string "in the BATTLE FRONTIER.\p"
-	.string "Here you are!$"
-
-BattleFrontier_ReceptionGate_Text_ObtainedFrontierPass:
-	.string "{PLAYER} obtained\n"
-	.string "the FRONTIER PASS.$"
-
-BattleFrontier_ReceptionGate_Text_PlacedTrainerCardInFrontierPass:
-	.string "{PLAYER} placed the TRAINER CARD\n"
-	.string "in the FRONTIER PASS.$"
-
 BattleFrontier_ReceptionGate_Text_EnjoyBattleFrontier:
 	.string "We hope you enjoy all that the BATTLE\n"
 	.string "FRONTIER has to offer!$"
-
-BattleFrontier_ReceptionGate_Text_IfItIsntPlayerYouCame:
-	.string "???: Well, if it isn't {PLAYER}{KUN}!\n"
-	.string "You came out here!$"
-
-BattleFrontier_ReceptionGate_Text_OhMrScottGoodDay:
-	.string "GUIDE: Oh! MR. SCOTT, sir!\n"
-	.string "Good day to you, sir!$"
-
-BattleFrontier_ReceptionGate_Text_ScottGreatToSeeYouHere:
-	.string "SCOTT: It's great to see you here,\n"
-	.string "it really is!\p"
-	.string "I hope you'll take your time and\n"
-	.string "explore everywhere.\p"
-	.string "Naturally, I hope you'll also experience\n"
-	.string "the pure essence of battling.\p"
-	.string "I also have my quarters here, so feel\n"
-	.string "free to visit if you have time.$"
 
 BattleFrontier_ReceptionGate_Text_YourGuideToFacilities:
 	.string "I'm your guide to the various facilities\n"
@@ -464,42 +283,3 @@ BattleFrontier_ReceptionGate_Text_HoldItemsInfo:
 	.string "Please make sure that all POKéMON\n"
 	.string "entering a challenge are holding\l"
 	.string "different items.$"
-
-BattleFrontier_ReceptionGate_Text_YourGuideToFrontierPass:
-	.string "I'm your guide to the FRONTIER PASS.$"
-
-BattleFrontier_ReceptionGate_Text_LearnAboutWhich1:
-	.string "Which would you like to learn about?$"
-
-BattleFrontier_ReceptionGate_Text_SymbolsInfo:
-	.string "There are seven facilities at\n"
-	.string "the BATTLE FRONTIER.\p"
-	.string "TRAINERS who gain recognition for\n"
-	.string "their abilities may be rewarded with\l"
-	.string "symbols from each of the facilities.\p"
-	.string "To earn a symbol, TRAINERS may need\n"
-	.string "to defeat other TRAINERS in a row,\l"
-	.string "and may need to win events repeatedly.\p"
-	.string "It's certainly not easy to win symbols.\n"
-	.string "I wish you the best of luck!$"
-
-BattleFrontier_ReceptionGate_Text_RecordedBattleInfo:
-	.string "It is possible to record one battle\n"
-	.string "on your FRONTIER PASS.\p"
-	.string "You may record a battle you had with\n"
-	.string "a friend or friends.\p"
-	.string "Or you may record a battle conducted\n"
-	.string "at the BATTLE FRONTIER excluding\l"
-	.string "matches at the BATTLE PIKE or\l"
-	.string "the BATTLE PYRAMID.\p"
-	.string "You may choose to record your match\n"
-	.string "at the end of a battle.$"
-
-BattleFrontier_ReceptionGate_Text_BattlePointsInfo:
-	.string "Battle Points are rewards given to\n"
-	.string "TRAINERS who battled outstandingly\l"
-	.string "at the BATTLE FRONTIER.\p"
-	.string "You may trade in your Battle Points\n"
-	.string "for prizes at the EXCHANGE SERVICE\l"
-	.string "CORNER.$"
-

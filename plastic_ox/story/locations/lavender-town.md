@@ -7,8 +7,8 @@ stage: "9 — Lavender / Team Rocket II"
 depth: full
 wiki: lavendertown-hns
 maps: [LavenderTown_hns]
-also_maps: [PokemonTower_1F_Frlg, PokemonTower_2F_Frlg, PokemonTower_3F_Frlg, PokemonTower_4F_Frlg, PokemonTower_5F_Frlg, PokemonTower_6F_Frlg, PokemonTower_7F_Frlg, LavenderTown_VolunteerPokemonHouse_Frlg, LavenderTown_House1_Frlg, PlasticOx_Harbor, PlasticOx_PokemonTower, PlasticOx_FujiHouse]
-flags: [FLAG_POX_STORY_FUJI, FLAG_POX_GIFT_FUJI, FLAG_POX_FUJI_RESCUED, FLAG_POX_HIDE_HOUSE_FUJI, FLAG_POX_HIDE_LAVENDER_GRUNT_1, FLAG_POX_HIDE_LAVENDER_GRUNT_2, FLAG_POX_HIDE_LAVENDER_GRUNT_3]
+also_maps: [PokemonTower_1F_Frlg, PokemonTower_2F_Frlg, PokemonTower_3F_Frlg, PokemonTower_4F_Frlg, PokemonTower_5F_Frlg, PokemonTower_6F_Frlg, PokemonTower_7F_Frlg, LavenderTown_VolunteerPokemonHouse_Frlg, LavenderTown_House1_Frlg, PlasticOx_PokemonTower, PlasticOx_FujiHouse]
+flags: [FLAG_POX_STORY_FUJI, FLAG_POX_GIFT_FUJI, FLAG_POX_FUJI_RESCUED, FLAG_POX_HIDE_HOUSE_FUJI, FLAG_POX_HIDE_LAVENDER_GRUNT_1, FLAG_POX_HIDE_LAVENDER_GRUNT_2, FLAG_POX_HIDE_LAVENDER_GRUNT_3, FLAG_POX_SS_TICKET]
 badges: []
 trainers: [TRAINER_PLASTIC_OX_TOWERGRUNT1, TRAINER_PLASTIC_OX_TOWERGRUNT2, TRAINER_PLASTIC_OX_TOWERGRUNT3]
 status: implemented
@@ -46,8 +46,10 @@ questions the player has been asking since Ecruteak.
 5. **Saffron stays sealed.** Lavender's west road is the way around the closed
    city, never through it.
 6. **South is postgame.** The harbour road is visibly closed, with people
-   standing at the barrier. After the Champion battle it opens to the Battle
-   Frontier ferry. Do not spend the south exit on the Cinnabar transition.
+   standing at the barrier. Once the Champion has OAK's S.S. TICKET
+   (`FLAG_POX_SS_TICKET`) they stand aside and the road runs down to the ferry
+   pier (`PlasticOx_Harbor`, see `plasticox-harbor.md`). Do not spend the south
+   exit on the Cinnabar transition.
 7. **The tower is a place of grief, not a dungeon.** NPCs lower their voices.
    The player is a visitor here before they are a hero.
 
@@ -67,7 +69,8 @@ original beat).
 | FUJI's neighbour | town `(12,10)` | before / after rescue | worried / relieved |
 | Mourner | town `(8,21)` | always | visits a NIDORINO buried thirty years ago |
 | Cinnabar road | town `(15,17)` `Pox_CinnabarRoad` | always | Route 8 / Underground / Route 103 directions |
-| South road barrier | town `(13..15,24)` | always | ferry clerk, fisherman, kid; three different lines |
+| South road barrier | town `(13..15,24)` | before `FLAG_POX_SS_TICKET` | ferry clerk, fisherman, kid across the road; three different lines |
+| South road open | clerk `(12,23)`, kid `(16,23)` | `FLAG_POX_SS_TICKET` (or story mode off) | `PoxFerry_LavenderArrival` moves the clerk and the kid to either side of the road mouth on map load; the fisherman is on the pier; the road crosses a map connection (offset 0) into `PlasticOx_Harbor` |
 | Doors | town `(22,6)` tower, `(8,13)` FUJI's house, `(10,19)` House1, `(22,19)` Soul House | always | real warps to the interiors and back |
 | Soul House | `PlasticOx_FujiHouse` (HNS generic house) | before / after `FLAG_POX_FUJI_RESCUED` | keeper (names, somewhere to sit / FUJI swept the step) and a visitor |
 | Tower floors | `PokemonTower_1F..6F_Frlg` | always | mourners (1F GROWLITHE mourner is an old woman: fifty years of visits) and channelers who speak in fragments (no channeler battles); 5F purified zone heals; item balls on their own POX_EXT flags |
@@ -139,11 +142,14 @@ low down and about 16% on 7F). `pox_progression.py` counts them at the
 - Retired: `PlasticOx_PokemonTower` is an empty placeholder map kept for map
   numbering; remove it with the other placeholder slots before release.
   `PlasticOx_FujiHouse` (the old FUJI teleport room) is now the Soul House.
-- Test: `plastic_ox/demo/test_lavender.py`
+- South road and pier: `plastic_ox/alpha/ferry.py` (installed after this
+  module; it gives the clerk and the kid local ids and their ticket lines).
+- Test: `plastic_ox/demo/test_lavender.py`; the south road in
+  `plastic_ox/demo/test_ferry.py`
 
 ## Open questions
 
 - From outside, the tower is still the HNS radio-station building. Swapping
   its metatiles for a tower facade would need HNS tileset art.
-- Is `PlasticOx_Harbor` the postgame dock map, or should the harbour be an
-  interior added later? The note assumes the former.
+- Resolved 2026-12-04: `PlasticOx_Harbor` is the outdoor ferry pier south of the
+  town, walked to over a map connection (`plastic_ox/alpha/ferry.py`).
