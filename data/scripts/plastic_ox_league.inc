@@ -634,7 +634,7 @@ PoxLeague_Bill::
 	goto_if_unset FLAG_POX_LEAGUE_STEVEN, PoxLeague_Denied
 	goto_if_unset FLAG_POX_LEAGUE_BLUE, PoxLeague_Denied
 	goto_if_set FLAG_POX_LEAGUE_BILL, PoxLeague_BillAfter
-	playbgm MUS_ENCOUNTER_CHAMPION, FALSE
+	playbgm MUS_ENCOUNTER_CHAMPION_CYNTHIA, FALSE
 	msgbox PoxLeague_Text_Bill, MSGBOX_DEFAULT
 	trainerbattle_no_intro TRAINER_PLASTIC_OX_BILL, PoxLeague_Text_BillDefeat
 PoxLeague_BillWon::

@@ -164,14 +164,21 @@ def travel():
 def start_battle(g,n,xy=(6,5)):
     # Interact with the visible opponent at their actual authored coordinate.
     navigate(g,lambda x,y:(x,y)==(xy[0],xy[1]+1));g.tap(K.KEY_UP,hold=2,wait=12)
+    encounter=g.u32(g.syms['gSongTable']+8*611);heard=False
     for _ in range(400):
         g.tap(K.KEY_A,hold=2,wait=10)
+        heard|=g.u32(g.syms['gMPlayInfo_BGM'])==encounter
         if g.u32(g.syms['gBattleTypeFlags'])&8:break
     else:raise AssertionError('no battle '+n)
     g.frame(240)
     assert g.u8(g.syms['gPartiesCount']+1)==6,(n,'enemy count')
     tid='TRAINER_PLASTIC_OX_'+n.upper()
     assert g.u16(g.syms['gTrainerBattleParameter']+2)==g.const(tid),(n,'wrong trainer')
+    assert heard==(n=='Bill'),(n,'encounter BGM')
+    # Only Bill's fight plays the Plastic Ox champion theme.
+    cynthia=g.u32(g.syms['gSongTable']+8*610)
+    playing=g.u32(g.syms['gMPlayInfo_BGM'])
+    assert (playing==cynthia)==(n=='Bill'),(n,'battle BGM',hex(playing),hex(cynthia))
     sys.path.insert(0,str(ROOT/'plastic_ox/tools'))
     from test_trainer_teams_v2 import parse,parse_mon
     from test_sudowoodo_v1 import const
