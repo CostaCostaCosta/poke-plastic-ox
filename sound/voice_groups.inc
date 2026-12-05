@@ -126,6 +126,8 @@
 .include "sound/voicegroups/vs_trainer.inc"
 .include "sound/voicegroups/vs_gym_leader.inc"
 .include "sound/voicegroups/vs_champion.inc"
+.include "sound/voicegroups/vs_champion_cynthia.inc"
+.include "sound/voicegroups/encounter_champion_cynthia.inc"
 .include "sound/voicegroups/vs_regi.inc"
 .include "sound/voicegroups/vs_kyogre_groudon.inc" @ duplicate of vs_rayquaza
 .include "sound/voicegroups/vs_rival.inc"
