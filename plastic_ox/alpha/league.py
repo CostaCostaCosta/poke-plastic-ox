@@ -157,7 +157,7 @@ def install(read, put):
         'LANCE: I spent too long sparring with that system. It never tired, and the roads moved while I was busy getting sharper. You were the one out there fixing it.|I will not talk long. When the opening comes, commit to it. So will I.',
         'STEVEN: Every battle I fought against the system fed its next prediction. It taught me more about cover than any cave did, and I never looked up to see what it was costing the region.|Six strong POKéMON are not a team until each one covers the others. Find the turn where I have to step out from behind mine.',
         'BLUE: We all trained against the system. That is where the four of us were while you were walking the roads and breaking into SILPH.|LANCE never let you breathe. STEVEN never let you in. I watched both, and I am not copying either. Let\'s go!',
-        'CHAMPION BILL would like to battle.'
+        "BILL: Funny, isn't it? I built tools to help other TRAINERS.|Then I built one to help myself.|BLUE, LANCE, STEVEN and WALLACE made it stronger. It made me stronger.|I never told it to move the world. But I built something that could. That responsibility is mine.|You've beaten all four of them. I've been looking forward to this!"
     ]
     E4_AFTER = {
         'Wallace': 'WALLACE: The next room is yours. Its keeper does not wait for anyone, so let your team catch its breath here.',
@@ -170,8 +170,9 @@ def install(read, put):
         'LeagueLance': 'LANCE: You committed first. All those sessions, and you still beat me to it.',
         'Steven': 'STEVEN: You covered every seam. The system never predicted a team like yours.',
         'Blue': "BLUE: I adapted. You adapted faster, and you learned it out there, not in a training room.",
-        'Bill': "BILL: ...Ha. That's it, then. You won, fair and square.",
+        'Bill': "BILL: ...You really did it. I couldn't have predicted that.",
     }
+    BILL_PCS=[(3,5),(3,7),(9,5),(9,7)]
     for i,n in enumerate(MEMBERS):
         room=load('PlasticOx_'+n+'Room')
         room['object_events']=[obj(n,6,5,'LANCE' if n=='LeagueLance' else n.upper())]
@@ -184,7 +185,10 @@ def install(read, put):
         room['coord_events']=[trigger(n+'Next',6,2)] if i<4 else []
         save('PlasticOx_'+n+'Room',room)
         put(f'data/maps/PlasticOx_{n}Room/scripts.inc',f'PlasticOx_{n}Room_MapScripts::\n\tmap_script MAP_SCRIPT_ON_LOAD, PoxLeague_{n}Load\n\t.byte 0\n')
-        emit(f'PoxLeague_{n}Load::\n\tcall PokemonLeague_EliteFour_EventScript_CloseDoor\n\tcall_if_set {FLAGS[i]}, PoxLeague_{n}Open\n\tend')
+        # Bill's room borrows the Champion layout; his workstations are placed
+        # on load so Ever Grande's room keeps its original floor.
+        pcs=''.join(f'\tsetmetatile {x}, {y}, METATILE_Building_PC_On, TRUE\n' for x,y in BILL_PCS) if i==4 else ''
+        emit(f'PoxLeague_{n}Load::\n'+pcs+f'\tcall PokemonLeague_EliteFour_EventScript_CloseDoor\n\tcall_if_set {FLAGS[i]}, PoxLeague_{n}Open\n\tend')
         champion='Champion' if i==4 else ''
         emit(f'PoxLeague_{n}Open::\n\tsetmetatile 6, 1, METATILE_EliteFour_OpenDoor{champion}_Frame, FALSE\n\tsetmetatile 6, 2, METATILE_EliteFour_OpenDoor{champion}_Opening, FALSE\n\treturn')
         prereq=BADGES+FLAGS[:i]
