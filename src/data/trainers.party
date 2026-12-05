@@ -19286,7 +19286,7 @@ Jolly Nature
 - Earthquake
 - Hidden Power
 - Aerial Ace
-- Screech
+- Rock Slide
 
 === TRAINER_PLASTIC_OX_STEVEN ===
 Name: STEVEN
@@ -19476,7 +19476,7 @@ IVs: 30 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 EVs: 252 Atk / 4 SpD / 252 Spe
 Adamant Nature
 - Megahorn
-- Focus Punch
+- Rock Slide
 - Substitute
 - Swords Dance
 
@@ -19516,7 +19516,7 @@ Hasty Nature
 === TRAINER_PLASTIC_OX_BILL ===
 Name: BILL
 Class: Champion
-Pic: Scientist Frlg
+Pic: Champion Bill
 Gender: Male
 Music: Male
 Double Battle: No

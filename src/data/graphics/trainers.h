@@ -67,6 +67,10 @@ const u16 gTrainerPalette_TuberM[] = INCGFX_U16("graphics/trainers/front_pics/tu
 const u32 gTrainerFrontPic_CoolTrainerF[] = INCGFX_U32("graphics/trainers/front_pics/cooltrainer_f.png", ".4bpp.smol");
 const u16 gTrainerPalette_CoolTrainerF[] = INCGFX_U16("graphics/trainers/front_pics/cooltrainer_f.png", ".gbapal");
 
+// Plastic Ox: Champion Bill (League)
+const u32 gTrainerFrontPic_ChampionBill[] = INCGFX_U32("graphics/trainers/front_pics/champion_bill.png", ".4bpp.smol");
+const u16 gTrainerPalette_ChampionBill[] = INCGFX_U16("graphics/trainers/front_pics/champion_bill.png", ".gbapal");
+
 // Plastic Ox: blonde Cooltrainer F (Victory Road)
 const u32 gTrainerFrontPic_CoolTrainerFBlonde[] = INCGFX_U32("graphics/trainers/front_pics/cooltrainer_f_blonde.png", ".4bpp.smol");
 const u16 gTrainerPalette_CoolTrainerFBlonde[] = INCGFX_U16("graphics/trainers/front_pics/cooltrainer_f_blonde.png", ".gbapal");
@@ -744,6 +748,10 @@ const struct TrainerPicInfo gTrainerPicInfo[TRAINER_PIC_COUNT] =
     [TRAINER_PIC_COOLTRAINER_F_BLONDE] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_CoolTrainerFBlonde, gTrainerPalette_CoolTrainerFBlonde),
+    },
+    [TRAINER_PIC_CHAMPION_BILL] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_ChampionBill, gTrainerPalette_ChampionBill),
     },
     [TRAINER_PIC_LADY] =
     {

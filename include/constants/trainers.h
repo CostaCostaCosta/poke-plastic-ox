@@ -185,6 +185,7 @@ enum __attribute__((packed)) TrainerPicID
     TRAINER_PIC_JESSIE,
     TRAINER_PIC_JAMES,
     TRAINER_PIC_COOLTRAINER_F_BLONDE, // Plastic Ox: Victory Road
+    TRAINER_PIC_CHAMPION_BILL, // Plastic Ox: League
     TRAINER_PIC_COUNT,
 };
 
