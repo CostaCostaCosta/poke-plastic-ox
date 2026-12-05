@@ -605,6 +605,10 @@ PoxLeague_BlueNext::
 	end
 
 PoxLeague_BillLoad::
+	setmetatile 3, 5, METATILE_Building_PC_On, TRUE
+	setmetatile 3, 7, METATILE_Building_PC_On, TRUE
+	setmetatile 9, 5, METATILE_Building_PC_On, TRUE
+	setmetatile 9, 7, METATILE_Building_PC_On, TRUE
 	call PokemonLeague_EliteFour_EventScript_CloseDoor
 	call_if_set FLAG_POX_LEAGUE_BILL, PoxLeague_BillOpen
 	end
@@ -630,7 +634,7 @@ PoxLeague_Bill::
 	goto_if_unset FLAG_POX_LEAGUE_STEVEN, PoxLeague_Denied
 	goto_if_unset FLAG_POX_LEAGUE_BLUE, PoxLeague_Denied
 	goto_if_set FLAG_POX_LEAGUE_BILL, PoxLeague_BillAfter
-	playbgm MUS_ENCOUNTER_CHAMPION, FALSE
+	playbgm MUS_ENCOUNTER_CHAMPION_CYNTHIA, FALSE
 	msgbox PoxLeague_Text_Bill, MSGBOX_DEFAULT
 	trainerbattle_no_intro TRAINER_PLASTIC_OX_BILL, PoxLeague_Text_BillDefeat
 PoxLeague_BillWon::
@@ -648,10 +652,10 @@ PoxLeague_BillToHall::
 	end
 
 PoxLeague_Text_Bill::
-	.string "BILL: Hey. You made it all the\nway up. Catch your breath, those\lstairs are a lot.\pYes, it's me. BILL. You've been\nin my SEA COTTAGE, I hear. How's\lthe EEVEE?\pI've held this room for a while\nnow. STEVEN told you the builder\lwaits in the last room. You must\lhave questions, and you'll get\lhonest answers once this is\lover, whichever way it goes.\pThis is the last battle of the\nLEAGUE. Win it, and your team\lgoes into the HALL OF FAME.\pCHAMPION BILL would like to\nbattle.$"
+	.string "BILL: Funny, isn't it? I built\ntools to help other TRAINERS.\pThen I built one to help myself.\pBLUE, LANCE, STEVEN and WALLACE\nmade it stronger. It made me\lstronger.\pI never told it to move the\nworld. But I built something\lthat could. That responsibility\lis mine.\pYou've beaten all four of them.\nI've been looking forward to\lthis!$"
 
 PoxLeague_Text_BillDefeat::
-	.string "BILL: ...Ha. That's it, then.\nYou won, fair and square.$"
+	.string "BILL: ...You really did it. I\ncouldn't have predicted that.$"
 
 PoxLeague_Text_BillAfter::
 	.string "BILL: I owe you an explanation.\nI built the foundations of the\ltransfer network, and the tools\lthat learn from battles.\pThe system was meant to improve\ntraining conditions. Then it\lbegan moving ground I never\ltouched. I never asked for that,\lbut I made it possible.\pI thought better predictions\nwould make me a better TRAINER.\lYou learned from places, people,\land your POKéMON instead.\pThat journey is yours. Come on,\nCHAMPION. Let us put it on\lrecord.$"

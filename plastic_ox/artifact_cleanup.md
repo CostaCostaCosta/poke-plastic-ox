@@ -43,9 +43,11 @@ Snapshot: **1045 map JSON files; 419 protected/review maps; 626 unprotected cand
   `PlasticOx_LeagueRestHouse1/2`, Wallace/Steven/Lance/Blue/Bill rooms and
   `PlasticOx_HallOfFame`. The final `plastic_ox/alpha/league.py` overlay owns
   these and rewrites older manifest/compatibility transitions.
-- **Postgame:** `PlasticOx_Harbor` and Battle Frontier are intentional. The harbor
-  reuses Slateport Harbor as donor material in `region_v7.py`; that dependency
-  survives even if the original Slateport city is unused.
+- **Postgame:** `PlasticOx_Harbor` and Battle Frontier are intentional. Since
+  2026-12-04 the harbor is the outdoor ferry pier south of Lavender
+  (`plastic_ox/alpha/ferry.py`, layout from `build_harbor_pier.py`); it no
+  longer uses Slateport Harbor's layout. `region_v7.py` still seeds the map
+  from that donor only when the map directory is missing.
 - **Shared services and dynamic maps:** link rooms, trade/contest/battle rooms,
   Secret Bases, ferry interiors, dynamic return maps and facility templates need
   engine-level review. Their absence from the static graph is not sufficient.

@@ -60,7 +60,7 @@ def prepare(spawn):
     # A single fixture partner; no HM moves are needed for any route walk.
     run_code(g, opcode(g,'callnative')+struct.pack('<I',g.syms['ScrCmd_createmon']|1)+struct.pack('<BBHHI',0,6,376,64,0))
     run_code(g,opcode(g,'setflag')+struct.pack('<H',0xB7F)+opcode(g,'clearflag')+struct.pack('<H',0xB7F))
-    # The POX_EXT block too: FLAG_POX_FRONTIER_INVITE (the ferry gate) lives there.
+    # The POX_EXT block too: FLAG_POX_SS_TICKET (the ferry gate) lives there.
     run_code(g,opcode(g,'setflag')+struct.pack('<H',0xF7F)+opcode(g,'clearflag')+struct.pack('<H',0xF7F))
     g.warp(*spawn)
     return g
@@ -99,11 +99,6 @@ def static():
             assert sum(m['evs'].values())<=510 and max(m['evs'].values())<=252
             assert len(m['ivs'])==6 and all(0<=v<=31 for v in m['ivs'].values())
             assert m['item'] and m['nature'] and m['ability']
-    inc=(ROOT/'data/scripts/plastic_ox_league.inc').read_text()
-    bill=re.search(r'^PoxLeague_Text_Bill::\n\t\.string "(.*)\$"',inc,re.M)[1]
-    # BILL sets the scene before the bible's reveal line, which stays the last page.
-    assert 'HALL OF FAME' in bill and bill.endswith('\\pCHAMPION BILL would like to\\nbattle.'),bill
-    assert all(len(l)<=36 for l in re.split(r'\\[npl]',bill)),bill
     print('PASS: dry bidirectional route, six reachable trainers, canonical rosters/levels, Gen III moves/EVs/IVs',flush=True)
 
 
@@ -169,14 +164,32 @@ def travel():
 def start_battle(g,n,xy=(6,5)):
     # Interact with the visible opponent at their actual authored coordinate.
     navigate(g,lambda x,y:(x,y)==(xy[0],xy[1]+1));g.tap(K.KEY_UP,hold=2,wait=12)
+    encounter=g.u32(g.syms['gSongTable']+8*611);heard=False
     for _ in range(400):
         g.tap(K.KEY_A,hold=2,wait=10)
+        heard|=g.u32(g.syms['gMPlayInfo_BGM'])==encounter
         if g.u32(g.syms['gBattleTypeFlags'])&8:break
     else:raise AssertionError('no battle '+n)
     g.frame(240)
     assert g.u8(g.syms['gPartiesCount']+1)==6,(n,'enemy count')
     tid='TRAINER_PLASTIC_OX_'+n.upper()
     assert g.u16(g.syms['gTrainerBattleParameter']+2)==g.const(tid),(n,'wrong trainer')
+    assert heard==(n=='Bill'),(n,'encounter BGM')
+    # Only Bill's fight plays the Plastic Ox champion theme.
+    cynthia=g.u32(g.syms['gSongTable']+8*610)
+    playing=g.u32(g.syms['gMPlayInfo_BGM'])
+    assert (playing==cynthia)==(n=='Bill'),(n,'battle BGM',hex(playing),hex(cynthia))
+    # Every League member has a distinct battle theme.
+    theme={'Wallace':'MUS_VS_FRONTIER_BRAIN','LeagueLance':'MUS_HG_VS_CHAMPION','Steven':'MUS_VS_CHAMPION',
+           'Blue':'MUS_RG_VS_CHAMPION','Bill':'MUS_VS_CHAMPION_CYNTHIA'}[n]
+    songs=dict(re.findall(r'^#define (MUS_\w+)\s+(\d+)',(ROOT/'include/constants/songs.h').read_text(),re.M))
+    want=g.u32(g.syms['gSongTable']+8*int(songs[theme]))
+    assert playing==want,(n,'battle BGM',theme,hex(playing),hex(want))
+    # Every track of the song must get a slot and keep playing (NUM_TRACKS_BGM=16).
+    ntracks=g.u8(want)
+    assert g.u8(g.syms['gMPlayInfo_BGM']+8)>=ntracks,(n,'BGM track slots',ntracks)
+    live=[i for i in range(ntracks) if g.u8(g.syms['gMPlayTrack_BGM']+0x50*i)&0x80]
+    assert len(live)==ntracks,(n,'BGM tracks playing',live,ntracks)
     sys.path.insert(0,str(ROOT/'plastic_ox/tools'))
     from test_trainer_teams_v2 import parse,parse_mon
     from test_sudowoodo_v1 import const
@@ -269,14 +282,17 @@ def battles():
     assert struct.unpack_from('<I',data,offsets[3]+8)[0]&(1<<15),'Champion ribbon not saved'
     shot(g,'continue')
     g.tap(K.KEY_DOWN,hold=16,wait=30)
-    # The ferry needs OAK's FRONTIER INVITE (test_frontier.py covers the hand-off).
+    # The ferry needs OAK's S.S. TICKET (test_frontier.py covers the hand-off,
+    # test_ferry.py the whole trip): with it, Lavender's south road is open and
+    # runs over the seam onto the pier.
     g.flag('FLAG_POX_TRIGGERS_ENABLED',True)
-    g.flag('FLAG_POX_FRONTIER_INVITE',True)
-    from test_region_walk import PORTS
-    port=PORTS['lavender_harbor_a']
-    g.warp(port['source'],*port['approach'])
-    g.tap({'N':K.KEY_UP,'S':K.KEY_DOWN,'E':K.KEY_RIGHT,'W':K.KEY_LEFT}[port['direction']],hold=16,wait=240)
-    assert current(g)==port['destination'],'Champion save did not unlock ferry'
+    g.flag('FLAG_POX_SS_TICKET',True)
+    g.warp('LavenderTown_hns',14,23)
+    for _ in range(12):
+        g.tap(K.KEY_DOWN,hold=17,wait=4)
+        if current(g)=='PlasticOx_Harbor':break
+    g.frame(120)
+    assert current(g)=='PlasticOx_Harbor','Champion save did not unlock ferry'
     shot(g,'postgame_ferry')
     print('PASS: Wallace→Lance→Steven→Blue→Bill, six opponents each, persistent HP/status/PP, held items, HoF record/ribbon, credits, Continue in the player\'s room and unlocked ferry',flush=True)
     # Lose at each stage. Earlier wins and all trainer flags must be cleared

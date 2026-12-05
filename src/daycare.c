@@ -34,7 +34,6 @@
 static void ClearDaycareMonMail(struct DaycareMail *mail);
 static void SetInitialEggData(struct Pokemon *mon, enum Species species, struct DayCare *daycare);
 static void DaycarePrintMonInfo(u8 windowId, u32 daycareSlotId, u8 y);
-static u8 ModifyBreedingScoreForOvalCharm(u8 score);
 static enum Species GetEggSpecies(enum Species species);
 
 // RAM buffers used to assist with BuildEggMoveset()
@@ -1110,6 +1109,11 @@ static void _GiveEggFromDaycare(struct DayCare *daycare)
     RemoveEggFromDayCare(daycare);
 }
 
+// Plastic Ox: fast breeding. See TryProduceOrHatchEgg.
+#define POX_DAYCARE_EGG_STEPS 100
+#define POX_EGG_HATCH_STEPS   100
+static const u8 sPoxEggHatchSteps = POX_EGG_HATCH_STEPS - 1; // hatches on the step after reaching 0
+
 void CreateEgg(struct Pokemon *mon, enum Species species, bool8 setHotSpringsLocation)
 {
     u8 metLevel;
@@ -1124,7 +1128,7 @@ void CreateEgg(struct Pokemon *mon, enum Species species, bool8 setHotSpringsLoc
     language = LANGUAGE_JAPANESE;
     SetMonData(mon, MON_DATA_POKEBALL, &ball);
     SetMonData(mon, MON_DATA_NICKNAME, sJapaneseEggNickname);
-    SetMonData(mon, MON_DATA_FRIENDSHIP, &gSpeciesInfo[species].eggCycles);
+    SetMonData(mon, MON_DATA_FRIENDSHIP, &sPoxEggHatchSteps);
     SetMonData(mon, MON_DATA_MET_LEVEL, &metLevel);
     SetMonData(mon, MON_DATA_LANGUAGE, &language);
     if (setHotSpringsLocation)
@@ -1152,7 +1156,7 @@ static void SetInitialEggData(struct Pokemon *mon, enum Species species, struct 
     language = LANGUAGE_JAPANESE;
     SetMonData(mon, MON_DATA_POKEBALL, &ball);
     SetMonData(mon, MON_DATA_NICKNAME, sJapaneseEggNickname);
-    SetMonData(mon, MON_DATA_FRIENDSHIP, &gSpeciesInfo[species].eggCycles);
+    SetMonData(mon, MON_DATA_FRIENDSHIP, &sPoxEggHatchSteps);
     SetMonData(mon, MON_DATA_MET_LEVEL, &metLevel);
     SetMonData(mon, MON_DATA_LANGUAGE, &language);
 }
@@ -1172,20 +1176,16 @@ static bool8 TryProduceOrHatchEgg(struct DayCare *daycare)
             daycare->mons[i].steps++, validEggs++;
     }
 
-    // Check if an egg should be produced
-    if (daycare->offspringPersonality == 0 && validEggs == DAYCARE_MON_COUNT && (daycare->mons[1].steps & 0xFF) == 0xFF)
-    {
-        u8 compatibility = ModifyBreedingScoreForOvalCharm(GetDaycareCompatibilityScore(daycare));
-        if (compatibility > (Random() * 100u) / USHRT_MAX)
-            TriggerPendingDaycareEgg();
-    }
+    // Plastic Ox: any compatible pair always produces an egg on every
+    // POX_DAYCARE_EGG_STEPS-th step, instead of a 255-step compatibility roll.
+    if (daycare->offspringPersonality == 0 && validEggs == DAYCARE_MON_COUNT
+     && (daycare->mons[1].steps % POX_DAYCARE_EGG_STEPS) == 0
+     && GetDaycareCompatibilityScore(daycare) != PARENTS_INCOMPATIBLE)
+        TriggerPendingDaycareEgg();
 
     // Try to hatch Egg
-    daycare->stepCounter++;
-    if (((P_EGG_CYCLE_LENGTH <= GEN_3 || P_EGG_CYCLE_LENGTH == GEN_7) && daycare->stepCounter >= 256)
-     || (P_EGG_CYCLE_LENGTH == GEN_4 && daycare->stepCounter >= 255)
-     || ((P_EGG_CYCLE_LENGTH == GEN_5 || P_EGG_CYCLE_LENGTH == GEN_6) && daycare->stepCounter >= 257)
-     || (P_EGG_CYCLE_LENGTH >= GEN_8 && daycare->stepCounter >= 128))
+    // Plastic Ox: an egg's friendship field counts steps, not 255-step
+    // cycles, so every egg is checked each step and hatches in POX_EGG_HATCH_STEPS.
     {
         u32 eggCycles;
         u8 toSub = GetEggCyclesToSubtract();
@@ -1595,24 +1595,6 @@ void ChooseSendDaycareMon(void)
 {
     ChooseMonForDaycare();
     gMain.savedCallback = CB2_ReturnToField;
-}
-
-static u8 ModifyBreedingScoreForOvalCharm(u8 score)
-{
-    if (CheckBagHasItem(ITEM_OVAL_CHARM, 1))
-    {
-        switch (score)
-        {
-        case 20:
-            return 40;
-        case 50:
-            return 80;
-        case 70:
-            return 88;
-        }
-    }
-
-    return score;
 }
 
 // Route 5 Daycare

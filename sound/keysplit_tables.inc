@@ -33,3 +33,46 @@ keysplit tuba, 24
 keysplit french_horn, 36
 	split 0, 66
 	split 1, 108
+
+@ Plastic Ox: HGSS Champion battle (Lance)
+keysplit hg_disgt
+	split 0, 47
+	split 1, 60
+	split 2, 72
+	split 3, 128
+
+keysplit hg_synbass
+	split 0, 43
+	split 1, 128
+
+keysplit hg_strings
+	split 0, 65
+	split 1, 74
+	split 2, 83
+	split 3, 128
+
+keysplit hg_harp
+	split 0, 55
+	split 1, 67
+	split 2, 128
+
+keysplit hg_timpani
+	split 0, 55
+	split 1, 67
+	split 2, 128
+
+keysplit hg_trumpet
+	split 0, 65
+	split 1, 74
+	split 2, 128
+
+keysplit hg_french_horn
+	split 0, 53
+	split 1, 62
+	split 2, 128
+
+keysplit hg_orch_hit
+	split 0, 67
+	split 1, 76
+	split 2, 82
+	split 3, 128

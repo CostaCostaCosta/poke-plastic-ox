@@ -18,7 +18,7 @@ PoxCinnabar_MansionGuide::
 PoxCinnabar_GymGuide::
 	goto PoxIsles_GymRegular
 
-pox_legendary_sage PoxCinnabar_EnteiSage, TRAINER_PLASTIC_OX_ENTEI_SAGE, SPECIES_ENTEI, 45, FLAG_POX_ENTEI, LOCALID_POX_ENTEI_SAGE, LOCALID_POX_ENTEI, PoxCinnabar_Text_Sage, PoxCinnabar_Text_SageDefeat
+pox_legendary_sage PoxCinnabar_EnteiSage, TRAINER_PLASTIC_OX_ENTEI_SAGE, SPECIES_ENTEI, 45, FLAG_POX_CAUGHT_ENTEI, LOCALID_POX_ENTEI_SAGE, LOCALID_POX_ENTEI, PoxCinnabar_Text_Sage, PoxCinnabar_Text_SageDefeat
 
 PoxCinnabar_Text_Sage::
 	.string "SAGE: Good day. Forgive me for\n"

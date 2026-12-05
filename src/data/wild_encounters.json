@@ -17337,7 +17337,7 @@
               {
                 "min_level": 35,
                 "max_level": 65,
-                "species": "SPECIES_UNOWN"
+                "species": "SPECIES_DITTO"
               },
               {
                 "min_level": 64,
@@ -17491,7 +17491,7 @@
               {
                 "min_level": 35,
                 "max_level": 65,
-                "species": "SPECIES_UNOWN"
+                "species": "SPECIES_DITTO"
               },
               {
                 "min_level": 64,
@@ -17640,12 +17640,12 @@
               {
                 "min_level": 65,
                 "max_level": 65,
-                "species": "SPECIES_MISMAGIUS"
+                "species": "SPECIES_MISDREAVUS"
               },
               {
                 "min_level": 35,
                 "max_level": 65,
-                "species": "SPECIES_UNOWN"
+                "species": "SPECIES_DITTO"
               },
               {
                 "min_level": 64,
@@ -17799,7 +17799,7 @@
               {
                 "min_level": 35,
                 "max_level": 65,
-                "species": "SPECIES_UNOWN"
+                "species": "SPECIES_DITTO"
               },
               {
                 "min_level": 64,
@@ -17953,7 +17953,7 @@
               {
                 "min_level": 35,
                 "max_level": 65,
-                "species": "SPECIES_UNOWN"
+                "species": "SPECIES_DITTO"
               },
               {
                 "min_level": 64,
@@ -18107,7 +18107,7 @@
               {
                 "min_level": 62,
                 "max_level": 66,
-                "species": "SPECIES_UNOWN"
+                "species": "SPECIES_DITTO"
               },
               {
                 "min_level": 62,
@@ -18261,7 +18261,7 @@
               {
                 "min_level": 35,
                 "max_level": 65,
-                "species": "SPECIES_UNOWN"
+                "species": "SPECIES_DITTO"
               },
               {
                 "min_level": 64,
@@ -18415,7 +18415,7 @@
               {
                 "min_level": 35,
                 "max_level": 65,
-                "species": "SPECIES_UNOWN"
+                "species": "SPECIES_DITTO"
               },
               {
                 "min_level": 64,
@@ -18569,7 +18569,7 @@
               {
                 "min_level": 65,
                 "max_level": 68,
-                "species": "SPECIES_UNOWN"
+                "species": "SPECIES_DITTO"
               },
               {
                 "min_level": 68,
@@ -18723,7 +18723,7 @@
               {
                 "min_level": 61,
                 "max_level": 69,
-                "species": "SPECIES_UNOWN"
+                "species": "SPECIES_DITTO"
               },
               {
                 "min_level": 68,
@@ -18803,7 +18803,7 @@
               {
                 "min_level": 40,
                 "max_level": 40,
-                "species": "SPECIES_AMBIPOM"
+                "species": "SPECIES_AIPOM"
               },
               {
                 "min_level": 40,
@@ -18907,7 +18907,7 @@
               {
                 "min_level": 61,
                 "max_level": 69,
-                "species": "SPECIES_UNOWN"
+                "species": "SPECIES_DITTO"
               },
               {
                 "min_level": 68,
@@ -18987,7 +18987,7 @@
               {
                 "min_level": 40,
                 "max_level": 40,
-                "species": "SPECIES_AMBIPOM"
+                "species": "SPECIES_AIPOM"
               },
               {
                 "min_level": 40,
@@ -19091,7 +19091,7 @@
               {
                 "min_level": 61,
                 "max_level": 69,
-                "species": "SPECIES_UNOWN"
+                "species": "SPECIES_DITTO"
               },
               {
                 "min_level": 68,
@@ -19141,7 +19141,7 @@
               {
                 "min_level": 40,
                 "max_level": 40,
-                "species": "SPECIES_AMBIPOM"
+                "species": "SPECIES_AIPOM"
               },
               {
                 "min_level": 40,
@@ -19190,7 +19190,7 @@
               {
                 "min_level": 35,
                 "max_level": 65,
-                "species": "SPECIES_UNOWN"
+                "species": "SPECIES_DITTO"
               },
               {
                 "min_level": 64,
@@ -19344,7 +19344,7 @@
               {
                 "min_level": 35,
                 "max_level": 65,
-                "species": "SPECIES_UNOWN"
+                "species": "SPECIES_DITTO"
               },
               {
                 "min_level": 64,
@@ -19498,7 +19498,7 @@
               {
                 "min_level": 35,
                 "max_level": 65,
-                "species": "SPECIES_UNOWN"
+                "species": "SPECIES_DITTO"
               },
               {
                 "min_level": 64,
@@ -19637,7 +19637,7 @@
               {
                 "min_level": 68,
                 "max_level": 68,
-                "species": "SPECIES_WEAVILE"
+                "species": "SPECIES_SNEASEL"
               },
               {
                 "min_level": 68,
@@ -19652,12 +19652,12 @@
               {
                 "min_level": 61,
                 "max_level": 69,
-                "species": "SPECIES_UNOWN"
+                "species": "SPECIES_DITTO"
               },
               {
                 "min_level": 68,
                 "max_level": 68,
-                "species": "SPECIES_MAMOSWINE"
+                "species": "SPECIES_PILOSWINE"
               },
               {
                 "min_level": 61,
@@ -19706,7 +19706,7 @@
               {
                 "min_level": 68,
                 "max_level": 68,
-                "species": "SPECIES_WEAVILE"
+                "species": "SPECIES_SNEASEL"
               },
               {
                 "min_level": 68,
@@ -19721,12 +19721,12 @@
               {
                 "min_level": 61,
                 "max_level": 69,
-                "species": "SPECIES_UNOWN"
+                "species": "SPECIES_DITTO"
               },
               {
                 "min_level": 68,
                 "max_level": 68,
-                "species": "SPECIES_MAMOSWINE"
+                "species": "SPECIES_PILOSWINE"
               },
               {
                 "min_level": 61,
@@ -19775,12 +19775,12 @@
               {
                 "min_level": 68,
                 "max_level": 68,
-                "species": "SPECIES_WEAVILE"
+                "species": "SPECIES_SNEASEL"
               },
               {
                 "min_level": 68,
                 "max_level": 68,
-                "species": "SPECIES_ANNIHILAPE"
+                "species": "SPECIES_PRIMEAPE"
               },
               {
                 "min_level": 65,
@@ -19790,12 +19790,12 @@
               {
                 "min_level": 61,
                 "max_level": 69,
-                "species": "SPECIES_UNOWN"
+                "species": "SPECIES_DITTO"
               },
               {
                 "min_level": 68,
                 "max_level": 68,
-                "species": "SPECIES_MAMOSWINE"
+                "species": "SPECIES_PILOSWINE"
               },
               {
                 "min_level": 61,
@@ -19859,7 +19859,7 @@
               {
                 "min_level": 35,
                 "max_level": 65,
-                "species": "SPECIES_UNOWN"
+                "species": "SPECIES_DITTO"
               },
               {
                 "min_level": 64,
@@ -19928,7 +19928,7 @@
               {
                 "min_level": 35,
                 "max_level": 65,
-                "species": "SPECIES_UNOWN"
+                "species": "SPECIES_DITTO"
               },
               {
                 "min_level": 64,
@@ -19997,7 +19997,7 @@
               {
                 "min_level": 35,
                 "max_level": 65,
-                "species": "SPECIES_UNOWN"
+                "species": "SPECIES_DITTO"
               },
               {
                 "min_level": 64,

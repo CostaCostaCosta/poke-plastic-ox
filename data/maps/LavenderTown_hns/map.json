@@ -22,6 +22,11 @@
       "map": "MAP_ROUTE8",
       "offset": -10,
       "direction": "left"
+    },
+    {
+      "map": "MAP_PLASTIC_OX_HARBOR",
+      "offset": 0,
+      "direction": "down"
     }
   ],
   "object_events": [
@@ -48,8 +53,9 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "PoxLavender_Clerk",
-      "flag": "FLAG_POX_FRONTIER_INVITE"
+      "script": "PoxFerry_LavenderClerk",
+      "flag": "0",
+      "local_id": "LOCALID_POX_LAVENDER_CLERK"
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_FISHERMAN",
@@ -62,7 +68,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "PoxLavender_Fisherman",
-      "flag": "FLAG_POX_FRONTIER_INVITE"
+      "flag": "FLAG_POX_SS_TICKET"
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_BOY_1",
@@ -74,8 +80,9 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "PoxLavender_Kid",
-      "flag": "FLAG_POX_FRONTIER_INVITE"
+      "script": "PoxFerry_LavenderKid",
+      "flag": "0",
+      "local_id": "LOCALID_POX_LAVENDER_KID"
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_OLD_WOMAN",
@@ -169,33 +176,6 @@
     }
   ],
   "coord_events": [
-    {
-      "type": "trigger",
-      "x": 14,
-      "y": 27,
-      "elevation": 0,
-      "var": "VAR_POX_PORTAL_TRIGGER",
-      "var_value": 0,
-      "script": "PoxRegion_lavender_harbor_a"
-    },
-    {
-      "type": "trigger",
-      "x": 13,
-      "y": 27,
-      "elevation": 0,
-      "var": "VAR_POX_PORTAL_TRIGGER",
-      "var_value": 0,
-      "script": "PoxRegion_lavender_harbor_a"
-    },
-    {
-      "type": "trigger",
-      "x": 15,
-      "y": 27,
-      "elevation": 0,
-      "var": "VAR_POX_PORTAL_TRIGGER",
-      "var_value": 0,
-      "script": "PoxRegion_lavender_harbor_a"
-    },
     {
       "type": "trigger",
       "x": 0,

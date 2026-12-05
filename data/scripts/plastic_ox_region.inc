@@ -541,88 +541,6 @@ PoxRegion_victory_indigo_b_Sign::
 PoxRegion_victory_indigo_b_Text::
 	.string "VictoryRoad_1F\nMarked passage ahead.\pYou are leaving INDIGO PLATEAU.$"
 
-PoxRegion_lavender_harbor_a::
-	lockall
-	goto_if_unset FLAG_POX_TRIGGERS_ENABLED, PoxRegion_lavender_harbor_a_Open
-	goto_if_unset FLAG_POX_FRONTIER_INVITE, PoxRegion_lavender_harbor_a_Closed
-PoxRegion_lavender_harbor_a_Open::
-	warp MAP_PLASTIC_OX_HARBOR, 10, 13
-	waitstate
-	releaseall
-	end
-PoxRegion_lavender_harbor_a_Closed::
-	msgbox PoxFrontier_Text_HarborClosed, MSGBOX_DEFAULT
-	warp MAP_LAVENDER_TOWN_HNS, 14, 26
-	waitstate
-	releaseall
-	end
-
-PoxRegion_lavender_harbor_b::
-	lockall
-	goto_if_unset FLAG_POX_TRIGGERS_ENABLED, PoxRegion_lavender_harbor_b_Open
-	goto_if_unset FLAG_POX_FRONTIER_INVITE, PoxRegion_lavender_harbor_b_Closed
-PoxRegion_lavender_harbor_b_Open::
-	warp MAP_LAVENDER_TOWN_HNS, 14, 26
-	waitstate
-	releaseall
-	end
-PoxRegion_lavender_harbor_b_Closed::
-	msgbox PoxRegion_ClosedText, MSGBOX_DEFAULT
-	warp MAP_PLASTIC_OX_HARBOR, 10, 13
-	waitstate
-	releaseall
-	end
-
-PoxRegion_lavender_harbor_b_Sign::
-	msgbox PoxRegion_lavender_harbor_b_Text, MSGBOX_SIGN
-	end
-PoxRegion_lavender_harbor_b_Text::
-	.string "LavenderTown\nMarked passage ahead.\pYou are leaving PLASTIC OX HARBOR.$"
-
-PoxRegion_harbor_frontier_a::
-	lockall
-	goto_if_unset FLAG_POX_TRIGGERS_ENABLED, PoxRegion_harbor_frontier_a_Open
-	goto_if_unset FLAG_POX_FRONTIER_INVITE, PoxRegion_harbor_frontier_a_Closed
-PoxRegion_harbor_frontier_a_Open::
-	warp MAP_BATTLE_FRONTIER_OUTSIDE_WEST, 25, 66
-	waitstate
-	releaseall
-	end
-PoxRegion_harbor_frontier_a_Closed::
-	msgbox PoxFrontier_Text_HarborClosed, MSGBOX_DEFAULT
-	warp MAP_PLASTIC_OX_HARBOR, 15, 14
-	waitstate
-	releaseall
-	end
-
-PoxRegion_harbor_frontier_a_Sign::
-	msgbox PoxRegion_harbor_frontier_a_Text, MSGBOX_SIGN
-	end
-PoxRegion_harbor_frontier_a_Text::
-	.string "BattleFrontier_OutsideWest\nMarked passage ahead.\pYou are leaving PLASTIC OX HARBOR.$"
-
-PoxRegion_harbor_frontier_b::
-	lockall
-	goto_if_unset FLAG_POX_TRIGGERS_ENABLED, PoxRegion_harbor_frontier_b_Open
-	goto_if_unset FLAG_POX_FRONTIER_INVITE, PoxRegion_harbor_frontier_b_Closed
-PoxRegion_harbor_frontier_b_Open::
-	warp MAP_PLASTIC_OX_HARBOR, 15, 14
-	waitstate
-	releaseall
-	end
-PoxRegion_harbor_frontier_b_Closed::
-	msgbox PoxRegion_ClosedText, MSGBOX_DEFAULT
-	warp MAP_BATTLE_FRONTIER_OUTSIDE_WEST, 25, 66
-	waitstate
-	releaseall
-	end
-
-PoxRegion_harbor_frontier_b_Sign::
-	msgbox PoxRegion_harbor_frontier_b_Text, MSGBOX_SIGN
-	end
-PoxRegion_harbor_frontier_b_Text::
-	.string "Harbor\nMarked passage ahead.\pYou are leaving BATTLE FRONTIER OUTSID.$"
-
 PoxRegion_route8_saffron_Guard::
 	goto_if_unset FLAG_POX_TRIGGERS_ENABLED, PoxRegion_route8_saffron_Guard_Open
 	goto_if_unset FLAG_POX_STORY_SPACE_CENTER, PoxRegion_route8_saffron_Guard_Closed
@@ -810,6 +728,7 @@ PoxRegion_Arrival_IndigoPlateau_hns_End::
 	end
 
 PoxRegion_Arrival_LavenderTown_hns::
+	call PoxFerry_LavenderArrival
 PoxRegion_Arrival_LavenderTown_hns_End::
 	end
 

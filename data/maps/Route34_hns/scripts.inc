@@ -187,7 +187,9 @@ Route34_Text_DaycareManIdle:
 	.string "Half the road leaves a POKéMON\n"
 	.string "with us on the way to the falls.\p"
 	.string "My wife does the paperwork inside.\n"
-	.string "I just watch the yard and count heads.$"
+	.string "I just watch the yard and count heads.\p"
+	.string "Leave us two that get along, and\n"
+	.string "you'll have an EGG in a hundred steps.$"
 
 Route34_EventScript_Npc13_Text:
 	.string "A POKé BALL with its owner's\nname scratched off. Someone will\pcome looking for it.$"

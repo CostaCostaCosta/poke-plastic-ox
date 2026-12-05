@@ -11,7 +11,7 @@ from walk_leg1 import navigate
 
 ROOT = Path(__file__).resolve().parents[2]
 MAP = 'SeafoamIslands_B4F_Frlg'
-CAUGHT = 'FLAG_POX_HIDE_ARTICUNO'
+CAUGHT = 'FLAG_POX_CAUGHT_ARTICUNO'
 VICTORY = 0xB41  # POX_SAGE_TRAINER_FLAGS_START + (939 - 938).
 ARTICUNO = const('SPECIES_ARTICUNO', 'species.h')
 SHOTS = Path('/tmp/pox_seafoam_shots')

@@ -392,10 +392,10 @@ BattleFrontier_ExchangeServiceCorner_Text_GetYouAnythingYouWant:
 	.string "through anything to get it, honey!$"
 
 BattleFrontier_ExchangeServiceCorner_Text_ItemsWillGetMonTougher:
-	.string "If I can get hold of the items here,\n"
-	.string "my POKéMON will get tougher.\p"
-	.string "You bet they will!\n"
-	.string "No question about it!$"
+	.string "I came to trade my BP for items,\n"
+	.string "but it's all dolls and cushions.\p"
+	.string "Well… That KISS CUSHION does\n"
+	.string "look comfortable.$"
 
 BattleFrontier_ExchangeServiceCorner_Text_GoGetYourOwnDoll:
 	.string "Hah?\n"
@@ -407,9 +407,9 @@ BattleFrontier_ExchangeServiceCorner_Text_GoGetYourOwnDoll:
 
 BattleFrontier_ExchangeServiceCorner_Text_MoreBattlePointsForRecord:
 	.string "Did you know?\p"
-	.string "If you stretch your record at any of\n"
-	.string "the BATTLE facilities, they start\l"
-	.string "giving you more and more Battle Points.$"
+	.string "Every house pays the same Battle\n"
+	.string "Points for a win, but a symbol\l"
+	.string "comes with a big bonus on top.$"
 
 BattleFrontier_ExchangeServiceCorner_Text_KissPosterDesc::
 	.string "A large poster with a SMOOCHUM print.$"

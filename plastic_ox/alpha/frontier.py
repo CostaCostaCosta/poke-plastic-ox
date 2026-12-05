@@ -1,22 +1,37 @@
 """Battle Frontier (bible: Postgame — Lavender South Opens).
 
-Each Frontier house holds one ADV tier. Its attendant runs a seven-battle round
-against teams drawn at random from plastic_ox/frontier/ (compiled into
-src/data/plastic_ox_frontier_teams.h by plastic_ox/tools/build_frontier_teams.py;
-src/plastic_ox_frontier.c builds the parties). The house checks the player's
-party with the same tier rules as the gyms.
+Each Frontier house holds one ADV tier. A challenge is a single battle (ADV
+matches run long) against a team drawn at random from plastic_ox/frontier/
+(compiled into src/data/plastic_ox_frontier_teams.h by
+plastic_ox/tools/build_frontier_teams.py; src/plastic_ox_frontier.c builds the
+parties). The house checks the player's party with the same tier rules as the
+gyms, then lends it level 100 (level 5 in LITTLE CUP) for the battle; the
+POKeMON get their own levels back afterwards.
+
+Wins build a per-house streak (save vars VAR_POX_FRONTIER_STREAK_*): 35 earns the
+house's silver symbol and 70 its gold one, kept in Emerald's FLAG_SYS_*_SILVER/GOLD
+flags and shown on the FRONTIER PASS. A loss ends the streak and goes on the pass
+(VAR_POX_FRONTIER_LOSSES), not on the trainer card's whiteouts. Each win pays BP,
+which the Lounge 7 salesmen and the Exchange Service Corner take for SECRET BASE
+decorations.
 
 Access: after the Hall of Fame, MOM calls the player over on returning to
-Pallet (or when spoken to at home); OAK hands over ITEM_FRONTIER_INVITE and sets
-FLAG_POX_FRONTIER_INVITE, which opens Lavender's south harbor and the harbor's
-Frontier gangway (region_v7.py PORTS).
+Pallet (or when spoken to at home); OAK hands over the S.S. TICKET and sets
+FLAG_POX_SS_TICKET. ferry.py does the rest: Lavender's south road opens, and
+the captain on the pier sails ticket holders to the Frontier's dock.
 
 This module installs:
 * TRAINER_PLASTIC_OX_FRONTIER_<TIER> (one opponent per house; the party block
   is a placeholder, replaced at battle time);
 * the attendants in each house lobby, hiding the vanilla doubles/multis desks;
 * data/scripts/plastic_ox_frontier.inc;
-* hooks in OAK's lab, MOM's house, Pallet's arrival and Lavender's road crew.
+* hooks in OAK's lab, MOM's house and Pallet's arrival;
+* saves around every battle: switching off mid-battle counts as a loss
+  (src/plastic_ox_reset_loss.c);
+* the RECEPTION GATE's first visit: SCOTT hands over the FRONTIER PASS (the old
+  pass desk hands one to a player who arrived before the pass came back);
+* Lounge 7's two move tutors become SECRET BASE salesmen, and the Exchange
+  Service Corner's vitamin and hold-item clerks close: BP buys decorations only.
 Runs after region generation (it patches the Pallet arrival callback).
 """
 import json
@@ -27,9 +42,10 @@ FIRST_TRAINER_ID = 968
 
 # New persistent flags (POX_EXT pool; see the plastic-ox-flags skill).
 EXT_FLAGS = [
-    ('FLAG_POX_FRONTIER_INVITE', 27, "OAK gave the FRONTIER INVITE; opens Lavender's south harbor and the Frontier gangway."),
+    # Was FLAG_POX_SS_TICKET; the id is unchanged, so old saves keep it.
+    ('FLAG_POX_SS_TICKET', 27, "OAK gave the S.S. TICKET; opens Lavender's south road and the ferry (ferry.py)."),
     ('FLAG_POX_FRONTIER_MOM_TOLD', 28, "MOM has sent the new Champion to OAK's lab (Pallet arrival or a talk at home)."),
-] + [(f'FLAG_POX_FRONTIER_CLEARED_{key}', 29 + i, f'Frontier: first seven-win {key} round.')
+] + [(f'FLAG_POX_FRONTIER_CLEARED_{key}', 29 + i, f'Frontier: first {key} challenge won (the attendant greets a returning winner).')
      for i, key in enumerate(['LC', 'PU', 'NU', 'RU', 'UU', 'OU', 'UBERS'])]
 AI = 'Basic Trainer / Smart Switching / PP Stall Prevention'
 
@@ -60,6 +76,21 @@ HOUSES = [
      'ALDOUS', 'Gentleman', 'Gentleman', 'Male'),
 ]
 
+# Lounge 7 salesmen: (vanilla tutor script, Plastic Ox script, menu).
+SALESMEN = [
+    ('BattleFrontier_Lounge7_EventScript_LeftMoveTutor', 'PoxFrontier_FurnitureSalesman', 'SCROLL_MULTI_BF_SECRET_BASE_FURNITURE'),
+    ('BattleFrontier_Lounge7_EventScript_RightMoveTutor', 'PoxFrontier_GardenSalesman', 'SCROLL_MULTI_BF_SECRET_BASE_GARDEN'),
+]
+SALESMAN_GFX = 'OBJ_EVENT_GFX_MART_EMPLOYEE'
+# Exchange Service Corner clerks that sold items for BP; BP buys decorations only.
+CLOSED_CLERKS = ['BattleFrontier_ExchangeServiceCorner_EventScript_VitaminClerk',
+                 'BattleFrontier_ExchangeServiceCorner_EventScript_HoldItemClerk']
+# Emerald's SCOTT, who hands over the FRONTIER PASS on the first visit.
+SCOTT = {"local_id": "LOCALID_FRONTIER_RECEPTION_SCOTT", "graphics_id": "OBJ_EVENT_GFX_SCOTT", "x": 4, "y": 5,
+         "elevation": 3, "movement_type": "MOVEMENT_TYPE_FACE_DOWN", "movement_range_x": 1, "movement_range_y": 1,
+         "trainer_type": "TRAINER_TYPE_NONE", "trainer_sight_or_berry_tree_id": "0", "script": "0x0",
+         "flag": "FLAG_HIDE_BATTLE_FRONTIER_RECEPTION_GATE_SCOTT"}
+
 # One welcome per house (no two NPCs share dialogue).
 WELCOME = {
     'LC': 'Welcome to the BATTLE PYRAMID.\nThis house holds LITTLE CUP rounds.',
@@ -71,13 +102,13 @@ WELCOME = {
     'OU': 'Welcome to the BATTLE TOWER.\nThis house holds OU rounds.\\pThe standard game, no legends\nfrom the UBERS list.',
 }
 CLEARED = {
-    'LC': "Your name's already on the\nPYRAMID board. Back for more?",
-    'PU': 'The PIKE remembers your\nseven-win round. Again?',
-    'NU': 'You cleared the FACTORY once.\nShall we see if it holds?',
-    'RU': 'The ARENA crowd still talks\nabout your round. Another?',
-    'UU': 'The PALACE has your clear\non record. One more round?',
-    'UBERS': 'You conquered the DOME.\nCare to prove it twice?',
-    'OU': 'Your TOWER clear is posted\nby the door. Ready again?',
+    'LC': "Your PYRAMID streak stands at\n{STR_VAR_1}. Back for more?",
+    'PU': 'The PIKE has you down for a\nstreak of {STR_VAR_1}. Again?',
+    'NU': 'A FACTORY streak of {STR_VAR_1}.\nShall we see if it holds?',
+    'RU': 'The ARENA crowd counts your\nstreak at {STR_VAR_1}. Another?',
+    'UU': 'The PALACE records a streak of\n{STR_VAR_1}. One more battle?',
+    'UBERS': 'Your DOME streak is {STR_VAR_1}.\nCare to stretch it?',
+    'OU': 'Your TOWER streak is {STR_VAR_1}.\nReady to add to it?',
 }
 TRAINER_DEFEAT = {
     'LC': 'Small team, big lesson.',
@@ -88,11 +119,6 @@ TRAINER_DEFEAT = {
     'UBERS': 'Even legends fall, it seems.',
     'OU': 'Beaten fair and square.',
 }
-GUARDS = [
-    ('LavenderTown_EventScript_SouthRoadClosed', "The FRONTIER harbor's open now.\nWatch your step on the gangway."),
-    ('LavenderTown_EventScript_SouthRoadClosed_2', 'The embankment held. Ferries run\nto the FRONTIER all day now.'),
-    ('LavenderTown_EventScript_SouthRoadClosed_3', "PROF. OAK's letter, huh?\nGo on through, Champion."),
-]
 
 
 def esc(text):
@@ -111,17 +137,17 @@ def house_script(i, house):
     """One house's desk. Every line names the house, so no two attendants share text."""
     key, tier, _, name = house[:4]
     t = f'PoxFrontier_{key}'
+    level = 5 if key == 'LC' else 100
     texts = {
         'Welcome': WELCOME[key],
         'Again': CLEARED[key],
-        'Rules': f'Seven straight wins clears the\n{name}.\\pEvery POKéMON must be {tier}-\nlegal, with the ADV clauses.\\pYou are healed after each win.\nShall we begin?',
+        'Rules': f'A {name} challenge is one\nbattle. Every POKéMON must be\\l{tier}-legal.\\pYour team battles at level {level},\nthen goes back to its own levels.\\pShall we begin?',
         'Declined': f'The {name} is open\nwhenever you are ready.',
-        'Begin': f'Your first {name}\nopponent is on the way.',
-        'Opponent': f'{name}, battle {{STR_VAR_1}}\nof seven. Good luck!',
-        'Continue': f"That's {{STR_VAR_1}} {name} wins.\nYour POKéMON have been healed.\\pTake on the next opponent?",
-        'Lost': f'That ends your {name}\nround. Your POKéMON are healed.\\pCome back and try again!',
-        'Retire': f"You've retired from the\n{name} round. Come again!",
-        'Cleared': f"Seven straight wins! You've\ncleared the {name}.\\pYour name goes up on the\nboard by the door.",
+        'Begin': f'Your {name} streak is\n{{STR_VAR_1}}. Here comes your opponent!',
+        'Won': f'You won! Your {name}\nstreak is now {{STR_VAR_1}}.\\pYou earned {{STR_VAR_2}} BP. Your POKéMON\nare back to their own levels.',
+        'Silver': f"Thirty-five straight! The\n{name} silver symbol\\lis yours. It's on your PASS.",
+        'Gold': f"Seventy straight! The {name}\ngold symbol is yours.\\pIt's on your FRONTIER PASS.",
+        'Lost': f'That ends your {name}\nstreak. Your POKéMON are healed.\\pThe loss goes on your FRONTIER\nPASS. Come back and try again!',
         'Defeat': TRAINER_DEFEAT[key],
         'RefuseMove': f'The {name} uses\n{tier} rules.\\p{{STR_VAR_1}}\'s {{STR_VAR_2}}\nis banned here.',
         'RefuseItem': f"The {name} uses\n{tier} rules.\\p{{STR_VAR_1}} can't hold\n{{STR_VAR_2}} here.",
@@ -134,55 +160,60 @@ def house_script(i, house):
     refuse = ''.join(f'\tgoto_if_eq VAR_RESULT, {n}, {t}_{r}\n' for n, r in
                      [(1, 'RefuseMove'), (2, 'RefuseItem'), (3, 'RefuseSpecies'), (4, 'RefuseDuplicate'), (5, 'RefuseAbility')])
     body = f'''{t}_Attendant::
-	lock
-	faceplayer
-	call_if_set FLAG_POX_FRONTIER_CLEARED_{key}, {t}_Again
-	call_if_unset FLAG_POX_FRONTIER_CLEARED_{key}, {t}_Welcome
-	goto_if_eq VAR_RESULT, NO, {t}_Declined
-	setvar VAR_0x8004, {i}
-	specialvar VAR_RESULT, PoxFrontier_CheckRules
-	goto_if_ne VAR_RESULT, 0, {t}_Refuse
-	setvar VAR_0x8004, {i}
-	special PoxFrontier_Begin
-	msgbox {t}_Text_Begin, MSGBOX_DEFAULT
-{t}_Next::
-	special PoxFrontier_NextOpponent
-	msgbox {t}_Text_Opponent, MSGBOX_DEFAULT
-	closemessage
-	cleartrainerflag TRAINER_PLASTIC_OX_FRONTIER_{key}
-	trainerbattle_no_intro TRAINER_PLASTIC_OX_FRONTIER_{key}, {t}_Text_Defeat
-	specialvar VAR_RESULT, GetBattleOutcome
-	goto_if_ne VAR_RESULT, B_OUTCOME_WON, {t}_Lost
-	special HealPlayerParty
-	specialvar VAR_RESULT, PoxFrontier_RecordWin
-	goto_if_eq VAR_RESULT, TRUE, {t}_Cleared
-	msgbox {t}_Text_Continue, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, NO, {t}_Retire
-	goto {t}_Next
-{t}_Cleared::
-	setflag FLAG_POX_FRONTIER_CLEARED_{key}
-	special PoxFrontier_End
-	playfanfare MUS_OBTAIN_SYMBOL
-	msgbox {t}_Text_Cleared, MSGBOX_DEFAULT
-	waitfanfare
+\tlock
+\tfaceplayer
+\tsetvar VAR_0x8004, {i}
+\tspecial PoxFrontier_BufferStreak
+\tcall_if_set FLAG_POX_FRONTIER_CLEARED_{key}, {t}_Again
+\tcall_if_unset FLAG_POX_FRONTIER_CLEARED_{key}, {t}_Welcome
+\tgoto_if_eq VAR_RESULT, NO, {t}_Declined
+\tsetvar VAR_0x8004, {i}
+\tspecialvar VAR_RESULT, PoxFrontier_CheckRules
+\tgoto_if_ne VAR_RESULT, 0, {t}_Refuse
+\tsetvar VAR_0x8004, {i}
+\tspecial PoxFrontier_SaveBeforeBattle
+\tspecial PoxFrontier_Begin
+\tmsgbox {t}_Text_Begin, MSGBOX_DEFAULT
+{t}_Battle::
+\tspecial PoxFrontier_NextOpponent
+\tclosemessage
+\tcleartrainerflag TRAINER_PLASTIC_OX_FRONTIER_{key}
+\ttrainerbattle_no_intro TRAINER_PLASTIC_OX_FRONTIER_{key}, {t}_Text_Defeat
+\tspecialvar VAR_RESULT, GetBattleOutcome
+\tgoto_if_ne VAR_RESULT, B_OUTCOME_WON, {t}_Lost
+\tspecialvar VAR_RESULT, PoxFrontier_RecordWin
+\tspecial PoxFrontier_End
+\tsetflag FLAG_POX_FRONTIER_CLEARED_{key}
+\tspecial PoxFrontier_SaveAfterBattle
+\tgoto_if_eq VAR_RESULT, 1, {t}_Silver  @ POX_FRONTIER_SYMBOL_SILVER
+\tgoto_if_eq VAR_RESULT, 2, {t}_Gold  @ POX_FRONTIER_SYMBOL_GOLD
+\tmsgbox {t}_Text_Won, MSGBOX_DEFAULT
+{end}{t}_Silver::
+\tmsgbox {t}_Text_Won, MSGBOX_DEFAULT
+\tplayfanfare MUS_OBTAIN_SYMBOL
+\tmsgbox {t}_Text_Silver, MSGBOX_DEFAULT
+\twaitfanfare
+{end}{t}_Gold::
+\tmsgbox {t}_Text_Won, MSGBOX_DEFAULT
+\tplayfanfare MUS_OBTAIN_SYMBOL
+\tmsgbox {t}_Text_Gold, MSGBOX_DEFAULT
+\twaitfanfare
 {end}{t}_Lost::
-	special PoxFrontier_End
-	special HealPlayerParty
-	msgbox {t}_Text_Lost, MSGBOX_DEFAULT
-{end}{t}_Retire::
-	special PoxFrontier_End
-	msgbox {t}_Text_Retire, MSGBOX_DEFAULT
+\tspecial PoxFrontier_RecordLoss
+\tspecial PoxFrontier_End
+\tspecial PoxFrontier_SaveAfterBattle
+\tmsgbox {t}_Text_Lost, MSGBOX_DEFAULT
 {end}{t}_Declined::
-	msgbox {t}_Text_Declined, MSGBOX_DEFAULT
+\tmsgbox {t}_Text_Declined, MSGBOX_DEFAULT
 {end}{t}_Welcome::
-	msgbox {t}_Text_Welcome, MSGBOX_DEFAULT
-	msgbox {t}_Text_Rules, MSGBOX_YESNO
-	return
+\tmsgbox {t}_Text_Welcome, MSGBOX_DEFAULT
+\tmsgbox {t}_Text_Rules, MSGBOX_YESNO
+\treturn
 {t}_Again::
-	msgbox {t}_Text_Again, MSGBOX_YESNO
-	return
+\tmsgbox {t}_Text_Again, MSGBOX_YESNO
+\treturn
 {t}_Refuse::
-{refuse}	msgbox {t}_Text_RefuseBatonPass, MSGBOX_DEFAULT
+{refuse}\tmsgbox {t}_Text_RefuseBatonPass, MSGBOX_DEFAULT
 {end}'''
     for r in ('RefuseMove', 'RefuseItem', 'RefuseSpecies', 'RefuseDuplicate', 'RefuseAbility'):
         body += f'{t}_{r}::\n\tmsgbox {t}_Text_{r}, MSGBOX_DEFAULT\n{end}'
@@ -192,11 +223,11 @@ def house_script(i, house):
 
 COMMON = r'''@ Battle Frontier scripts. Generated by plastic_ox/alpha/frontier.py.
 
-@ Postgame hand-off: MOM -> OAK -> FRONTIER INVITE -> Lavender's south harbor.
+@ Postgame hand-off: MOM -> OAK -> S.S. TICKET -> Lavender's pier (ferry.py).
 PoxFrontier_PalletArrival::
 	goto_if_unset FLAG_SYS_GAME_CLEAR, PoxFrontier_Return
 	goto_if_set FLAG_POX_FRONTIER_MOM_TOLD, PoxFrontier_Return
-	goto_if_set FLAG_POX_FRONTIER_INVITE, PoxFrontier_Return
+	goto_if_set FLAG_POX_SS_TICKET, PoxFrontier_Return
 	setvar VAR_POX_MOM_STATE, 2
 PoxFrontier_Return::
 	return
@@ -215,17 +246,17 @@ PoxFrontier_MomCalls::
 
 PoxFrontier_MomAtHome::
 	goto_if_unset FLAG_SYS_GAME_CLEAR, PoxFrontier_Return
-	goto_if_set FLAG_POX_FRONTIER_INVITE, PoxFrontier_Return
+	goto_if_set FLAG_POX_SS_TICKET, PoxFrontier_Return
 	setflag FLAG_POX_FRONTIER_MOM_TOLD
 	msgbox PoxFrontier_Text_MomAtHome, MSGBOX_DEFAULT
 	return
 
 PoxFrontier_Oak::
-	goto_if_set FLAG_POX_FRONTIER_INVITE, PoxFrontier_OakAfter
+	goto_if_set FLAG_POX_SS_TICKET, PoxFrontier_OakAfter
 	msgbox PoxFrontier_Text_OakInvite, MSGBOX_DEFAULT
-	giveitem ITEM_FRONTIER_INVITE
+	giveitem ITEM_SS_TICKET
 	goto_if_eq VAR_RESULT, FALSE, PoxFrontier_OakBagFull
-	setflag FLAG_POX_FRONTIER_INVITE
+	setflag FLAG_POX_SS_TICKET
 	setflag FLAG_POX_FRONTIER_MOM_TOLD
 	msgbox PoxFrontier_Text_OakDirections, MSGBOX_DEFAULT
 	release
@@ -240,6 +271,235 @@ PoxFrontier_OakAfter::
 	call PoxProf_Talk
 	release
 	end
+
+@ RECEPTION GATE, first visit: the greeter waves the player to the desk, then
+@ SCOTT walks over and hands over the FRONTIER PASS.
+PoxFrontier_GateFirstVisit::
+	lockall
+	setvar VAR_HAS_ENTERED_BATTLE_FRONTIER, 1
+	playse SE_PIN
+	applymovement LOCALID_FRONTIER_RECEPTION_GREETER, Common_Movement_ExclamationMark
+	waitmovement 0
+	applymovement LOCALID_FRONTIER_RECEPTION_GREETER, Common_Movement_Delay48
+	waitmovement 0
+	msgbox PoxFrontier_Text_GateStepUp, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_PLAYER, PoxFrontier_Movement_GateApproachDesk
+	waitmovement 0
+	msgbox PoxFrontier_Text_GateWelcome, MSGBOX_DEFAULT
+	closemessage
+	playse SE_PIN
+	applymovement LOCALID_PLAYER, Common_Movement_ExclamationMark
+	waitmovement 0
+	applymovement LOCALID_PLAYER, PoxFrontier_Movement_GateFaceScott
+	applymovement LOCALID_FRONTIER_RECEPTION_SCOTT, PoxFrontier_Movement_ScottEnter
+	waitmovement 0
+	msgbox PoxFrontier_Text_ScottHello, MSGBOX_DEFAULT
+	call PoxFrontier_GivePass
+	msgbox PoxFrontier_Text_ScottBye, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_FRONTIER_RECEPTION_SCOTT, PoxFrontier_Movement_ScottExit
+	waitmovement 0
+	removeobject LOCALID_FRONTIER_RECEPTION_SCOTT
+	releaseall
+	end
+
+@ SCOTT only waits in the gate until the first visit.
+PoxFrontier_GateTransition::
+	goto_if_eq VAR_HAS_ENTERED_BATTLE_FRONTIER, 0, PoxFrontier_Return
+	setflag FLAG_HIDE_BATTLE_FRONTIER_RECEPTION_GATE_SCOTT
+	return
+
+PoxFrontier_GivePass::
+	playfanfare MUS_OBTAIN_ITEM
+	message PoxFrontier_Text_ObtainedPass
+	waitfanfare
+	waitmessage
+	setflag FLAG_SYS_FRONTIER_PASS
+	msgbox PoxFrontier_Text_PassExplained, MSGBOX_DEFAULT
+	return
+
+PoxFrontier_Movement_GateApproachDesk:
+	walk_up
+	walk_up
+	walk_left
+	walk_left
+	step_end
+
+PoxFrontier_Movement_GateFaceScott:
+	delay_16
+	delay_16
+	delay_16
+	delay_8
+	walk_in_place_faster_right
+	step_end
+
+PoxFrontier_Movement_ScottEnter:
+	walk_down
+	walk_down
+	walk_down
+	walk_down
+	walk_down
+	walk_down
+	walk_left
+	step_end
+
+PoxFrontier_Movement_ScottExit:
+	walk_right
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	step_end
+
+@ The old pass desk: hands a pass to anyone who arrived before SCOTT did,
+@ then explains the symbols.
+PoxFrontier_GateBoards::
+	lock
+	faceplayer
+	goto_if_set FLAG_SYS_FRONTIER_PASS, PoxFrontier_GateBoardsSymbols
+	msgbox PoxFrontier_Text_GateNoPass, MSGBOX_DEFAULT
+	call PoxFrontier_GivePass
+	release
+	end
+PoxFrontier_GateBoardsSymbols::
+	msgbox PoxFrontier_Text_GateBoards, MSGBOX_DEFAULT
+	release
+	end
+
+@ Lounge 7: SECRET BASE salesmen, paid in BP (VAR_TEMP_2 = their menu).
+PoxFrontier_FurnitureSalesman::
+	lock
+	faceplayer
+	setvar VAR_TEMP_2, SCROLL_MULTI_BF_SECRET_BASE_FURNITURE
+	msgbox PoxFrontier_Text_FurnitureHello, MSGBOX_DEFAULT
+	goto PoxFrontier_SalesmanOpen
+
+PoxFrontier_GardenSalesman::
+	lock
+	faceplayer
+	setvar VAR_TEMP_2, SCROLL_MULTI_BF_SECRET_BASE_GARDEN
+	msgbox PoxFrontier_Text_GardenHello, MSGBOX_DEFAULT
+	goto PoxFrontier_SalesmanOpen
+
+PoxFrontier_SalesmanOpen::
+	special ShowBattlePointsWindow
+PoxFrontier_SalesmanChoose::
+	message PoxFrontier_Text_SalesmanWhich
+	waitmessage
+	copyvar VAR_0x8004, VAR_TEMP_2
+	special ShowFrontierExchangeCornerItemIconWindow
+	special ShowScrollableMultichoice
+	special CloseFrontierExchangeCornerItemIconWindow
+	copyvar VAR_0x8004, VAR_TEMP_2
+	specialvar VAR_RESULT, PoxFrontier_PickDecorPrize
+	goto_if_eq VAR_RESULT, FALSE, PoxFrontier_SalesmanBye
+	bufferdecorationname STR_VAR_1, VAR_0x8009
+	buffernumberstring STR_VAR_2, VAR_0x8008
+	msgbox PoxFrontier_Text_SalesmanConfirm, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, PoxFrontier_SalesmanChoose
+	specialvar VAR_TEMP_1, GetFrontierBattlePoints
+	goto_if_lt VAR_TEMP_1, VAR_0x8008, PoxFrontier_SalesmanShort
+	checkdecorspace VAR_0x8009
+	goto_if_eq VAR_RESULT, FALSE, PoxFrontier_SalesmanPCFull
+	copyvar VAR_0x8004, VAR_0x8008
+	special TakeFrontierBattlePoints
+	adddecoration VAR_0x8009
+	special UpdateBattlePointsWindow
+	playse SE_SHOP
+	msgbox PoxFrontier_Text_SalesmanSent, MSGBOX_DEFAULT
+	goto PoxFrontier_SalesmanChoose
+PoxFrontier_SalesmanShort::
+	msgbox PoxFrontier_Text_SalesmanShort, MSGBOX_DEFAULT
+	goto PoxFrontier_SalesmanChoose
+PoxFrontier_SalesmanPCFull::
+	msgbox PoxFrontier_Text_SalesmanPCFull, MSGBOX_DEFAULT
+PoxFrontier_SalesmanBye::
+	msgbox PoxFrontier_Text_SalesmanBye, MSGBOX_DEFAULT
+	special CloseBattlePointsWindow
+	release
+	end
+
+PoxFrontier_Text_GateStepUp::
+	.string "Is this your first sailing out?\n"
+	.string "Step up to the desk, please.$"
+
+PoxFrontier_Text_GateWelcome::
+	.string "Welcome to the BATTLE FRONTIER.\p"
+	.string "Your S.S. TICKET is all the\n"
+	.string "paperwork we ask for.\p"
+	.string "Seven houses, seven tiers, one\n"
+	.string "desk in each. A challenge there\l"
+	.string "is a single battle.\p"
+	.string "The plaza is through the far\n"
+	.string "doors. Enjoy your stay.$"
+
+PoxFrontier_Text_ScottHello::
+	.string "SCOTT: Well, well! The CHAMPION\n"
+	.string "made the crossing!\p"
+	.string "I'm SCOTT. I built this place for\n"
+	.string "trainers like you. Here, this is\l"
+	.string "for you.$"
+
+PoxFrontier_Text_ObtainedPass::
+	.string "{PLAYER} obtained the\n"
+	.string "FRONTIER PASS.$"
+
+PoxFrontier_Text_PassExplained::
+	.string "Win thirty-five straight in a\n"
+	.string "house for its silver symbol, and\l"
+	.string "seventy for gold.\p"
+	.string "The PASS keeps your symbols, your\n"
+	.string "BP and every FRONTIER loss.\p"
+	.string "Open it where your TRAINER CARD\n"
+	.string "used to be on the menu.$"
+
+PoxFrontier_Text_ScottBye::
+	.string "SCOTT: Spend your BP in the\n"
+	.string "lounges. A SECRET BASE deserves\l"
+	.string "nice things. See you around!$"
+
+PoxFrontier_Text_GateNoPass::
+	.string "No FRONTIER PASS yet? We issue\n"
+	.string "one to every visitor now.$"
+
+PoxFrontier_Text_GateBoards::
+	.string "Thirty-five wins in a row earns a\n"
+	.string "house's silver symbol. Seventy\l"
+	.string "earns its gold one.\p"
+	.string "Lose once and that house's streak\n"
+	.string "starts over from zero.$"
+
+PoxFrontier_Text_FurnitureHello::
+	.string "Desks, chairs, even tents! Fill\n"
+	.string "your SECRET BASE, all for BP.$"
+
+PoxFrontier_Text_GardenHello::
+	.string "A SECRET BASE needs plants and a\n"
+	.string "good mat. I take BP, of course.$"
+
+PoxFrontier_Text_SalesmanWhich::
+	.string "What catches your eye?$"
+
+PoxFrontier_Text_SalesmanConfirm::
+	.string "{STR_VAR_1} for {STR_VAR_2} BP.\n"
+	.string "Shall I ring it up?$"
+
+PoxFrontier_Text_SalesmanSent::
+	.string "Done! It's on its way to your PC.$"
+
+PoxFrontier_Text_SalesmanShort::
+	.string "You're a few BP short for that\n"
+	.string "one, I'm afraid.$"
+
+PoxFrontier_Text_SalesmanPCFull::
+	.string "Your PC has no room for more\n"
+	.string "decorations right now.$"
+
+PoxFrontier_Text_SalesmanBye::
+	.string "Come back when your BP piles up!$"
 
 PoxFrontier_Text_MomCalls::
 	.string "MOM: {PLAYER}! Over here!\p"
@@ -265,27 +525,20 @@ PoxFrontier_Text_OakBagFull::
 	.string "Make some room and come back.$"
 
 PoxFrontier_Text_OakDirections::
-	.string "OAK: That's an invitation to the\n"
-	.string "BATTLE FRONTIER.\p"
-	.string "Head south of LAVENDER TOWN.\n"
-	.string "Show it at the harbor there.\p"
-	.string "Each house there holds a\n"
-	.string "different tier. Try them all!$"
+	.string "OAK: That S.S. TICKET is good for\n"
+	.string "the ferry to the BATTLE FRONTIER.\p"
+	.string "Take the road south of LAVENDER\n"
+	.string "TOWN down to the pier.\p"
+	.string "Show it to the CAPTAIN there.\n"
+	.string "He knows where every boat goes.\p"
+	.string "Each house on the FRONTIER holds\n"
+	.string "a different tier. Try them all!$"
 
 PoxFrontier_Text_OakAfter::
-	.string "OAK: The FRONTIER harbor is south\n"
-	.string "of LAVENDER TOWN. Off you go!$"
-
-PoxFrontier_Text_HarborClosed::
-	.string "The harbor ahead is for BATTLE\n"
-	.string "FRONTIER guests only.\p"
-	.string "You need an invitation to board.$"
+	.string "OAK: The ferry leaves from the pier\n"
+	.string "south of LAVENDER TOWN. Off you go!$"
 '''
 
-
-def guard_script(i, label, text):
-    return (f'PoxFrontier_LavenderGuard{i}::\n\tmsgbox PoxFrontier_LavenderGuard{i}_Text, MSGBOX_NPC\n\tend\n'
-            f'PoxFrontier_LavenderGuard{i}_Text::\n\t.string "{esc(text)}$"\n\n')
 
 
 def insert_after(text, anchor, line, path):
@@ -342,13 +595,56 @@ def install(read, put):
 
     # Scripts.
     body = COMMON + '\n' + ''.join(house_script(i, h) for i, h in enumerate(HOUSES))
-    body += ''.join(guard_script(i + 1, label, text) for i, (label, text) in enumerate(GUARDS))
     put('data/scripts/plastic_ox_frontier.inc', body)
     text = read('data/event_scripts.s')
     line = '\t.include "data/scripts/plastic_ox_frontier.inc"\n'
     if line not in text:
         text = text.rstrip('\n') + '\n' + line
     put('data/event_scripts.s', text)
+
+    # Reception Gate: the first visit is the greeter's welcome and SCOTT's
+    # FRONTIER PASS (PoxFrontier_GateFirstVisit); the old pass desk explains the
+    # symbols, and hands a pass to anyone who arrived before SCOTT came back.
+    path = 'data/maps/BattleFrontier_ReceptionGate/scripts.inc'
+    text = read(path)
+    gate = 'BattleFrontier_ReceptionGate_'
+    text = re.sub(gate + r'EventScript_FirstTimeEntering::.*?(?=' + gate + 'EventScript_Greeter::)',
+                  gate + 'EventScript_FirstTimeEntering::\n\tgoto PoxFrontier_GateFirstVisit\n\n', text, flags=re.S)
+    text = re.sub(gate + r'EventScript_FrontierPassGuide::.*?(?=' + gate + 'Text_FirstTimeHereThisWay:)', '', text, flags=re.S)
+    # ...and the scene's now-unreferenced text goes with it.
+    for label in re.findall('^(' + gate + r'Text_\w+):\n', text, flags=re.M):
+        if len(re.findall(r'\b' + label + r'\b', text)) == 1:
+            text = re.sub('^' + label + r':\n(?:\t.*\n)*\n?', '', text, flags=re.M)
+    if gate + 'EventScript_ScottScene' in text:
+        raise SystemExit(f'{path}: Emerald FRONTIER PASS scene still referenced')
+    text = insert_after(text, gate + 'OnTransition:\n', '\tcall PoxFrontier_GateTransition\n', path)
+    put(path, text.rstrip('\n') + '\n')
+    path = 'data/maps/BattleFrontier_ReceptionGate/map.json'
+    gate_map = json.loads(read(path))
+    if not any(o.get('local_id') == SCOTT['local_id'] for o in gate_map['object_events']):
+        gate_map['object_events'].append(dict(SCOTT))
+    desks = [o for o in gate_map['object_events']
+             if o['script'] in (gate + 'EventScript_FrontierPassGuide', 'PoxFrontier_GateBoards')]
+    if len(desks) != 1:
+        raise SystemExit(f'{path}: expected one pass desk, found {len(desks)}')
+    desks[0]['script'] = 'PoxFrontier_GateBoards'
+    put(path, json.dumps(gate_map, indent=2) + '\n')
+
+    # Lounge 7: the move tutors become SECRET BASE salesmen.
+    path = 'data/maps/BattleFrontier_Lounge7/map.json'
+    lounge = json.loads(read(path))
+    for tutor, script, _ in SALESMEN:
+        objs = [o for o in lounge['object_events'] if o['script'] in (tutor, script)]
+        if len(objs) != 1:
+            raise SystemExit(f'{path}: expected one {tutor}, found {len(objs)}')
+        objs[0]['script'] = script
+        objs[0]['graphics_id'] = SALESMAN_GFX
+    put(path, json.dumps(lounge, indent=2) + '\n')
+    # Exchange Service Corner: BP no longer buys items.
+    path = 'data/maps/BattleFrontier_ExchangeServiceCorner/map.json'
+    corner = json.loads(read(path))
+    corner['object_events'] = [o for o in corner['object_events'] if o['script'] not in CLOSED_CLERKS]
+    put(path, json.dumps(corner, indent=2) + '\n')
 
     # After the credits the new Champion wakes up in their own room (GameClear in
     # src/post_battle_event_funcs.c); a later whiteout returns to MOM downstairs.
@@ -376,12 +672,6 @@ def install(read, put):
     path = 'data/scripts/plastic_ox_pallet.inc'
     put(path, insert_after(read(path), 'Pox_Oak::\n    goto_if_unset FLAG_POX_TRIGGERS_ENABLED, Pox_End\n    lock\n    faceplayer\n    call Pox_LabIntroduction\n',
                            '    goto_if_set FLAG_SYS_GAME_CLEAR, PoxFrontier_Oak\n', path))
-    # Lavender's south road crew stand aside for invite holders.
-    path = 'data/maps/LavenderTown_hns/scripts.inc'
-    text = read(path)
-    for i, (label, _) in enumerate(GUARDS):
-        text = insert_after(text, f'{label}::\n', f'\tgoto_if_set FLAG_POX_FRONTIER_INVITE, PoxFrontier_LavenderGuard{i + 1}\n', path)
-    put(path, text)
 
 
 if __name__ == '__main__':

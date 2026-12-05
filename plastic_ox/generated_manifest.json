@@ -108,6 +108,19 @@
       ]
     },
     {
+      "name": "harbor-pier-layout",
+      "command": "python3 plastic_ox/alpha/build_harbor_pier.py  # --check verifies",
+      "sources": [
+        "plastic_ox/alpha/build_harbor_pier.py",
+        "data/layouts/LavenderTown_hns/map.bin (its last row is the pier map's canyon)"
+      ],
+      "outputs": [
+        "data/layouts/PlasticOx_Harbor/map.bin",
+        "data/layouts/PlasticOx_Harbor/border.bin"
+      ],
+      "drift_check": "python3 plastic_ox/alpha/build_harbor_pier.py --check (run by pox-check-static); events and scripts come from the story generator (plastic_ox/alpha/ferry.py)"
+    },
+    {
       "name": "fly-map",
       "command": "python3 plastic_ox/town_map/build_fly_map.py  # --check verifies",
       "sources": [

@@ -679,6 +679,11 @@ gSpecials::
 	def_special PoxFrontier_NextOpponent
 	def_special PoxFrontier_RecordWin
 	def_special PoxFrontier_End
+	def_special PoxFrontier_RecordLoss
+	def_special PoxFrontier_BufferStreak
+	def_special PoxFrontier_PickDecorPrize
+	def_special PoxFrontier_SaveBeforeBattle
+	def_special PoxFrontier_SaveAfterBattle
 	def_special PoxMaximizeSelectedMonFriendship
 	def_special PoxMinimizeSelectedMonFriendship
 	def_special PoxGetDayOfWeek

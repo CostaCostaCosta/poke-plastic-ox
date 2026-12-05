@@ -305,9 +305,9 @@ PoxTournament_Regice::
 	lockall
 	checkitem ITEM_ANCIENT_ICE_TABLET
 	goto_if_eq VAR_RESULT, FALSE, PoxTournament_LegendLocked
-	goto_if_unset FLAG_BADGE06_GET, PoxTournament_LegendLocked
+	goto_if_unset FLAG_BADGE05_GET, PoxTournament_LegendLocked
 	goto PoxTournament_RegiceBattle
-pox_legendary_sage PoxTournament_RegiceBattle, TRAINER_PLASTIC_OX_REGICE_SAGE, SPECIES_REGICE, 55, FLAG_POX_CAUGHT_REGICE, LOCALID_POX_REGICE_SAGE, LOCALID_POX_REGICE, PoxTournament_Text_Regi, PoxTournament_Text_SageDefeat
+pox_legendary_sage PoxTournament_RegiceBattle, TRAINER_PLASTIC_OX_REGICE_SAGE, SPECIES_REGICE, 50, FLAG_POX_CAUGHT_REGICE, LOCALID_POX_REGICE_SAGE, LOCALID_POX_REGICE, PoxTournament_Text_Regi, PoxTournament_Text_SageDefeat
 
 PoxTournament_Registeel::
 	lockall

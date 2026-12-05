@@ -168,7 +168,7 @@ def test_beaten_not_caught_counts():
     """Beating a sage is enough: no legendary is caught, five are home, the door opens."""
     g = game()
     home(g, 5)
-    for flag in ('FLAG_POX_ENTEI', 'FLAG_POX_HIDE_ARTICUNO', 'FLAG_POX_CAUGHT_RAIKOU',
+    for flag in ('FLAG_POX_CAUGHT_ENTEI', 'FLAG_POX_CAUGHT_ARTICUNO', 'FLAG_POX_CAUGHT_RAIKOU',
                  'FLAG_POX_CAUGHT_REGIROCK', 'FLAG_POX_CAUGHT_REGICE'):
         g.flag(flag, False)
     g.warp(OFFICE, 7, 5)

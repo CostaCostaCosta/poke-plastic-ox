@@ -32,7 +32,7 @@ def install(read, put):
                 movement_type='MOVEMENT_TYPE_FACE_DOWN', movement_range_x=0,
                 movement_range_y=0, script='PoxCinnabar_EnteiSage', flag='FLAG_POX_BEAT_ENTEI_SAGE')
     entei = dict(sage, local_id='LOCALID_POX_ENTEI', graphics_id='OBJ_EVENT_GFX_ENTEI', x=6, y=21,
-                 flag='FLAG_POX_ENTEI')
+                 flag='FLAG_POX_CAUGHT_ENTEI')
     # The Nugget ball moves up to the table the pair used to sit at.
     for obj in basement['object_events']:
         if obj['script'] == 'PokemonMansion_B1F_EventScript_ItemTM22':

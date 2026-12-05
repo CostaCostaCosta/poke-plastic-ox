@@ -154,18 +154,32 @@ Route110_EventScript_ChallengeGuy::
 	goto_if_eq VAR_RESULT, 1, Route110_EventScript_PlayerRidingAcroBike
 	goto_if_eq VAR_CYCLING_CHALLENGE_STATE, 0, Route110_EventScript_PlayerNotRidingBike
 	msgbox Route110_Text_AlwaysAimHigher, MSGBOX_DEFAULT
+	call Route110_EventScript_TabletHint
 	release
 	end
 
 Route110_EventScript_PlayerNotRidingBike::
 	msgbox Route110_Text_RatedForNumberOfCollisions, MSGBOX_DEFAULT
+	call Route110_EventScript_TabletHint
 	release
 	end
 
 Route110_EventScript_PlayerRidingAcroBike::
 	msgbox Route110_Text_AcroBikesDoNotQualify, MSGBOX_DEFAULT
+	call Route110_EventScript_TabletHint
 	release
 	end
+
+@ Plastic Ox: while the prize is still owed (exactly one Mt. Moon tablet in
+@ the bag), the challenge man names the time and the prize.
+Route110_EventScript_TabletHint::
+	checkitem ITEM_ANCIENT_ICE_TABLET
+	copyvar VAR_0x8005, VAR_RESULT
+	checkitem ITEM_ANCIENT_ROCK_TABLET
+	goto_if_eq VAR_0x8005, VAR_RESULT, Route110_EventScript_TabletHintNone
+	msgbox Route110_Text_TabletHint, MSGBOX_DEFAULT
+Route110_EventScript_TabletHintNone::
+	return
 
 Route110_EventScript_Edward::
 	trainerbattle_single TRAINER_EDWARD, Route110_Text_EdwardIntro, Route110_Text_EdwardDefeated
@@ -497,6 +511,14 @@ Route110_Text_RatedForNumberOfCollisions:
 	.string "Ride the timed stretch on a MACH BIKE\n"
 	.string "and you'll be rated for collisions\l"
 	.string "and total time.$"
+
+Route110_Text_TabletHint:
+	.string "Beat 12.10 seconds with no\n"
+	.string "collisions at all, and there's a\l"
+	.string "prize in it for you.\p"
+	.string "A digger from MT. MOON paid his toll\n"
+	.string "with an old stone tablet. It's yours\l"
+	.string "if you ride that clean.$"
 
 Route110_Text_AlwaysAimHigher:
 	.string "Regardless of the results, I count on\n"

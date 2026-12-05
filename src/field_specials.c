@@ -7,6 +7,7 @@
 #include "data.h"
 #include "daycare.h"
 #include "decoration.h"
+#include "plastic_ox_frontier.h"
 #include "diploma.h"
 #include "event_data.h"
 #include "event_object_movement.h"
@@ -2813,6 +2814,26 @@ void ShowScrollableMultichoice(void)
         task->tKeepOpenAfterSelect = FALSE;
         task->tTaskId = taskId;
         break;
+    case SCROLL_MULTI_BF_SECRET_BASE_FURNITURE:
+        task->tMaxItemsOnScreen = MAX_SCROLL_MULTI_ON_SCREEN;
+        task->tNumItems = 12;
+        task->tLeft = 14;
+        task->tTop = 1;
+        task->tWidth = 15;
+        task->tHeight = 12;
+        task->tKeepOpenAfterSelect = FALSE;
+        task->tTaskId = taskId;
+        break;
+    case SCROLL_MULTI_BF_SECRET_BASE_GARDEN:
+        task->tMaxItemsOnScreen = MAX_SCROLL_MULTI_ON_SCREEN;
+        task->tNumItems = 13;
+        task->tLeft = 14;
+        task->tTop = 1;
+        task->tWidth = 15;
+        task->tHeight = 12;
+        task->tKeepOpenAfterSelect = FALSE;
+        task->tTaskId = taskId;
+        break;
     case SCROLL_MULTI_BERRY_POWDER_VENDOR:
         task->tMaxItemsOnScreen = MAX_SCROLL_MULTI_ON_SCREEN;
         task->tNumItems = 12;
@@ -2969,6 +2990,37 @@ static const u8 *const sScrollableMultichoiceOptions[][MAX_SCROLL_MULTI_LENGTH] 
         COMPOUND_STRING("KING'S ROCK{CLEAR_TO 94}64BP"),
         COMPOUND_STRING("FOCUS BAND{CLEAR_TO 94}64BP"),
         COMPOUND_STRING("SCOPE LENS{CLEAR_TO 94}64BP"),
+        gText_Exit
+    },
+    [SCROLL_MULTI_BF_SECRET_BASE_FURNITURE] =
+    {
+        COMPOUND_STRING("SMALL DESK{CLEAR_TO 94}16BP"),
+        COMPOUND_STRING("POKéMON DESK{CLEAR_TO 94}24BP"),
+        COMPOUND_STRING("CAMP DESK{CLEAR_TO 94}24BP"),
+        COMPOUND_STRING("HEAVY DESK{CLEAR_TO 94}32BP"),
+        COMPOUND_STRING("BRICK DESK{CLEAR_TO 94}32BP"),
+        COMPOUND_STRING("SMALL CHAIR{CLEAR_TO 94}8BP"),
+        COMPOUND_STRING("POKéMON CHAIR{CLEAR_TO 94}12BP"),
+        COMPOUND_STRING("HEAVY CHAIR{CLEAR_TO 94}16BP"),
+        COMPOUND_STRING("SLIDE{CLEAR_TO 94}48BP"),
+        COMPOUND_STRING("RED TENT{CLEAR_TO 94}64BP"),
+        COMPOUND_STRING("BLUE TENT{CLEAR_TO 94}64BP"),
+        gText_Exit
+    },
+    [SCROLL_MULTI_BF_SECRET_BASE_GARDEN] =
+    {
+        COMPOUND_STRING("RED PLANT{CLEAR_TO 94}8BP"),
+        COMPOUND_STRING("TROPICAL PLANT{CLEAR_TO 94}12BP"),
+        COMPOUND_STRING("PRETTY FLOWERS{CLEAR_TO 94}12BP"),
+        COMPOUND_STRING("COLORFUL PLANT{CLEAR_TO 94}16BP"),
+        COMPOUND_STRING("BIG PLANT{CLEAR_TO 94}24BP"),
+        COMPOUND_STRING("GORGEOUS PLANT{CLEAR_TO 94}32BP"),
+        COMPOUND_STRING("SURF MAT{CLEAR_TO 94}16BP"),
+        COMPOUND_STRING("THUNDER MAT{CLEAR_TO 94}16BP"),
+        COMPOUND_STRING("GLITTER MAT{CLEAR_TO 94}24BP"),
+        COMPOUND_STRING("SPIN MAT{CLEAR_TO 94}24BP"),
+        COMPOUND_STRING("SAND ORNAMENT{CLEAR_TO 94}16BP"),
+        COMPOUND_STRING("TIRE{CLEAR_TO 94}12BP"),
         gText_Exit
     },
     [SCROLL_MULTI_BERRY_POWDER_VENDOR] =
@@ -3490,7 +3542,7 @@ static void FillFrontierExchangeCornerWindowAndItemIcon(enum ScrollMulti menu, u
 {
     #include "data/battle_frontier/battle_frontier_exchange_corner.h"
 
-    if (menu >= SCROLL_MULTI_BF_EXCHANGE_CORNER_DECOR_VENDOR_1 && menu <= SCROLL_MULTI_BF_EXCHANGE_CORNER_HOLD_ITEM_VENDOR)
+    if (menu >= SCROLL_MULTI_BF_EXCHANGE_CORNER_DECOR_VENDOR_1 && menu <= SCROLL_MULTI_BF_SECRET_BASE_GARDEN)
     {
         FillWindowPixelRect(0, PIXEL_FILL(1), 0, 0, 216, 32);
         switch (menu)
@@ -3529,6 +3581,25 @@ static void FillFrontierExchangeCornerWindowAndItemIcon(enum ScrollMulti menu, u
             AddTextPrinterParameterized2(0, FONT_NORMAL, sFrontierExchangeCorner_HoldItemsDescriptions[selection], 0, NULL, TEXT_COLOR_DARK_GRAY, TEXT_COLOR_WHITE, TEXT_COLOR_LIGHT_GRAY);
             ShowFrontierExchangeCornerItemIcon(sFrontierExchangeCorner_HoldItems[selection]);
             break;
+        case SCROLL_MULTI_BF_SECRET_BASE_FURNITURE:
+        case SCROLL_MULTI_BF_SECRET_BASE_GARDEN:
+        {
+            u16 decor = PoxFrontier_DecorAt(menu, selection);
+
+            if (decor == DECOR_NONE)
+            {
+                AddTextPrinterParameterized2(0, FONT_NORMAL, gText_Exit, 0, NULL, TEXT_COLOR_DARK_GRAY, TEXT_COLOR_WHITE, TEXT_COLOR_LIGHT_GRAY);
+                ShowFrontierExchangeCornerItemIcon(ITEM_LIST_END);
+            }
+            else
+            {
+                AddTextPrinterParameterized2(0, FONT_NORMAL, PoxFrontier_DecorDescription(menu), 0, NULL, TEXT_COLOR_DARK_GRAY, TEXT_COLOR_WHITE, TEXT_COLOR_LIGHT_GRAY);
+                FreeSpriteTilesByTag(TAG_ITEM_ICON);
+                FreeSpritePaletteByTag(TAG_ITEM_ICON);
+                sScrollableMultichoice_ItemSpriteId = AddDecorationIconObject(decor, 33, 88, 0, TAG_ITEM_ICON, TAG_ITEM_ICON);
+            }
+            break;
+        }
         default:
             break;
         }
@@ -3559,6 +3630,8 @@ static void HideFrontierExchangeCornerItemIcon(enum ScrollMulti menu, u16 unused
         case SCROLL_MULTI_BF_EXCHANGE_CORNER_DECOR_VENDOR_2:
         case SCROLL_MULTI_BF_EXCHANGE_CORNER_VITAMIN_VENDOR:
         case SCROLL_MULTI_BF_EXCHANGE_CORNER_HOLD_ITEM_VENDOR:
+        case SCROLL_MULTI_BF_SECRET_BASE_FURNITURE:
+        case SCROLL_MULTI_BF_SECRET_BASE_GARDEN:
             // This makes sure deleting the icon will not clear palettes in use by object events
             FieldEffectFreeGraphicsResources(&gSprites[sScrollableMultichoice_ItemSpriteId]);
             break;

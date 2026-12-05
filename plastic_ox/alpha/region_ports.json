@@ -285,39 +285,6 @@
     ],
     "direction": "E"
   },
-  "lavender_harbor_b": {
-    "tile": [
-      11,
-      13
-    ],
-    "approach": [
-      10,
-      13
-    ],
-    "direction": "E"
-  },
-  "harbor_frontier_a": {
-    "tile": [
-      16,
-      14
-    ],
-    "approach": [
-      15,
-      14
-    ],
-    "direction": "E"
-  },
-  "harbor_frontier_b": {
-    "tile": [
-      26,
-      66
-    ],
-    "approach": [
-      25,
-      66
-    ],
-    "direction": "E"
-  },
   "goldenrod_route35_a": {
     "tile": [
       33,
@@ -350,17 +317,6 @@
       6
     ],
     "direction": "E"
-  },
-  "lavender_harbor_a": {
-    "tile": [
-      14,
-      27
-    ],
-    "approach": [
-      14,
-      26
-    ],
-    "direction": "S"
   },
   "goldenrod_route35_b": {
     "tile": [

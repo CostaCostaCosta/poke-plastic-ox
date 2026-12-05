@@ -3,6 +3,7 @@
 @ drumsets
 .include "sound/voicegroups/drumsets/rs.inc"
 .include "sound/voicegroups/drumsets/frlg.inc"
+.include "sound/voicegroups/drumsets/hg_champion.inc"
 .include "sound/voicegroups/drumsets/emerald_1.inc"
 .include "sound/voicegroups/drumsets/emerald_2.inc"
 
@@ -13,6 +14,7 @@
 .include "sound/voicegroups/unused.inc"
 .include "sound/voicegroups/keysplits/tuba.inc"
 .include "sound/voicegroups/keysplits/french_horn.inc"
+.include "sound/voicegroups/keysplits/hg_champion.inc"
 
 .include "sound/voicegroups/route110.inc"
 .include "sound/voicegroups/route101.inc"
@@ -126,6 +128,9 @@
 .include "sound/voicegroups/vs_trainer.inc"
 .include "sound/voicegroups/vs_gym_leader.inc"
 .include "sound/voicegroups/vs_champion.inc"
+.include "sound/voicegroups/vs_champion_cynthia.inc"
+.include "sound/voicegroups/encounter_champion_cynthia.inc"
+.include "sound/voicegroups/hg_vs_champion.inc"
 .include "sound/voicegroups/vs_regi.inc"
 .include "sound/voicegroups/vs_kyogre_groudon.inc" @ duplicate of vs_rayquaza
 .include "sound/voicegroups/vs_rival.inc"

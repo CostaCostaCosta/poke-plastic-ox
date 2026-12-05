@@ -385,6 +385,12 @@
 #define FLAG_POX_RANG_CLEAR_BELL (POX_EXT_FLAGS_START + 16)
 // Ilex Forest shrine: the GS BALL was handed to the Celebi sage (Celebi shows until caught).
 #define FLAG_POX_CELEBI_GS_BALL_GIVEN (POX_EXT_FLAGS_START + 17)
+// Pokémon Mansion B1F: ENTEI caught after its sage (TRAINER_PLASTIC_OX_ENTEI_SAGE).
+// Hides ENTEI. Replaces FLAG_POX_ENTEI (0x031), which new_game.c sets on every new game.
+#define FLAG_POX_CAUGHT_ENTEI (POX_EXT_FLAGS_START + 42)
+// Seafoam Islands B4F: ARTICUNO caught after its sage (TRAINER_PLASTIC_OX_ARTICUNO_SAGE).
+// Hides ARTICUNO. Replaces FLAG_POX_HIDE_ARTICUNO (0x04D) for the sage.
+#define FLAG_POX_CAUGHT_ARTICUNO (POX_EXT_FLAGS_START + 43)
 
 // Names for the legendary sages' own trainer-win flags, TRAINER_FLAG(id) =
 // POX_SAGE_TRAINER_FLAGS_START + id - 938. Not new IDs: the battle sets them.
@@ -457,23 +463,23 @@
 // End Saffron flags.
 
 // Battle Frontier (plastic_ox/alpha/frontier.py).
-// OAK gave the FRONTIER INVITE; opens Lavender's south harbor and the Frontier gangway.
-#define FLAG_POX_FRONTIER_INVITE (POX_EXT_FLAGS_START + 27)
+// OAK gave the S.S. TICKET; opens Lavender's south road and the ferry (ferry.py).
+#define FLAG_POX_SS_TICKET (POX_EXT_FLAGS_START + 27)
 // MOM has sent the new Champion to OAK's lab (Pallet arrival or a talk at home).
 #define FLAG_POX_FRONTIER_MOM_TOLD (POX_EXT_FLAGS_START + 28)
-// Frontier: first seven-win LC round.
+// Frontier: first LC challenge won (the attendant greets a returning winner).
 #define FLAG_POX_FRONTIER_CLEARED_LC (POX_EXT_FLAGS_START + 29)
-// Frontier: first seven-win PU round.
+// Frontier: first PU challenge won (the attendant greets a returning winner).
 #define FLAG_POX_FRONTIER_CLEARED_PU (POX_EXT_FLAGS_START + 30)
-// Frontier: first seven-win NU round.
+// Frontier: first NU challenge won (the attendant greets a returning winner).
 #define FLAG_POX_FRONTIER_CLEARED_NU (POX_EXT_FLAGS_START + 31)
-// Frontier: first seven-win RU round.
+// Frontier: first RU challenge won (the attendant greets a returning winner).
 #define FLAG_POX_FRONTIER_CLEARED_RU (POX_EXT_FLAGS_START + 32)
-// Frontier: first seven-win UU round.
+// Frontier: first UU challenge won (the attendant greets a returning winner).
 #define FLAG_POX_FRONTIER_CLEARED_UU (POX_EXT_FLAGS_START + 33)
-// Frontier: first seven-win OU round.
+// Frontier: first OU challenge won (the attendant greets a returning winner).
 #define FLAG_POX_FRONTIER_CLEARED_OU (POX_EXT_FLAGS_START + 34)
-// Frontier: first seven-win UBERS round.
+// Frontier: first UBERS challenge won (the attendant greets a returning winner).
 #define FLAG_POX_FRONTIER_CLEARED_UBERS (POX_EXT_FLAGS_START + 35)
 // End Battle Frontier flags.
 

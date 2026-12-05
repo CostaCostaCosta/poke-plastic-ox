@@ -15,7 +15,7 @@ What this copies from the donor (POX_HNS_DONOR or --donor):
     MON_BASE decorations, item balls, NPCs, signs and triggers are dropped;
     breakable rocks are kept; warps to rooms that are not imported are
     removed; the waterfall-room exit returns to Cerulean City;
-  * the donor wild tables, with UNOWN and WOBBUFFET written into every land
+  * the donor wild tables, with DITTO and WOBBUFFET written into every land
     table (and Morning mirrored from Day, matching the local schema).
 
 Scripts (data/maps/<map>/scripts.inc) for the summit are authored by hand and
@@ -77,9 +77,19 @@ ENCOUNTERS = {
 # and Poliwag are not allowed on any Plastic Ox Super Rod. Old and Good Rod and
 # surfing stay as the donor has them.
 SUPER_ROD = ["SPECIES_SEAKING", "SPECIES_POLIWHIRL", "SPECIES_WHISCASH", "SPECIES_AZUMARILL", "SPECIES_POLITOED"]
-# Land slots overwritten with the Ruins-of-Alph pair: slot 4 (10%) and slot 6
+# Land slots overwritten with Ditto (the classic Cerulean Cave find; Unown stays
+# exclusive to the Ruins of Alph) and Wobbuffet: slot 4 (10%) and slot 6
 # (5%) are repeats of earlier slots in every donor table, so no species is lost.
-UNOWN_SLOT, WOBBUFFET_SLOT = 4, 6
+DITTO_SLOT, WOBBUFFET_SLOT = 4, 6
+# Plastic Ox is Gen 3 only: donor tables carry Gen 4+ evolutions, which become
+# their Gen 3 pre-evolution at the same level (audit_wild_species.py enforces).
+GEN3_ONLY = {
+    "SPECIES_MISMAGIUS": "SPECIES_MISDREAVUS",
+    "SPECIES_AMBIPOM": "SPECIES_AIPOM",
+    "SPECIES_WEAVILE": "SPECIES_SNEASEL",
+    "SPECIES_MAMOSWINE": "SPECIES_PILOSWINE",
+    "SPECIES_ANNIHILAPE": "SPECIES_PRIMEAPE",
+}
 
 
 def load(path: Path):
@@ -235,10 +245,13 @@ def import_encounters(donor: Path, maps: dict) -> None:
             entry = copy.deepcopy(by_label[source])
             entry["map"] = maps[name]["id"]
             entry["base_label"] = label
+            for table in entry.values():
+                for m in table.get("mons", []) if isinstance(table, dict) else []:
+                    m["species"] = GEN3_ONLY.get(m["species"], m["species"])
             land = entry["land_mons"]["mons"]
             lo = min(m["min_level"] for m in land if m["min_level"] >= 30)
             hi = max(m["max_level"] for m in land)
-            land[UNOWN_SLOT] = mon("SPECIES_UNOWN", lo, hi)
+            land[DITTO_SLOT] = mon("SPECIES_DITTO", lo, hi)
             land[WOBBUFFET_SLOT] = mon("SPECIES_WOBBUFFET", lo, hi)
             fishing = entry.get("fishing_mons", {}).get("mons", [])
             for slot, species in zip(range(5, 10), SUPER_ROD):

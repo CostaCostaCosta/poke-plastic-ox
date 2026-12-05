@@ -1,4 +1,5 @@
 #include "global.h"
+#include "plastic_ox_reset_loss.h"
 #include "battle.h"
 #include "load_save.h"
 #include "battle_setup.h"
@@ -1338,6 +1339,7 @@ void ClearTrainerFlag(u16 trainerId)
 
 void BattleSetup_StartTrainerBattle(void)
 {
+    PoxResetLoss_BeforeTrainerBattle(TRAINER_BATTLE_PARAM.opponentA);
     if (gNoOfApproachingTrainers == 2)
     {
         if (FollowerNPCIsBattlePartner())
@@ -1466,6 +1468,7 @@ static void HandleBattleVariantEndParty(void)
 
 static void CB2_EndTrainerBattle(void)
 {
+    PoxResetLoss_AfterTrainerBattle();
     HandleBattleVariantEndParty();
 
     gIsDebugBattle = FALSE;

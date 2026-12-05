@@ -108,6 +108,7 @@ STORY_ORDER = [
     "plasticox-victoryroad",
     "indigoplateau-hns",
     # Postgame
+    "plasticox-harbor",
     "battlefrontier-outsidewest",
     "plasticox-whirlislands",
     "dragonsden-entrance-hns",
