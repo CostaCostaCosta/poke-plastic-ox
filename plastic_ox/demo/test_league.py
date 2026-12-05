@@ -179,6 +179,12 @@ def start_battle(g,n,xy=(6,5)):
     cynthia=g.u32(g.syms['gSongTable']+8*610)
     playing=g.u32(g.syms['gMPlayInfo_BGM'])
     assert (playing==cynthia)==(n=='Bill'),(n,'battle BGM',hex(playing),hex(cynthia))
+    # Every League member has a distinct battle theme.
+    theme={'Wallace':'MUS_VS_FRONTIER_BRAIN','LeagueLance':'MUS_HG_VS_CHAMPION','Steven':'MUS_VS_CHAMPION',
+           'Blue':'MUS_RG_VS_CHAMPION','Bill':'MUS_VS_CHAMPION_CYNTHIA'}[n]
+    songs=dict(re.findall(r'^#define (MUS_\w+)\s+(\d+)',(ROOT/'include/constants/songs.h').read_text(),re.M))
+    want=g.u32(g.syms['gSongTable']+8*int(songs[theme]))
+    assert playing==want,(n,'battle BGM',theme,hex(playing),hex(want))
     sys.path.insert(0,str(ROOT/'plastic_ox/tools'))
     from test_trainer_teams_v2 import parse,parse_mon
     from test_sudowoodo_v1 import const
