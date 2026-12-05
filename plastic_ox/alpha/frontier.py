@@ -646,6 +646,17 @@ def install(read, put):
     corner['object_events'] = [o for o in corner['object_events'] if o['script'] not in CLOSED_CLERKS]
     put(path, json.dumps(corner, indent=2) + '\n')
 
+    # After the credits the new Champion wakes up in their own room (GameClear in
+    # src/post_battle_event_funcs.c); a later whiteout returns to MOM downstairs.
+    # Appended last so earlier heal-location ids keep their numbers.
+    path = 'src/data/heal_locations.json'
+    heal = json.loads(read(path))
+    heal['heal_locations'] = [h for h in heal['heal_locations'] if h['id'] != 'HEAL_LOCATION_POX_PLAYERS_ROOM']
+    heal['heal_locations'].append(dict(id='HEAL_LOCATION_POX_PLAYERS_ROOM', map='MAP_PALLET_TOWN_PLAYERS_HOUSE_2F', x=6, y=6,
+                                       respawn_map='MAP_PALLET_TOWN_PLAYERS_HOUSE_1F', respawn_npc='LOCALID_PLAYERS_HOUSE_1F_MOM',
+                                       respawn_x=8, respawn_y=5))
+    put(path, json.dumps(heal, indent=2) + '\n')
+
     # Pallet: MOM calls on arrival (region callback + frame table).
     path = 'data/scripts/plastic_ox_region.inc'
     put(path, insert_after(read(path), 'PoxRegion_Arrival_PalletTown_Frlg::\n',

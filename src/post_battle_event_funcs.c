@@ -39,7 +39,7 @@ int GameClear(void)
 
     if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_PLASTIC_OX_HALL_OF_FAME)
      && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_PLASTIC_OX_HALL_OF_FAME))
-        SetContinueGameWarpToHealLocation(HEAL_LOCATION_POX_INDIGO);
+        SetContinueGameWarpToHealLocation(HEAL_LOCATION_POX_PLAYERS_ROOM); // wake up at home after the credits
     else if (gSaveBlock2Ptr->playerGender == MALE)
         SetContinueGameWarpToHealLocation(HEAL_LOCATION_LITTLEROOT_TOWN_BRENDANS_HOUSE_2F);
     else

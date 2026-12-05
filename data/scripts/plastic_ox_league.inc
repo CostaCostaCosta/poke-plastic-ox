@@ -690,7 +690,7 @@ PoxLeague_Hall::
 	closemessage
 	dofieldeffect FLDEFF_HALL_OF_FAME_RECORD
 	waitfieldeffect FLDEFF_HALL_OF_FAME_RECORD
-	setrespawn HEAL_LOCATION_POX_INDIGO
+	setrespawn HEAL_LOCATION_POX_PLAYERS_ROOM
 	fadescreenspeed FADE_TO_BLACK, 24
 	special GameClear
 	end
@@ -706,4 +706,4 @@ PoxLeague_Text_HallGuide::
 	.string "I write the names exactly as\nthey stand. No titles, no\lspeeches. That is the whole\lceremony.$"
 
 PoxLeague_Text_Hall::
-	.string "REGISTRAR: Every POKéMON beside\nyou goes into the book exactly\las it stands today.\pWelcome to the HALL OF FAME,\nCHAMPION. The ferry south of\lLAVENDER will take you on from\lhere.$"
+	.string "REGISTRAR: Every POKéMON beside\nyou goes into the book exactly\las it stands today.\pWelcome to the HALL OF FAME,\nCHAMPION. Go home and rest.\lPROF. OAK will want to hear\labout this.$"

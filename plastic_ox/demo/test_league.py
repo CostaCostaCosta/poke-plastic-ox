@@ -258,7 +258,8 @@ def battles():
     else:raise AssertionError('Bill did not reach GameClear')
     assert current(g)=='PlasticOx_HallOfFame'
     ptr=int(g.state()['ptr'],16)
-    assert (g.u8(ptr+12),g.u8(ptr+13))==IDS['IndigoPlateau_hns']
+    # A whiteout after the Hall goes home (MOM downstairs), not to Indigo.
+    assert (g.u8(ptr+12),g.u8(ptr+13))==IDS['PalletTown_PlayersHouse_2F_Frlg']
     # Let the actual HoF task register the party and save before credits.
     recorded=False
     for tick in range(1800):
@@ -274,7 +275,8 @@ def battles():
     shot(g,'credits');g.frame(120)
     g.core.reset();g.frame(400);g.tap(K.KEY_START,wait=100);g.tap(K.KEY_A,wait=500)
     assert g.u32(g.syms['gMain']+4)&~1 == g.syms['CB2_Overworld']&~1
-    assert current(g)=='IndigoPlateau_hns',g.describe()
+    # The new Champion wakes up in their own room after the credits.
+    assert current(g)=='PalletTown_PlayersHouse_2F_Frlg',g.describe()
     assert g.flag('FLAG_SYS_GAME_CLEAR')
     data,offsets=secure(g,g.syms['gParties'])
     assert struct.unpack_from('<I',data,offsets[3]+8)[0]&(1<<15),'Champion ribbon not saved'
@@ -292,7 +294,7 @@ def battles():
     g.frame(120)
     assert current(g)=='PlasticOx_Harbor','Champion save did not unlock ferry'
     shot(g,'postgame_ferry')
-    print('PASS: Wallace→Lance→Steven→Blue→Bill, six opponents each, persistent HP/status/PP, held items, HoF record/ribbon, credits, flash Continue at Indigo and unlocked ferry',flush=True)
+    print('PASS: Wallace→Lance→Steven→Blue→Bill, six opponents each, persistent HP/status/PP, held items, HoF record/ribbon, credits, Continue in the player\'s room and unlocked ferry',flush=True)
     # Lose at each stage. Earlier wins and all trainer flags must be cleared
     # when the nurse receives the blacked-out player.
     name_length=int(re.search(r'#define POKEMON_NAME_LENGTH (\d+)',(ROOT/'include/constants/global.h').read_text())[1])
