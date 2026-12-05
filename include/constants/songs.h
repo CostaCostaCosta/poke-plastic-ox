@@ -546,6 +546,7 @@
 // Plastic Ox additions
 #define MUS_VS_CHAMPION_CYNTHIA     610 // Champion Bill battle (DPPT Cynthia theme)
 #define MUS_ENCOUNTER_CHAMPION_CYNTHIA 611 // Champion Bill pre-battle (DPPT Cynthia encounter)
+#define MUS_HG_VS_CHAMPION          612 // League Lance battle (HGSS Champion/Red theme)
 
 #define MUS_ROUTE118                0x7FFF  // Map is split into 2 music sections. controlled by GetCurrLocationDefaultMusic().
 

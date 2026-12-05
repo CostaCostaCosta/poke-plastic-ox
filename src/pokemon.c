@@ -5334,6 +5334,22 @@ u16 GetBattleBGM(void)
         else
             trainerClass = GetTrainerClassFromId(TRAINER_BATTLE_PARAM.opponentA);
 
+        // Plastic Ox League: each member gets a distinct battle theme (rematches use the same ids).
+        if (!(gBattleTypeFlags & BATTLE_TYPE_FRONTIER))
+        {
+            switch (TRAINER_BATTLE_PARAM.opponentA)
+            {
+            case TRAINER_PLASTIC_OX_WALLACE:
+                return MUS_VS_FRONTIER_BRAIN;
+            case TRAINER_PLASTIC_OX_LEAGUELANCE:
+                return MUS_HG_VS_CHAMPION;
+            case TRAINER_PLASTIC_OX_STEVEN:
+                return MUS_VS_CHAMPION;
+            case TRAINER_PLASTIC_OX_BLUE:
+                return MUS_RG_VS_CHAMPION;
+            }
+        }
+
         switch (trainerClass)
         {
         case TRAINER_CLASS_AQUA_LEADER:
