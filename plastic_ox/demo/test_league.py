@@ -185,6 +185,11 @@ def start_battle(g,n,xy=(6,5)):
     songs=dict(re.findall(r'^#define (MUS_\w+)\s+(\d+)',(ROOT/'include/constants/songs.h').read_text(),re.M))
     want=g.u32(g.syms['gSongTable']+8*int(songs[theme]))
     assert playing==want,(n,'battle BGM',theme,hex(playing),hex(want))
+    # Every track of the song must get a slot and keep playing (NUM_TRACKS_BGM=16).
+    ntracks=g.u8(want)
+    assert g.u8(g.syms['gMPlayInfo_BGM']+8)>=ntracks,(n,'BGM track slots',ntracks)
+    live=[i for i in range(ntracks) if g.u8(g.syms['gMPlayTrack_BGM']+0x50*i)&0x80]
+    assert len(live)==ntracks,(n,'BGM tracks playing',live,ntracks)
     sys.path.insert(0,str(ROOT/'plastic_ox/tools'))
     from test_trainer_teams_v2 import parse,parse_mon
     from test_sudowoodo_v1 import const
