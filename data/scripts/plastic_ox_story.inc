@@ -1816,7 +1816,7 @@ releaseall
 	end
 
 Pox_Text_CinnabarRoad::
-	.string "Take ROUTE 8 west. The\nUNDERGROUND PATH bypasses closed\pSAFFRON.\pFrom ROUTE 7, cross ROUTE 103 to\nCINNABAR.$"
+	.string "Take ROUTE 8 west. The\nUNDERGROUND PATH bypasses closed\pSAFFRON.\pNo road runs to CINNABAR.\nSurf south from PALLET TOWN.$"
 
 Pox_MossdeepRoad::
 	goto_if_unset FLAG_POX_TRIGGERS_ENABLED, Pox_End

@@ -78,7 +78,7 @@ def static_checks():
     city = load(CITY)
     scripts = [o['script'] for o in city['object_events']]
     assert not any(s in scripts for s in ('Pox_BrunoGuide', 'Pox_SilphGuide')), scripts
-    assert len([s for s in scripts if not s.startswith('PoxRegion_')]) == 9
+    assert len([s for s in scripts if not s.startswith('PoxRegion_')]) == 10
     assert len(set(scripts)) == len(scripts), 'two Saffron residents share a script'
     for label in ('Pox_BrunoGuide', 'Pox_SilphGuide', 'Pox_BrunoGymExit', 'Pox_SilphExit', 'SaffronCity_EventScript_Npc'):
         assert label not in story + inc + (ROOT / f'data/maps/{CITY}/scripts.inc').read_text(), label

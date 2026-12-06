@@ -90,8 +90,10 @@ def install(read, put):
         text(tid+'Defeat',ROUTE_DEFEAT[tid])
         text(tid+'After',ROUTE_AFTER[tid])
     # Optional side trail rewards, persistent and bag-full safe.
-    for i,(x,y,item) in enumerate([(9,34,'LEFTOVERS'),(15,28,'MAX_ELIXIR'),(20,11,'RARE_CANDY')]):
-        flag=f'FLAG_POX_LEAGUE_REWARD_{i}'
+    # The Nugget sits at the foot of the south-west pocket, which used to dead-end; the ledges
+    # at (8,36)/(9,36) are now plain ground so that pocket walks back north.
+    for i,(x,y,item) in enumerate([(9,34,'LEFTOVERS'),(15,28,'MAX_ELIXIR'),(20,11,'RARE_CANDY'),(3,50,'NUGGET')]):
+        flag='FLAG_POX_LEAGUE_REWARD_NUGGET' if item=='NUGGET' else f'FLAG_POX_LEAGUE_REWARD_{i}'
         route['object_events'].append(obj(f'Item{i}',x,y,'ITEM_BALL',flag))
         emit(f'PoxLeague_Item{i}::\n\tlock\n\tfinditem ITEM_{item}\n\trelease\n\tend')
     talk('TrailSign','VICTORY ROAD|North: INDIGO PLATEAU. South: ECRUTEAK checkpoint.|The western terraces are optional. The eastern ridge is the direct climb.')

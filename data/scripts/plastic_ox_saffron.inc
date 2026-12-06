@@ -144,6 +144,31 @@ PoxSaffron_BoardSign::
 	msgbox PoxSaffron_Text_BoardSign, MSGBOX_SIGN
 	end
 
+PoxSaffron_Busker::
+	lock
+	faceplayer
+	goto_if_set FLAG_POX_GOT_POKE_FLUTE, PoxSaffron_BuskerAfter
+	goto_if_unset FLAG_SYS_GAME_CLEAR, PoxSaffron_BuskerBefore
+	msgbox PoxSaffron_Text_BuskerGive, MSGBOX_DEFAULT
+	checkitemspace ITEM_POKE_FLUTE
+	goto_if_eq VAR_RESULT, FALSE, PoxSaffron_BuskerFull
+	giveitem ITEM_POKE_FLUTE
+	setflag FLAG_POX_GOT_POKE_FLUTE
+	release
+	end
+PoxSaffron_BuskerBefore::
+	msgbox PoxSaffron_Text_Busker, MSGBOX_DEFAULT
+	release
+	end
+PoxSaffron_BuskerAfter::
+	msgbox PoxSaffron_Text_BuskerAfter, MSGBOX_DEFAULT
+	release
+	end
+PoxSaffron_BuskerFull::
+	msgbox PoxSaffron_Text_BuskerFull, MSGBOX_DEFAULT
+	release
+	end
+
 PoxSaffron_Return::
 	return
 
@@ -653,6 +678,18 @@ PoxSaffron_Text_TrainKid::
 
 PoxSaffron_Text_Overtime::
 	.string "I haven't been home since the\nroads opened. Everyone who was\pstuck outside for a month wants\ntheir paperwork stamped today.\pThe POKéMON CENTER lets me nap\nin the chairs. Don't tell them I\psaid so.$"
+
+PoxSaffron_Text_Busker::
+	.string "I used to play the station\nplatform for coins. With no\ptrains stopping, nobody stands\nstill long enough to listen.\pFolk from LAVENDER say something\nthe size of a van is asleep on\ptheir harbour road. No boats are\nrunning anyway, so nobody's in a\phurry to shift it.$"
+
+PoxSaffron_Text_BuskerGive::
+	.string "You're the new CHAMPION. The\nwhole street has been humming\pabout it.\pThey say the LAVENDER ferry\nsails for CHAMPIONS. Only, that\psleeper is still lying across\nthe road down to it.\pHere. My old POKé FLUTE. One\ntune by its ear and it'll wake\pup, cross as anything. Be ready\nfor that.$"
+
+PoxSaffron_Text_BuskerAfter::
+	.string "A tune that wakes the heaviest\nsleeper on the coast, and I\pmostly used it to wake myself\nfor the early shift.\pIf you ever cross on that ferry,\ntell me how the sea sounds.$"
+
+PoxSaffron_Text_BuskerFull::
+	.string "Your BAG is stuffed. Make a\nlittle room and I'll hand it\pover.$"
 
 PoxSaffron_Text_OldHall::
 	.string "That hall with the GYM plate has\nbeen dark as long as I've lived\phere. Good step for tying your\nshoes.\pThe real challengers go next\ndoor. You can tell which ones by\phow quiet they are coming out.$"

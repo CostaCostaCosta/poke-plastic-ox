@@ -21,17 +21,17 @@ A post-game cave behind Blackthorn. The door sits on the north shore of the town
 
 ## Plot points
 
-1. **Kept shut.** The elder (`BlackthornCity_EventScript_DenElder`, `(26,13)`) is hidden by `FLAG_SYS_GAME_CLEAR`. Before the Hall of Fame he says the POKéMON inside are far too powerful and turns the player around; afterwards he is gone and the door is open.
+1. **Kept shut.** The elder (`BlackthornCity_EventScript_DenElder`, `(26,13)`) stands in the doorway. Before the Hall of Fame he says the POKéMON inside are far too powerful and turns the player around; once `FLAG_SYS_GAME_CLEAR` is set, Blackthorn's ON_TRANSITION moves him to `(27,13)` (`BlackthornCity_EventScript_DenElderStepAside`), the door is open and he has a post-game line.
 2. **The water.** `DragonsDen_Cavern_hns` has no land encounters. Surfing and fishing give DRATINI, DRAGONAIR, HORSEA, SEADRA, MAGIKARP and GYARADOS at Lv.45–60. Three item balls sit on the outer ledges: PP MAX, MAX POTION, DRAGON FANG.
 3. **The arrival.** Stepping off the dock onto the shrine plaza (`(30–32,36)`, `PoxDragonsDen_RayquazaArrives`) plays once: the cavern shakes, a cry comes from overhead, the screen whites out, and RAYQUAZA is on the plaza, uncoiling and roaring. It sets `FLAG_POX_DEN_RAYQUAZA_ARRIVED`.
-4. **The battle.** Talking to RAYQUAZA (`PoxDragonsDen_Rayquaza`, `(31,40)`) wakes it (roar, camera shake, white flash) and starts an ordinary legendary battle with its own transition and theme. It is Lv.70, or the level of the party's strongest POKéMON when that is higher. There is no guaranteed capture. Fleeing, fainting it or losing leaves it on the plaza; only a catch sets `FLAG_POX_CAUGHT_RAYQUAZA` and removes it for good.
+4. **The battle.** Talking to RAYQUAZA (`PoxDragonsDen_Rayquaza`, `(31,40)`, or any tile of its coiled body `(30-32,38-40)` via `PoxDragonsDen_RayquazaBody` bg events; those tiles are made solid by the map's ON_LOAD while it is there) wakes it (roar, camera shake, white flash) and starts an ordinary legendary battle with its own transition and theme. It is Lv.70, or the level of the party's strongest POKéMON when that is higher. There is no guaranteed capture. Fleeing, fainting it or losing leaves it on the plaza; only a catch sets `FLAG_POX_CAUGHT_RAYQUAZA` and removes it for good.
 5. **Must not:** explain why a Hoenn legend is in a Johto cave, connect it to the convergence, bring CLAIR or LANCE into the Den, or add a sage: this one is not a reward battle.
 
 ## Key interactions
 
 | Interaction | Where | Trigger / state | Current behavior | Target behavior |
 | --- | --- | --- | --- | --- |
-| Den elder | `BlackthornCity_hns` `(26,13)` `BlackthornCity_EventScript_DenElder` | hidden by `FLAG_SYS_GAME_CLEAR` | explains the closure and blocks the door | keep |
+| Den elder | `BlackthornCity_hns` `(26,13)`, `(27,13)` post-game | always visible; steps aside on `FLAG_SYS_GAME_CLEAR` | explains the closure and blocks the door; afterwards stands beside it | keep |
 | Den door | `BlackthornCity_hns` `(26,12)` | warp 3 | to `DragonsDen_Entrance_hns` warp 0 `(4,5)` | keep |
 | Arrival scene | `DragonsDen_Cavern_hns` `(30–32,36)` `PoxDragonsDen_RayquazaArrives` | `VAR_TEMP_1` 0, i.e. `FLAG_POX_DEN_RAYQUAZA_ARRIVED` unset | one-time scene, then RAYQUAZA stays on the plaza | keep |
 | RAYQUAZA | `DragonsDen_Cavern_hns` `(31,40)` `PoxDragonsDen_Rayquaza` | hidden until arrival and after `FLAG_POX_CAUGHT_RAYQUAZA` | wake animation, then a normal wild battle at Lv.70 or the party's top level | keep |

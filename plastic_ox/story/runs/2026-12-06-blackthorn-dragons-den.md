@@ -1,0 +1,8 @@
+# 2026-12-06 Blackthorn / Dragon's Den / Route 46 fixes
+
+- Maps: BlackthornCity_hns, DragonsDen_Cavern_hns, Route46_hns (layout only).
+- Blackthorn: removed the two NPCs in front of the Gym door (doorman `Pox_ClairGuide` at (23,27), league-road boy `Pox_LeagueRoad` at (25,27)). `build_story.py` keeps both scripts and places no object (`guide(..., None, ...)`, links index `False`).
+- Den elder: always visible. Before `FLAG_SYS_GAME_CLEAR` he blocks (26,13); afterwards `PoxRegion_Arrival_BlackthornCity_hns` (region_v7.py) calls `BlackthornCity_EventScript_DenElderStepAside`, moving him to (27,13) facing the door, with a new post-game line. The story bible line "the elder is gone" was changed to "steps aside" at the user's request. The new line does not explain RAYQUAZA.
+- Dragon's Den: surfing keeps the map's theme (`MapKeepsMusicWhileSurfing` in src/overworld.c, used by the Surf field effect and map-load/warp music). RAYQUAZA's coiled body (30-32,38-40) is solid while it is present (ON_LOAD `setmetatile`), and each body tile has a `PoxDragonsDen_RayquazaBody` bg event that starts the same battle. The movement animations are unchanged.
+- Route 46: west-jumping ledges at (24,12)/(24,13) (metatiles 0x83/0x85, the same pair as the route's existing west ledge). The cave mouth can no longer reach the Route 45 seam; Route 45 can still drop west. In region_v7.py, ANCHORS['Route46_hns'] now points at the shelf (25,12), so the pinned seam port stays valid.
+- Harnesses: test_dragons_den.py (elder aside, body collision and interaction, surf music), test_dark_cave.py (`test_route46_shelf`).

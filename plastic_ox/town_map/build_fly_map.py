@@ -119,7 +119,7 @@ ROUTES = [
     [(S, 'MAPSEC_ROUTE_127', run(19, 12, 20, 12))],
     [(S, 'MAPSEC_ROUTE_19', run(18, 10, 18, 11))],
     # Saffron - Meteor Falls - Blackthorn.
-    [(L, 'MAPSEC_ROUTE_5', [(18, 8)]), (L, 'MAPSEC_ROUTE_115', [(18, 7)] + run(17, 7, 11, 7))],
+    [(L, 'MAPSEC_ROUTE_34', [(18, 8)]), (L, 'MAPSEC_ROUTE_115', [(18, 7)] + run(17, 7, 11, 7))],
 ]
 # Extra links between places that are next to each other (or share a row or
 # column) but sit in different chains.

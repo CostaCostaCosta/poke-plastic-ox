@@ -43,7 +43,7 @@ LEGS={
  # route35_park / park_route36 / ecruteak_route119 trigger ids no longer exist.
  'central':('GoldenrodCity_hns',(28,37),[('warp',14),('warp',1),('warp',2),('warp',1),('warp',2),('warp',3),
      ('seam','N','Route37_hns'),('seam','N','EcruteakCity_hns'),('warp',12),('warp',1),('seam','E','FortreeCity'),('seam','E','Route110'),('seam','S','LavenderTown_hns')]),
- 'underground':('LavenderTown_hns',(9,7),[('seam','W','Route8_Frlg'),('warp',0),('warp',3),('warp',1),('warp',0),'route7_route103_a','route103_cinnabar_a']),
+ 'underground':('LavenderTown_hns',(9,7),[('seam','W','Route8_Frlg'),('warp',0),('warp',3),('warp',1),('warp',0),'route7_route103_a']),
  'coast':('PalletTown_Frlg',(12,18),[('seam','S','Route21_North_Frlg'),('seam','S','Route21_South_Frlg'),
      ('seam','S','CinnabarIsland_Frlg')]),
  # Mossdeep surfs north over the seam to Route 19, whose gatehouse (warp 0)
@@ -190,7 +190,8 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('leg',choices=LEGS);args=parser.parse_args()
     name,xy,steps=LEGS[args.leg];g=setup((name,*xy));g.test_water=args.leg not in ('early','central','route2','postgame')
     if args.leg == 'postgame':
-        g.flag('FLAG_POX_SS_TICKET',True)  # the road crew stand aside on the next map load
+        g.flag('FLAG_POX_SS_TICKET',True)
+        g.flag('FLAG_POX_HIDE_LAVENDER_SNORLAX',True)  # SNORLAX is gone from the south road on the next map load
     # The starter script leaves the player in Oak's lab; return to the leg's start.
     g.warp(name,*xy);g.frame(60)
     if args.leg == 'coast':

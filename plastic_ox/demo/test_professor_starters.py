@@ -160,9 +160,10 @@ def logic_tests():
     text, menu = converse(g, script(g, OAK), choose=1)
     assert flags(g, OAK) == [False, True, False] and party(g) == [4], (flags(g, OAK), party(g))
     assert 'received charmander' in text.lower(), text
+    assert g.box_ivs(g.syms['gParties']) == [31] * 6, ('professor gift IVs', g.box_ivs(g.syms['gParties']))
     text, menu = converse(g, script(g, OAK))
     assert not menu and "I'm PROFESSOR OAK" not in text and 'reward is at 50' in text, text
-    print('ok  picked CHARMANDER at level 5 (second row); next milestone 50')
+    print('ok  picked CHARMANDER at level 5 (second row) with 31 IVs in every stat; next milestone 50')
     own(g, range(26, 76))                                         # 75 Kanto, incl. evolutions (Ivysaur etc.)
     text, menu = converse(g, script(g, OAK), choose=1)            # remaining: BULBASAUR, SQUIRTLE
     assert flags(g, OAK) == [False, True, True] and party(g)[-1] == 7, (flags(g, OAK), party(g))

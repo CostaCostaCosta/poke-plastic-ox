@@ -74,7 +74,7 @@ def static_checks():
     for desk in ('Captain', 'FrontierAttendant'):
         check = re.search(rf'PoxFerry_{desk}::\n(?:\t.*\n)*?\tcheckitem ITEM_SS_TICKET\n\tgoto_if_eq VAR_RESULT, FALSE, PoxFerry_\w+NoTicket\n', ferry)
         assert check, desk
-    assert 'goto_if_unset FLAG_POX_SS_TICKET, PoxFerry_Return' in ferry   # Lavender's road crew
+    assert 'setflag FLAG_POX_HIDE_LAVENDER_SNORLAX' in ferry   # Lavender's south-road SNORLAX
     print(f'ok  static: {len(SET_SPECIES)} sets, 7 houses, unique lines, salesman prices, ticket-gated ferry', flush=True)
 
 
@@ -149,6 +149,8 @@ def handoff():
     shot(g, 'frontier_oak')
     print('ok  OAK gives the S.S. TICKET and sends the player south of LAVENDER TOWN', flush=True)
 
+    # SNORLAX (POKe FLUTE, test_lavender_snorlax.py) is the road's own gate.
+    g.flag('FLAG_POX_HIDE_LAVENDER_SNORLAX', True)
     south_road(g)
     assert at(g, 'PlasticOx_Harbor'), g.describe()
     shot(g, 'frontier_pier')

@@ -413,7 +413,7 @@ BLOCKS = [
      [('\tremoveobject LOCALID_SPACE_CENTER_2F_STEVEN\n', '\t@ no STEVEN object on 2F\n')]),
     (M % 'MossdeepCity_SpaceCenter_2F', 'MossdeepCity_SpaceCenter_2F_EventScript_StevenFacePlayerSouth::', 'MossdeepCity_SpaceCenter_2F_EventScript_StevenFacePlayerWest::',
      [('\tturnobject LOCALID_SPACE_CENTER_2F_STEVEN, DIR_NORTH\n', '\t@ no STEVEN object on 2F (south)\n')]),
-    (M % 'MossdeepCity_SpaceCenter_2F', 'MossdeepCity_SpaceCenter_2F_EventScript_StevenFacePlayerWest::', 'MossdeepCity_SpaceCenter_2F_EventScript_RivalRayquazaCall::',
+    (M % 'MossdeepCity_SpaceCenter_2F', 'MossdeepCity_SpaceCenter_2F_EventScript_StevenFacePlayerWest::', '\treturn\n',
      [('\tturnobject LOCALID_SPACE_CENTER_2F_STEVEN, DIR_EAST\n', '\t@ no STEVEN object on 2F (west)\n')]),
     (M % 'CinnabarIsland_Gym_Frlg', 'CinnabarIsland_Gym_EventScript_GymStatue::', 'CinnabarIsland_Gym_EventScript_GymStatuePostVictory::',
      [('FLAG_BADGE07_GET', 'FLAG_BADGE05_GET')]),

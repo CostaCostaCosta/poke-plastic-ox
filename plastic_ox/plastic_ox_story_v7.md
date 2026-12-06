@@ -27,7 +27,7 @@ Major changes from the prior story draft:
 - **Ecruteak's east exit connects directly to Route 119**, establishing the canonical post-Morty path to the Weather Institute and Fortree.
 - **Route 36 east connects to Route 110 west**, but this connection is blocked from the early-game side until the player reaches Fortree. It then unlocks as a world-folding shortcut.
 - **Bill's Sea Cottage moves to the early game** and becomes the location of the player's **first gift Eevee**.
-- **Lavender → Cinnabar progression runs beneath locked Saffron** using the Route 8 Underground Path connection to Route 7, then across Route 103 and south to Cinnabar.
+- **Lavender → Cinnabar progression runs beneath locked Saffron**: the player surfs south from Pallet Town down Route 21 to Cinnabar.
 - **Saffron City remains inaccessible until after Mossdeep**, even though the player physically travels around and beneath it earlier.
 - **Seafoam Islands replace Whirl Islands** as the mandatory southern water dungeon between Cinnabar and Mossdeep.
 - **Ecruteak's west exit is reserved for Victory Road and the Pokémon League** and remains sealed until all eight Badges are obtained.
@@ -416,9 +416,7 @@ Instead, he points the player toward the old underground passage around Saffron.
 
 The practical route is:
 
-**Lavender → Route 8 → Underground Path → Route 7 → Route 103 → south to Cinnabar**
-
-This lets the story and geography reinforce one another: the player must physically pass beneath/around Saffron because the city itself is still sealed.
+**Lavender → Pallet Town → Route 21 (Surf) → Cinnabar**
 
 ## Lavender South — Postgame Foreshadowing
 
@@ -499,7 +497,7 @@ The site is optional and opens after the Pokémon Mansion. Until then a single r
 Each chamber's back wall opens only for the player carrying its tablet:
 
 - **ANCIENT ROCK TABLET** and **ANCIENT ICE TABLET**: the player takes one of the two at Mt. Moon, and earns the other with a clean run on Route 110's Cycling Road.
-- **ANCIENT STEEL TABLET**: the round-two prize of the Underground Path tournament.
+- **ANCIENT STEEL TABLET**: the UUBL-round (fifth) prize of the Goldenrod Underground tournament.
 
 Regirock is in the north chamber, on the main site. Registeel (south-west) and Regice (south-east) are across the pond and need Surf. Behind the wall, the sage and the Regi follow the standard sage + legendary mechanic: beat the sage and the Regi can be caught on the first try. The sages will not battle before the fifth badge for Regirock and Regice, or the sixth for Registeel. Afterwards each sage goes home to the Ecruteak sage office and counts toward the five the Tin Tower keeper waits for.
 
@@ -570,7 +568,7 @@ Completing the Mossdeep event sets the global progression flag that **opens Saff
 
 When the beasts scattered from the Burned Tower, Raikou went looking for thunder and found the abandoned power plant beneath Route 110. The old generator still runs, hot and unattended, and the storm it throws off is close enough to what Raikou left behind that it stayed. A sage followed it there, as Morty ordered, and has kept watch at the generator's foot ever since.
 
-The site is optional and opens after Gym 6. The NEW MAUVILLE KEY is the round-three prize of the Underground Path tournament, and the door off Route 110 holds until the player has both the key and the sixth badge.
+The site is optional and opens after Gym 6. The NEW MAUVILLE KEY is the OU-round (sixth) prize of the Goldenrod Underground tournament, and the door off Route 110 holds until the player has both the key and the sixth badge.
 
 Inside, the sage asks the player to quiet the generator first. The runaway machine keeps Raikou agitated, and nobody can earn its trust over that noise. Once the red stop switch is pressed, the sage and Raikou follow the standard sage + legendary mechanic: beat the sage and Raikou can be caught on the first try. Afterwards the sage goes home to the Ecruteak sage office.
 
@@ -810,7 +808,7 @@ This keeps the main story's southern Lavender exit clean while giving the geogra
 
 The Den's door is across the lake north of the Gym. An elder stands in it and turns everyone away: the Pokémon inside are far too powerful. He is not a quest and has nothing to unlock during the story.
 
-After the player enters the Hall of Fame the elder is gone. Inside, across the flooded cavern, Rayquaza comes down onto the shrine plaza. It is an ordinary wild legendary: Lv.70, or the level of the party's strongest Pokémon when that is higher, with no guaranteed capture and no sage. It stays until it is caught.
+After the player enters the Hall of Fame the elder steps aside: he stays beside the door, lets the player in, and still explains nothing. Inside, across the flooded cavern, Rayquaza comes down onto the shrine plaza. It is an ordinary wild legendary: Lv.70, or the level of the party's strongest Pokémon when that is higher, with no guaranteed capture and no sage. It stays until it is caught.
 
 This is a deliberate exception to staging Ubers on the postgame islands. The scene explains nothing: Rayquaza is not a clue and nobody says why it is there.
 

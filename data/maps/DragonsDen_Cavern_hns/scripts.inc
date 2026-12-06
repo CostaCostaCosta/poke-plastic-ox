@@ -1,5 +1,6 @@
 DragonsDen_Cavern_hns_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, PoxDragonsDen_OnTransition
+	map_script MAP_SCRIPT_ON_LOAD, PoxDragonsDen_OnLoad
 	.byte 0
 
 @ Post-game Dragon's Den: RAYQUAZA on the shrine plaza.
@@ -12,6 +13,48 @@ PoxDragonsDen_OnTransition:
 	call_if_unset FLAG_POX_DEN_RAYQUAZA_ARRIVED, PoxDragonsDen_HideRayquaza
 	call_if_set FLAG_POX_CAUGHT_RAYQUAZA, PoxDragonsDen_HideRayquaza
 	call_if_set FLAG_POX_DEN_RAYQUAZA_ARRIVED, PoxDragonsDen_DisarmArrival
+	end
+
+@ RAYQUAZA's sprite is 64x64 but its object fills one tile (31,40). While it
+@ is on the plaza the tiles under the rest of its coiled body, (30-32,38-40), are made
+@ impassable, and each has a bg event that runs PoxDragonsDen_RayquazaBody, so
+@ pressing A anywhere on the body starts the battle.
+PoxDragonsDen_OnLoad:
+	goto_if_unset FLAG_POX_DEN_RAYQUAZA_ARRIVED, PoxDragonsDen_OnLoadEnd
+	goto_if_set FLAG_POX_CAUGHT_RAYQUAZA, PoxDragonsDen_OnLoadEnd
+	call PoxDragonsDen_BlockBody
+PoxDragonsDen_OnLoadEnd:
+	end
+
+PoxDragonsDen_BlockBody:
+	setmetatile 30, 38, 0x1C6, TRUE
+	setmetatile 31, 38, 0x1C6, TRUE
+	setmetatile 32, 38, 0x1C6, TRUE
+	setmetatile 30, 39, 0x1C6, TRUE
+	setmetatile 31, 39, 0x1C6, TRUE
+	setmetatile 32, 39, 0x1C6, TRUE
+	setmetatile 30, 40, 0x2FA, TRUE
+	setmetatile 32, 40, 0x2FC, TRUE
+	return
+
+PoxDragonsDen_FreeBody:
+	setmetatile 30, 38, 0x1C6, FALSE
+	setmetatile 31, 38, 0x1C6, FALSE
+	setmetatile 32, 38, 0x1C6, FALSE
+	setmetatile 30, 39, 0x1C6, FALSE
+	setmetatile 31, 39, 0x1C6, FALSE
+	setmetatile 32, 39, 0x1C6, FALSE
+	setmetatile 30, 40, 0x2FA, FALSE
+	setmetatile 32, 40, 0x2FC, FALSE
+	return
+
+@ A on any tile of RAYQUAZA's body. Nothing once it is gone (or before it
+@ has arrived).
+PoxDragonsDen_RayquazaBody::
+	goto_if_unset FLAG_POX_DEN_RAYQUAZA_ARRIVED, PoxDragonsDen_RayquazaBodyEnd
+	goto_if_set FLAG_POX_CAUGHT_RAYQUAZA, PoxDragonsDen_RayquazaBodyEnd
+	goto PoxDragonsDen_Rayquaza
+PoxDragonsDen_RayquazaBodyEnd:
 	end
 
 PoxDragonsDen_HideRayquaza:
@@ -78,6 +121,7 @@ PoxDragonsDen_RayquazaArrives::
 	waitmovement 0
 	special RemoveCameraObject
 	setflag FLAG_POX_DEN_RAYQUAZA_ARRIVED
+	call PoxDragonsDen_BlockBody
 	fadeinbgm 1
 	releaseall
 	end
@@ -124,6 +168,8 @@ PoxDragonsDen_RayquazaCaught:
 	setflag FLAG_POX_CAUGHT_RAYQUAZA
 	fadescreenswapbuffers FADE_TO_BLACK
 	removeobject LOCALID_DRAGONS_DEN_RAYQUAZA
+	call PoxDragonsDen_FreeBody
+	special DrawWholeMapView
 	fadescreenswapbuffers FADE_FROM_BLACK
 	msgbox PoxDragonsDen_Text_DenQuiet, MSGBOX_DEFAULT
 	releaseall

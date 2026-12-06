@@ -337,9 +337,9 @@ The player must not enter Saffron during the Lavender-to-Cinnabar trip.
 
 Main-story progression after Lavender:
 
-**Lavender → Route 8 → Underground Path → Route 7 → Route 103 → south to Cinnabar**
+**Lavender → Pallet Town → Route 21 (Surf) → Cinnabar**
 
-This is a core Version 7 traversal beat.
+The Route 103 → Cinnabar portal is retired; Cinnabar is reached only by sea.
 
 It deliberately recreates the classic idea of bypassing inaccessible Saffron while making the city physically central to Plastic Ox.
 
@@ -347,13 +347,9 @@ The Underground Path should remain usable before Saffron itself opens.
 
 ---
 
-# Stage 7 — Route 103 to Cinnabar
+# Stage 7 — Route 21 to Cinnabar
 
-Route 103 is reused as a cross-region connector.
-
-The player emerges from the Route 7 side of the underground bypass, crosses Route 103, and takes its southward connection toward Cinnabar.
-
-This route intentionally brings the player back through geography adjacent to earlier portions of the world without requiring a full retrace.
+With the Surf Key from Fuji, the player surfs south from Pallet Town down Route 21 to Cinnabar.
 
 ## Cinnabar
 
@@ -616,7 +612,7 @@ The final macro-flow is:
 
 ### Act IV — Beneath the locked center and into the south
 
-**Lavender → Route 8 Underground → Route 7 → Route 103 → Cinnabar → Seafoam → Mossdeep**
+**Lavender → Route 8 Underground → Pallet → Route 21 → Cinnabar → Seafoam → Mossdeep**
 
 ### Act V — Central convergence
 

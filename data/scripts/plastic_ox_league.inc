@@ -164,6 +164,12 @@ PoxLeague_Item2::
 	release
 	end
 
+PoxLeague_Item3::
+	lock
+	finditem ITEM_NUGGET
+	release
+	end
+
 PoxLeague_TrailSign::
 	lock
 	faceplayer

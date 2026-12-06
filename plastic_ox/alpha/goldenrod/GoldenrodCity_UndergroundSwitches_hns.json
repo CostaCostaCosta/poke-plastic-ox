@@ -78,6 +78,19 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "PoxGoldenrod_GoldenrodCity_UndergroundSwitches_hns_9",
       "flag": "FLAG_POX_GOLDENROD_ITEM_09"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_MAN_3",
+      "x": 33,
+      "y": 4,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PoxGoldenrod_UndergroundSwitches_Usher",
+      "flag": "0"
     }
   ],
   "warp_events": [
@@ -104,7 +117,7 @@
       "y": 1,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "PoxGoldenrod_Directory"
+      "script": "PoxGoldenrod_Switches_Panel1"
     },
     {
       "type": "sign",
@@ -112,7 +125,7 @@
       "y": 1,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "PoxGoldenrod_Directory"
+      "script": "PoxGoldenrod_Switches_Panel2"
     },
     {
       "type": "sign",
@@ -120,7 +133,7 @@
       "y": 1,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "PoxGoldenrod_Directory"
+      "script": "PoxGoldenrod_Switches_Panel3"
     },
     {
       "type": "sign",
@@ -128,7 +141,7 @@
       "y": 8,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "PoxGoldenrod_Directory"
+      "script": "PoxGoldenrod_Switches_Reset"
     },
     {
       "type": "sign",
@@ -136,7 +149,7 @@
       "y": 8,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "PoxGoldenrod_Directory"
+      "script": "PoxGoldenrod_Switches_Reset"
     },
     {
       "type": "sign",
@@ -144,7 +157,7 @@
       "y": 12,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "PoxGoldenrod_Directory"
+      "script": "PoxGoldenrod_Switches_Reset"
     },
     {
       "type": "sign",
@@ -152,7 +165,7 @@
       "y": 9,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "PoxGoldenrod_Directory"
+      "script": "PoxGoldenrod_Switches_Reset"
     },
     {
       "type": "sign",
@@ -160,7 +173,15 @@
       "y": 8,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "PoxGoldenrod_Directory"
+      "script": "PoxGoldenrod_Switches_Reset"
+    },
+    {
+      "type": "hidden_item",
+      "x": 1,
+      "y": 14,
+      "elevation": 0,
+      "item": "ITEM_RARE_CANDY",
+      "flag": "FLAG_POX_HIDDEN_GOLDENROD_UNDERGROUND_CANDY"
     }
   ],
   "region": "REGION_HOENN"

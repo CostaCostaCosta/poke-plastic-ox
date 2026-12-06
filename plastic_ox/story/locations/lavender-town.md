@@ -8,7 +8,7 @@ depth: full
 wiki: lavendertown-hns
 maps: [LavenderTown_hns]
 also_maps: [PokemonTower_1F_Frlg, PokemonTower_2F_Frlg, PokemonTower_3F_Frlg, PokemonTower_4F_Frlg, PokemonTower_5F_Frlg, PokemonTower_6F_Frlg, PokemonTower_7F_Frlg, LavenderTown_VolunteerPokemonHouse_Frlg, LavenderTown_House1_Frlg, PlasticOx_PokemonTower, PlasticOx_FujiHouse]
-flags: [FLAG_POX_STORY_FUJI, FLAG_POX_GIFT_FUJI, FLAG_POX_FUJI_RESCUED, FLAG_POX_HIDE_HOUSE_FUJI, FLAG_POX_HIDE_LAVENDER_GRUNT_1, FLAG_POX_HIDE_LAVENDER_GRUNT_2, FLAG_POX_HIDE_LAVENDER_GRUNT_3, FLAG_POX_SS_TICKET]
+flags: [FLAG_POX_STORY_FUJI, FLAG_POX_GIFT_FUJI, FLAG_POX_FUJI_RESCUED, FLAG_POX_HIDE_HOUSE_FUJI, FLAG_POX_HIDE_LAVENDER_GRUNT_1, FLAG_POX_HIDE_LAVENDER_GRUNT_2, FLAG_POX_HIDE_LAVENDER_GRUNT_3, FLAG_POX_SS_TICKET, FLAG_POX_HIDE_LAVENDER_SNORLAX]
 badges: []
 trainers: [TRAINER_PLASTIC_OX_TOWERGRUNT1, TRAINER_PLASTIC_OX_TOWERGRUNT2, TRAINER_PLASTIC_OX_TOWERGRUNT3]
 status: implemented
@@ -45,10 +45,12 @@ questions the player has been asking since Ecruteak.
    Bill, or Silph here.
 5. **Saffron stays sealed.** Lavender's west road is the way around the closed
    city, never through it.
-6. **South is postgame.** The harbour road is visibly closed, with people
-   standing at the barrier. Once the Champion has OAK's S.S. TICKET
-   (`FLAG_POX_SS_TICKET`) they stand aside and the road runs down to the ferry
-   pier (`PlasticOx_Harbor`, see `plasticox-harbor.md`). Do not spend the south
+6. **South is postgame.** A sleeping SNORLAX lies across the harbour road.
+   After the LEAGUE a busker in SAFFRON hands over the POKé FLUTE
+   (`saffroncity-hns.md`); the flute wakes SNORLAX for a wild battle and it
+   leaves for good (`FLAG_POX_HIDE_LAVENDER_SNORLAX`). The road then runs down
+   to the ferry pier (`PlasticOx_Harbor`, see `plasticox-harbor.md`), where
+   the CAPTAIN still wants OAK's S.S. TICKET (`FLAG_POX_SS_TICKET`). Do not spend the south
    exit on the Cinnabar transition.
 7. **The tower is a place of grief, not a dungeon.** NPCs lower their voices.
    The player is a visitor here before they are a hero.
@@ -69,8 +71,7 @@ original beat).
 | FUJI's neighbour | town `(12,10)` | before / after rescue | worried / relieved |
 | Mourner | town `(8,21)` | always | visits a NIDORINO buried thirty years ago |
 | Cinnabar road | town `(15,17)` `Pox_CinnabarRoad` | always | Route 8 / Underground / Route 103 directions |
-| South road barrier | town `(13..15,24)` | before `FLAG_POX_SS_TICKET` | ferry clerk, fisherman, kid across the road; three different lines |
-| South road open | clerk `(12,23)`, kid `(16,23)` | `FLAG_POX_SS_TICKET` (or story mode off) | `PoxFerry_LavenderArrival` moves the clerk and the kid to either side of the road mouth on map load; the fisherman is on the pier; the road crosses a map connection (offset 0) into `PlasticOx_Harbor` |
+| South road SNORLAX | town `(14,24)`, invisible flanks `(13,24)`/`(15,24)` | until `FLAG_POX_HIDE_LAVENDER_SNORLAX` | `PoxFerry_Snorlax`: asleep without the POKé FLUTE; with it, YES wakes a Lv. 50 wild SNORLAX battle, then all three objects go and the road crosses a map connection (offset 0) into `PlasticOx_Harbor` |
 | Doors | town `(22,6)` tower, `(8,13)` FUJI's house, `(10,19)` House1, `(22,19)` Soul House | always | real warps to the interiors and back |
 | Soul House | `PlasticOx_FujiHouse` (HNS generic house) | before / after `FLAG_POX_FUJI_RESCUED` | keeper (names, somewhere to sit / FUJI swept the step) and a visitor |
 | Tower floors | `PokemonTower_1F..6F_Frlg` | always | mourners (1F GROWLITHE mourner is an old woman: fifty years of visits) and channelers who speak in fragments (no channeler battles); 5F purified zone heals; item balls on their own POX_EXT flags |
@@ -113,8 +114,6 @@ low down and about 16% on 7F). `pox_progression.py` counts them at the
 > FUJI: I spent a life learning how to keep things. I never learned how to put
 > them back.
 
-> HARBOUR CLERK: Ferry's not running. Hasn't been since the roads moved.
-> Come back when you're famous.
 
 - **Do not:** use "convergence", "adaptive system", "Silph" or "Bill" here.
   Do not make the tower a jump-scare level; the horror is bureaucratic.
@@ -143,7 +142,7 @@ low down and about 16% on 7F). `pox_progression.py` counts them at the
   numbering; remove it with the other placeholder slots before release.
   `PlasticOx_FujiHouse` (the old FUJI teleport room) is now the Soul House.
 - South road and pier: `plastic_ox/alpha/ferry.py` (installed after this
-  module; it gives the clerk and the kid local ids and their ticket lines).
+  module; it places SNORLAX and its flanks and owns the flute battle).
 - Test: `plastic_ox/demo/test_lavender.py`; the south road in
   `plastic_ox/demo/test_ferry.py`
 
