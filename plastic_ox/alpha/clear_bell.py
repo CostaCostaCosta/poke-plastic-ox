@@ -9,6 +9,8 @@ Owns, on top of the maps other modules generate:
   who hands over the CLEAR BELL once ZAPDOS is caught;
 * PlasticOx_BurnedTowerB1F: MORTY waiting where SUICUNE looked back (after
   badge 3) and SUICUNE, who answers the bell; MORTY is SUICUNE's sage;
+* EcruteakCity_hns: MORTY at the Burned Tower door once the player holds the
+  CLEAR BELL (until he goes below, FLAG_POX_MORTY_WENT_BELOW);
 * PlasticOx_MortyGym: the gym MORTY is away while he waits in the tower;
 * TRAINER_PLASTIC_OX_ZAPDOS_SAGE (964) and TRAINER_PLASTIC_OX_SUICUNE_SAGE
   (965, MORTY's own team), both in the Sage trainer-flag range.
@@ -25,6 +27,7 @@ BASE = Path(__file__).with_suffix('')
 RADIO = 'GoldenrodCity_RadioTower_5F_hns'
 TOWER = 'PlasticOx_BurnedTowerB1F'
 GYM = 'PlasticOx_MortyGym'
+CITY = 'EcruteakCity_hns'
 TRAINERS = {'ZAPDOS_SAGE': 964, 'SUICUNE_SAGE': 965}
 
 
@@ -67,6 +70,13 @@ def install(read, put):
     ])
     header(TOWER, 'map_script MAP_SCRIPT_ON_TRANSITION, PoxTower_InitGraphics\n',
            'map_script MAP_SCRIPT_ON_TRANSITION, PoxClearBell_TowerOnTransition\n')
+
+    actors(CITY, [
+        npc('LOCALID_POX_DOOR_MORTY', 'OBJ_EVENT_GFX_MAN_3', 23, 15, 'PoxClearBell_DoorMorty', 'FLAG_TEMP_1',
+            movement='MOVEMENT_TYPE_FACE_LEFT'),
+    ])
+    header(CITY, 'map_script MAP_SCRIPT_ON_TRANSITION, PoxRegion_Arrival_EcruteakCity_hns\n',
+           'map_script MAP_SCRIPT_ON_TRANSITION, PoxClearBell_EcruteakOnTransition\n')
 
     # The gym MORTY keeps the story-NPC hide flag, re-applied on transition,
     # and is away while he waits in the tower.

@@ -383,6 +383,9 @@
 #define FLAG_POX_CAUGHT_SUICUNE (POX_EXT_FLAGS_START + 15)
 // Burned Tower B1F: MORTY rang the CLEAR BELL and SUICUNE came back (shows SUICUNE until caught).
 #define FLAG_POX_RANG_CLEAR_BELL (POX_EXT_FLAGS_START + 16)
+// Ecruteak: MORTY met the player (holding the CLEAR BELL) outside the Burned Tower
+// and went down to B1F to wait. Hides the doorway MORTY; shows the B1F one.
+#define FLAG_POX_MORTY_WENT_BELOW (POX_EXT_FLAGS_START + 52)
 // Ilex Forest shrine: the GS BALL was handed to the Celebi sage (Celebi shows until caught).
 #define FLAG_POX_CELEBI_GS_BALL_GIVEN (POX_EXT_FLAGS_START + 17)
 // Pokémon Mansion B1F: ENTEI caught after its sage (TRAINER_PLASTIC_OX_ENTEI_SAGE).

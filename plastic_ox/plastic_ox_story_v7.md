@@ -590,7 +590,7 @@ With the static gone, the engineer gives the player the **CLEAR BELL**. It was d
 
 After the player earns the third Badge, Morty leaves his Gym and waits under the Burned Tower, on the spot where Suicune looked back at the player. He says the tower once called its Pokémon with a bell, the bell is long gone, and he will wait anyway. He is Suicune's sage.
 
-When the player brings the CLEAR BELL, Morty recognises the tower's own bell and rings it. The ground shakes, and Suicune comes back to the place it last saw the player. Morty battles with his own OU team ending in Suicune; beating him lets any ball catch Suicune on the first try. Afterwards Morty returns to his Gym. He does not join the sage office.
+Once the player holds the CLEAR BELL, Morty is no longer below: he stands outside the Burned Tower door in Ecruteak, a visible sign that something has changed. He recognises the tower's own bell, tells the player to come down to the cellar, and walks in. Under the tower he rings it. The ground shakes, and Suicune comes back to the place it last saw the player. Morty battles with his own OU team ending in Suicune; beating him lets any ball catch Suicune on the first try. Afterwards Morty returns to his Gym. He does not join the sage office.
 
 The chain is optional and ordered: the tournament's NEW MAUVILLE KEY → Raikou's generator → Zapdos at the Radio Tower → the CLEAR BELL → Suicune. The bell is the only explanation. Nobody says why Suicune answers it, and Morty does not explain the convergence. He says only that it came back for the player.
 
