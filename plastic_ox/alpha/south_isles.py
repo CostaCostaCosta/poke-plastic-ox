@@ -712,6 +712,14 @@ SEA = {
     'MAP_CINNABAR_ISLAND': ('gPoxUUCinnabarIsland', 1, SEA_SURF),
     'MAP_ROUTE19': ('gPoxUURoute19', 4, SEA_SURF),
 }
+# The islet at the foot of ROUTE 19 (x 12..16, y 51..54) is a patch of tall
+# grass the player surfs to from MOSSDEEP, before the gym or the Space Center:
+# half MILTANK, half TAUROS (slots 20/20/10/10/10/10/5/5/4/4/1/1).
+SEA_LAND = {
+    'MAP_ROUTE19': (10, [('MILTANK', 37, 39), ('TAUROS', 37, 39), ('MILTANK', 38, 40), ('MILTANK', 38, 40),
+                         ('TAUROS', 38, 40), ('TAUROS', 38, 40), ('MILTANK', 39, 41), ('TAUROS', 39, 41),
+                         ('MILTANK', 39, 41), ('TAUROS', 39, 41), ('MILTANK', 40, 41), ('TAUROS', 40, 41)]),
+}
 BARREN = ('MAP_PLASTIC_OX_ROUTE20_WEST', 'MAP_PLASTIC_OX_ROUTE20_EAST')
 SEA_FISHING = [('MAGIKARP', 36, 38), ('SEAKING', 36, 39), ('KINGLER', 37, 40), ('SEAKING', 37, 40), ('OCTILLERY', 38, 40),
                ('KINGLER', 38, 41), ('SEADRA', 38, 41), ('OCTILLERY', 38, 41), ('SEADRA', 39, 41), ('LANTURN', 39, 41)]
@@ -803,9 +811,13 @@ def install_sea_encounters(read, put):
         kept.append(e)
     table[:] = kept + [caves[name] for name in caves if name not in placed]
     for mapname, (label, rate, surf) in SEA.items():
-        table.append(dict(map=mapname, base_label=label,
-                          water_mons=dict(encounter_rate=rate, mons=_mons(surf)),
-                          fishing_mons=dict(encounter_rate=20, mons=_mons(SEA_FISHING))))
+        entry = dict(map=mapname, base_label=label)
+        if mapname in SEA_LAND:
+            land_rate, land = SEA_LAND[mapname]
+            entry['land_mons'] = dict(encounter_rate=land_rate, mons=_mons(land))
+        entry['water_mons'] = dict(encounter_rate=rate, mons=_mons(surf))
+        entry['fishing_mons'] = dict(encounter_rate=20, mons=_mons(SEA_FISHING))
+        table.append(entry)
     put(path, json.dumps(data, indent=2) + '\n')
 
 
