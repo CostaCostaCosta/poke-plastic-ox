@@ -19,8 +19,10 @@ PoxPostgame_GymOnTransition, PoxPostgame_GymMorty and PoxPostgame_Respawn:
   is out;
 * the real Hall of Fame script (PoxLeague_Hall) clears the six GONE flags and
   keeps CAUGHT;
-* overlap(): reports the Clear Bell MORTY under the Burned Tower standing at
-  the same time as the street MORTY (an observation, not a pass/fail claim).
+* one_morty(): from badge 3 until SUICUNE is caught the street MORTY waits;
+  only the Clear Bell MORTY shows (under the Burned Tower, or at its door
+  while the player holds the CLEAR BELL). The other scenarios start with
+  FLAG_POX_CAUGHT_SUICUNE set, as a Champion normally has it.
 
 Setup writes emulator RAM only (flags, Pokedex bits, position).
 """
@@ -33,7 +35,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import pox_fixtures  # noqa: E402
 from pox_fixtures import ROOT, at, finish_trainer, game, save_reload, shot as _shot  # noqa: E402
 from test_frontier import champion, drive, idle  # noqa: E402
-from test_sudowoodo_v1 import bag, const, in_battle, in_overworld, opcode, run_code, settle  # noqa: E402
+from test_sudowoodo_v1 import bag, const, give_item, in_battle, in_overworld, opcode, run_code, settle  # noqa: E402
 from test_region_walk import current, navigate, pathfind  # noqa: E402
 from test_tin_tower import visible  # noqa: E402
 from walklib import K  # noqa: E402
@@ -47,7 +49,7 @@ pox_fixtures.SHOTS.mkdir(parents=True, exist_ok=True)
 CITY, GYM, OFFICE, CENTER = 'EcruteakCity_hns', 'EcruteakCity_Gym_hns', 'EcruteakCity_SageOffice1_hns', 'EcruteakCity_PokemonCenter_hns'
 TOWER = 'PlasticOx_BurnedTowerB1F'
 MORTY_XY, DOOR = (41, 23), (39, 22)
-STREET_MORTY, GYM_MORTY, TOWER_MORTY = 9, 6, 17     # local ids (object order in map.json)
+DOOR_MORTY, STREET_MORTY, GYM_MORTY, TOWER_MORTY = 9, 10, 6, 17   # local ids (object order in map.json)
 BIRDS, BEASTS = ('ARTICUNO', 'ZAPDOS', 'MOLTRES'), ('ENTEI', 'RAIKOU', 'SUICUNE')
 KIMONO = [f'FLAG_POX_PG_KIMONO_WON_{k}' for k in postgame.KIMONO]
 SILVER, RAINBOW, TICKET = (const('ITEM_' + n, 'items.h') for n in ('SILVER_WING', 'RAINBOW_WING', 'MYSTIC_TICKET'))
@@ -175,6 +177,7 @@ def gym(g):
 
 def new(clear=True):
     g = champion() if clear else game()
+    g.flag('FLAG_POX_CAUGHT_SUICUNE', True)           # the Clear Bell chain is done; see one_morty()
     g.test_water = False
     g.write(g.syms['sWildEncountersDisabled'], 1)
     return g
@@ -419,24 +422,50 @@ def respawn():
           'keeps CAUGHT', flush=True)
 
 
-def overlap():
+def one_morty():
+    """Champion with badge 3 but SUICUNE not caught: exactly one MORTY at a time."""
+    def mortys(g):
+        door = city(g, 22, 15)                        # beside the tower door (23,15)
+        street = city(g)                              # below the office spot (41,23)
+        street = set(door) | set(street)
+        settle(g)
+        g.warp(TOWER, 16, 13)
+        g.frame(120)
+        tower = TOWER_MORTY in visible(g)
+        return DOOR_MORTY in street, STREET_MORTY in street, tower
+
     g = new()
-    g.flag('FLAG_BADGE03_GET', True)
+    g.flag('FLAG_POX_CAUGHT_SUICUNE', False)
+    for f in BADGES:
+        g.flag(f, True)
     g.flag('FLAG_POX_STORY_BURNED_TOWER', True)
-    assert not g.flag('FLAG_POX_CAUGHT_SUICUNE')
-    street = STREET_MORTY in city(g)
-    settle(g)
-    g.warp(TOWER, 16, 13)
-    g.frame(120)
-    tower = TOWER_MORTY in visible(g)
-    shot(g, 'tower_overlap')
-    print(f'note  Champion, badge 3, SUICUNE not caught: street MORTY visible={street}, Clear Bell MORTY under the '
-          f'Burned Tower visible={tower}', flush=True)
-    assert street, 'the street MORTY must not wait on SUICUNE (LUGIA is independent)'
+    catch(g, BIRDS)                                   # the SILVER WING would be due: it still waits
+    assert mortys(g) == (False, False, True), mortys(g)
+    shot(g, 'one_morty_tower')
+    print('ok  badge 3, SUICUNE not caught, no CLEAR BELL: only the MORTY under the Burned Tower; '
+          'the street MORTY waits even with the birds caught', flush=True)
+
+    give_item(g, const('ITEM_CLEAR_BELL', 'items.h'))
+    assert mortys(g) == (True, False, False), mortys(g)
+    print('ok  holding the CLEAR BELL: only the MORTY at the Burned Tower door', flush=True)
+
+    g.flag('FLAG_POX_MORTY_WENT_BELOW', True)
+    assert mortys(g) == (False, False, True), mortys(g)
+    g.flag('FLAG_POX_RANG_CLEAR_BELL', True)
+    assert mortys(g) == (False, False, True), mortys(g)
+    print('ok  after the door talk and the bell: still only the MORTY below', flush=True)
+
+    g.flag('FLAG_POX_CAUGHT_SUICUNE', True)
+    assert mortys(g) == (False, True, False), mortys(g)
+    city(g)
+    assert GYM_MORTY not in gym(g)
+    city(g)
+    assert talk(g) == ['intro', 'silver', 'silver_after', 'ticket']
+    print('ok  SUICUNE caught: the street MORTY is out (the only MORTY; gym empty) and hands over the SILVER WING', flush=True)
 
 
 SCENARIOS = dict(before_hall=before_hall, presence=presence, neither=neither, beasts_first=beasts_first,
-                 birds_first=birds_first, both_at_once=both_at_once, respawn=respawn, overlap=overlap)
+                 birds_first=birds_first, both_at_once=both_at_once, respawn=respawn, one_morty=one_morty)
 
 if __name__ == '__main__':
     for name in sys.argv[1:] or SCENARIOS:

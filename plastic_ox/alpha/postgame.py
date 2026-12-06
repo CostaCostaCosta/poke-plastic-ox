@@ -6,8 +6,9 @@ Owns:
   Hall of Fame), MORTY's wing hub outside the Ecruteak sage office and his
   gym epilogue;
 * EcruteakCity_hns: the postgame MORTY beside the sage office door. He stands
-  there from the Hall of Fame until both wings are handed over; the gym MORTY
-  is away for exactly that long;
+  there from the Hall of Fame until both wings are handed over, except from
+  badge 3 until SUICUNE is caught, while clear_bell.py's MORTY is at the
+  Burned Tower (door or B1F); the gym MORTY is away for that whole span;
 * the five island sailors' return sailing to Lavender's pier (the outbound
   chart is ferry.py's DESTINATIONS).
 
@@ -137,17 +138,23 @@ def scripts():
 ''' + ''.join(f'\tclearflag FLAG_POX_PG_GONE_{m}\n' for m in MONS) + f'''	return
 
 @ Ecruteak: MORTY stands by the sage office from the Hall of Fame until both
-@ wings are handed over. {HIDE} hides him otherwise.
+@ wings are handed over. {HIDE} hides him otherwise. From badge 3 until SUICUNE
+@ is caught MORTY is busy with the Clear Bell (under the Burned Tower, or at
+@ its door while the player holds the bell), so the street MORTY waits too:
+@ only one MORTY at a time.
 {P}EcruteakOnTransition::
 	setflag {HIDE}
 	goto_if_unset FLAG_SYS_GAME_CLEAR, {P}EcruteakArrive
+	goto_if_unset FLAG_BADGE03_GET, {P}EcruteakWings
+	goto_if_unset FLAG_POX_CAUGHT_SUICUNE, {P}EcruteakArrive
+{P}EcruteakWings::
 	goto_if_unset FLAG_POX_PG_GOT_RAINBOW_WING, {P}EcruteakShowMorty
 	goto_if_unset FLAG_POX_PG_GOT_SILVER_WING, {P}EcruteakShowMorty
 	goto {P}EcruteakArrive
 {P}EcruteakShowMorty::
 	clearflag {HIDE}
 {P}EcruteakArrive::
-	goto PoxRegion_Arrival_EcruteakCity_hns
+	goto PoxClearBell_EcruteakOnTransition
 
 @ The gym MORTY is out for exactly as long as the street MORTY is in.
 {P}GymOnTransition::
@@ -334,7 +341,8 @@ def install(read, put):
         elevation=0, movement_type='MOVEMENT_TYPE_FACE_DOWN', movement_range_x=0, movement_range_y=0,
         trainer_type='TRAINER_TYPE_NONE', trainer_sight_or_berry_tree_id='0', script=P + 'Morty', flag=HIDE))
     save(CITY, city)
-    header(CITY, 'map_script MAP_SCRIPT_ON_TRANSITION, PoxRegion_Arrival_EcruteakCity_hns',
+    # clear_bell.py (installed earlier) owns the header first; chain after it.
+    header(CITY, 'map_script MAP_SCRIPT_ON_TRANSITION, PoxClearBell_EcruteakOnTransition',
            f'map_script MAP_SCRIPT_ON_TRANSITION, {P}EcruteakOnTransition')
 
     # --- the gym MORTY steps out while the street MORTY is in ---

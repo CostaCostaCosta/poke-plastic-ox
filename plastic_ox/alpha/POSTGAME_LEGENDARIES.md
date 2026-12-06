@@ -79,10 +79,12 @@ checks each wing on its own in one conversation:
 Before the Hall of Fame the gym Morty is untouched (`PoxPostgame_GymMorty` falls
 through to `Pox_Morty`). Verified by `plastic_ox/demo/test_postgame_morty.py`.
 
-Known overlap: a Champion who has badge 3 but has not caught Suicune also has the
-Clear Bell chain's Morty waiting in `PlasticOx_BurnedTowerB1F` (`clear_bell.py`).
-The street Morty is not hidden for that, because doing so would make Lugia's wing
-wait on Suicune. If it matters, change the tower side.
+One Morty at a time: from badge 3 until Suicune is caught (`FLAG_POX_CAUGHT_SUICUNE`)
+Morty belongs to the Clear Bell chain (`clear_bell.py`). He waits in
+`PlasticOx_BurnedTowerB1F`, or at the Burned Tower door while the player holds the
+CLEAR BELL. For that span the street Morty stays hidden, and so both wings wait on
+Suicune. `PoxPostgame_EcruteakOnTransition` runs first and then chains to
+`PoxClearBell_EcruteakOnTransition`. Verified by `test_postgame_morty.py one_morty`.
 
 At Navel Rock the Ho-Oh branch checks `ITEM_RAINBOW_WING` in `NavelRock_Up1` and
 the Lugia branch checks `ITEM_SILVER_WING` in `NavelRock_Down01`. Neither edits the fork.
@@ -608,7 +610,8 @@ Run on the integrated branch (`agent/postgame-legendaries`):
 
 ## Known limitations
 
-- The two-Morty overlap described under "Morty and the wings".
+- Both wings wait on Suicune for a Champion who has badge 3 but has not caught it
+  (see "Morty and the wings").
 - `OBJ_EVENT_GFX_MAN_3` is Morty's sprite everywhere in Plastic Ox; there is no
   dedicated Morty overworld sprite.
 - The RAINBOW WING and SILVER WING reuse the Pretty Feather icon with two palettes.

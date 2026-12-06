@@ -11,17 +11,23 @@ PoxPostgame_Respawn::
 	return
 
 @ Ecruteak: MORTY stands by the sage office from the Hall of Fame until both
-@ wings are handed over. FLAG_TEMP_6 hides him otherwise.
+@ wings are handed over. FLAG_TEMP_6 hides him otherwise. From badge 3 until SUICUNE
+@ is caught MORTY is busy with the Clear Bell (under the Burned Tower, or at
+@ its door while the player holds the bell), so the street MORTY waits too:
+@ only one MORTY at a time.
 PoxPostgame_EcruteakOnTransition::
 	setflag FLAG_TEMP_6
 	goto_if_unset FLAG_SYS_GAME_CLEAR, PoxPostgame_EcruteakArrive
+	goto_if_unset FLAG_BADGE03_GET, PoxPostgame_EcruteakWings
+	goto_if_unset FLAG_POX_CAUGHT_SUICUNE, PoxPostgame_EcruteakArrive
+PoxPostgame_EcruteakWings::
 	goto_if_unset FLAG_POX_PG_GOT_RAINBOW_WING, PoxPostgame_EcruteakShowMorty
 	goto_if_unset FLAG_POX_PG_GOT_SILVER_WING, PoxPostgame_EcruteakShowMorty
 	goto PoxPostgame_EcruteakArrive
 PoxPostgame_EcruteakShowMorty::
 	clearflag FLAG_TEMP_6
 PoxPostgame_EcruteakArrive::
-	goto PoxRegion_Arrival_EcruteakCity_hns
+	goto PoxClearBell_EcruteakOnTransition
 
 @ The gym MORTY is out for exactly as long as the street MORTY is in.
 PoxPostgame_GymOnTransition::
