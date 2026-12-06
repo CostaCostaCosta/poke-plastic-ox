@@ -661,6 +661,22 @@ const u16 gMetatileAttributes_HoennOrasFortree[] = INCBIN_U16("data/tilesets/sec
 
 const u16 gMetatiles_HoennOrasMossdeep[] = INCBIN_U16("data/tilesets/secondary/hoenn_oras_mossdeep/metatiles.bin");
 const u16 gMetatileAttributes_HoennOrasMossdeep[] = INCBIN_U16("data/tilesets/secondary/hoenn_oras_mossdeep/metatile_attributes.bin");
+
+// Postgame Groudon (One Island, Mt. Ember): FRLG tilesets opted into the Emerald build.
+const u16 gMetatiles_MtEmber[] = INCBIN_U16("data/tilesets/secondary/mt_ember_frlg/metatiles.bin");
+const u16 gMetatileAttributes_MtEmber[] = INCBIN_U16("data/tilesets/secondary/mt_ember_frlg/metatile_attributes.bin");
+
+const u16 gMetatiles_SeviiIslands123[] = INCBIN_U16("data/tilesets/secondary/sevii_islands_123_frlg/metatiles.bin");
+const u16 gMetatileAttributes_SeviiIslands123[] = INCBIN_U16("data/tilesets/secondary/sevii_islands_123_frlg/metatile_attributes.bin");
+
+// FIVE ISLAND (postgame_kyogre.py)
+const u16 gMetatiles_SeviiIslands45[] = INCBIN_U16("data/tilesets/secondary/sevii_islands_45_frlg/metatiles.bin");
+const u16 gMetatileAttributes_SeviiIslands45[] = INCBIN_U16("data/tilesets/secondary/sevii_islands_45_frlg/metatile_attributes.bin");
+
+// FIVE ISLAND (postgame_kyogre.py)
+const u16 gMetatiles_IslandHarbor_Frlg[] = INCBIN_U16("data/tilesets/secondary/island_harbor_frlg/metatiles.bin");
+const u16 gMetatileAttributes_IslandHarbor_Frlg[] = INCBIN_U16("data/tilesets/secondary/island_harbor_frlg/metatile_attributes.bin");
+
 #endif
 
 

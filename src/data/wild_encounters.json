@@ -10250,6 +10250,480 @@
           }
         },
         {
+          "map": "MAP_FIVE_ISLAND",
+          "base_label": "gPoxPgFiveIsland",
+          "water_mons": {
+            "encounter_rate": 4,
+            "mons": [
+              {
+                "min_level": 58,
+                "max_level": 62,
+                "species": "SPECIES_TENTACRUEL"
+              },
+              {
+                "min_level": 58,
+                "max_level": 62,
+                "species": "SPECIES_PELIPPER"
+              },
+              {
+                "min_level": 56,
+                "max_level": 60,
+                "species": "SPECIES_WAILMER"
+              },
+              {
+                "min_level": 60,
+                "max_level": 64,
+                "species": "SPECIES_MANTINE"
+              },
+              {
+                "min_level": 62,
+                "max_level": 66,
+                "species": "SPECIES_LAPRAS"
+              }
+            ]
+          },
+          "fishing_mons": {
+            "encounter_rate": 30,
+            "mons": [
+              {
+                "min_level": 30,
+                "max_level": 35,
+                "species": "SPECIES_MAGIKARP"
+              },
+              {
+                "min_level": 30,
+                "max_level": 35,
+                "species": "SPECIES_TENTACOOL"
+              },
+              {
+                "min_level": 40,
+                "max_level": 45,
+                "species": "SPECIES_HORSEA"
+              },
+              {
+                "min_level": 40,
+                "max_level": 45,
+                "species": "SPECIES_CARVANHA"
+              },
+              {
+                "min_level": 40,
+                "max_level": 45,
+                "species": "SPECIES_CHINCHOU"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_SHARPEDO"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_SEADRA"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_LANTURN"
+              },
+              {
+                "min_level": 58,
+                "max_level": 62,
+                "species": "SPECIES_GYARADOS"
+              },
+              {
+                "min_level": 60,
+                "max_level": 65,
+                "species": "SPECIES_KINGDRA"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_FIVE_ISLAND_WATER_LABYRINTH",
+          "base_label": "gPoxPgWaterLabyrinth",
+          "water_mons": {
+            "encounter_rate": 4,
+            "mons": [
+              {
+                "min_level": 60,
+                "max_level": 64,
+                "species": "SPECIES_TENTACRUEL"
+              },
+              {
+                "min_level": 60,
+                "max_level": 64,
+                "species": "SPECIES_SHARPEDO"
+              },
+              {
+                "min_level": 60,
+                "max_level": 64,
+                "species": "SPECIES_MANTINE"
+              },
+              {
+                "min_level": 62,
+                "max_level": 66,
+                "species": "SPECIES_WAILORD"
+              },
+              {
+                "min_level": 64,
+                "max_level": 68,
+                "species": "SPECIES_GYARADOS"
+              }
+            ]
+          },
+          "fishing_mons": {
+            "encounter_rate": 30,
+            "mons": [
+              {
+                "min_level": 30,
+                "max_level": 35,
+                "species": "SPECIES_MAGIKARP"
+              },
+              {
+                "min_level": 30,
+                "max_level": 35,
+                "species": "SPECIES_TENTACOOL"
+              },
+              {
+                "min_level": 40,
+                "max_level": 45,
+                "species": "SPECIES_HORSEA"
+              },
+              {
+                "min_level": 40,
+                "max_level": 45,
+                "species": "SPECIES_CARVANHA"
+              },
+              {
+                "min_level": 40,
+                "max_level": 45,
+                "species": "SPECIES_CHINCHOU"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_SHARPEDO"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_SEADRA"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_LANTURN"
+              },
+              {
+                "min_level": 58,
+                "max_level": 62,
+                "species": "SPECIES_GYARADOS"
+              },
+              {
+                "min_level": 60,
+                "max_level": 65,
+                "species": "SPECIES_KINGDRA"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_FIVE_ISLAND_RESORT_GORGEOUS",
+          "base_label": "gPoxPgResortGorgeous",
+          "water_mons": {
+            "encounter_rate": 4,
+            "mons": [
+              {
+                "min_level": 60,
+                "max_level": 64,
+                "species": "SPECIES_PELIPPER"
+              },
+              {
+                "min_level": 60,
+                "max_level": 64,
+                "species": "SPECIES_TENTACRUEL"
+              },
+              {
+                "min_level": 60,
+                "max_level": 64,
+                "species": "SPECIES_GOLDUCK"
+              },
+              {
+                "min_level": 62,
+                "max_level": 66,
+                "species": "SPECIES_STARMIE"
+              },
+              {
+                "min_level": 64,
+                "max_level": 68,
+                "species": "SPECIES_LAPRAS"
+              }
+            ]
+          },
+          "fishing_mons": {
+            "encounter_rate": 30,
+            "mons": [
+              {
+                "min_level": 30,
+                "max_level": 35,
+                "species": "SPECIES_MAGIKARP"
+              },
+              {
+                "min_level": 30,
+                "max_level": 35,
+                "species": "SPECIES_TENTACOOL"
+              },
+              {
+                "min_level": 40,
+                "max_level": 45,
+                "species": "SPECIES_HORSEA"
+              },
+              {
+                "min_level": 40,
+                "max_level": 45,
+                "species": "SPECIES_CARVANHA"
+              },
+              {
+                "min_level": 40,
+                "max_level": 45,
+                "species": "SPECIES_CHINCHOU"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_SHARPEDO"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_SEADRA"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_LANTURN"
+              },
+              {
+                "min_level": 58,
+                "max_level": 62,
+                "species": "SPECIES_GYARADOS"
+              },
+              {
+                "min_level": 60,
+                "max_level": 65,
+                "species": "SPECIES_KINGDRA"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_MARINE_CAVE_ENTRANCE",
+          "base_label": "gPoxPgMarineCave",
+          "water_mons": {
+            "encounter_rate": 4,
+            "mons": [
+              {
+                "min_level": 62,
+                "max_level": 66,
+                "species": "SPECIES_LANTURN"
+              },
+              {
+                "min_level": 62,
+                "max_level": 66,
+                "species": "SPECIES_SEALEO"
+              },
+              {
+                "min_level": 62,
+                "max_level": 66,
+                "species": "SPECIES_RELICANTH"
+              },
+              {
+                "min_level": 64,
+                "max_level": 68,
+                "species": "SPECIES_WALREIN"
+              },
+              {
+                "min_level": 66,
+                "max_level": 70,
+                "species": "SPECIES_KINGDRA"
+              }
+            ]
+          },
+          "fishing_mons": {
+            "encounter_rate": 30,
+            "mons": [
+              {
+                "min_level": 30,
+                "max_level": 35,
+                "species": "SPECIES_MAGIKARP"
+              },
+              {
+                "min_level": 30,
+                "max_level": 35,
+                "species": "SPECIES_TENTACOOL"
+              },
+              {
+                "min_level": 40,
+                "max_level": 45,
+                "species": "SPECIES_HORSEA"
+              },
+              {
+                "min_level": 40,
+                "max_level": 45,
+                "species": "SPECIES_CARVANHA"
+              },
+              {
+                "min_level": 40,
+                "max_level": 45,
+                "species": "SPECIES_CHINCHOU"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_SHARPEDO"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_SEADRA"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_LANTURN"
+              },
+              {
+                "min_level": 58,
+                "max_level": 62,
+                "species": "SPECIES_GYARADOS"
+              },
+              {
+                "min_level": 60,
+                "max_level": 65,
+                "species": "SPECIES_KINGDRA"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_FIVE_ISLAND_HARBOR",
+          "base_label": "gPoxPgFiveIslandHarbor",
+          "fishing_mons": {
+            "encounter_rate": 30,
+            "mons": [
+              {
+                "min_level": 30,
+                "max_level": 35,
+                "species": "SPECIES_MAGIKARP"
+              },
+              {
+                "min_level": 30,
+                "max_level": 35,
+                "species": "SPECIES_TENTACOOL"
+              },
+              {
+                "min_level": 40,
+                "max_level": 45,
+                "species": "SPECIES_HORSEA"
+              },
+              {
+                "min_level": 40,
+                "max_level": 45,
+                "species": "SPECIES_CARVANHA"
+              },
+              {
+                "min_level": 40,
+                "max_level": 45,
+                "species": "SPECIES_CHINCHOU"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_SHARPEDO"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_SEADRA"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_LANTURN"
+              },
+              {
+                "min_level": 58,
+                "max_level": 62,
+                "species": "SPECIES_GYARADOS"
+              },
+              {
+                "min_level": 60,
+                "max_level": 65,
+                "species": "SPECIES_KINGDRA"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_MARINE_CAVE_END",
+          "base_label": "gPoxPgMarineCaveEnd",
+          "fishing_mons": {
+            "encounter_rate": 30,
+            "mons": [
+              {
+                "min_level": 30,
+                "max_level": 35,
+                "species": "SPECIES_MAGIKARP"
+              },
+              {
+                "min_level": 30,
+                "max_level": 35,
+                "species": "SPECIES_TENTACOOL"
+              },
+              {
+                "min_level": 40,
+                "max_level": 45,
+                "species": "SPECIES_HORSEA"
+              },
+              {
+                "min_level": 40,
+                "max_level": 45,
+                "species": "SPECIES_CARVANHA"
+              },
+              {
+                "min_level": 40,
+                "max_level": 45,
+                "species": "SPECIES_CHINCHOU"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_SHARPEDO"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_SEADRA"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_LANTURN"
+              },
+              {
+                "min_level": 58,
+                "max_level": 62,
+                "species": "SPECIES_GYARADOS"
+              },
+              {
+                "min_level": 60,
+                "max_level": 65,
+                "species": "SPECIES_KINGDRA"
+              }
+            ]
+          }
+        },
+        {
           "map": "MAP_POKEMON_TOWER_3F",
           "base_label": "gPoxUUPokemonTower3F",
           "land_mons": {
@@ -20216,6 +20690,2887 @@
           }
         },
         {
+          "map": "MAP_ONE_ISLAND_TREASURE_BEACH",
+          "base_label": "gPoxPgGroudonTreasureBeach_Morning",
+          "land_mons": {
+            "encounter_rate": 14,
+            "mons": [
+              {
+                "min_level": 55,
+                "max_level": 57,
+                "species": "SPECIES_SANDSHREW"
+              },
+              {
+                "min_level": 55,
+                "max_level": 57,
+                "species": "SPECIES_TRAPINCH"
+              },
+              {
+                "min_level": 58,
+                "max_level": 60,
+                "species": "SPECIES_SANDSLASH"
+              },
+              {
+                "min_level": 56,
+                "max_level": 58,
+                "species": "SPECIES_BALTOY"
+              },
+              {
+                "min_level": 60,
+                "max_level": 62,
+                "species": "SPECIES_SANDSLASH"
+              },
+              {
+                "min_level": 58,
+                "max_level": 60,
+                "species": "SPECIES_VIBRAVA"
+              },
+              {
+                "min_level": 58,
+                "max_level": 60,
+                "species": "SPECIES_BALTOY"
+              },
+              {
+                "min_level": 60,
+                "max_level": 62,
+                "species": "SPECIES_CLAYDOL"
+              },
+              {
+                "min_level": 60,
+                "max_level": 62,
+                "species": "SPECIES_VIBRAVA"
+              },
+              {
+                "min_level": 62,
+                "max_level": 64,
+                "species": "SPECIES_CLAYDOL"
+              },
+              {
+                "min_level": 62,
+                "max_level": 64,
+                "species": "SPECIES_MAROWAK"
+              },
+              {
+                "min_level": 64,
+                "max_level": 66,
+                "species": "SPECIES_MAROWAK"
+              }
+            ]
+          },
+          "water_mons": {
+            "encounter_rate": 4,
+            "mons": [
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_CORSOLA"
+              },
+              {
+                "min_level": 58,
+                "max_level": 62,
+                "species": "SPECIES_CORSOLA"
+              },
+              {
+                "min_level": 58,
+                "max_level": 62,
+                "species": "SPECIES_RELICANTH"
+              },
+              {
+                "min_level": 60,
+                "max_level": 64,
+                "species": "SPECIES_CORSOLA"
+              },
+              {
+                "min_level": 60,
+                "max_level": 65,
+                "species": "SPECIES_RELICANTH"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_ONE_ISLAND_TREASURE_BEACH",
+          "base_label": "gPoxPgGroudonTreasureBeach_Day",
+          "land_mons": {
+            "encounter_rate": 14,
+            "mons": [
+              {
+                "min_level": 55,
+                "max_level": 57,
+                "species": "SPECIES_SANDSHREW"
+              },
+              {
+                "min_level": 55,
+                "max_level": 57,
+                "species": "SPECIES_TRAPINCH"
+              },
+              {
+                "min_level": 58,
+                "max_level": 60,
+                "species": "SPECIES_SANDSLASH"
+              },
+              {
+                "min_level": 56,
+                "max_level": 58,
+                "species": "SPECIES_BALTOY"
+              },
+              {
+                "min_level": 60,
+                "max_level": 62,
+                "species": "SPECIES_SANDSLASH"
+              },
+              {
+                "min_level": 58,
+                "max_level": 60,
+                "species": "SPECIES_VIBRAVA"
+              },
+              {
+                "min_level": 58,
+                "max_level": 60,
+                "species": "SPECIES_BALTOY"
+              },
+              {
+                "min_level": 60,
+                "max_level": 62,
+                "species": "SPECIES_CLAYDOL"
+              },
+              {
+                "min_level": 60,
+                "max_level": 62,
+                "species": "SPECIES_VIBRAVA"
+              },
+              {
+                "min_level": 62,
+                "max_level": 64,
+                "species": "SPECIES_CLAYDOL"
+              },
+              {
+                "min_level": 62,
+                "max_level": 64,
+                "species": "SPECIES_MAROWAK"
+              },
+              {
+                "min_level": 64,
+                "max_level": 66,
+                "species": "SPECIES_MAROWAK"
+              }
+            ]
+          },
+          "water_mons": {
+            "encounter_rate": 4,
+            "mons": [
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_CORSOLA"
+              },
+              {
+                "min_level": 58,
+                "max_level": 62,
+                "species": "SPECIES_CORSOLA"
+              },
+              {
+                "min_level": 58,
+                "max_level": 62,
+                "species": "SPECIES_RELICANTH"
+              },
+              {
+                "min_level": 60,
+                "max_level": 64,
+                "species": "SPECIES_CORSOLA"
+              },
+              {
+                "min_level": 60,
+                "max_level": 65,
+                "species": "SPECIES_RELICANTH"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_ONE_ISLAND_TREASURE_BEACH",
+          "base_label": "gPoxPgGroudonTreasureBeach_Night",
+          "land_mons": {
+            "encounter_rate": 14,
+            "mons": [
+              {
+                "min_level": 55,
+                "max_level": 57,
+                "species": "SPECIES_SANDSHREW"
+              },
+              {
+                "min_level": 55,
+                "max_level": 57,
+                "species": "SPECIES_TRAPINCH"
+              },
+              {
+                "min_level": 58,
+                "max_level": 60,
+                "species": "SPECIES_SANDSLASH"
+              },
+              {
+                "min_level": 56,
+                "max_level": 58,
+                "species": "SPECIES_BALTOY"
+              },
+              {
+                "min_level": 60,
+                "max_level": 62,
+                "species": "SPECIES_SANDSLASH"
+              },
+              {
+                "min_level": 58,
+                "max_level": 60,
+                "species": "SPECIES_VIBRAVA"
+              },
+              {
+                "min_level": 58,
+                "max_level": 60,
+                "species": "SPECIES_BALTOY"
+              },
+              {
+                "min_level": 60,
+                "max_level": 62,
+                "species": "SPECIES_CLAYDOL"
+              },
+              {
+                "min_level": 60,
+                "max_level": 62,
+                "species": "SPECIES_VIBRAVA"
+              },
+              {
+                "min_level": 62,
+                "max_level": 64,
+                "species": "SPECIES_CLAYDOL"
+              },
+              {
+                "min_level": 62,
+                "max_level": 64,
+                "species": "SPECIES_MAROWAK"
+              },
+              {
+                "min_level": 64,
+                "max_level": 66,
+                "species": "SPECIES_MAROWAK"
+              }
+            ]
+          },
+          "water_mons": {
+            "encounter_rate": 4,
+            "mons": [
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_CORSOLA"
+              },
+              {
+                "min_level": 58,
+                "max_level": 62,
+                "species": "SPECIES_CORSOLA"
+              },
+              {
+                "min_level": 58,
+                "max_level": 62,
+                "species": "SPECIES_RELICANTH"
+              },
+              {
+                "min_level": 60,
+                "max_level": 64,
+                "species": "SPECIES_CORSOLA"
+              },
+              {
+                "min_level": 60,
+                "max_level": 65,
+                "species": "SPECIES_RELICANTH"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_ONE_ISLAND_TREASURE_BEACH",
+          "base_label": "gPoxPgGroudonTreasureBeach",
+          "fishing_mons": {
+            "encounter_rate": 30,
+            "mons": [
+              {
+                "min_level": 30,
+                "max_level": 35,
+                "species": "SPECIES_MAGIKARP"
+              },
+              {
+                "min_level": 30,
+                "max_level": 35,
+                "species": "SPECIES_TENTACOOL"
+              },
+              {
+                "min_level": 40,
+                "max_level": 45,
+                "species": "SPECIES_HORSEA"
+              },
+              {
+                "min_level": 40,
+                "max_level": 45,
+                "species": "SPECIES_CARVANHA"
+              },
+              {
+                "min_level": 40,
+                "max_level": 45,
+                "species": "SPECIES_CHINCHOU"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_SHARPEDO"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_SEADRA"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_LANTURN"
+              },
+              {
+                "min_level": 58,
+                "max_level": 62,
+                "species": "SPECIES_GYARADOS"
+              },
+              {
+                "min_level": 60,
+                "max_level": 65,
+                "species": "SPECIES_KINGDRA"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_ONE_ISLAND_KINDLE_ROAD",
+          "base_label": "gPoxPgGroudonKindleRoad_Morning",
+          "land_mons": {
+            "encounter_rate": 14,
+            "mons": [
+              {
+                "min_level": 56,
+                "max_level": 58,
+                "species": "SPECIES_PONYTA"
+              },
+              {
+                "min_level": 55,
+                "max_level": 57,
+                "species": "SPECIES_GEODUDE"
+              },
+              {
+                "min_level": 56,
+                "max_level": 58,
+                "species": "SPECIES_NUMEL"
+              },
+              {
+                "min_level": 58,
+                "max_level": 60,
+                "species": "SPECIES_PONYTA"
+              },
+              {
+                "min_level": 58,
+                "max_level": 60,
+                "species": "SPECIES_GRAVELER"
+              },
+              {
+                "min_level": 56,
+                "max_level": 58,
+                "species": "SPECIES_SLUGMA"
+              },
+              {
+                "min_level": 60,
+                "max_level": 62,
+                "species": "SPECIES_RAPIDASH"
+              },
+              {
+                "min_level": 58,
+                "max_level": 60,
+                "species": "SPECIES_SANDSLASH"
+              },
+              {
+                "min_level": 60,
+                "max_level": 62,
+                "species": "SPECIES_CAMERUPT"
+              },
+              {
+                "min_level": 62,
+                "max_level": 64,
+                "species": "SPECIES_RAPIDASH"
+              },
+              {
+                "min_level": 60,
+                "max_level": 62,
+                "species": "SPECIES_GROWLITHE"
+              },
+              {
+                "min_level": 62,
+                "max_level": 64,
+                "species": "SPECIES_MAGMAR"
+              }
+            ]
+          },
+          "water_mons": {
+            "encounter_rate": 4,
+            "mons": [
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_CORSOLA"
+              },
+              {
+                "min_level": 58,
+                "max_level": 62,
+                "species": "SPECIES_CORSOLA"
+              },
+              {
+                "min_level": 58,
+                "max_level": 62,
+                "species": "SPECIES_RELICANTH"
+              },
+              {
+                "min_level": 60,
+                "max_level": 64,
+                "species": "SPECIES_CORSOLA"
+              },
+              {
+                "min_level": 60,
+                "max_level": 65,
+                "species": "SPECIES_RELICANTH"
+              }
+            ]
+          },
+          "rock_smash_mons": {
+            "encounter_rate": 20,
+            "mons": [
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_GEODUDE"
+              },
+              {
+                "min_level": 60,
+                "max_level": 64,
+                "species": "SPECIES_GRAVELER"
+              },
+              {
+                "min_level": 58,
+                "max_level": 62,
+                "species": "SPECIES_SLUGMA"
+              },
+              {
+                "min_level": 62,
+                "max_level": 66,
+                "species": "SPECIES_MAGCARGO"
+              },
+              {
+                "min_level": 60,
+                "max_level": 64,
+                "species": "SPECIES_NOSEPASS"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_ONE_ISLAND_KINDLE_ROAD",
+          "base_label": "gPoxPgGroudonKindleRoad_Day",
+          "land_mons": {
+            "encounter_rate": 14,
+            "mons": [
+              {
+                "min_level": 56,
+                "max_level": 58,
+                "species": "SPECIES_PONYTA"
+              },
+              {
+                "min_level": 55,
+                "max_level": 57,
+                "species": "SPECIES_GEODUDE"
+              },
+              {
+                "min_level": 56,
+                "max_level": 58,
+                "species": "SPECIES_NUMEL"
+              },
+              {
+                "min_level": 58,
+                "max_level": 60,
+                "species": "SPECIES_PONYTA"
+              },
+              {
+                "min_level": 58,
+                "max_level": 60,
+                "species": "SPECIES_GRAVELER"
+              },
+              {
+                "min_level": 56,
+                "max_level": 58,
+                "species": "SPECIES_SLUGMA"
+              },
+              {
+                "min_level": 60,
+                "max_level": 62,
+                "species": "SPECIES_RAPIDASH"
+              },
+              {
+                "min_level": 58,
+                "max_level": 60,
+                "species": "SPECIES_SANDSLASH"
+              },
+              {
+                "min_level": 60,
+                "max_level": 62,
+                "species": "SPECIES_CAMERUPT"
+              },
+              {
+                "min_level": 62,
+                "max_level": 64,
+                "species": "SPECIES_RAPIDASH"
+              },
+              {
+                "min_level": 60,
+                "max_level": 62,
+                "species": "SPECIES_GROWLITHE"
+              },
+              {
+                "min_level": 62,
+                "max_level": 64,
+                "species": "SPECIES_MAGMAR"
+              }
+            ]
+          },
+          "water_mons": {
+            "encounter_rate": 4,
+            "mons": [
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_CORSOLA"
+              },
+              {
+                "min_level": 58,
+                "max_level": 62,
+                "species": "SPECIES_CORSOLA"
+              },
+              {
+                "min_level": 58,
+                "max_level": 62,
+                "species": "SPECIES_RELICANTH"
+              },
+              {
+                "min_level": 60,
+                "max_level": 64,
+                "species": "SPECIES_CORSOLA"
+              },
+              {
+                "min_level": 60,
+                "max_level": 65,
+                "species": "SPECIES_RELICANTH"
+              }
+            ]
+          },
+          "rock_smash_mons": {
+            "encounter_rate": 20,
+            "mons": [
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_GEODUDE"
+              },
+              {
+                "min_level": 60,
+                "max_level": 64,
+                "species": "SPECIES_GRAVELER"
+              },
+              {
+                "min_level": 58,
+                "max_level": 62,
+                "species": "SPECIES_SLUGMA"
+              },
+              {
+                "min_level": 62,
+                "max_level": 66,
+                "species": "SPECIES_MAGCARGO"
+              },
+              {
+                "min_level": 60,
+                "max_level": 64,
+                "species": "SPECIES_NOSEPASS"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_ONE_ISLAND_KINDLE_ROAD",
+          "base_label": "gPoxPgGroudonKindleRoad_Night",
+          "land_mons": {
+            "encounter_rate": 14,
+            "mons": [
+              {
+                "min_level": 56,
+                "max_level": 58,
+                "species": "SPECIES_PONYTA"
+              },
+              {
+                "min_level": 55,
+                "max_level": 57,
+                "species": "SPECIES_GEODUDE"
+              },
+              {
+                "min_level": 56,
+                "max_level": 58,
+                "species": "SPECIES_NUMEL"
+              },
+              {
+                "min_level": 58,
+                "max_level": 60,
+                "species": "SPECIES_PONYTA"
+              },
+              {
+                "min_level": 58,
+                "max_level": 60,
+                "species": "SPECIES_GRAVELER"
+              },
+              {
+                "min_level": 56,
+                "max_level": 58,
+                "species": "SPECIES_SLUGMA"
+              },
+              {
+                "min_level": 60,
+                "max_level": 62,
+                "species": "SPECIES_RAPIDASH"
+              },
+              {
+                "min_level": 58,
+                "max_level": 60,
+                "species": "SPECIES_SANDSLASH"
+              },
+              {
+                "min_level": 60,
+                "max_level": 62,
+                "species": "SPECIES_CAMERUPT"
+              },
+              {
+                "min_level": 62,
+                "max_level": 64,
+                "species": "SPECIES_RAPIDASH"
+              },
+              {
+                "min_level": 60,
+                "max_level": 62,
+                "species": "SPECIES_GROWLITHE"
+              },
+              {
+                "min_level": 62,
+                "max_level": 64,
+                "species": "SPECIES_MAGMAR"
+              }
+            ]
+          },
+          "water_mons": {
+            "encounter_rate": 4,
+            "mons": [
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_CORSOLA"
+              },
+              {
+                "min_level": 58,
+                "max_level": 62,
+                "species": "SPECIES_CORSOLA"
+              },
+              {
+                "min_level": 58,
+                "max_level": 62,
+                "species": "SPECIES_RELICANTH"
+              },
+              {
+                "min_level": 60,
+                "max_level": 64,
+                "species": "SPECIES_CORSOLA"
+              },
+              {
+                "min_level": 60,
+                "max_level": 65,
+                "species": "SPECIES_RELICANTH"
+              }
+            ]
+          },
+          "rock_smash_mons": {
+            "encounter_rate": 20,
+            "mons": [
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_GEODUDE"
+              },
+              {
+                "min_level": 60,
+                "max_level": 64,
+                "species": "SPECIES_GRAVELER"
+              },
+              {
+                "min_level": 58,
+                "max_level": 62,
+                "species": "SPECIES_SLUGMA"
+              },
+              {
+                "min_level": 62,
+                "max_level": 66,
+                "species": "SPECIES_MAGCARGO"
+              },
+              {
+                "min_level": 60,
+                "max_level": 64,
+                "species": "SPECIES_NOSEPASS"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_ONE_ISLAND_KINDLE_ROAD",
+          "base_label": "gPoxPgGroudonKindleRoad",
+          "fishing_mons": {
+            "encounter_rate": 30,
+            "mons": [
+              {
+                "min_level": 30,
+                "max_level": 35,
+                "species": "SPECIES_MAGIKARP"
+              },
+              {
+                "min_level": 30,
+                "max_level": 35,
+                "species": "SPECIES_TENTACOOL"
+              },
+              {
+                "min_level": 40,
+                "max_level": 45,
+                "species": "SPECIES_HORSEA"
+              },
+              {
+                "min_level": 40,
+                "max_level": 45,
+                "species": "SPECIES_CARVANHA"
+              },
+              {
+                "min_level": 40,
+                "max_level": 45,
+                "species": "SPECIES_CHINCHOU"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_SHARPEDO"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_SEADRA"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_LANTURN"
+              },
+              {
+                "min_level": 58,
+                "max_level": 62,
+                "species": "SPECIES_GYARADOS"
+              },
+              {
+                "min_level": 60,
+                "max_level": 65,
+                "species": "SPECIES_KINGDRA"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_MT_EMBER_EXTERIOR",
+          "base_label": "gPoxPgGroudonMtEmberExterior_Morning",
+          "land_mons": {
+            "encounter_rate": 14,
+            "mons": [
+              {
+                "min_level": 58,
+                "max_level": 60,
+                "species": "SPECIES_PONYTA"
+              },
+              {
+                "min_level": 58,
+                "max_level": 60,
+                "species": "SPECIES_SLUGMA"
+              },
+              {
+                "min_level": 58,
+                "max_level": 60,
+                "species": "SPECIES_NUMEL"
+              },
+              {
+                "min_level": 60,
+                "max_level": 62,
+                "species": "SPECIES_RAPIDASH"
+              },
+              {
+                "min_level": 60,
+                "max_level": 62,
+                "species": "SPECIES_MAGCARGO"
+              },
+              {
+                "min_level": 58,
+                "max_level": 60,
+                "species": "SPECIES_VULPIX"
+              },
+              {
+                "min_level": 62,
+                "max_level": 64,
+                "species": "SPECIES_CAMERUPT"
+              },
+              {
+                "min_level": 58,
+                "max_level": 60,
+                "species": "SPECIES_HOUNDOUR"
+              },
+              {
+                "min_level": 62,
+                "max_level": 64,
+                "species": "SPECIES_TORKOAL"
+              },
+              {
+                "min_level": 62,
+                "max_level": 64,
+                "species": "SPECIES_HOUNDOOM"
+              },
+              {
+                "min_level": 64,
+                "max_level": 66,
+                "species": "SPECIES_MAGMAR"
+              },
+              {
+                "min_level": 66,
+                "max_level": 68,
+                "species": "SPECIES_MAGMAR"
+              }
+            ]
+          },
+          "rock_smash_mons": {
+            "encounter_rate": 20,
+            "mons": [
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_GEODUDE"
+              },
+              {
+                "min_level": 60,
+                "max_level": 64,
+                "species": "SPECIES_GRAVELER"
+              },
+              {
+                "min_level": 58,
+                "max_level": 62,
+                "species": "SPECIES_SLUGMA"
+              },
+              {
+                "min_level": 62,
+                "max_level": 66,
+                "species": "SPECIES_MAGCARGO"
+              },
+              {
+                "min_level": 60,
+                "max_level": 64,
+                "species": "SPECIES_NOSEPASS"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_MT_EMBER_EXTERIOR",
+          "base_label": "gPoxPgGroudonMtEmberExterior_Day",
+          "land_mons": {
+            "encounter_rate": 14,
+            "mons": [
+              {
+                "min_level": 58,
+                "max_level": 60,
+                "species": "SPECIES_PONYTA"
+              },
+              {
+                "min_level": 58,
+                "max_level": 60,
+                "species": "SPECIES_SLUGMA"
+              },
+              {
+                "min_level": 58,
+                "max_level": 60,
+                "species": "SPECIES_NUMEL"
+              },
+              {
+                "min_level": 60,
+                "max_level": 62,
+                "species": "SPECIES_RAPIDASH"
+              },
+              {
+                "min_level": 60,
+                "max_level": 62,
+                "species": "SPECIES_MAGCARGO"
+              },
+              {
+                "min_level": 58,
+                "max_level": 60,
+                "species": "SPECIES_VULPIX"
+              },
+              {
+                "min_level": 62,
+                "max_level": 64,
+                "species": "SPECIES_CAMERUPT"
+              },
+              {
+                "min_level": 58,
+                "max_level": 60,
+                "species": "SPECIES_HOUNDOUR"
+              },
+              {
+                "min_level": 62,
+                "max_level": 64,
+                "species": "SPECIES_TORKOAL"
+              },
+              {
+                "min_level": 62,
+                "max_level": 64,
+                "species": "SPECIES_HOUNDOOM"
+              },
+              {
+                "min_level": 64,
+                "max_level": 66,
+                "species": "SPECIES_MAGMAR"
+              },
+              {
+                "min_level": 66,
+                "max_level": 68,
+                "species": "SPECIES_MAGMAR"
+              }
+            ]
+          },
+          "rock_smash_mons": {
+            "encounter_rate": 20,
+            "mons": [
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_GEODUDE"
+              },
+              {
+                "min_level": 60,
+                "max_level": 64,
+                "species": "SPECIES_GRAVELER"
+              },
+              {
+                "min_level": 58,
+                "max_level": 62,
+                "species": "SPECIES_SLUGMA"
+              },
+              {
+                "min_level": 62,
+                "max_level": 66,
+                "species": "SPECIES_MAGCARGO"
+              },
+              {
+                "min_level": 60,
+                "max_level": 64,
+                "species": "SPECIES_NOSEPASS"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_MT_EMBER_EXTERIOR",
+          "base_label": "gPoxPgGroudonMtEmberExterior_Night",
+          "land_mons": {
+            "encounter_rate": 14,
+            "mons": [
+              {
+                "min_level": 58,
+                "max_level": 60,
+                "species": "SPECIES_PONYTA"
+              },
+              {
+                "min_level": 58,
+                "max_level": 60,
+                "species": "SPECIES_SLUGMA"
+              },
+              {
+                "min_level": 58,
+                "max_level": 60,
+                "species": "SPECIES_NUMEL"
+              },
+              {
+                "min_level": 60,
+                "max_level": 62,
+                "species": "SPECIES_RAPIDASH"
+              },
+              {
+                "min_level": 60,
+                "max_level": 62,
+                "species": "SPECIES_MAGCARGO"
+              },
+              {
+                "min_level": 58,
+                "max_level": 60,
+                "species": "SPECIES_VULPIX"
+              },
+              {
+                "min_level": 62,
+                "max_level": 64,
+                "species": "SPECIES_CAMERUPT"
+              },
+              {
+                "min_level": 58,
+                "max_level": 60,
+                "species": "SPECIES_HOUNDOUR"
+              },
+              {
+                "min_level": 62,
+                "max_level": 64,
+                "species": "SPECIES_TORKOAL"
+              },
+              {
+                "min_level": 62,
+                "max_level": 64,
+                "species": "SPECIES_HOUNDOOM"
+              },
+              {
+                "min_level": 64,
+                "max_level": 66,
+                "species": "SPECIES_MAGMAR"
+              },
+              {
+                "min_level": 66,
+                "max_level": 68,
+                "species": "SPECIES_MAGMAR"
+              }
+            ]
+          },
+          "rock_smash_mons": {
+            "encounter_rate": 20,
+            "mons": [
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_GEODUDE"
+              },
+              {
+                "min_level": 60,
+                "max_level": 64,
+                "species": "SPECIES_GRAVELER"
+              },
+              {
+                "min_level": 58,
+                "max_level": 62,
+                "species": "SPECIES_SLUGMA"
+              },
+              {
+                "min_level": 62,
+                "max_level": 66,
+                "species": "SPECIES_MAGCARGO"
+              },
+              {
+                "min_level": 60,
+                "max_level": 64,
+                "species": "SPECIES_NOSEPASS"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_MT_EMBER_RUBY_PATH_1F",
+          "base_label": "gPoxPgGroudonRubyPath1F_Morning",
+          "land_mons": {
+            "encounter_rate": 7,
+            "mons": [
+              {
+                "min_level": 60,
+                "max_level": 62,
+                "species": "SPECIES_SLUGMA"
+              },
+              {
+                "min_level": 60,
+                "max_level": 62,
+                "species": "SPECIES_GRAVELER"
+              },
+              {
+                "min_level": 62,
+                "max_level": 64,
+                "species": "SPECIES_MAGCARGO"
+              },
+              {
+                "min_level": 60,
+                "max_level": 62,
+                "species": "SPECIES_RHYHORN"
+              },
+              {
+                "min_level": 62,
+                "max_level": 64,
+                "species": "SPECIES_GRAVELER"
+              },
+              {
+                "min_level": 62,
+                "max_level": 64,
+                "species": "SPECIES_TORKOAL"
+              },
+              {
+                "min_level": 62,
+                "max_level": 64,
+                "species": "SPECIES_ONIX"
+              },
+              {
+                "min_level": 62,
+                "max_level": 64,
+                "species": "SPECIES_LAIRON"
+              },
+              {
+                "min_level": 64,
+                "max_level": 66,
+                "species": "SPECIES_RHYDON"
+              },
+              {
+                "min_level": 64,
+                "max_level": 66,
+                "species": "SPECIES_MAGCARGO"
+              },
+              {
+                "min_level": 66,
+                "max_level": 68,
+                "species": "SPECIES_RHYDON"
+              },
+              {
+                "min_level": 66,
+                "max_level": 68,
+                "species": "SPECIES_CAMERUPT"
+              }
+            ]
+          },
+          "rock_smash_mons": {
+            "encounter_rate": 20,
+            "mons": [
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_GEODUDE"
+              },
+              {
+                "min_level": 60,
+                "max_level": 64,
+                "species": "SPECIES_GRAVELER"
+              },
+              {
+                "min_level": 58,
+                "max_level": 62,
+                "species": "SPECIES_SLUGMA"
+              },
+              {
+                "min_level": 62,
+                "max_level": 66,
+                "species": "SPECIES_MAGCARGO"
+              },
+              {
+                "min_level": 60,
+                "max_level": 64,
+                "species": "SPECIES_NOSEPASS"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_MT_EMBER_RUBY_PATH_1F",
+          "base_label": "gPoxPgGroudonRubyPath1F_Day",
+          "land_mons": {
+            "encounter_rate": 7,
+            "mons": [
+              {
+                "min_level": 60,
+                "max_level": 62,
+                "species": "SPECIES_SLUGMA"
+              },
+              {
+                "min_level": 60,
+                "max_level": 62,
+                "species": "SPECIES_GRAVELER"
+              },
+              {
+                "min_level": 62,
+                "max_level": 64,
+                "species": "SPECIES_MAGCARGO"
+              },
+              {
+                "min_level": 60,
+                "max_level": 62,
+                "species": "SPECIES_RHYHORN"
+              },
+              {
+                "min_level": 62,
+                "max_level": 64,
+                "species": "SPECIES_GRAVELER"
+              },
+              {
+                "min_level": 62,
+                "max_level": 64,
+                "species": "SPECIES_TORKOAL"
+              },
+              {
+                "min_level": 62,
+                "max_level": 64,
+                "species": "SPECIES_ONIX"
+              },
+              {
+                "min_level": 62,
+                "max_level": 64,
+                "species": "SPECIES_LAIRON"
+              },
+              {
+                "min_level": 64,
+                "max_level": 66,
+                "species": "SPECIES_RHYDON"
+              },
+              {
+                "min_level": 64,
+                "max_level": 66,
+                "species": "SPECIES_MAGCARGO"
+              },
+              {
+                "min_level": 66,
+                "max_level": 68,
+                "species": "SPECIES_RHYDON"
+              },
+              {
+                "min_level": 66,
+                "max_level": 68,
+                "species": "SPECIES_CAMERUPT"
+              }
+            ]
+          },
+          "rock_smash_mons": {
+            "encounter_rate": 20,
+            "mons": [
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_GEODUDE"
+              },
+              {
+                "min_level": 60,
+                "max_level": 64,
+                "species": "SPECIES_GRAVELER"
+              },
+              {
+                "min_level": 58,
+                "max_level": 62,
+                "species": "SPECIES_SLUGMA"
+              },
+              {
+                "min_level": 62,
+                "max_level": 66,
+                "species": "SPECIES_MAGCARGO"
+              },
+              {
+                "min_level": 60,
+                "max_level": 64,
+                "species": "SPECIES_NOSEPASS"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_MT_EMBER_RUBY_PATH_1F",
+          "base_label": "gPoxPgGroudonRubyPath1F_Night",
+          "land_mons": {
+            "encounter_rate": 7,
+            "mons": [
+              {
+                "min_level": 60,
+                "max_level": 62,
+                "species": "SPECIES_SLUGMA"
+              },
+              {
+                "min_level": 60,
+                "max_level": 62,
+                "species": "SPECIES_GRAVELER"
+              },
+              {
+                "min_level": 62,
+                "max_level": 64,
+                "species": "SPECIES_MAGCARGO"
+              },
+              {
+                "min_level": 60,
+                "max_level": 62,
+                "species": "SPECIES_RHYHORN"
+              },
+              {
+                "min_level": 62,
+                "max_level": 64,
+                "species": "SPECIES_GRAVELER"
+              },
+              {
+                "min_level": 62,
+                "max_level": 64,
+                "species": "SPECIES_TORKOAL"
+              },
+              {
+                "min_level": 62,
+                "max_level": 64,
+                "species": "SPECIES_ONIX"
+              },
+              {
+                "min_level": 62,
+                "max_level": 64,
+                "species": "SPECIES_LAIRON"
+              },
+              {
+                "min_level": 64,
+                "max_level": 66,
+                "species": "SPECIES_RHYDON"
+              },
+              {
+                "min_level": 64,
+                "max_level": 66,
+                "species": "SPECIES_MAGCARGO"
+              },
+              {
+                "min_level": 66,
+                "max_level": 68,
+                "species": "SPECIES_RHYDON"
+              },
+              {
+                "min_level": 66,
+                "max_level": 68,
+                "species": "SPECIES_CAMERUPT"
+              }
+            ]
+          },
+          "rock_smash_mons": {
+            "encounter_rate": 20,
+            "mons": [
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_GEODUDE"
+              },
+              {
+                "min_level": 60,
+                "max_level": 64,
+                "species": "SPECIES_GRAVELER"
+              },
+              {
+                "min_level": 58,
+                "max_level": 62,
+                "species": "SPECIES_SLUGMA"
+              },
+              {
+                "min_level": 62,
+                "max_level": 66,
+                "species": "SPECIES_MAGCARGO"
+              },
+              {
+                "min_level": 60,
+                "max_level": 64,
+                "species": "SPECIES_NOSEPASS"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_MT_EMBER_RUBY_PATH_B1F",
+          "base_label": "gPoxPgGroudonRubyPathB1F_Morning",
+          "land_mons": {
+            "encounter_rate": 7,
+            "mons": [
+              {
+                "min_level": 60,
+                "max_level": 62,
+                "species": "SPECIES_SLUGMA"
+              },
+              {
+                "min_level": 60,
+                "max_level": 62,
+                "species": "SPECIES_GRAVELER"
+              },
+              {
+                "min_level": 62,
+                "max_level": 64,
+                "species": "SPECIES_MAGCARGO"
+              },
+              {
+                "min_level": 60,
+                "max_level": 62,
+                "species": "SPECIES_RHYHORN"
+              },
+              {
+                "min_level": 62,
+                "max_level": 64,
+                "species": "SPECIES_GRAVELER"
+              },
+              {
+                "min_level": 62,
+                "max_level": 64,
+                "species": "SPECIES_TORKOAL"
+              },
+              {
+                "min_level": 62,
+                "max_level": 64,
+                "species": "SPECIES_ONIX"
+              },
+              {
+                "min_level": 62,
+                "max_level": 64,
+                "species": "SPECIES_LAIRON"
+              },
+              {
+                "min_level": 64,
+                "max_level": 66,
+                "species": "SPECIES_RHYDON"
+              },
+              {
+                "min_level": 64,
+                "max_level": 66,
+                "species": "SPECIES_MAGCARGO"
+              },
+              {
+                "min_level": 66,
+                "max_level": 68,
+                "species": "SPECIES_RHYDON"
+              },
+              {
+                "min_level": 66,
+                "max_level": 68,
+                "species": "SPECIES_CAMERUPT"
+              }
+            ]
+          },
+          "rock_smash_mons": {
+            "encounter_rate": 20,
+            "mons": [
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_GEODUDE"
+              },
+              {
+                "min_level": 60,
+                "max_level": 64,
+                "species": "SPECIES_GRAVELER"
+              },
+              {
+                "min_level": 58,
+                "max_level": 62,
+                "species": "SPECIES_SLUGMA"
+              },
+              {
+                "min_level": 62,
+                "max_level": 66,
+                "species": "SPECIES_MAGCARGO"
+              },
+              {
+                "min_level": 60,
+                "max_level": 64,
+                "species": "SPECIES_NOSEPASS"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_MT_EMBER_RUBY_PATH_B1F",
+          "base_label": "gPoxPgGroudonRubyPathB1F_Day",
+          "land_mons": {
+            "encounter_rate": 7,
+            "mons": [
+              {
+                "min_level": 60,
+                "max_level": 62,
+                "species": "SPECIES_SLUGMA"
+              },
+              {
+                "min_level": 60,
+                "max_level": 62,
+                "species": "SPECIES_GRAVELER"
+              },
+              {
+                "min_level": 62,
+                "max_level": 64,
+                "species": "SPECIES_MAGCARGO"
+              },
+              {
+                "min_level": 60,
+                "max_level": 62,
+                "species": "SPECIES_RHYHORN"
+              },
+              {
+                "min_level": 62,
+                "max_level": 64,
+                "species": "SPECIES_GRAVELER"
+              },
+              {
+                "min_level": 62,
+                "max_level": 64,
+                "species": "SPECIES_TORKOAL"
+              },
+              {
+                "min_level": 62,
+                "max_level": 64,
+                "species": "SPECIES_ONIX"
+              },
+              {
+                "min_level": 62,
+                "max_level": 64,
+                "species": "SPECIES_LAIRON"
+              },
+              {
+                "min_level": 64,
+                "max_level": 66,
+                "species": "SPECIES_RHYDON"
+              },
+              {
+                "min_level": 64,
+                "max_level": 66,
+                "species": "SPECIES_MAGCARGO"
+              },
+              {
+                "min_level": 66,
+                "max_level": 68,
+                "species": "SPECIES_RHYDON"
+              },
+              {
+                "min_level": 66,
+                "max_level": 68,
+                "species": "SPECIES_CAMERUPT"
+              }
+            ]
+          },
+          "rock_smash_mons": {
+            "encounter_rate": 20,
+            "mons": [
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_GEODUDE"
+              },
+              {
+                "min_level": 60,
+                "max_level": 64,
+                "species": "SPECIES_GRAVELER"
+              },
+              {
+                "min_level": 58,
+                "max_level": 62,
+                "species": "SPECIES_SLUGMA"
+              },
+              {
+                "min_level": 62,
+                "max_level": 66,
+                "species": "SPECIES_MAGCARGO"
+              },
+              {
+                "min_level": 60,
+                "max_level": 64,
+                "species": "SPECIES_NOSEPASS"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_MT_EMBER_RUBY_PATH_B1F",
+          "base_label": "gPoxPgGroudonRubyPathB1F_Night",
+          "land_mons": {
+            "encounter_rate": 7,
+            "mons": [
+              {
+                "min_level": 60,
+                "max_level": 62,
+                "species": "SPECIES_SLUGMA"
+              },
+              {
+                "min_level": 60,
+                "max_level": 62,
+                "species": "SPECIES_GRAVELER"
+              },
+              {
+                "min_level": 62,
+                "max_level": 64,
+                "species": "SPECIES_MAGCARGO"
+              },
+              {
+                "min_level": 60,
+                "max_level": 62,
+                "species": "SPECIES_RHYHORN"
+              },
+              {
+                "min_level": 62,
+                "max_level": 64,
+                "species": "SPECIES_GRAVELER"
+              },
+              {
+                "min_level": 62,
+                "max_level": 64,
+                "species": "SPECIES_TORKOAL"
+              },
+              {
+                "min_level": 62,
+                "max_level": 64,
+                "species": "SPECIES_ONIX"
+              },
+              {
+                "min_level": 62,
+                "max_level": 64,
+                "species": "SPECIES_LAIRON"
+              },
+              {
+                "min_level": 64,
+                "max_level": 66,
+                "species": "SPECIES_RHYDON"
+              },
+              {
+                "min_level": 64,
+                "max_level": 66,
+                "species": "SPECIES_MAGCARGO"
+              },
+              {
+                "min_level": 66,
+                "max_level": 68,
+                "species": "SPECIES_RHYDON"
+              },
+              {
+                "min_level": 66,
+                "max_level": 68,
+                "species": "SPECIES_CAMERUPT"
+              }
+            ]
+          },
+          "rock_smash_mons": {
+            "encounter_rate": 20,
+            "mons": [
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_GEODUDE"
+              },
+              {
+                "min_level": 60,
+                "max_level": 64,
+                "species": "SPECIES_GRAVELER"
+              },
+              {
+                "min_level": 58,
+                "max_level": 62,
+                "species": "SPECIES_SLUGMA"
+              },
+              {
+                "min_level": 62,
+                "max_level": 66,
+                "species": "SPECIES_MAGCARGO"
+              },
+              {
+                "min_level": 60,
+                "max_level": 64,
+                "species": "SPECIES_NOSEPASS"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_MT_EMBER_RUBY_PATH_B2F",
+          "base_label": "gPoxPgGroudonRubyPathB2F_Morning",
+          "land_mons": {
+            "encounter_rate": 7,
+            "mons": [
+              {
+                "min_level": 60,
+                "max_level": 62,
+                "species": "SPECIES_SLUGMA"
+              },
+              {
+                "min_level": 60,
+                "max_level": 62,
+                "species": "SPECIES_GRAVELER"
+              },
+              {
+                "min_level": 62,
+                "max_level": 64,
+                "species": "SPECIES_MAGCARGO"
+              },
+              {
+                "min_level": 60,
+                "max_level": 62,
+                "species": "SPECIES_RHYHORN"
+              },
+              {
+                "min_level": 62,
+                "max_level": 64,
+                "species": "SPECIES_GRAVELER"
+              },
+              {
+                "min_level": 62,
+                "max_level": 64,
+                "species": "SPECIES_TORKOAL"
+              },
+              {
+                "min_level": 62,
+                "max_level": 64,
+                "species": "SPECIES_ONIX"
+              },
+              {
+                "min_level": 62,
+                "max_level": 64,
+                "species": "SPECIES_LAIRON"
+              },
+              {
+                "min_level": 64,
+                "max_level": 66,
+                "species": "SPECIES_RHYDON"
+              },
+              {
+                "min_level": 64,
+                "max_level": 66,
+                "species": "SPECIES_MAGCARGO"
+              },
+              {
+                "min_level": 66,
+                "max_level": 68,
+                "species": "SPECIES_RHYDON"
+              },
+              {
+                "min_level": 66,
+                "max_level": 68,
+                "species": "SPECIES_CAMERUPT"
+              }
+            ]
+          },
+          "rock_smash_mons": {
+            "encounter_rate": 20,
+            "mons": [
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_GEODUDE"
+              },
+              {
+                "min_level": 60,
+                "max_level": 64,
+                "species": "SPECIES_GRAVELER"
+              },
+              {
+                "min_level": 58,
+                "max_level": 62,
+                "species": "SPECIES_SLUGMA"
+              },
+              {
+                "min_level": 62,
+                "max_level": 66,
+                "species": "SPECIES_MAGCARGO"
+              },
+              {
+                "min_level": 60,
+                "max_level": 64,
+                "species": "SPECIES_NOSEPASS"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_MT_EMBER_RUBY_PATH_B2F",
+          "base_label": "gPoxPgGroudonRubyPathB2F_Day",
+          "land_mons": {
+            "encounter_rate": 7,
+            "mons": [
+              {
+                "min_level": 60,
+                "max_level": 62,
+                "species": "SPECIES_SLUGMA"
+              },
+              {
+                "min_level": 60,
+                "max_level": 62,
+                "species": "SPECIES_GRAVELER"
+              },
+              {
+                "min_level": 62,
+                "max_level": 64,
+                "species": "SPECIES_MAGCARGO"
+              },
+              {
+                "min_level": 60,
+                "max_level": 62,
+                "species": "SPECIES_RHYHORN"
+              },
+              {
+                "min_level": 62,
+                "max_level": 64,
+                "species": "SPECIES_GRAVELER"
+              },
+              {
+                "min_level": 62,
+                "max_level": 64,
+                "species": "SPECIES_TORKOAL"
+              },
+              {
+                "min_level": 62,
+                "max_level": 64,
+                "species": "SPECIES_ONIX"
+              },
+              {
+                "min_level": 62,
+                "max_level": 64,
+                "species": "SPECIES_LAIRON"
+              },
+              {
+                "min_level": 64,
+                "max_level": 66,
+                "species": "SPECIES_RHYDON"
+              },
+              {
+                "min_level": 64,
+                "max_level": 66,
+                "species": "SPECIES_MAGCARGO"
+              },
+              {
+                "min_level": 66,
+                "max_level": 68,
+                "species": "SPECIES_RHYDON"
+              },
+              {
+                "min_level": 66,
+                "max_level": 68,
+                "species": "SPECIES_CAMERUPT"
+              }
+            ]
+          },
+          "rock_smash_mons": {
+            "encounter_rate": 20,
+            "mons": [
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_GEODUDE"
+              },
+              {
+                "min_level": 60,
+                "max_level": 64,
+                "species": "SPECIES_GRAVELER"
+              },
+              {
+                "min_level": 58,
+                "max_level": 62,
+                "species": "SPECIES_SLUGMA"
+              },
+              {
+                "min_level": 62,
+                "max_level": 66,
+                "species": "SPECIES_MAGCARGO"
+              },
+              {
+                "min_level": 60,
+                "max_level": 64,
+                "species": "SPECIES_NOSEPASS"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_MT_EMBER_RUBY_PATH_B2F",
+          "base_label": "gPoxPgGroudonRubyPathB2F_Night",
+          "land_mons": {
+            "encounter_rate": 7,
+            "mons": [
+              {
+                "min_level": 60,
+                "max_level": 62,
+                "species": "SPECIES_SLUGMA"
+              },
+              {
+                "min_level": 60,
+                "max_level": 62,
+                "species": "SPECIES_GRAVELER"
+              },
+              {
+                "min_level": 62,
+                "max_level": 64,
+                "species": "SPECIES_MAGCARGO"
+              },
+              {
+                "min_level": 60,
+                "max_level": 62,
+                "species": "SPECIES_RHYHORN"
+              },
+              {
+                "min_level": 62,
+                "max_level": 64,
+                "species": "SPECIES_GRAVELER"
+              },
+              {
+                "min_level": 62,
+                "max_level": 64,
+                "species": "SPECIES_TORKOAL"
+              },
+              {
+                "min_level": 62,
+                "max_level": 64,
+                "species": "SPECIES_ONIX"
+              },
+              {
+                "min_level": 62,
+                "max_level": 64,
+                "species": "SPECIES_LAIRON"
+              },
+              {
+                "min_level": 64,
+                "max_level": 66,
+                "species": "SPECIES_RHYDON"
+              },
+              {
+                "min_level": 64,
+                "max_level": 66,
+                "species": "SPECIES_MAGCARGO"
+              },
+              {
+                "min_level": 66,
+                "max_level": 68,
+                "species": "SPECIES_RHYDON"
+              },
+              {
+                "min_level": 66,
+                "max_level": 68,
+                "species": "SPECIES_CAMERUPT"
+              }
+            ]
+          },
+          "rock_smash_mons": {
+            "encounter_rate": 20,
+            "mons": [
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_GEODUDE"
+              },
+              {
+                "min_level": 60,
+                "max_level": 64,
+                "species": "SPECIES_GRAVELER"
+              },
+              {
+                "min_level": 58,
+                "max_level": 62,
+                "species": "SPECIES_SLUGMA"
+              },
+              {
+                "min_level": 62,
+                "max_level": 66,
+                "species": "SPECIES_MAGCARGO"
+              },
+              {
+                "min_level": 60,
+                "max_level": 64,
+                "species": "SPECIES_NOSEPASS"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_MT_EMBER_RUBY_PATH_B3F",
+          "base_label": "gPoxPgGroudonRubyPathB3F_Morning",
+          "land_mons": {
+            "encounter_rate": 7,
+            "mons": [
+              {
+                "min_level": 60,
+                "max_level": 62,
+                "species": "SPECIES_SLUGMA"
+              },
+              {
+                "min_level": 60,
+                "max_level": 62,
+                "species": "SPECIES_GRAVELER"
+              },
+              {
+                "min_level": 62,
+                "max_level": 64,
+                "species": "SPECIES_MAGCARGO"
+              },
+              {
+                "min_level": 60,
+                "max_level": 62,
+                "species": "SPECIES_RHYHORN"
+              },
+              {
+                "min_level": 62,
+                "max_level": 64,
+                "species": "SPECIES_GRAVELER"
+              },
+              {
+                "min_level": 62,
+                "max_level": 64,
+                "species": "SPECIES_TORKOAL"
+              },
+              {
+                "min_level": 62,
+                "max_level": 64,
+                "species": "SPECIES_ONIX"
+              },
+              {
+                "min_level": 62,
+                "max_level": 64,
+                "species": "SPECIES_LAIRON"
+              },
+              {
+                "min_level": 64,
+                "max_level": 66,
+                "species": "SPECIES_RHYDON"
+              },
+              {
+                "min_level": 64,
+                "max_level": 66,
+                "species": "SPECIES_MAGCARGO"
+              },
+              {
+                "min_level": 66,
+                "max_level": 68,
+                "species": "SPECIES_RHYDON"
+              },
+              {
+                "min_level": 66,
+                "max_level": 68,
+                "species": "SPECIES_CAMERUPT"
+              }
+            ]
+          },
+          "rock_smash_mons": {
+            "encounter_rate": 20,
+            "mons": [
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_GEODUDE"
+              },
+              {
+                "min_level": 60,
+                "max_level": 64,
+                "species": "SPECIES_GRAVELER"
+              },
+              {
+                "min_level": 58,
+                "max_level": 62,
+                "species": "SPECIES_SLUGMA"
+              },
+              {
+                "min_level": 62,
+                "max_level": 66,
+                "species": "SPECIES_MAGCARGO"
+              },
+              {
+                "min_level": 60,
+                "max_level": 64,
+                "species": "SPECIES_NOSEPASS"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_MT_EMBER_RUBY_PATH_B3F",
+          "base_label": "gPoxPgGroudonRubyPathB3F_Day",
+          "land_mons": {
+            "encounter_rate": 7,
+            "mons": [
+              {
+                "min_level": 60,
+                "max_level": 62,
+                "species": "SPECIES_SLUGMA"
+              },
+              {
+                "min_level": 60,
+                "max_level": 62,
+                "species": "SPECIES_GRAVELER"
+              },
+              {
+                "min_level": 62,
+                "max_level": 64,
+                "species": "SPECIES_MAGCARGO"
+              },
+              {
+                "min_level": 60,
+                "max_level": 62,
+                "species": "SPECIES_RHYHORN"
+              },
+              {
+                "min_level": 62,
+                "max_level": 64,
+                "species": "SPECIES_GRAVELER"
+              },
+              {
+                "min_level": 62,
+                "max_level": 64,
+                "species": "SPECIES_TORKOAL"
+              },
+              {
+                "min_level": 62,
+                "max_level": 64,
+                "species": "SPECIES_ONIX"
+              },
+              {
+                "min_level": 62,
+                "max_level": 64,
+                "species": "SPECIES_LAIRON"
+              },
+              {
+                "min_level": 64,
+                "max_level": 66,
+                "species": "SPECIES_RHYDON"
+              },
+              {
+                "min_level": 64,
+                "max_level": 66,
+                "species": "SPECIES_MAGCARGO"
+              },
+              {
+                "min_level": 66,
+                "max_level": 68,
+                "species": "SPECIES_RHYDON"
+              },
+              {
+                "min_level": 66,
+                "max_level": 68,
+                "species": "SPECIES_CAMERUPT"
+              }
+            ]
+          },
+          "rock_smash_mons": {
+            "encounter_rate": 20,
+            "mons": [
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_GEODUDE"
+              },
+              {
+                "min_level": 60,
+                "max_level": 64,
+                "species": "SPECIES_GRAVELER"
+              },
+              {
+                "min_level": 58,
+                "max_level": 62,
+                "species": "SPECIES_SLUGMA"
+              },
+              {
+                "min_level": 62,
+                "max_level": 66,
+                "species": "SPECIES_MAGCARGO"
+              },
+              {
+                "min_level": 60,
+                "max_level": 64,
+                "species": "SPECIES_NOSEPASS"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_MT_EMBER_RUBY_PATH_B3F",
+          "base_label": "gPoxPgGroudonRubyPathB3F_Night",
+          "land_mons": {
+            "encounter_rate": 7,
+            "mons": [
+              {
+                "min_level": 60,
+                "max_level": 62,
+                "species": "SPECIES_SLUGMA"
+              },
+              {
+                "min_level": 60,
+                "max_level": 62,
+                "species": "SPECIES_GRAVELER"
+              },
+              {
+                "min_level": 62,
+                "max_level": 64,
+                "species": "SPECIES_MAGCARGO"
+              },
+              {
+                "min_level": 60,
+                "max_level": 62,
+                "species": "SPECIES_RHYHORN"
+              },
+              {
+                "min_level": 62,
+                "max_level": 64,
+                "species": "SPECIES_GRAVELER"
+              },
+              {
+                "min_level": 62,
+                "max_level": 64,
+                "species": "SPECIES_TORKOAL"
+              },
+              {
+                "min_level": 62,
+                "max_level": 64,
+                "species": "SPECIES_ONIX"
+              },
+              {
+                "min_level": 62,
+                "max_level": 64,
+                "species": "SPECIES_LAIRON"
+              },
+              {
+                "min_level": 64,
+                "max_level": 66,
+                "species": "SPECIES_RHYDON"
+              },
+              {
+                "min_level": 64,
+                "max_level": 66,
+                "species": "SPECIES_MAGCARGO"
+              },
+              {
+                "min_level": 66,
+                "max_level": 68,
+                "species": "SPECIES_RHYDON"
+              },
+              {
+                "min_level": 66,
+                "max_level": 68,
+                "species": "SPECIES_CAMERUPT"
+              }
+            ]
+          },
+          "rock_smash_mons": {
+            "encounter_rate": 20,
+            "mons": [
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_GEODUDE"
+              },
+              {
+                "min_level": 60,
+                "max_level": 64,
+                "species": "SPECIES_GRAVELER"
+              },
+              {
+                "min_level": 58,
+                "max_level": 62,
+                "species": "SPECIES_SLUGMA"
+              },
+              {
+                "min_level": 62,
+                "max_level": 66,
+                "species": "SPECIES_MAGCARGO"
+              },
+              {
+                "min_level": 60,
+                "max_level": 64,
+                "species": "SPECIES_NOSEPASS"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_MT_EMBER_RUBY_PATH_B1F_STAIRS",
+          "base_label": "gPoxPgGroudonRubyPathB1FStairs_Morning",
+          "land_mons": {
+            "encounter_rate": 7,
+            "mons": [
+              {
+                "min_level": 60,
+                "max_level": 62,
+                "species": "SPECIES_SLUGMA"
+              },
+              {
+                "min_level": 60,
+                "max_level": 62,
+                "species": "SPECIES_GRAVELER"
+              },
+              {
+                "min_level": 62,
+                "max_level": 64,
+                "species": "SPECIES_MAGCARGO"
+              },
+              {
+                "min_level": 60,
+                "max_level": 62,
+                "species": "SPECIES_RHYHORN"
+              },
+              {
+                "min_level": 62,
+                "max_level": 64,
+                "species": "SPECIES_GRAVELER"
+              },
+              {
+                "min_level": 62,
+                "max_level": 64,
+                "species": "SPECIES_TORKOAL"
+              },
+              {
+                "min_level": 62,
+                "max_level": 64,
+                "species": "SPECIES_ONIX"
+              },
+              {
+                "min_level": 62,
+                "max_level": 64,
+                "species": "SPECIES_LAIRON"
+              },
+              {
+                "min_level": 64,
+                "max_level": 66,
+                "species": "SPECIES_RHYDON"
+              },
+              {
+                "min_level": 64,
+                "max_level": 66,
+                "species": "SPECIES_MAGCARGO"
+              },
+              {
+                "min_level": 66,
+                "max_level": 68,
+                "species": "SPECIES_RHYDON"
+              },
+              {
+                "min_level": 66,
+                "max_level": 68,
+                "species": "SPECIES_CAMERUPT"
+              }
+            ]
+          },
+          "rock_smash_mons": {
+            "encounter_rate": 20,
+            "mons": [
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_GEODUDE"
+              },
+              {
+                "min_level": 60,
+                "max_level": 64,
+                "species": "SPECIES_GRAVELER"
+              },
+              {
+                "min_level": 58,
+                "max_level": 62,
+                "species": "SPECIES_SLUGMA"
+              },
+              {
+                "min_level": 62,
+                "max_level": 66,
+                "species": "SPECIES_MAGCARGO"
+              },
+              {
+                "min_level": 60,
+                "max_level": 64,
+                "species": "SPECIES_NOSEPASS"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_MT_EMBER_RUBY_PATH_B1F_STAIRS",
+          "base_label": "gPoxPgGroudonRubyPathB1FStairs_Day",
+          "land_mons": {
+            "encounter_rate": 7,
+            "mons": [
+              {
+                "min_level": 60,
+                "max_level": 62,
+                "species": "SPECIES_SLUGMA"
+              },
+              {
+                "min_level": 60,
+                "max_level": 62,
+                "species": "SPECIES_GRAVELER"
+              },
+              {
+                "min_level": 62,
+                "max_level": 64,
+                "species": "SPECIES_MAGCARGO"
+              },
+              {
+                "min_level": 60,
+                "max_level": 62,
+                "species": "SPECIES_RHYHORN"
+              },
+              {
+                "min_level": 62,
+                "max_level": 64,
+                "species": "SPECIES_GRAVELER"
+              },
+              {
+                "min_level": 62,
+                "max_level": 64,
+                "species": "SPECIES_TORKOAL"
+              },
+              {
+                "min_level": 62,
+                "max_level": 64,
+                "species": "SPECIES_ONIX"
+              },
+              {
+                "min_level": 62,
+                "max_level": 64,
+                "species": "SPECIES_LAIRON"
+              },
+              {
+                "min_level": 64,
+                "max_level": 66,
+                "species": "SPECIES_RHYDON"
+              },
+              {
+                "min_level": 64,
+                "max_level": 66,
+                "species": "SPECIES_MAGCARGO"
+              },
+              {
+                "min_level": 66,
+                "max_level": 68,
+                "species": "SPECIES_RHYDON"
+              },
+              {
+                "min_level": 66,
+                "max_level": 68,
+                "species": "SPECIES_CAMERUPT"
+              }
+            ]
+          },
+          "rock_smash_mons": {
+            "encounter_rate": 20,
+            "mons": [
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_GEODUDE"
+              },
+              {
+                "min_level": 60,
+                "max_level": 64,
+                "species": "SPECIES_GRAVELER"
+              },
+              {
+                "min_level": 58,
+                "max_level": 62,
+                "species": "SPECIES_SLUGMA"
+              },
+              {
+                "min_level": 62,
+                "max_level": 66,
+                "species": "SPECIES_MAGCARGO"
+              },
+              {
+                "min_level": 60,
+                "max_level": 64,
+                "species": "SPECIES_NOSEPASS"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_MT_EMBER_RUBY_PATH_B1F_STAIRS",
+          "base_label": "gPoxPgGroudonRubyPathB1FStairs_Night",
+          "land_mons": {
+            "encounter_rate": 7,
+            "mons": [
+              {
+                "min_level": 60,
+                "max_level": 62,
+                "species": "SPECIES_SLUGMA"
+              },
+              {
+                "min_level": 60,
+                "max_level": 62,
+                "species": "SPECIES_GRAVELER"
+              },
+              {
+                "min_level": 62,
+                "max_level": 64,
+                "species": "SPECIES_MAGCARGO"
+              },
+              {
+                "min_level": 60,
+                "max_level": 62,
+                "species": "SPECIES_RHYHORN"
+              },
+              {
+                "min_level": 62,
+                "max_level": 64,
+                "species": "SPECIES_GRAVELER"
+              },
+              {
+                "min_level": 62,
+                "max_level": 64,
+                "species": "SPECIES_TORKOAL"
+              },
+              {
+                "min_level": 62,
+                "max_level": 64,
+                "species": "SPECIES_ONIX"
+              },
+              {
+                "min_level": 62,
+                "max_level": 64,
+                "species": "SPECIES_LAIRON"
+              },
+              {
+                "min_level": 64,
+                "max_level": 66,
+                "species": "SPECIES_RHYDON"
+              },
+              {
+                "min_level": 64,
+                "max_level": 66,
+                "species": "SPECIES_MAGCARGO"
+              },
+              {
+                "min_level": 66,
+                "max_level": 68,
+                "species": "SPECIES_RHYDON"
+              },
+              {
+                "min_level": 66,
+                "max_level": 68,
+                "species": "SPECIES_CAMERUPT"
+              }
+            ]
+          },
+          "rock_smash_mons": {
+            "encounter_rate": 20,
+            "mons": [
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_GEODUDE"
+              },
+              {
+                "min_level": 60,
+                "max_level": 64,
+                "species": "SPECIES_GRAVELER"
+              },
+              {
+                "min_level": 58,
+                "max_level": 62,
+                "species": "SPECIES_SLUGMA"
+              },
+              {
+                "min_level": 62,
+                "max_level": 66,
+                "species": "SPECIES_MAGCARGO"
+              },
+              {
+                "min_level": 60,
+                "max_level": 64,
+                "species": "SPECIES_NOSEPASS"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_MT_EMBER_RUBY_PATH_B2F_STAIRS",
+          "base_label": "gPoxPgGroudonRubyPathB2FStairs_Morning",
+          "land_mons": {
+            "encounter_rate": 7,
+            "mons": [
+              {
+                "min_level": 60,
+                "max_level": 62,
+                "species": "SPECIES_SLUGMA"
+              },
+              {
+                "min_level": 60,
+                "max_level": 62,
+                "species": "SPECIES_GRAVELER"
+              },
+              {
+                "min_level": 62,
+                "max_level": 64,
+                "species": "SPECIES_MAGCARGO"
+              },
+              {
+                "min_level": 60,
+                "max_level": 62,
+                "species": "SPECIES_RHYHORN"
+              },
+              {
+                "min_level": 62,
+                "max_level": 64,
+                "species": "SPECIES_GRAVELER"
+              },
+              {
+                "min_level": 62,
+                "max_level": 64,
+                "species": "SPECIES_TORKOAL"
+              },
+              {
+                "min_level": 62,
+                "max_level": 64,
+                "species": "SPECIES_ONIX"
+              },
+              {
+                "min_level": 62,
+                "max_level": 64,
+                "species": "SPECIES_LAIRON"
+              },
+              {
+                "min_level": 64,
+                "max_level": 66,
+                "species": "SPECIES_RHYDON"
+              },
+              {
+                "min_level": 64,
+                "max_level": 66,
+                "species": "SPECIES_MAGCARGO"
+              },
+              {
+                "min_level": 66,
+                "max_level": 68,
+                "species": "SPECIES_RHYDON"
+              },
+              {
+                "min_level": 66,
+                "max_level": 68,
+                "species": "SPECIES_CAMERUPT"
+              }
+            ]
+          },
+          "rock_smash_mons": {
+            "encounter_rate": 20,
+            "mons": [
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_GEODUDE"
+              },
+              {
+                "min_level": 60,
+                "max_level": 64,
+                "species": "SPECIES_GRAVELER"
+              },
+              {
+                "min_level": 58,
+                "max_level": 62,
+                "species": "SPECIES_SLUGMA"
+              },
+              {
+                "min_level": 62,
+                "max_level": 66,
+                "species": "SPECIES_MAGCARGO"
+              },
+              {
+                "min_level": 60,
+                "max_level": 64,
+                "species": "SPECIES_NOSEPASS"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_MT_EMBER_RUBY_PATH_B2F_STAIRS",
+          "base_label": "gPoxPgGroudonRubyPathB2FStairs_Day",
+          "land_mons": {
+            "encounter_rate": 7,
+            "mons": [
+              {
+                "min_level": 60,
+                "max_level": 62,
+                "species": "SPECIES_SLUGMA"
+              },
+              {
+                "min_level": 60,
+                "max_level": 62,
+                "species": "SPECIES_GRAVELER"
+              },
+              {
+                "min_level": 62,
+                "max_level": 64,
+                "species": "SPECIES_MAGCARGO"
+              },
+              {
+                "min_level": 60,
+                "max_level": 62,
+                "species": "SPECIES_RHYHORN"
+              },
+              {
+                "min_level": 62,
+                "max_level": 64,
+                "species": "SPECIES_GRAVELER"
+              },
+              {
+                "min_level": 62,
+                "max_level": 64,
+                "species": "SPECIES_TORKOAL"
+              },
+              {
+                "min_level": 62,
+                "max_level": 64,
+                "species": "SPECIES_ONIX"
+              },
+              {
+                "min_level": 62,
+                "max_level": 64,
+                "species": "SPECIES_LAIRON"
+              },
+              {
+                "min_level": 64,
+                "max_level": 66,
+                "species": "SPECIES_RHYDON"
+              },
+              {
+                "min_level": 64,
+                "max_level": 66,
+                "species": "SPECIES_MAGCARGO"
+              },
+              {
+                "min_level": 66,
+                "max_level": 68,
+                "species": "SPECIES_RHYDON"
+              },
+              {
+                "min_level": 66,
+                "max_level": 68,
+                "species": "SPECIES_CAMERUPT"
+              }
+            ]
+          },
+          "rock_smash_mons": {
+            "encounter_rate": 20,
+            "mons": [
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_GEODUDE"
+              },
+              {
+                "min_level": 60,
+                "max_level": 64,
+                "species": "SPECIES_GRAVELER"
+              },
+              {
+                "min_level": 58,
+                "max_level": 62,
+                "species": "SPECIES_SLUGMA"
+              },
+              {
+                "min_level": 62,
+                "max_level": 66,
+                "species": "SPECIES_MAGCARGO"
+              },
+              {
+                "min_level": 60,
+                "max_level": 64,
+                "species": "SPECIES_NOSEPASS"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_MT_EMBER_RUBY_PATH_B2F_STAIRS",
+          "base_label": "gPoxPgGroudonRubyPathB2FStairs_Night",
+          "land_mons": {
+            "encounter_rate": 7,
+            "mons": [
+              {
+                "min_level": 60,
+                "max_level": 62,
+                "species": "SPECIES_SLUGMA"
+              },
+              {
+                "min_level": 60,
+                "max_level": 62,
+                "species": "SPECIES_GRAVELER"
+              },
+              {
+                "min_level": 62,
+                "max_level": 64,
+                "species": "SPECIES_MAGCARGO"
+              },
+              {
+                "min_level": 60,
+                "max_level": 62,
+                "species": "SPECIES_RHYHORN"
+              },
+              {
+                "min_level": 62,
+                "max_level": 64,
+                "species": "SPECIES_GRAVELER"
+              },
+              {
+                "min_level": 62,
+                "max_level": 64,
+                "species": "SPECIES_TORKOAL"
+              },
+              {
+                "min_level": 62,
+                "max_level": 64,
+                "species": "SPECIES_ONIX"
+              },
+              {
+                "min_level": 62,
+                "max_level": 64,
+                "species": "SPECIES_LAIRON"
+              },
+              {
+                "min_level": 64,
+                "max_level": 66,
+                "species": "SPECIES_RHYDON"
+              },
+              {
+                "min_level": 64,
+                "max_level": 66,
+                "species": "SPECIES_MAGCARGO"
+              },
+              {
+                "min_level": 66,
+                "max_level": 68,
+                "species": "SPECIES_RHYDON"
+              },
+              {
+                "min_level": 66,
+                "max_level": 68,
+                "species": "SPECIES_CAMERUPT"
+              }
+            ]
+          },
+          "rock_smash_mons": {
+            "encounter_rate": 20,
+            "mons": [
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_GEODUDE"
+              },
+              {
+                "min_level": 60,
+                "max_level": 64,
+                "species": "SPECIES_GRAVELER"
+              },
+              {
+                "min_level": 58,
+                "max_level": 62,
+                "species": "SPECIES_SLUGMA"
+              },
+              {
+                "min_level": 62,
+                "max_level": 66,
+                "species": "SPECIES_MAGCARGO"
+              },
+              {
+                "min_level": 60,
+                "max_level": 64,
+                "species": "SPECIES_NOSEPASS"
+              }
+            ]
+          }
+        },
+        {
           "map": "MAP_ROUTE34_HNS",
           "base_label": "gPoxOURoute34Hns",
           "land_mons": {
@@ -22254,6 +25609,478 @@
                 "min_level": 40,
                 "max_level": 40,
                 "species": "SPECIES_POLITOED"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_ONE_ISLAND",
+          "base_label": "gPoxPgOneIsland",
+          "fishing_mons": {
+            "encounter_rate": 30,
+            "mons": [
+              {
+                "min_level": 30,
+                "max_level": 35,
+                "species": "SPECIES_MAGIKARP"
+              },
+              {
+                "min_level": 30,
+                "max_level": 35,
+                "species": "SPECIES_TENTACOOL"
+              },
+              {
+                "min_level": 40,
+                "max_level": 45,
+                "species": "SPECIES_HORSEA"
+              },
+              {
+                "min_level": 40,
+                "max_level": 45,
+                "species": "SPECIES_CARVANHA"
+              },
+              {
+                "min_level": 40,
+                "max_level": 45,
+                "species": "SPECIES_CHINCHOU"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_SHARPEDO"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_SEADRA"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_LANTURN"
+              },
+              {
+                "min_level": 58,
+                "max_level": 62,
+                "species": "SPECIES_GYARADOS"
+              },
+              {
+                "min_level": 60,
+                "max_level": 65,
+                "species": "SPECIES_KINGDRA"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_ONE_ISLAND_HARBOR",
+          "base_label": "gPoxPgOneIslandHarbor",
+          "fishing_mons": {
+            "encounter_rate": 30,
+            "mons": [
+              {
+                "min_level": 30,
+                "max_level": 35,
+                "species": "SPECIES_MAGIKARP"
+              },
+              {
+                "min_level": 30,
+                "max_level": 35,
+                "species": "SPECIES_TENTACOOL"
+              },
+              {
+                "min_level": 40,
+                "max_level": 45,
+                "species": "SPECIES_HORSEA"
+              },
+              {
+                "min_level": 40,
+                "max_level": 45,
+                "species": "SPECIES_CARVANHA"
+              },
+              {
+                "min_level": 40,
+                "max_level": 45,
+                "species": "SPECIES_CHINCHOU"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_SHARPEDO"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_SEADRA"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_LANTURN"
+              },
+              {
+                "min_level": 58,
+                "max_level": 62,
+                "species": "SPECIES_GYARADOS"
+              },
+              {
+                "min_level": 60,
+                "max_level": 65,
+                "species": "SPECIES_KINGDRA"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_BIRTH_ISLAND_EXTERIOR",
+          "base_label": "gPoxPgBirthIsland",
+          "fishing_mons": {
+            "encounter_rate": 30,
+            "mons": [
+              {
+                "min_level": 30,
+                "max_level": 35,
+                "species": "SPECIES_MAGIKARP"
+              },
+              {
+                "min_level": 30,
+                "max_level": 35,
+                "species": "SPECIES_TENTACOOL"
+              },
+              {
+                "min_level": 40,
+                "max_level": 45,
+                "species": "SPECIES_HORSEA"
+              },
+              {
+                "min_level": 40,
+                "max_level": 45,
+                "species": "SPECIES_CARVANHA"
+              },
+              {
+                "min_level": 40,
+                "max_level": 45,
+                "species": "SPECIES_CHINCHOU"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_SHARPEDO"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_SEADRA"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_LANTURN"
+              },
+              {
+                "min_level": 58,
+                "max_level": 62,
+                "species": "SPECIES_GYARADOS"
+              },
+              {
+                "min_level": 60,
+                "max_level": 65,
+                "species": "SPECIES_KINGDRA"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_BIRTH_ISLAND_HARBOR",
+          "base_label": "gPoxPgBirthIslandHarbor",
+          "fishing_mons": {
+            "encounter_rate": 30,
+            "mons": [
+              {
+                "min_level": 30,
+                "max_level": 35,
+                "species": "SPECIES_MAGIKARP"
+              },
+              {
+                "min_level": 30,
+                "max_level": 35,
+                "species": "SPECIES_TENTACOOL"
+              },
+              {
+                "min_level": 40,
+                "max_level": 45,
+                "species": "SPECIES_HORSEA"
+              },
+              {
+                "min_level": 40,
+                "max_level": 45,
+                "species": "SPECIES_CARVANHA"
+              },
+              {
+                "min_level": 40,
+                "max_level": 45,
+                "species": "SPECIES_CHINCHOU"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_SHARPEDO"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_SEADRA"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_LANTURN"
+              },
+              {
+                "min_level": 58,
+                "max_level": 62,
+                "species": "SPECIES_GYARADOS"
+              },
+              {
+                "min_level": 60,
+                "max_level": 65,
+                "species": "SPECIES_KINGDRA"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_FARAWAY_ISLAND_ENTRANCE",
+          "base_label": "gPoxPgFarawayIsland",
+          "fishing_mons": {
+            "encounter_rate": 30,
+            "mons": [
+              {
+                "min_level": 30,
+                "max_level": 35,
+                "species": "SPECIES_MAGIKARP"
+              },
+              {
+                "min_level": 30,
+                "max_level": 35,
+                "species": "SPECIES_TENTACOOL"
+              },
+              {
+                "min_level": 40,
+                "max_level": 45,
+                "species": "SPECIES_HORSEA"
+              },
+              {
+                "min_level": 40,
+                "max_level": 45,
+                "species": "SPECIES_CARVANHA"
+              },
+              {
+                "min_level": 40,
+                "max_level": 45,
+                "species": "SPECIES_CHINCHOU"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_SHARPEDO"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_SEADRA"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_LANTURN"
+              },
+              {
+                "min_level": 58,
+                "max_level": 62,
+                "species": "SPECIES_GYARADOS"
+              },
+              {
+                "min_level": 60,
+                "max_level": 65,
+                "species": "SPECIES_KINGDRA"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_NAVEL_ROCK_EXTERIOR",
+          "base_label": "gPoxPgNavelRock",
+          "fishing_mons": {
+            "encounter_rate": 30,
+            "mons": [
+              {
+                "min_level": 30,
+                "max_level": 35,
+                "species": "SPECIES_MAGIKARP"
+              },
+              {
+                "min_level": 30,
+                "max_level": 35,
+                "species": "SPECIES_TENTACOOL"
+              },
+              {
+                "min_level": 40,
+                "max_level": 45,
+                "species": "SPECIES_HORSEA"
+              },
+              {
+                "min_level": 40,
+                "max_level": 45,
+                "species": "SPECIES_CARVANHA"
+              },
+              {
+                "min_level": 40,
+                "max_level": 45,
+                "species": "SPECIES_CHINCHOU"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_SHARPEDO"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_SEADRA"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_LANTURN"
+              },
+              {
+                "min_level": 58,
+                "max_level": 62,
+                "species": "SPECIES_GYARADOS"
+              },
+              {
+                "min_level": 60,
+                "max_level": 65,
+                "species": "SPECIES_KINGDRA"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_NAVEL_ROCK_HARBOR",
+          "base_label": "gPoxPgNavelRockHarbor",
+          "fishing_mons": {
+            "encounter_rate": 30,
+            "mons": [
+              {
+                "min_level": 30,
+                "max_level": 35,
+                "species": "SPECIES_MAGIKARP"
+              },
+              {
+                "min_level": 30,
+                "max_level": 35,
+                "species": "SPECIES_TENTACOOL"
+              },
+              {
+                "min_level": 40,
+                "max_level": 45,
+                "species": "SPECIES_HORSEA"
+              },
+              {
+                "min_level": 40,
+                "max_level": 45,
+                "species": "SPECIES_CARVANHA"
+              },
+              {
+                "min_level": 40,
+                "max_level": 45,
+                "species": "SPECIES_CHINCHOU"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_SHARPEDO"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_SEADRA"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_LANTURN"
+              },
+              {
+                "min_level": 58,
+                "max_level": 62,
+                "species": "SPECIES_GYARADOS"
+              },
+              {
+                "min_level": 60,
+                "max_level": 65,
+                "species": "SPECIES_KINGDRA"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_NAVEL_ROCK_BOTTOM",
+          "base_label": "gPoxPgNavelRockBottom",
+          "fishing_mons": {
+            "encounter_rate": 30,
+            "mons": [
+              {
+                "min_level": 30,
+                "max_level": 35,
+                "species": "SPECIES_MAGIKARP"
+              },
+              {
+                "min_level": 30,
+                "max_level": 35,
+                "species": "SPECIES_TENTACOOL"
+              },
+              {
+                "min_level": 40,
+                "max_level": 45,
+                "species": "SPECIES_HORSEA"
+              },
+              {
+                "min_level": 40,
+                "max_level": 45,
+                "species": "SPECIES_CARVANHA"
+              },
+              {
+                "min_level": 40,
+                "max_level": 45,
+                "species": "SPECIES_CHINCHOU"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_SHARPEDO"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_SEADRA"
+              },
+              {
+                "min_level": 55,
+                "max_level": 60,
+                "species": "SPECIES_LANTURN"
+              },
+              {
+                "min_level": 58,
+                "max_level": 62,
+                "species": "SPECIES_GYARADOS"
+              },
+              {
+                "min_level": 60,
+                "max_level": 65,
+                "species": "SPECIES_KINGDRA"
               }
             ]
           }

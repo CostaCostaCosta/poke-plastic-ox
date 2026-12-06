@@ -3,7 +3,7 @@
   "name": "OneIsland_PokemonCenter_1F_Frlg",
   "layout": "LAYOUT_ONE_ISLAND_POKEMON_CENTER_1F",
   "music": "MUS_RG_NET_CENTER",
-  "region": "REGION_KANTO",
+  "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_ONE_ISLAND",
   "requires_flash": false,
   "weather": "WEATHER_NONE",
@@ -28,38 +28,8 @@
       "movement_range_y": 1,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "OneIsland_PokemonCenter_1F_EventScript_Nurse",
+      "script": "PoxPgGroudon_Nurse",
       "flag": "0"
-    },
-    {
-      "local_id": "LOCALID_ONE_ISLAND_POKEMON_CENTER_BILL",
-      "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_BILL",
-      "x": 14,
-      "y": 6,
-      "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_FACE_UP",
-      "movement_range_x": 1,
-      "movement_range_y": 1,
-      "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "0",
-      "script": "OneIsland_PokemonCenter_1F_EventScript_Bill",
-      "flag": "FLAG_HIDE_ONE_ISLAND_POKECENTER_BILL"
-    },
-    {
-      "local_id": "LOCALID_CELIO",
-      "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_CELIO",
-      "x": 15,
-      "y": 6,
-      "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_FACE_UP",
-      "movement_range_x": 1,
-      "movement_range_y": 1,
-      "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "0",
-      "script": "OneIsland_PokemonCenter_1F_EventScript_Celio",
-      "flag": "FLAG_HIDE_ONE_ISLAND_POKECENTER_CELIO"
     },
     {
       "type": "object",
@@ -67,12 +37,12 @@
       "x": 6,
       "y": 8,
       "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_WANDER_AROUND",
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 1,
       "movement_range_y": 1,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "OneIsland_PokemonCenter_1F_EventScript_LittleBoy",
+      "script": "PoxPgGroudon_CenterBoy",
       "flag": "0"
     },
     {
@@ -86,7 +56,7 @@
       "movement_range_y": 1,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "OneIsland_PokemonCenter_1F_EventScript_Hiker",
+      "script": "PoxPgGroudon_CenterHiker",
       "flag": "0"
     },
     {
@@ -100,7 +70,7 @@
       "movement_range_y": 1,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "OneIsland_PokemonCenter_1F_EventScript_BattleGirl",
+      "script": "PoxPgGroudon_CenterGirl",
       "flag": "0"
     }
   ],
@@ -120,44 +90,7 @@
       "dest_warp_id": "0"
     }
   ],
-  "coord_events": [
-    {
-      "type": "trigger",
-      "x": 12,
-      "y": 6,
-      "elevation": 3,
-      "var": "VAR_MAP_SCENE_ONE_ISLAND_POKEMON_CENTER_1F",
-      "var_value": "2",
-      "script": "OneIsland_PokemonCenter_1F_EventScript_LeaveOneIslandTriggerTop"
-    },
-    {
-      "type": "trigger",
-      "x": 12,
-      "y": 7,
-      "elevation": 3,
-      "var": "VAR_MAP_SCENE_ONE_ISLAND_POKEMON_CENTER_1F",
-      "var_value": "2",
-      "script": "OneIsland_PokemonCenter_1F_EventScript_LeaveOneIslandTriggerMidTop"
-    },
-    {
-      "type": "trigger",
-      "x": 12,
-      "y": 8,
-      "elevation": 3,
-      "var": "VAR_MAP_SCENE_ONE_ISLAND_POKEMON_CENTER_1F",
-      "var_value": "2",
-      "script": "OneIsland_PokemonCenter_1F_EventScript_LeaveOneIslandTriggerMidBottom"
-    },
-    {
-      "type": "trigger",
-      "x": 12,
-      "y": 9,
-      "elevation": 3,
-      "var": "VAR_MAP_SCENE_ONE_ISLAND_POKEMON_CENTER_1F",
-      "var_value": "2",
-      "script": "OneIsland_PokemonCenter_1F_EventScript_LeaveOneIslandTriggerBottom"
-    }
-  ],
+  "coord_events": [],
   "bg_events": [
     {
       "type": "sign",
@@ -165,7 +98,7 @@
       "y": 2,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "OneIsland_PokemonCenter_1F_EventScript_NetworkMachine"
+      "script": "PoxPgGroudon_CenterMachine"
     },
     {
       "type": "sign",
@@ -173,7 +106,7 @@
       "y": 3,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "OneIsland_PokemonCenter_1F_EventScript_NetworkMachine"
+      "script": "PoxPgGroudon_CenterMachine"
     },
     {
       "type": "sign",
@@ -181,7 +114,7 @@
       "y": 4,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "OneIsland_PokemonCenter_1F_EventScript_NetworkMachine"
+      "script": "PoxPgGroudon_CenterMachine"
     },
     {
       "type": "sign",
@@ -189,7 +122,7 @@
       "y": 5,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "OneIsland_PokemonCenter_1F_EventScript_NetworkMachine"
+      "script": "PoxPgGroudon_CenterMachine"
     },
     {
       "type": "sign",
@@ -197,7 +130,7 @@
       "y": 5,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "OneIsland_PokemonCenter_1F_EventScript_NetworkMachine"
+      "script": "PoxPgGroudon_CenterMachine"
     },
     {
       "type": "sign",
@@ -205,7 +138,7 @@
       "y": 5,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "OneIsland_PokemonCenter_1F_EventScript_NetworkMachine"
+      "script": "PoxPgGroudon_CenterMachine"
     },
     {
       "type": "sign",
@@ -213,7 +146,7 @@
       "y": 5,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "OneIsland_PokemonCenter_1F_EventScript_NetworkMachine"
+      "script": "PoxPgGroudon_CenterMachine"
     },
     {
       "type": "sign",
@@ -221,7 +154,7 @@
       "y": 5,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "OneIsland_PokemonCenter_1F_EventScript_NetworkMachine"
+      "script": "PoxPgGroudon_CenterMachine"
     },
     {
       "type": "sign",
@@ -229,7 +162,7 @@
       "y": 5,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "OneIsland_PokemonCenter_1F_EventScript_NetworkMachine"
+      "script": "PoxPgGroudon_CenterMachine"
     }
   ]
 }

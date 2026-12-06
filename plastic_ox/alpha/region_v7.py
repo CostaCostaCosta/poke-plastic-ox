@@ -1025,3 +1025,5 @@ def apply_region(read, put):
     install_frontier(read, put)
     from ferry import install as install_ferry
     install_ferry(read, put)
+    from postgame import install as install_postgame
+    install_postgame(read, put)

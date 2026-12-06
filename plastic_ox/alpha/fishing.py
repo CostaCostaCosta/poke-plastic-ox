@@ -67,6 +67,18 @@ BORROWED = [
     # Postgame.
     ('MAP_PLASTIC_OX_HARBOR', 'gPoxOUHarbor', 'gPoxOURoute115'),
     ('MAP_MT_SILVER_SUMMIT_DAY_HNS', 'gPoxCeruleanCaveSummit', 'gPoxCeruleanCave2F_Morning'),
+    # Postgame islands (postgame.py): the same open sea as FIVE ISLAND
+    # (postgame_kyogre.py's rod table), which shares their Hall of Fame gate.
+    ('MAP_ONE_ISLAND', 'gPoxPgOneIsland', 'gPoxPgFiveIsland'),
+    ('MAP_ONE_ISLAND_HARBOR', 'gPoxPgOneIslandHarbor', 'gPoxPgFiveIsland'),
+    ('MAP_ONE_ISLAND_KINDLE_ROAD', 'gPoxPgGroudonKindleRoad', 'gPoxPgFiveIsland'),
+    ('MAP_ONE_ISLAND_TREASURE_BEACH', 'gPoxPgGroudonTreasureBeach', 'gPoxPgFiveIsland'),
+    ('MAP_BIRTH_ISLAND_EXTERIOR', 'gPoxPgBirthIsland', 'gPoxPgFiveIsland'),
+    ('MAP_BIRTH_ISLAND_HARBOR', 'gPoxPgBirthIslandHarbor', 'gPoxPgFiveIsland'),
+    ('MAP_FARAWAY_ISLAND_ENTRANCE', 'gPoxPgFarawayIsland', 'gPoxPgFiveIsland'),
+    ('MAP_NAVEL_ROCK_EXTERIOR', 'gPoxPgNavelRock', 'gPoxPgFiveIsland'),
+    ('MAP_NAVEL_ROCK_HARBOR', 'gPoxPgNavelRockHarbor', 'gPoxPgFiveIsland'),
+    ('MAP_NAVEL_ROCK_BOTTOM', 'gPoxPgNavelRockBottom', 'gPoxPgFiveIsland'),
 ]
 _TIME = re.compile(r'_(Morning|Day|Evening|Night)$')
 _FRLG = re.compile(r'(FireRed|LeafGreen)')

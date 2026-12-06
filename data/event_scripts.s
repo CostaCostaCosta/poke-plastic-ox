@@ -78,6 +78,7 @@
 #include "constants/speaker_names.h"
 	.include "asm/macros.inc"
 	.include "asm/macros/event.inc"
+	.include "asm/macros/plastic_ox_postgame.inc"
 	.include "constants/constants.inc"
 
 	.section script_data, "aw", %progbits
@@ -2032,3 +2033,10 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 	.include "data/scripts/plastic_ox_saffron.inc"
 	.include "data/scripts/plastic_ox_frontier.inc"
 	.include "data/scripts/plastic_ox_ferry.inc"
+	.include "data/scripts/plastic_ox_postgame.inc"
+	.include "data/scripts/plastic_ox_postgame_deoxys.inc"
+	.include "data/scripts/plastic_ox_postgame_groudon.inc"
+	.include "data/scripts/plastic_ox_postgame_kyogre.inc"
+	.include "data/scripts/plastic_ox_postgame_hooh.inc"
+	.include "data/scripts/plastic_ox_postgame_lugia.inc"
+	.include "data/scripts/plastic_ox_postgame_mew.inc"

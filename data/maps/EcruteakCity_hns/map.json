@@ -139,6 +139,20 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "PoxClearBell_DoorMorty",
       "flag": "FLAG_TEMP_1"
+    },
+    {
+      "local_id": "LOCALID_POX_SAGE_MORTY",
+      "graphics_id": "OBJ_EVENT_GFX_MAN_3",
+      "x": 41,
+      "y": 23,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PoxPostgame_Morty",
+      "flag": "FLAG_TEMP_6"
     }
   ],
   "warp_events": [

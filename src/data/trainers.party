@@ -24614,3 +24614,378 @@ Adamant Nature
 - Swords Dance
 - Shadow Ball
 - Explosion
+
+=== TRAINER_PLASTIC_OX_KIMONO_PG_JOLTEON ===
+Name: SAYO
+Class: Cooltrainer
+Pic: Cooltrainer F
+Gender: Female
+Music: Cool
+Double Battle: No
+AI: Basic Trainer / Smart Switching / PP Stall Prevention
+
+Cloyster @ Leftovers
+Level: 100
+Ability: Shell Armor
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Def / 4 SpD
+Relaxed Nature
+- Spikes
+- Surf
+- Explosion
+- Rapid Spin
+
+Tyranitar @ Leftovers
+Level: 100
+Ability: Sand Stream
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Atk / 4 SpD
+Adamant Nature
+- Rock Slide
+- Earthquake
+- Pursuit
+- Dragon Dance
+
+Gengar @ Leftovers
+Level: 100
+Ability: Levitate
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Thunderbolt
+- Ice Punch
+- Giga Drain
+- Will-O-Wisp
+
+Starmie @ Leftovers
+Level: 100
+Ability: Natural Cure
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Surf
+- Thunderbolt
+- Ice Beam
+- Rapid Spin
+
+Breloom @ Leftovers
+Level: 100
+Ability: Effect Spore
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Spore
+- Sky Uppercut
+- Mach Punch
+- Leech Seed
+
+Jolteon @ Leftovers
+Level: 100
+Ability: Volt Absorb
+IVs: 31 HP / 30 Atk / 31 Def / 30 SpA / 31 SpD / 31 Spe
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Thunderbolt
+- Hidden Power
+- Substitute
+- Toxic
+
+=== TRAINER_PLASTIC_OX_KIMONO_PG_FLAREON ===
+Name: ZUKI
+Class: Lady
+Pic: Lady
+Gender: Female
+Music: Female
+Double Battle: No
+AI: Basic Trainer / Smart Switching / PP Stall Prevention
+
+Aerodactyl @ Choice Band
+Level: 100
+Ability: Rock Head
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Rock Slide
+- Earthquake
+- Double-Edge
+- Aerial Ace
+
+Metagross @ Choice Band
+Level: 100
+Ability: Clear Body
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Atk / 4 SpD
+Adamant Nature
+- Meteor Mash
+- Earthquake
+- Explosion
+- Rock Slide
+
+Swampert @ Leftovers
+Level: 100
+Ability: Torrent
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Def / 4 SpD
+Relaxed Nature
+- Earthquake
+- Surf
+- Ice Beam
+- Toxic
+
+Magneton @ Leftovers
+Level: 100
+Ability: Magnet Pull
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 SpA / 4 Spe
+Modest Nature
+- Thunderbolt
+- Thunder Wave
+- Toxic
+- Protect
+
+Salamence @ Choice Band
+Level: 100
+Ability: Intimidate
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Double-Edge
+- Earthquake
+- Rock Slide
+- Brick Break
+
+Flareon @ Leftovers
+Level: 100
+Ability: Flash Fire
+IVs: 31 HP / 30 Atk / 31 Def / 30 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 SpA / 4 SpD
+Modest Nature
+- Fire Blast
+- Hidden Power
+- Wish
+- Protect
+
+=== TRAINER_PLASTIC_OX_KIMONO_PG_VAPOREON ===
+Name: NAOKO
+Class: Beauty
+Pic: Beauty
+Gender: Female
+Music: Female
+Double Battle: No
+AI: Basic Trainer / Smart Switching / PP Stall Prevention
+
+Forretress @ Leftovers
+Level: 100
+Ability: Sturdy
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 4 Def / 252 SpD
+Relaxed Nature
+- Spikes
+- Rapid Spin
+- Toxic
+- Explosion
+
+Blissey @ Leftovers
+Level: 100
+Ability: Natural Cure
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Def / 4 SpD
+Bold Nature
+- Soft-Boiled
+- Seismic Toss
+- Toxic
+- Aromatherapy
+
+Snorlax @ Leftovers
+Level: 100
+Ability: Immunity
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Def / 4 SpD
+Adamant Nature
+- Body Slam
+- Earthquake
+- Shadow Ball
+- Self-Destruct
+
+Dugtrio @ Choice Band
+Level: 100
+Ability: Arena Trap
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Earthquake
+- Rock Slide
+- Double-Edge
+- Aerial Ace
+
+Metagross @ Choice Band
+Level: 100
+Ability: Clear Body
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Atk / 4 SpD
+Adamant Nature
+- Meteor Mash
+- Earthquake
+- Explosion
+- Rock Slide
+
+Vaporeon @ Leftovers
+Level: 100
+Ability: Water Absorb
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Def / 4 SpD
+Bold Nature
+- Surf
+- Ice Beam
+- Wish
+- Protect
+
+=== TRAINER_PLASTIC_OX_KIMONO_PG_ESPEON ===
+Name: KUNI
+Class: Psychic
+Pic: Psychic F
+Gender: Female
+Music: Intense
+Double Battle: No
+AI: Basic Trainer / Smart Switching / PP Stall Prevention
+
+Cloyster @ Leftovers
+Level: 100
+Ability: Shell Armor
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Def / 4 SpD
+Relaxed Nature
+- Spikes
+- Surf
+- Explosion
+- Rapid Spin
+
+Salamence @ Choice Band
+Level: 100
+Ability: Intimidate
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Double-Edge
+- Earthquake
+- Rock Slide
+- Brick Break
+
+Swampert @ Leftovers
+Level: 100
+Ability: Torrent
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Def / 4 SpD
+Relaxed Nature
+- Earthquake
+- Surf
+- Ice Beam
+- Toxic
+
+Gyarados @ Leftovers
+Level: 100
+Ability: Intimidate
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Dragon Dance
+- Double-Edge
+- Earthquake
+- Taunt
+
+Milotic @ Leftovers
+Level: 100
+Ability: Marvel Scale
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Def / 4 SpD
+Bold Nature
+- Surf
+- Ice Beam
+- Recover
+- Toxic
+
+Espeon @ Leftovers
+Level: 100
+Ability: Synchronize
+IVs: 31 HP / 30 Atk / 31 Def / 30 SpA / 31 SpD / 30 Spe
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Calm Mind
+- Psychic
+- Hidden Power
+- Baton Pass
+
+=== TRAINER_PLASTIC_OX_KIMONO_PG_UMBREON ===
+Name: MIKI
+Class: Hex Maniac
+Pic: Hex Maniac
+Gender: Female
+Music: Suspicious
+Double Battle: No
+AI: Basic Trainer / Smart Switching / PP Stall Prevention
+
+Skarmory @ Leftovers
+Level: 100
+Ability: Keen Eye
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 4 Def / 252 SpD
+Impish Nature
+- Spikes
+- Roar
+- Drill Peck
+- Toxic
+
+Starmie @ Leftovers
+Level: 100
+Ability: Natural Cure
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Surf
+- Thunderbolt
+- Ice Beam
+- Rapid Spin
+
+Claydol @ Leftovers
+Level: 100
+Ability: Levitate
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Def / 4 SpD
+Relaxed Nature
+- Earthquake
+- Psychic
+- Rapid Spin
+- Explosion
+
+Breloom @ Leftovers
+Level: 100
+Ability: Effect Spore
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Spore
+- Sky Uppercut
+- Mach Punch
+- Leech Seed
+
+Dugtrio @ Choice Band
+Level: 100
+Ability: Arena Trap
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Earthquake
+- Rock Slide
+- Double-Edge
+- Aerial Ace
+
+Umbreon @ Leftovers
+Level: 100
+Ability: Synchronize
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 128 Def / 128 SpD
+Calm Nature
+- Mean Look
+- Toxic
+- Wish
+- Protect

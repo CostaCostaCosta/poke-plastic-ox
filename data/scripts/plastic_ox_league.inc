@@ -697,6 +697,7 @@ PoxLeague_Hall::
 	dofieldeffect FLDEFF_HALL_OF_FAME_RECORD
 	waitfieldeffect FLDEFF_HALL_OF_FAME_RECORD
 	setrespawn HEAL_LOCATION_POX_PLAYERS_ROOM
+	call PoxPostgame_Respawn
 	fadescreenspeed FADE_TO_BLACK, 24
 	special GameClear
 	end

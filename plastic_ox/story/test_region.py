@@ -91,7 +91,7 @@ def test_npc_split() -> None:
     check("burned guide is standard",
           any(row["script"] == "Pox_BurnedGuide" for row in ecruteak["standard_npcs"]))
     check("Morty is key",
-          any(row["script"] == "Pox_Morty" or "MORTY" in row["name"] for row in ecruteak["key_npcs"]),
+          any(row["script"] in ("Pox_Morty", "PoxPostgame_GymMorty") or "MORTY" in row["name"] for row in ecruteak["key_npcs"]),
           str([row["name"] for row in ecruteak["key_npcs"]]))
 
     route29 = stops["route29-hns"]

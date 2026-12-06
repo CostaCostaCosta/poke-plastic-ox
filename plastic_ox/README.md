@@ -22,6 +22,7 @@ or file a follow-up.
 | `alpha/REGION_PLAN.md` | Target region legs and assets |
 | `alpha/IMPORT_GUIDE.md` | How donor maps are imported |
 | `alpha/STORY_STATE_AUDIT.md` | Flag/state audit |
+| `alpha/POSTGAME_LEGENDARIES.md` | Postgame islands: six Lv. 100 legendary quests, ferry chart, flags, contract |
 | `encounter_tables/plastic_ox_pre_mt_moon_encounters_v5_5_agent_ready.md` | Authoritative early encounter tables |
 | `docs/plasticox_evolution_gating_plan_v1.md` | Evolution/tier gating design (engine: `src/data/pokemon/evolution_tier_gates.h`) |
 | `tools/ROUTE_TRAINER_PACING.md`, `tools/TRAINER_TEAMS_V2_REPORT.md` | Trainer pacing and team rules |

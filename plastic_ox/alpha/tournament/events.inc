@@ -463,9 +463,11 @@ PoxTournament_Text_Reward3::
 	.string "for my own challenge!$"
 
 PoxTournament_Text_Reward4::
-	.string "This RED ORB is quite a curiosity!\p"
-	.string "Show it to MR. STONE at DEVON.\n"
-	.string "He studies the legends of GROUDON.$"
+	.string "This RED ORB is quite a curiosity!\n"
+	.string "It has never once felt cold.\p"
+	.string "Show it to MR. STONE at DEVON in\n"
+	.string "RUSTBORO CITY. He studies the\l"
+	.string "legends of GROUDON.$"
 
 PoxTournament_Text_Order::
 	.string "Finish the preceding round first.\n"
@@ -478,8 +480,9 @@ PoxTournament_Text_Won::
 PoxTournament_Text_Done::
 	.string "MR. POKéMON: All seven rounds!\n"
 	.string "Your record is a treasure.\p"
-	.string "Keep exploring! A collection\n"
-	.string "is never truly complete.$"
+	.string "Has MR. STONE at DEVON in RUSTBORO\n"
+	.string "seen that RED ORB yet? He will\l"
+	.string "know who ought to read it next.$"
 
 PoxTournament_Raikou::
 	lockall
@@ -523,14 +526,25 @@ pox_legendary_sage PoxTournament_RegisteelBattle, TRAINER_PLASTIC_OX_REGISTEEL_S
 PoxTournament_Stone::
 	lockall
 	faceplayer
-	goto_if_unset FLAG_POX_LEAGUE_BILL, PoxTournament_StoneWait
 	checkitem ITEM_RED_ORB
 	goto_if_eq VAR_RESULT, FALSE, PoxTournament_StoneWait
+	goto_if_set FLAG_POX_PG_CAUGHT_GROUDON, PoxTournament_StoneCaught
+	goto_if_set FLAG_POX_PG_ONE_ISLAND_AUTH, PoxTournament_StoneSail
+	goto_if_set FLAG_POX_GROUDON_RESEARCH, PoxTournament_StoneInstitute
 	setflag FLAG_POX_GROUDON_RESEARCH
 	msgbox PoxTournament_Text_StoneOrb, MSGBOX_DEFAULT
 	goto PoxTournament_End
 PoxTournament_StoneWait::
 	msgbox PoxTournament_Text_Stone, MSGBOX_DEFAULT
+	goto PoxTournament_End
+PoxTournament_StoneInstitute::
+	msgbox PoxTournament_Text_StoneInstitute, MSGBOX_DEFAULT
+	goto PoxTournament_End
+PoxTournament_StoneSail::
+	msgbox PoxTournament_Text_StoneSail, MSGBOX_DEFAULT
+	goto PoxTournament_End
+PoxTournament_StoneCaught::
+	msgbox PoxTournament_Text_StoneCaught, MSGBOX_DEFAULT
 	goto PoxTournament_End
 
 PoxTournament_Text_Power::
@@ -564,10 +578,41 @@ PoxTournament_Text_Stone::
 	.string "from its legend would help greatly.$"
 
 PoxTournament_Text_StoneOrb::
-	.string "MR. STONE: The RED ORB! Remarkable!\p"
-	.string "Keep it safe. I will compare its\n"
-	.string "markings with our GROUDON records.\p"
-	.string "Our research has only just begun.$"
+	.string "MR. STONE: The RED ORB!\n"
+	.string "Remarkable!\p"
+	.string "These markings match our GROUDON\n"
+	.string "records: the one that raised the\l"
+	.string "land out of the sea.\p"
+	.string "And it is warm. Stones should not\n"
+	.string "be warm.\p"
+	.string "Take it to the WEATHER INSTITUTE\n"
+	.string "on ROUTE 119, east of ECRUTEAK.\l"
+	.string "They log every heat reading in the\l"
+	.string "region.$"
+
+PoxTournament_Text_StoneInstitute::
+	.string "MR. STONE: The WEATHER INSTITUTE\n"
+	.string "on ROUTE 119, east of ECRUTEAK\l"
+	.string "CITY.\p"
+	.string "Show them the RED ORB before it\n"
+	.string "gets any warmer.$"
+
+PoxTournament_Text_StoneSail::
+	.string "MR. STONE: So the INSTITUTE traced\n"
+	.string "the heat to MT. EMBER, on ONE\l"
+	.string "ISLAND.\p"
+	.string "The ferry at LAVENDER's pier sails\n"
+	.string "there for anyone carrying that\l"
+	.string "orb.\p"
+	.string "I would come along, but my knees\n"
+	.string "retired from fieldwork years ago.$"
+
+PoxTournament_Text_StoneCaught::
+	.string "MR. STONE: GROUDON, asleep in a\n"
+	.string "POKé BALL. My records will need a\l"
+	.string "new last page.\p"
+	.string "Do let the orb cool before you put\n"
+	.string "it on a shelf.$"
 
 PoxTournament_Text_Ready2::
 	.string "MR. POKéMON: BLAINE's BADGE!\n"

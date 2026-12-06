@@ -47,15 +47,7 @@
       "flag": "FLAG_HIDE_SELPHYS_BUTLER"
     }
   ],
-  "warp_events": [
-    {
-      "x": 4,
-      "y": 7,
-      "elevation": 3,
-      "dest_map": "MAP_FIVE_ISLAND_RESORT_GORGEOUS",
-      "dest_warp_id": "1"
-    }
-  ],
+  "warp_events": [],
   "coord_events": [],
   "bg_events": [
     {

@@ -502,4 +502,107 @@
 #define FLAG_POX_FRONTIER_CLEARED_UBERS (POX_EXT_FLAGS_START + 35)
 // End Battle Frontier flags.
 
+// Postgame legendary quests (plastic_ox/alpha/postgame.py).
+// Postgame legendary caught: never respawns.
+#define FLAG_POX_PG_CAUGHT_DEOXYS (POX_EXT_FLAGS_START + 192)
+// Postgame legendary caught: never respawns.
+#define FLAG_POX_PG_CAUGHT_GROUDON (POX_EXT_FLAGS_START + 193)
+// Postgame legendary caught: never respawns.
+#define FLAG_POX_PG_CAUGHT_KYOGRE (POX_EXT_FLAGS_START + 194)
+// Postgame legendary caught: never respawns.
+#define FLAG_POX_PG_CAUGHT_HO_OH (POX_EXT_FLAGS_START + 195)
+// Postgame legendary caught: never respawns.
+#define FLAG_POX_PG_CAUGHT_LUGIA (POX_EXT_FLAGS_START + 196)
+// Postgame legendary caught: never respawns.
+#define FLAG_POX_PG_CAUGHT_MEW (POX_EXT_FLAGS_START + 197)
+// Postgame legendary defeated or fled: hidden until PoxPostgame_Respawn (next Hall of Fame).
+#define FLAG_POX_PG_GONE_DEOXYS (POX_EXT_FLAGS_START + 198)
+// Postgame legendary defeated or fled: hidden until PoxPostgame_Respawn (next Hall of Fame).
+#define FLAG_POX_PG_GONE_GROUDON (POX_EXT_FLAGS_START + 199)
+// Postgame legendary defeated or fled: hidden until PoxPostgame_Respawn (next Hall of Fame).
+#define FLAG_POX_PG_GONE_KYOGRE (POX_EXT_FLAGS_START + 200)
+// Postgame legendary defeated or fled: hidden until PoxPostgame_Respawn (next Hall of Fame).
+#define FLAG_POX_PG_GONE_HO_OH (POX_EXT_FLAGS_START + 201)
+// Postgame legendary defeated or fled: hidden until PoxPostgame_Respawn (next Hall of Fame).
+#define FLAG_POX_PG_GONE_LUGIA (POX_EXT_FLAGS_START + 202)
+// Postgame legendary defeated or fled: hidden until PoxPostgame_Respawn (next Hall of Fame).
+#define FLAG_POX_PG_GONE_MEW (POX_EXT_FLAGS_START + 203)
+// Space Center scientist asked for the Meteor Falls fragment.
+#define FLAG_POX_PG_DEOXYS_QUEST (POX_EXT_FLAGS_START + 204)
+// Meteorite fragment picked up.
+#define FLAG_POX_PG_GOT_METEOR_FRAGMENT (POX_EXT_FLAGS_START + 205)
+// Space Center handed over the AURORA TICKET.
+#define FLAG_POX_PG_GOT_AURORA_TICKET (POX_EXT_FLAGS_START + 206)
+// Weather Institute authorised the One Island sailing (RED ORB shown).
+#define FLAG_POX_PG_ONE_ISLAND_AUTH (POX_EXT_FLAGS_START + 207)
+// Weather Institute briefed the player on the storm and the BLUE ORB.
+#define FLAG_POX_PG_KYOGRE_QUEST (POX_EXT_FLAGS_START + 208)
+// BLUE ORB picked up in the Seafoam Islands.
+#define FLAG_POX_PG_GOT_BLUE_ORB (POX_EXT_FLAGS_START + 209)
+// Weather Institute authorised the Five Island sailing (BLUE ORB shown).
+#define FLAG_POX_PG_FIVE_ISLAND_AUTH (POX_EXT_FLAGS_START + 210)
+// MORTY outside the sage office gave his introduction.
+#define FLAG_POX_PG_MORTY_MET (POX_EXT_FLAGS_START + 211)
+// MORTY sent the player to the Kimono Girls (beasts caught).
+#define FLAG_POX_PG_KIMONO_CHALLENGE (POX_EXT_FLAGS_START + 212)
+// Postgame Kimono Girl (JOLTEON) beaten.
+#define FLAG_POX_PG_KIMONO_WON_JOLTEON (POX_EXT_FLAGS_START + 213)
+// Postgame Kimono Girl (FLAREON) beaten.
+#define FLAG_POX_PG_KIMONO_WON_FLAREON (POX_EXT_FLAGS_START + 214)
+// Postgame Kimono Girl (VAPOREON) beaten.
+#define FLAG_POX_PG_KIMONO_WON_VAPOREON (POX_EXT_FLAGS_START + 215)
+// Postgame Kimono Girl (ESPEON) beaten.
+#define FLAG_POX_PG_KIMONO_WON_ESPEON (POX_EXT_FLAGS_START + 216)
+// Postgame Kimono Girl (UMBREON) beaten.
+#define FLAG_POX_PG_KIMONO_WON_UMBREON (POX_EXT_FLAGS_START + 217)
+// MORTY gave the RAINBOW WING.
+#define FLAG_POX_PG_GOT_RAINBOW_WING (POX_EXT_FLAGS_START + 218)
+// MORTY gave the SILVER WING.
+#define FLAG_POX_PG_GOT_SILVER_WING (POX_EXT_FLAGS_START + 219)
+// MORTY gave the MYSTIC TICKET (with the first wing).
+#define FLAG_POX_PG_GOT_MYSTIC_TICKET (POX_EXT_FLAGS_START + 220)
+// MR. FUJI asked for the Mansion records.
+#define FLAG_POX_PG_MEW_QUEST (POX_EXT_FLAGS_START + 221)
+// Mansion research records picked up.
+#define FLAG_POX_PG_GOT_MEW_RECORDS (POX_EXT_FLAGS_START + 222)
+// MR. FUJI gave the OLD SEA MAP.
+#define FLAG_POX_PG_GOT_OLD_SEA_MAP (POX_EXT_FLAGS_START + 223)
+// Spare for the deoxys questline; rename when used.
+#define FLAG_POX_PG_SPARE_DEOXYS_0 (POX_EXT_FLAGS_START + 224)
+// Spare for the deoxys questline; rename when used.
+#define FLAG_POX_PG_SPARE_DEOXYS_1 (POX_EXT_FLAGS_START + 225)
+// Spare for the deoxys questline; rename when used.
+#define FLAG_POX_PG_SPARE_DEOXYS_2 (POX_EXT_FLAGS_START + 226)
+// Spare for the groudon questline; rename when used.
+#define FLAG_POX_PG_SPARE_GROUDON_0 (POX_EXT_FLAGS_START + 227)
+// Spare for the groudon questline; rename when used.
+#define FLAG_POX_PG_SPARE_GROUDON_1 (POX_EXT_FLAGS_START + 228)
+// Spare for the groudon questline; rename when used.
+#define FLAG_POX_PG_SPARE_GROUDON_2 (POX_EXT_FLAGS_START + 229)
+// Spare for the kyogre questline; rename when used.
+#define FLAG_POX_PG_SPARE_KYOGRE_0 (POX_EXT_FLAGS_START + 230)
+// Spare for the kyogre questline; rename when used.
+#define FLAG_POX_PG_SPARE_KYOGRE_1 (POX_EXT_FLAGS_START + 231)
+// Spare for the kyogre questline; rename when used.
+#define FLAG_POX_PG_SPARE_KYOGRE_2 (POX_EXT_FLAGS_START + 232)
+// Navel Rock Up1: the RAINBOW WING stilled the wind (one-time line shown).
+#define FLAG_POX_PG_NAVEL_SUMMIT_OPENED (POX_EXT_FLAGS_START + 233)
+// Dance Theater: the mistress explained the Kimono challenge.
+#define FLAG_POX_PG_KIMONO_BRIEFED (POX_EXT_FLAGS_START + 234)
+// Spare for the hooh questline; rename when used.
+#define FLAG_POX_PG_SPARE_HOOH_2 (POX_EXT_FLAGS_START + 235)
+// Navel Rock Down01: the SILVER WING stilled the wind (one-time line shown).
+#define FLAG_POX_PG_NAVEL_DESCENT_OPENED (POX_EXT_FLAGS_START + 236)
+// Spare for the lugia questline; rename when used.
+#define FLAG_POX_PG_SPARE_LUGIA_1 (POX_EXT_FLAGS_START + 237)
+// Spare for the lugia questline; rename when used.
+#define FLAG_POX_PG_SPARE_LUGIA_2 (POX_EXT_FLAGS_START + 238)
+// Spare for the mew questline; rename when used.
+#define FLAG_POX_PG_SPARE_MEW_0 (POX_EXT_FLAGS_START + 239)
+// Spare for the mew questline; rename when used.
+#define FLAG_POX_PG_SPARE_MEW_1 (POX_EXT_FLAGS_START + 240)
+// Spare for the mew questline; rename when used.
+#define FLAG_POX_PG_SPARE_MEW_2 (POX_EXT_FLAGS_START + 241)
+// End postgame legendary flags.
+
 #endif // GUARD_CONSTANTS_PLASTIC_OX_FLAGS_H

@@ -32,15 +32,18 @@ FarawayIsland_Interior_EventScript_TryRemoveMew::
 	removeobject VAR_LAST_TALKED
 	return
 
+@ MEW is here iff it is neither caught nor gone (postgame contract). FLAG_TEMP_1
+@ hides it for this visit; PoxPostgame_Respawn clears GONE at the Hall of Fame.
 FarawayIsland_Interior_OnTransition:
 	setvar VAR_FARAWAY_ISLAND_STEP_COUNTER, 0
 	setvar VAR_TEMP_1, 1
-	call_if_unset FLAG_CAUGHT_MEW, FarawayIsland_Interior_EventScript_TryShowMew
+	setflag FLAG_TEMP_1
+	call_if_unset FLAG_POX_PG_CAUGHT_MEW, FarawayIsland_Interior_EventScript_TryShowMew
 	end
 
 FarawayIsland_Interior_EventScript_TryShowMew::
-	goto_if_set FLAG_DEFEATED_MEW, Common_EventScript_NopReturn
-	clearflag FLAG_HIDE_MEW
+	goto_if_set FLAG_POX_PG_GONE_MEW, Common_EventScript_NopReturn
+	clearflag FLAG_TEMP_1
 	setvar VAR_TEMP_1, 0
 	return
 
@@ -127,26 +130,18 @@ FarawayIsland_Interior_EventScript_Mew::
 	special DestroyMewEmergingGrassSprite
 	delay 40
 	waitmoncry
-	seteventmon SPECIES_MEW, 30
+	seteventmon SPECIES_MEW, 100
 	setflag FLAG_SYS_CTRL_OBJ_DELETE
 	special BattleSetup_StartLegendaryBattle
 	clearflag FLAG_SYS_CTRL_OBJ_DELETE
-	specialvar VAR_RESULT, GetBattleOutcome
-	goto_if_eq VAR_RESULT, B_OUTCOME_WON, FarawayIsland_Interior_EventScript_MewDefeated
-	goto_if_eq VAR_RESULT, B_OUTCOME_RAN, FarawayIsland_Interior_EventScript_PlayerOrMewRan
-	goto_if_eq VAR_RESULT, B_OUTCOME_PLAYER_TELEPORTED, FarawayIsland_Interior_EventScript_PlayerOrMewRan
-	goto_if_eq VAR_RESULT, B_OUTCOME_MON_TELEPORTED, FarawayIsland_Interior_EventScript_PlayerOrMewRan
-	setflag FLAG_CAUGHT_MEW
+	@ Caught: CAUGHT for good. Beaten, fled from, or MEW itself left: GONE
+	@ until the next Hall of Fame. A blackout never gets here.
+	pox_pg_battle_result FLAG_POX_PG_CAUGHT_MEW, FLAG_POX_PG_GONE_MEW
+	goto_if_set FLAG_POX_PG_GONE_MEW, FarawayIsland_Interior_EventScript_MewGone
 	release
 	end
 
-FarawayIsland_Interior_EventScript_MewDefeated::
-	setflag FLAG_DEFEATED_MEW
-	setvar VAR_0x8004, SPECIES_MEW
-	goto Common_EventScript_LegendaryFlewAway
-	end
-
-FarawayIsland_Interior_EventScript_PlayerOrMewRan::
+FarawayIsland_Interior_EventScript_MewGone::
 	setvar VAR_0x8004, SPECIES_MEW
 	goto Common_EventScript_LegendaryFlewAway
 	end
@@ -174,7 +169,7 @@ FarawayIsland_Interior_EventScript_FoundMewEast::
 FarawayIsland_Interior_EventScript_HideMewWhenGrassCut::
 	lockall
 	fadescreenswapbuffers FADE_TO_BLACK
-	setflag FLAG_HIDE_MEW
+	setflag FLAG_TEMP_1
 	removeobject LOCALID_FARAWAY_ISLAND_MEW
 	fadescreenswapbuffers FADE_FROM_BLACK
 	msgbox FarawayIsland_Interior_Text_TheFeelingOfBeingWatchedFaded, MSGBOX_DEFAULT

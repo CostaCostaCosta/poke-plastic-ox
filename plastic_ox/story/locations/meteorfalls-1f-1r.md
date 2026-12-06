@@ -8,7 +8,7 @@ depth: full
 wiki: meteorfalls-1f-1r
 maps: [MeteorFalls_1F_1R]
 also_maps: [MeteorFalls_1F_2R, MeteorFalls_B1F_1R, MeteorFalls_B1F_2R]
-flags: [FLAG_POX_STORY_SPACE_CENTER, FLAG_POX_CAUGHT_JIRACHI, FLAG_MET_PROF_COZMO, FLAG_DEFEATED_METEOR_FALLS_STEVEN]
+flags: [FLAG_POX_STORY_SPACE_CENTER, FLAG_POX_CAUGHT_JIRACHI, FLAG_MET_PROF_COZMO, FLAG_DEFEATED_METEOR_FALLS_STEVEN, FLAG_POX_PG_DEOXYS_QUEST, FLAG_POX_PG_GOT_METEOR_FRAGMENT]
 trainers: [TRAINER_PLASTIC_OX_JIRACHI_SAGE, TRAINER_NICOLAS_1, TRAINER_JOHN_AND_JAY_1, TRAINER_STEVEN]
 items: [ITEM_NUGGET, ITEM_MOON_STONE, ITEM_FULL_HEAL, ITEM_PP_UP]
 status: drafted
@@ -28,13 +28,15 @@ The wet first hall of the final mountain, entered from Route 115 at `(6,39)`: a 
 4. **The standoff is already dead.** Magma grunts `(12,20)`/`(14,21)`, Archie `(6,20)`, Aqua grunts `(6,20)`/`(6,21)` all have script `0x0`; Archie and one Aqua grunt share `(6,20)`. Nothing triggers, and the sprites are the only thing left of the cutscene. Delete them.
 5. **Nothing new is revealed here.** Reveal-ladder step 15 is Blackthorn's Gym; Act V must not assume Silph is resolved and must not open a new mystery. The falls are a place, never an explanation.
 6. **1F 2R is the cave's human room.** Nicolas `(13,2)` and the married pair John & Jay at `(6,12)`/`(7,12)` — a fifty-year double battle — are vanilla text but the right note for a cold dungeon. Keep the marriage; rewrite the lines so they are not merely cute.
-7. **Must not:** stage Magma, Aqua, or Rocket; mention the Meteorite, Mt. Chimney, or Sootopolis; connect the falls to the Space Center; hand out any legendary other than the Jirachi below; let a sign or NPC explain the convergence.
+7. **Must not:** stage Magma, Aqua, or Rocket; mention the Meteorite, Mt. Chimney, or Sootopolis; connect the falls to the Space Center; hand out any legendary other than the Jirachi below; let a sign or NPC explain the convergence. (All of this is the main story. The one postgame exception is point 9.)
 8. **Jirachi sleeps in the Bagon chamber.** `MeteorFalls_B1F_2R` (reached from B1F 1R `(17,3)` by Surf) keeps its Bagon table and Dragon Claw ball `(5,3)`. JIRACHI `(6,3)` sleeps on the north shelf with its sage `(6,4)` in front (`PoxMeteorFalls_JirachiSage`, `TRAINER_PLASTIC_OX_JIRACHI_SAGE`, Lv 55 legendary). This is the standard sage + legendary mechanic from the story bible ("Meteor Falls — Jirachi"). Once `FLAG_POX_CAUGHT_JIRACHI` is set, both are gone and the sage stands in the Ecruteak sage office at `(2,8)`, counting toward the Tin Tower keeper's five. Owned by `plastic_ox/alpha/meteor_falls.py`. The sage mentions the Bagon and Morty's order, nothing more.
+9. **Postgame only: the meteorite fragment.** After the Hall of Fame the Space Center's 2F scientist asks for a piece of a meteorite that pulses on his receivers (`FLAG_POX_PG_DEOXYS_QUEST`). From then until it is picked up, a grey pitted rock (`LOCALID_POX_METEOR_FRAGMENT`, `PoxDeoxys_Fragment`) sits at 1F `(12,21)` on the high ground above the river, a walk from the Route 115 door with no field move. It gives `ITEM_METEORITE` and sets `FLAG_POX_PG_GOT_METEOR_FRAGMENT`. Before the Hall of Fame the tile is empty floor (`FLAG_TEMP_5`, set in `PoxDeoxys_FallsOnTransition`), so Act V still sees nothing here. Cozmo does not know about it and says nothing new. Owned by `plastic_ox/alpha/postgame_deoxys.py`; see `plastic_ox/alpha/POSTGAME_LEGENDARIES.md`.
 
 ## Key interactions
 
 | Interaction | Where | Trigger / state | Current behavior | Target behavior |
 | --- | --- | --- | --- | --- |
+| Meteorite fragment (postgame) | 1F `(12,21)` `PoxDeoxys_Fragment` | Hall of Fame + `FLAG_POX_PG_DEOXYS_QUEST`, until `FLAG_POX_PG_GOT_METEOR_FRAGMENT` | hidden before the request; then a warm, humming rock that gives the METEORITE once and points back at the Space Center | shipped 2026-12-06 |
 | Cozmo | 1F `(13,23)` `MeteorFalls_1F_1R_EventScript_ProfCozmo` | `FLAG_TEMP_1` (per visit) | a field geologist: the water outlasting the mountain, then his unread notebooks | keep |
 | Dead standoff | 1F `(12,20)`, `(14,21)`, `(6,20)`, `(6,21)` | script `0x0` | five silent objects; Archie and an Aqua grunt overlap at `(6,20)` | delete all five |
 | East stair | 1F `(27,18)` warp 0 | always | warps to Blackthorn `(42,22)` | keep |

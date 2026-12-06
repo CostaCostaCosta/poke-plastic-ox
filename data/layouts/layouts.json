@@ -4890,7 +4890,10 @@
       "secondary_tileset": "gTileset_GenericBuilding2",
       "border_filepath": "data/layouts/House3_Frlg/border.bin",
       "blockdata_filepath": "data/layouts/House3_Frlg/map.bin",
-      "layout_version": "frlg"
+      "layout_version": "frlg",
+      "include_in_versions": [
+        "emerald"
+      ]
     },
     {
       "id": "LAYOUT_CERULEAN_CITY_GYM",
@@ -7406,7 +7409,10 @@
       "secondary_tileset": "gTileset_SeviiIslands123",
       "border_filepath": "data/layouts/OneIsland_Frlg/border.bin",
       "blockdata_filepath": "data/layouts/OneIsland_Frlg/map.bin",
-      "layout_version": "frlg"
+      "layout_version": "frlg",
+      "include_in_versions": [
+        "emerald"
+      ]
     },
     {
       "id": "LAYOUT_TWO_ISLAND",
@@ -7458,7 +7464,10 @@
       "secondary_tileset": "gTileset_SeviiIslands45",
       "border_filepath": "data/layouts/FiveIsland_Frlg/border.bin",
       "blockdata_filepath": "data/layouts/FiveIsland_Frlg/map.bin",
-      "layout_version": "frlg"
+      "layout_version": "frlg",
+      "include_in_versions": [
+        "emerald"
+      ]
     },
     {
       "id": "LAYOUT_SEVEN_ISLAND",
@@ -7497,7 +7506,10 @@
       "secondary_tileset": "gTileset_SeviiIslands123",
       "border_filepath": "data/layouts/OneIsland_KindleRoad_Frlg/border.bin",
       "blockdata_filepath": "data/layouts/OneIsland_KindleRoad_Frlg/map.bin",
-      "layout_version": "frlg"
+      "layout_version": "frlg",
+      "include_in_versions": [
+        "emerald"
+      ]
     },
     {
       "id": "LAYOUT_ONE_ISLAND_TREASURE_BEACH",
@@ -7510,7 +7522,10 @@
       "secondary_tileset": "gTileset_SeviiIslands123",
       "border_filepath": "data/layouts/OneIsland_TreasureBeach_Frlg/border.bin",
       "blockdata_filepath": "data/layouts/OneIsland_TreasureBeach_Frlg/map.bin",
-      "layout_version": "frlg"
+      "layout_version": "frlg",
+      "include_in_versions": [
+        "emerald"
+      ]
     },
     {
       "id": "LAYOUT_TWO_ISLAND_CAPE_BRINK",
@@ -7614,7 +7629,10 @@
       "secondary_tileset": "gTileset_SeviiIslands45",
       "border_filepath": "data/layouts/FiveIsland_ResortGorgeous_Frlg/border.bin",
       "blockdata_filepath": "data/layouts/FiveIsland_ResortGorgeous_Frlg/map.bin",
-      "layout_version": "frlg"
+      "layout_version": "frlg",
+      "include_in_versions": [
+        "emerald"
+      ]
     },
     {
       "id": "LAYOUT_FIVE_ISLAND_WATER_LABYRINTH",
@@ -7627,7 +7645,10 @@
       "secondary_tileset": "gTileset_SeviiIslands45",
       "border_filepath": "data/layouts/FiveIsland_WaterLabyrinth_Frlg/border.bin",
       "blockdata_filepath": "data/layouts/FiveIsland_WaterLabyrinth_Frlg/map.bin",
-      "layout_version": "frlg"
+      "layout_version": "frlg",
+      "include_in_versions": [
+        "emerald"
+      ]
     },
     {
       "id": "LAYOUT_FIVE_ISLAND_MEADOW",
@@ -7906,7 +7927,10 @@
       "secondary_tileset": "gTileset_MtEmber",
       "border_filepath": "data/layouts/MtEmber_RubyPath_B4F_Frlg/border.bin",
       "blockdata_filepath": "data/layouts/MtEmber_RubyPath_B4F_Frlg/map.bin",
-      "layout_version": "frlg"
+      "layout_version": "frlg",
+      "include_in_versions": [
+        "emerald"
+      ]
     },
     {
       "id": "LAYOUT_THREE_ISLAND_BERRY_FOREST",
@@ -7932,7 +7956,10 @@
       "secondary_tileset": "gTileset_PokemonCenterFrlg",
       "border_filepath": "data/layouts/OneIsland_PokemonCenter_1F_Frlg/border.bin",
       "blockdata_filepath": "data/layouts/OneIsland_PokemonCenter_1F_Frlg/map.bin",
-      "layout_version": "frlg"
+      "layout_version": "frlg",
+      "include_in_versions": [
+        "emerald"
+      ]
     },
     {
       "id": "LAYOUT_TWO_ISLAND_JOYFUL_GAME_CORNER",
@@ -8035,7 +8062,10 @@
       "secondary_tileset": "gTileset_SeviiIslands123",
       "border_filepath": "data/layouts/MtEmber_Exterior_Frlg/border.bin",
       "blockdata_filepath": "data/layouts/MtEmber_Exterior_Frlg/map.bin",
-      "layout_version": "frlg"
+      "layout_version": "frlg",
+      "include_in_versions": [
+        "emerald"
+      ]
     },
     {
       "id": "LAYOUT_MT_EMBER_SUMMIT",
@@ -8048,7 +8078,10 @@
       "secondary_tileset": "gTileset_SeviiIslands123",
       "border_filepath": "data/layouts/MtEmber_Summit_Frlg/border.bin",
       "blockdata_filepath": "data/layouts/MtEmber_Summit_Frlg/map.bin",
-      "layout_version": "frlg"
+      "layout_version": "frlg",
+      "include_in_versions": [
+        "emerald"
+      ]
     },
     {
       "id": "LAYOUT_MT_EMBER_SUMMIT_PATH_1F",
@@ -8061,7 +8094,10 @@
       "secondary_tileset": "gTileset_MtEmber",
       "border_filepath": "data/layouts/MtEmber_SummitPath_1F_Frlg/border.bin",
       "blockdata_filepath": "data/layouts/MtEmber_SummitPath_1F_Frlg/map.bin",
-      "layout_version": "frlg"
+      "layout_version": "frlg",
+      "include_in_versions": [
+        "emerald"
+      ]
     },
     {
       "id": "LAYOUT_MT_EMBER_SUMMIT_PATH_2F",
@@ -8074,7 +8110,10 @@
       "secondary_tileset": "gTileset_MtEmber",
       "border_filepath": "data/layouts/MtEmber_SummitPath_2F_Frlg/border.bin",
       "blockdata_filepath": "data/layouts/MtEmber_SummitPath_2F_Frlg/map.bin",
-      "layout_version": "frlg"
+      "layout_version": "frlg",
+      "include_in_versions": [
+        "emerald"
+      ]
     },
     {
       "id": "LAYOUT_MT_EMBER_SUMMIT_PATH_3F",
@@ -8087,7 +8126,10 @@
       "secondary_tileset": "gTileset_MtEmber",
       "border_filepath": "data/layouts/MtEmber_SummitPath_3F_Frlg/border.bin",
       "blockdata_filepath": "data/layouts/MtEmber_SummitPath_3F_Frlg/map.bin",
-      "layout_version": "frlg"
+      "layout_version": "frlg",
+      "include_in_versions": [
+        "emerald"
+      ]
     },
     {
       "id": "LAYOUT_MT_EMBER_RUBY_PATH_1F",
@@ -8100,7 +8142,10 @@
       "secondary_tileset": "gTileset_MtEmber",
       "border_filepath": "data/layouts/MtEmber_RubyPath_1F_Frlg/border.bin",
       "blockdata_filepath": "data/layouts/MtEmber_RubyPath_1F_Frlg/map.bin",
-      "layout_version": "frlg"
+      "layout_version": "frlg",
+      "include_in_versions": [
+        "emerald"
+      ]
     },
     {
       "id": "LAYOUT_MT_EMBER_RUBY_PATH_B1F",
@@ -8113,7 +8158,10 @@
       "secondary_tileset": "gTileset_MtEmber",
       "border_filepath": "data/layouts/MtEmber_RubyPath_B1F_Frlg/border.bin",
       "blockdata_filepath": "data/layouts/MtEmber_RubyPath_B1F_Frlg/map.bin",
-      "layout_version": "frlg"
+      "layout_version": "frlg",
+      "include_in_versions": [
+        "emerald"
+      ]
     },
     {
       "id": "LAYOUT_MT_EMBER_RUBY_PATH_B2F",
@@ -8126,7 +8174,10 @@
       "secondary_tileset": "gTileset_MtEmber",
       "border_filepath": "data/layouts/MtEmber_RubyPath_B2F_Frlg/border.bin",
       "blockdata_filepath": "data/layouts/MtEmber_RubyPath_B2F_Frlg/map.bin",
-      "layout_version": "frlg"
+      "layout_version": "frlg",
+      "include_in_versions": [
+        "emerald"
+      ]
     },
     {
       "id": "LAYOUT_MT_EMBER_RUBY_PATH_B3F",
@@ -8139,7 +8190,10 @@
       "secondary_tileset": "gTileset_MtEmber",
       "border_filepath": "data/layouts/MtEmber_RubyPath_B3F_Frlg/border.bin",
       "blockdata_filepath": "data/layouts/MtEmber_RubyPath_B3F_Frlg/map.bin",
-      "layout_version": "frlg"
+      "layout_version": "frlg",
+      "include_in_versions": [
+        "emerald"
+      ]
     },
     {
       "id": "LAYOUT_MT_EMBER_RUBY_PATH_B1F_STAIRS",
@@ -8152,7 +8206,10 @@
       "secondary_tileset": "gTileset_MtEmber",
       "border_filepath": "data/layouts/MtEmber_RubyPath_B1F_Stairs_Frlg/border.bin",
       "blockdata_filepath": "data/layouts/MtEmber_RubyPath_B1F_Stairs_Frlg/map.bin",
-      "layout_version": "frlg"
+      "layout_version": "frlg",
+      "include_in_versions": [
+        "emerald"
+      ]
     },
     {
       "id": "LAYOUT_MT_EMBER_RUBY_PATH_B2F_STAIRS",
@@ -8165,7 +8222,10 @@
       "secondary_tileset": "gTileset_MtEmber",
       "border_filepath": "data/layouts/MtEmber_RubyPath_B2F_Stairs_Frlg/border.bin",
       "blockdata_filepath": "data/layouts/MtEmber_RubyPath_B2F_Stairs_Frlg/map.bin",
-      "layout_version": "frlg"
+      "layout_version": "frlg",
+      "include_in_versions": [
+        "emerald"
+      ]
     },
     {
       "id": "LAYOUT_MT_EMBER_RUBY_PATH_B5F",
@@ -8178,7 +8238,10 @@
       "secondary_tileset": "gTileset_MtEmber",
       "border_filepath": "data/layouts/MtEmber_RubyPath_B5F_Frlg/border.bin",
       "blockdata_filepath": "data/layouts/MtEmber_RubyPath_B5F_Frlg/map.bin",
-      "layout_version": "frlg"
+      "layout_version": "frlg",
+      "include_in_versions": [
+        "emerald"
+      ]
     },
     {
       "id": "LAYOUT_FIVE_ISLAND_ROCKET_WAREHOUSE",
@@ -8493,7 +8556,10 @@
       "secondary_tileset": "gTileset_IslandHarbor_Frlg",
       "border_filepath": "data/layouts/Island_Harbor_Frlg/border.bin",
       "blockdata_filepath": "data/layouts/Island_Harbor_Frlg/map.bin",
-      "layout_version": "frlg"
+      "layout_version": "frlg",
+      "include_in_versions": [
+        "emerald"
+      ]
     },
     {
       "id": "LAYOUT_ONE_ISLAND_POKEMON_CENTER_2F",
@@ -8506,7 +8572,10 @@
       "secondary_tileset": "gTileset_PokemonCenterFrlg",
       "border_filepath": "data/layouts/OneIsland_PokemonCenter_2F_Frlg/border.bin",
       "blockdata_filepath": "data/layouts/OneIsland_PokemonCenter_2F_Frlg/map.bin",
-      "layout_version": "frlg"
+      "layout_version": "frlg",
+      "include_in_versions": [
+        "emerald"
+      ]
     },
     {
       "id": "LAYOUT_SIX_ISLAND_PATTERN_BUSH",
@@ -8558,7 +8627,10 @@
       "secondary_tileset": "gTileset_Cave_Frlg",
       "border_filepath": "data/layouts/FiveIsland_LostCave_Entrance_Frlg/border.bin",
       "blockdata_filepath": "data/layouts/FiveIsland_LostCave_Entrance_Frlg/map.bin",
-      "layout_version": "frlg"
+      "layout_version": "frlg",
+      "include_in_versions": [
+        "emerald"
+      ]
     },
     {
       "id": "LAYOUT_FIVE_ISLAND_LOST_CAVE_ROOM1",
@@ -9377,7 +9449,10 @@
       "secondary_tileset": "gTileset_MtEmber",
       "border_filepath": "data/layouts/OneIsland_KindleRoad_EmberSpa_Frlg/border.bin",
       "blockdata_filepath": "data/layouts/OneIsland_KindleRoad_EmberSpa_Frlg/map.bin",
-      "layout_version": "frlg"
+      "layout_version": "frlg",
+      "include_in_versions": [
+        "emerald"
+      ]
     },
     {
       "id": "LAYOUT_POKEMON_CENTER_JOHTO_HNS",

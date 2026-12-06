@@ -1,5 +1,5 @@
 EcruteakCity_hns_MapScripts::
-	map_script MAP_SCRIPT_ON_TRANSITION, PoxClearBell_EcruteakOnTransition
+	map_script MAP_SCRIPT_ON_TRANSITION, PoxPostgame_EcruteakOnTransition
 	.byte 0
 
 EcruteakCity_EventScript_Npc2::
