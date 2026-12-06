@@ -22,12 +22,12 @@
       "y": 22,
       "elevation": 1,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
-      "movement_range_x": 1,
-      "movement_range_y": 1,
+      "movement_range_x": 0,
+      "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "0x0",
-      "flag": "FLAG_HIDE_MARINE_CAVE_KYOGRE"
+      "flag": "FLAG_TEMP_1"
     }
   ],
   "warp_events": [
@@ -47,7 +47,7 @@
       "elevation": 3,
       "var": "VAR_TEMP_1",
       "var_value": "1",
-      "script": "MarineCave_End_EventScript_Kyogre"
+      "script": "PoxPgKyogre_Chamber"
     }
   ],
   "bg_events": []

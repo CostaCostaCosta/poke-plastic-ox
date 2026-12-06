@@ -2233,6 +2233,30 @@ const struct Tileset gTileset_HoennOrasMossdeep = {
     .metatiles = gMetatiles_HoennOrasMossdeep, .metatileAttributes = gMetatileAttributes_HoennOrasMossdeep,
     .callback = InitTilesetAnim_Mossdeep,
 };
+// FIVE ISLAND (postgame_kyogre.py)
+const struct Tileset gTileset_SeviiIslands45 =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_SeviiIslands45,
+    .palettes = gTilesetPalettes_SeviiIslands45,
+    .metatiles = gMetatiles_SeviiIslands45,
+    .metatileAttributes = gMetatileAttributes_SeviiIslands45,
+    .callback = NULL,
+};
+
+// FIVE ISLAND (postgame_kyogre.py)
+const struct Tileset gTileset_IslandHarbor_Frlg =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_IslandHarbor_Frlg,
+    .palettes = gTilesetPalettes_IslandHarbor_Frlg,
+    .metatiles = gMetatiles_IslandHarbor_Frlg,
+    .metatileAttributes = gMetatileAttributes_IslandHarbor_Frlg,
+    .callback = NULL,
+};
+
 #endif
 
 
