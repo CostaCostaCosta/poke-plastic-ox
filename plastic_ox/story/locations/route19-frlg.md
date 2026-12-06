@@ -32,6 +32,7 @@ Open water between the southern gate of `SaffronCity_hns` and the Mossdeep appro
 | --- | --- | --- | --- | --- |
 | Saffron gatehouse | doors `(11,5)`/`(12,5)` | `FLAG_POX_STORY_SPACE_CENTER` | gate room guard refuses and steps the player back until the flag; then walk through to Saffron `(28,46)` | keep |
 | Mossdeep sea | south edge | always | Surf across the map connection | keep |
+| Islet grass | `(12..16, 51..54)` | always (no gym or Space Center gate) | tall grass, MILTANK / TAUROS 50/50 Lv. 37–41 (`south_isles.py` `SEA_LAND`) | keep |
 | Six men in the water | `(15,10)` Reece, `(10,9)` Richard, `(12,17)` Tony, `(18,33)` Matthew, `(8,27)` Douglas, `(16,22)` David | always | post-battle lines only; no battle starts | restore the Lv. 27–30 parties, or give them jobs on the shingle |
 | South cluster | `(11,47)` Axle, `(14,48)` Alice, `(12,49)` Connie, `(9,48)` Anya, `(8,41)` Lia, `(9,41)` Luc | always | msgbox only; Axle's cramp and Anya's longing for Fuchsia are the best writing here, and `TRAINER_SIS_AND_BRO_LIA_LUC` (Goldeen, Seaking, Lv. 30) exists without a double battle to hold it | keep the voices, move the geography — Seafoam and Fuchsia are no longer this route's neighbours |
 
