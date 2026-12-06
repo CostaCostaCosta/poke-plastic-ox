@@ -4433,6 +4433,48 @@ const u16 gTilesetPalettes_HoennOrasMossdeep[][16] = {
     INCGFX_U16("data/tilesets/secondary/hoenn_oras_mossdeep/palettes/14.pal", ".gbapal"),
     INCGFX_U16("data/tilesets/secondary/hoenn_oras_mossdeep/palettes/15.pal", ".gbapal"),
 };
+
+// Postgame Groudon (One Island, Mt. Ember): FRLG tilesets opted into the Emerald build.
+const u32 gTilesetTiles_MtEmber[] = INCGFX_U32("data/tilesets/secondary/mt_ember_frlg/tiles.png", ".4bpp.fastSmol");
+const u16 gTilesetPalettes_MtEmber[][16] = {
+    INCGFX_U16("data/tilesets/secondary/mt_ember_frlg/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mt_ember_frlg/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mt_ember_frlg/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mt_ember_frlg/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mt_ember_frlg/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mt_ember_frlg/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mt_ember_frlg/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mt_ember_frlg/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mt_ember_frlg/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mt_ember_frlg/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mt_ember_frlg/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mt_ember_frlg/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mt_ember_frlg/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mt_ember_frlg/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mt_ember_frlg/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mt_ember_frlg/palettes/15.pal", ".gbapal"),
+};
+
+const u32 gTilesetTiles_SeviiIslands123[] = INCGFX_U32("data/tilesets/secondary/sevii_islands_123_frlg/tiles.png", ".4bpp.fastSmol");
+const u16 gTilesetPalettes_SeviiIslands123[][16] = {
+    INCGFX_U16("data/tilesets/secondary/sevii_islands_123_frlg/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sevii_islands_123_frlg/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sevii_islands_123_frlg/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sevii_islands_123_frlg/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sevii_islands_123_frlg/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sevii_islands_123_frlg/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sevii_islands_123_frlg/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sevii_islands_123_frlg/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sevii_islands_123_frlg/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sevii_islands_123_frlg/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sevii_islands_123_frlg/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sevii_islands_123_frlg/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sevii_islands_123_frlg/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sevii_islands_123_frlg/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sevii_islands_123_frlg/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sevii_islands_123_frlg/palettes/15.pal", ".gbapal"),
+};
+
 // FIVE ISLAND (postgame_kyogre.py)
 const u32 gTilesetTiles_SeviiIslands45[] = INCGFX_U32("data/tilesets/secondary/sevii_islands_45_frlg/tiles.png", ".4bpp.fastSmol");
 
