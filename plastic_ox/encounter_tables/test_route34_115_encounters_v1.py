@@ -69,6 +69,7 @@ check("SPECIES_DITTO" in {m["species"] for m in entries.get("gPoxOURoute34Hns", 
 
 header = (ROOT / "src/data/plastic_ox_pu_encounters.h").read_text()
 for symbol, times, tier, cap in [("sPoxRoute34Headbutt", A.ROUTE34_HEADBUTT, "OU", 55),
+                                 ("sPoxRoute34GoldenHeadbutt", A.ROUTE34_GOLDEN_HEADBUTT, "OU", 55),
                                  ("sPoxRoute115Headbutt", A.ROUTE115_HEADBUTT, "OU", 55)]:
     for time, (lo, hi, rows) in times.items():
         m = re.search(rf"{symbol}{time}Mons\[\] = \{{(.*?)\n\}};", header, re.S)
@@ -88,8 +89,22 @@ for symbol, times, tier, cap in [("sPoxRoute34Headbutt", A.ROUTE34_HEADBUTT, "OU
 src = (ROOT / "src/wild_encounter.c").read_text()
 for layout, symbol in [("LAYOUT_ROUTE34_HNS", "sPoxRoute34Headbutt"),
                        ("LAYOUT_ROUTE115", "sPoxRoute115Headbutt")]:
-    check(re.search(rf"case {layout}:\s*return night \? &{symbol}Night : &{symbol}Day;", src),
+    check(re.search(rf"case {layout}:(?:\s*if \(\w+\(\)\)\s*return night \? &\w+ : &\w+;)?\s*return night \? &{symbol}Night : &{symbol}Day;", src),
           f"GetHeadbuttTable has no {layout} case")
+
+# HERACROSS on Route 34: only the golden trees, every time; none in the generic trees.
+check(all(sp != "HERACROSS" for t in A.ROUTE34_HEADBUTT.values() for _r, sp in t[2]),
+      "generic Route 34 headbutt trees still hold HERACROSS")
+check(all(t[2] == [(100, "HERACROSS")] for t in A.ROUTE34_GOLDEN_HEADBUTT.values()),
+      "Route 34 golden trees are not 100% HERACROSS")
+check(re.search(r"case LAYOUT_ROUTE34_HNS:\s*if \(IsFacingRoute34GoldenTree\(\)\)\s*return night \? &sPoxRoute34GoldenHeadbuttNight : &sPoxRoute34GoldenHeadbuttDay;", src),
+      "GetHeadbuttTable does not route the golden trees to sPoxRoute34GoldenHeadbutt")
+# Wild CHANSEY only in Seafoam Islands (and possibly Cerulean Cave).
+for e in entries.values():
+    for kind in ("land_mons", "water_mons", "rock_smash_mons", "fishing_mons"):
+        if any(m["species"] == "SPECIES_CHANSEY" for m in (e.get(kind) or {}).get("mons", [])):
+            check(e["map"].startswith(("MAP_SEAFOAM_ISLANDS", "MAP_CERULEAN_CAVE")),
+                  f"wild CHANSEY outside Seafoam/Cerulean Cave: {e['base_label']} {kind}")
 
 route115 = json.loads((ROOT / "data/maps/Route115/map.json").read_text())
 check(any(b.get("script") == "PlasticOx_EventScript_HeadbuttTree" and (b["x"], b["y"]) == (20, 66)

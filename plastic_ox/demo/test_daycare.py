@@ -30,7 +30,7 @@ from walk_leg1 import navigate, enter_warp
 
 ROOT = Path(__file__).resolve().parents[2]
 DOOR = (33, 31)
-MAN = (31, 34)
+MAN = (32, 35)
 SPECIES_DITTO = const('SPECIES_DITTO', 'species.h')
 SPECIES_ZIGZAGOON = const('SPECIES_ZIGZAGOON', 'species.h')
 SPECIES_PIKACHU = const('SPECIES_PIKACHU', 'species.h')
@@ -215,7 +215,7 @@ def main():
 
     # Keeper with an empty day-care: his own line, not the vanilla one.
     navigate(g, (32, 34))
-    res = talk(g, K.KEY_LEFT)
+    res = talk(g, K.KEY_DOWN)
     assert 'count heads' in text_log(res), res
     print('ok  keeper idle line:', res['text'][0][:40])
 
@@ -243,7 +243,7 @@ def main():
 
     # Compatibility line from the keeper.
     navigate(g, (32, 34))
-    res = talk(g, K.KEY_LEFT)
+    res = talk(g, K.KEY_DOWN)
     log = text_log(res).replace('{page}', ' ').replace('\\n', ' ')
     assert any(s in log for s in ('inseparable', 'get along', 'keep their distance')), log
     print('ok  keeper reports compatibility:', res['text'][-1][:60])
@@ -264,7 +264,7 @@ def main():
     navigate(g, (32, 34))
     settle(g)
     g.clear_text()
-    g.tap(K.KEY_LEFT, hold=2, wait=16)
+    g.tap(K.KEY_DOWN, hold=2, wait=16)
     seen = drive(g)
     assert g.count() == 3 and is_egg(g, 2), (g.count(), seen)
     assert not g.flag('FLAG_PENDING_DAYCARE_EGG')
@@ -288,7 +288,7 @@ def main():
     navigate(g, (32, 34))
     settle(g)
     g.clear_text()
-    g.tap(K.KEY_LEFT, hold=2, wait=16)
+    g.tap(K.KEY_DOWN, hold=2, wait=16)
     drive(g)
     assert g.count() == 4 and is_egg(g, 3), g.count()
     print('ok  second egg laid during the hatch walk and collected')

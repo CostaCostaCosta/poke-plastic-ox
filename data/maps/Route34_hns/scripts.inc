@@ -30,38 +30,10 @@ Route34_EventScript_Npc4::
 	release
 	end
 
-Route34_EventScript_Npc5::
-	lock
-	faceplayer
-	msgbox Route34_EventScript_Npc5_Text, MSGBOX_NPC
-	release
-	end
-
-Route34_EventScript_Npc6::
-	lock
-	faceplayer
-	msgbox Route34_EventScript_Npc6_Text, MSGBOX_NPC
-	release
-	end
-
 Route34_EventScript_Npc7::
 	lock
 	faceplayer
 	msgbox Route34_EventScript_Npc7_Text, MSGBOX_NPC
-	release
-	end
-
-Route34_EventScript_Npc8::
-	lock
-	faceplayer
-	msgbox Route34_EventScript_Npc8_Text, MSGBOX_NPC
-	release
-	end
-
-Route34_EventScript_Npc9::
-	lock
-	faceplayer
-	msgbox Route34_EventScript_Npc9_Text, MSGBOX_NPC
 	release
 	end
 
@@ -127,10 +99,35 @@ Route34_EventScript_DaycareMan::
 	release
 	end
 
-Route34_EventScript_Npc13::
+@ The sisters among the golden trees south of the river: talking to either
+@ starts one double battle against both (three Pokemon each).
+Route34_EventScript_TwinsA::
 	lock
 	faceplayer
-	msgbox Route34_EventScript_Npc13_Text, MSGBOX_NPC
+	goto_if_defeated TRAINER_PLASTIC_OX_ROUTE34_MAI, Route34_EventScript_TwinsA_After
+	msgbox Route34_Text_MaiIntro, MSGBOX_DEFAULT
+	goto Route34_EventScript_TwinsBattle
+
+Route34_EventScript_TwinsB::
+	lock
+	faceplayer
+	goto_if_defeated TRAINER_PLASTIC_OX_ROUTE34_SAYA, Route34_EventScript_TwinsB_After
+	msgbox Route34_Text_SayaIntro, MSGBOX_DEFAULT
+	goto Route34_EventScript_TwinsBattle
+
+Route34_EventScript_TwinsBattle::
+	closemessage
+	trainerbattle_two_trainers TRAINER_PLASTIC_OX_ROUTE34_MAI, Route34_Text_MaiDefeat, TRAINER_PLASTIC_OX_ROUTE34_SAYA, Route34_Text_SayaDefeat
+	release
+	end
+
+Route34_EventScript_TwinsA_After::
+	msgbox Route34_Text_MaiAfter, MSGBOX_DEFAULT
+	release
+	end
+
+Route34_EventScript_TwinsB_After::
+	msgbox Route34_Text_SayaAfter, MSGBOX_DEFAULT
 	release
 	end
 
@@ -162,20 +159,8 @@ Route34_EventScript_Npc3_Text:
 Route34_EventScript_Npc4_Text:
 	.string "My RATTATA knows a shortcut through\nthe woods that skips three towns.$"
 
-Route34_EventScript_Npc5_Text:
-	.string "They say a GYM town sits past the\nfields east of here. Different badge,\nsame league.$"
-
-Route34_EventScript_Npc6_Text:
-	.string "The DAY-CARE moved twice this year.\nIt's technically in two regions now.$"
-
 Route34_EventScript_Npc7_Text:
 	.string "Keep east for GOLDENROD... or was it\nRUSTBORO? The signs gave up.$"
-
-Route34_EventScript_Npc8_Text:
-	.string "A toy POKé BALL, chewed at the\nedges. It probably rolled out of\pthe DAY CARE yard.$"
-
-Route34_EventScript_Npc9_Text:
-	.string "An empty POKé BALL rests in the\ngrass. Its owner must have\pdropped it.$"
 
 Route34_EventScript_Npc10_Text:
 	.string "I patrol from the DAY CARE to\nthe GOLDENROD gate. Mostly I\phand back dropped POKé BALLS.$"
@@ -191,9 +176,6 @@ Route34_Text_DaycareManIdle:
 	.string "Leave us two that get along, and\n"
 	.string "you'll have an EGG in a hundred steps.$"
 
-Route34_EventScript_Npc13_Text:
-	.string "A POKé BALL with its owner's\nname scratched off. Someone will\pcome looking for it.$"
-
 Route34_EventScript_Sign1_Text:
 	.string "ROUTE 34\nNorth: ILEX FOREST. South: anywhere.$"
 
@@ -205,3 +187,31 @@ Route34_EventScript_Sign3_Text:
 
 Route34_EventScript_Sign4_Text:
 	.string "ROUTE 34\nWatch for trainers crossing regions.$"
+
+Route34_Text_MaiIntro:
+	.string "MAI: Somebody actually swam over!\n"
+	.string "SAYA: Then they swam over to battle.\p"
+	.string "MAI: Two of us, so you face both.$"
+
+Route34_Text_SayaIntro:
+	.string "SAYA: A visitor in the grove?\n"
+	.string "MAI: Don't let them leave yet!\p"
+	.string "SAYA: We battle as a pair. Ready?$"
+
+Route34_Text_MaiDefeat:
+	.string "MAI: My garden team, wilted\n"
+	.string "in one afternoon...$"
+
+Route34_Text_SayaDefeat:
+	.string "SAYA: My bugs never lose in\n"
+	.string "the shade. It isn't even sunny!$"
+
+Route34_Text_MaiAfter:
+	.string "MAI: The gold trees drop a POKéMON\n"
+	.string "with a big horn if you HEADBUTT them.\p"
+	.string "SAYA wants one. I want a nap.$"
+
+Route34_Text_SayaAfter:
+	.string "SAYA: Every one of these golden trees\n"
+	.string "has a horned bug living in it.\p"
+	.string "Knock first. It's only polite.$"

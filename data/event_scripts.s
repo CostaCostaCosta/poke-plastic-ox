@@ -1766,6 +1766,7 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 	.include "data/maps/Gate_AzaleaTown_IlexForest_hns/scripts.inc"
 	.include "data/maps/Gate_Route29_Route46_hns/scripts.inc"
 	.include "data/maps/Route30_House_hns/scripts.inc"
+	.include "data/maps/Route34_House_hns/scripts.inc"
 	.include "data/maps/Route30_MrPokemonsHouse_hns/scripts.inc"
 	.include "data/maps/GoldenrodCity_BillsHouse_hns/scripts.inc"
 	.include "data/maps/GoldenrodCity_hns/scripts.inc"

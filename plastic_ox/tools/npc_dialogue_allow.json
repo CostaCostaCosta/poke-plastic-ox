@@ -116,7 +116,9 @@
     "PoxProf_Text_TakeCare": "Professor starter rewards: one shared script for Oak/Elm/Birch; region name and counts are filled in at runtime",
     "PoxProf_Text_Declined": "Professor starter rewards: one shared script for Oak/Elm/Birch; region name and counts are filled in at runtime",
     "PoxProf_Text_Progress": "Professor starter rewards: one shared script for Oak/Elm/Birch; region name and counts are filled in at runtime",
-    "PoxProf_Text_SentToPC": "Professor starter rewards: one shared script for Oak/Elm/Birch; region name and counts are filled in at runtime"
+    "PoxProf_Text_SentToPC": "Professor starter rewards: one shared script for Oak/Elm/Birch; region name and counts are filled in at runtime",
+    "Route34_Text_MaiDefeat": "Route 34 sisters: one two-trainer double battle; both sisters start it, so both scripts carry both defeat lines",
+    "Route34_Text_SayaDefeat": "Route 34 sisters: one two-trainer double battle; both sisters start it, so both scripts carry both defeat lines"
   },
   "shared_scripts": {
     "Pox_Blaine": "same leader on the native gym map and the story gym room",
