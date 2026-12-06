@@ -1,4 +1,5 @@
 EcruteakCity_Gym_hns_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, PoxPostgame_GymOnTransition
 	.byte 0
 
 PoxEcruteak_EcruteakCity_Gym_hns_0::

@@ -1072,6 +1072,8 @@ enum __attribute__((packed)) Item
     ITEM_GS_BALL = 891,
     ITEM_CLEAR_BELL = 892,
     ITEM_SECRET_BASE_KEY = 893,
+    ITEM_RAINBOW_WING = 894,
+    ITEM_SILVER_WING = 895,
 
     ITEMS_COUNT,
     ITEM_FIELD_ARROW = ITEMS_COUNT,

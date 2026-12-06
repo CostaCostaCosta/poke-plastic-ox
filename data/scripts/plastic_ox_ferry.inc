@@ -49,21 +49,113 @@ PoxFerry_Captain::
 PoxFerry_CaptainAsk::
 	message PoxFerry_Text_CaptainWhereTo
 	waitmessage
-	dynmultichoice 1, 1, FALSE, 6, 0, DYN_MULTICHOICE_CB_NONE, PoxFerry_Text_Option0, PoxFerry_Text_OptionStay
+	setvar VAR_0x8009, 0
+	dynmultipush PoxFerry_Text_Option0, 0
+	call PoxFerry_Push1
+	call PoxFerry_Push2
+	call PoxFerry_Push3
+	call PoxFerry_Push4
+	call PoxFerry_Push5
+	dynmultipush PoxFerry_Text_OptionStay, 99
+	dynmultistack 1, 1, FALSE, 6, FALSE, 0, DYN_MULTICHOICE_CB_NONE
 	switch VAR_RESULT
 	case 0, PoxFerry_Sail0
+	case 1, PoxFerry_Sail1
+	case 2, PoxFerry_Sail2
+	case 3, PoxFerry_Sail3
+	case 4, PoxFerry_Sail4
+	case 5, PoxFerry_Sail5
 	msgbox PoxFerry_Text_CaptainStay, MSGBOX_DEFAULT
+	goto_if_ne VAR_0x8009, 0, PoxFerry_CaptainMoreIslands
 	msgbox PoxFerry_Text_CaptainMore, MSGBOX_DEFAULT
+	release
+	end
+PoxFerry_CaptainMoreIslands::
+	msgbox PoxFerry_Text_CaptainMoreIslands, MSGBOX_DEFAULT
 	release
 	end
 PoxFerry_CaptainNoTicket::
 	msgbox PoxFerry_Text_CaptainNoTicket, MSGBOX_DEFAULT
 	release
 	end
+PoxFerry_Push1::
+	goto_if_unset FLAG_SYS_GAME_CLEAR, PoxFerry_PushEnd
+	checkitem ITEM_AURORA_TICKET
+	goto_if_eq VAR_RESULT, FALSE, PoxFerry_PushEnd
+	dynmultipush PoxFerry_Text_Option1, 1
+	addvar VAR_0x8009, 1
+	return
+PoxFerry_Push2::
+	goto_if_unset FLAG_SYS_GAME_CLEAR, PoxFerry_PushEnd
+	checkitem ITEM_RED_ORB
+	goto_if_eq VAR_RESULT, FALSE, PoxFerry_PushEnd
+	goto_if_unset FLAG_POX_PG_ONE_ISLAND_AUTH, PoxFerry_PushEnd
+	dynmultipush PoxFerry_Text_Option2, 2
+	addvar VAR_0x8009, 1
+	return
+PoxFerry_Push3::
+	goto_if_unset FLAG_SYS_GAME_CLEAR, PoxFerry_PushEnd
+	checkitem ITEM_BLUE_ORB
+	goto_if_eq VAR_RESULT, FALSE, PoxFerry_PushEnd
+	goto_if_unset FLAG_POX_PG_FIVE_ISLAND_AUTH, PoxFerry_PushEnd
+	dynmultipush PoxFerry_Text_Option3, 3
+	addvar VAR_0x8009, 1
+	return
+PoxFerry_Push4::
+	goto_if_unset FLAG_SYS_GAME_CLEAR, PoxFerry_PushEnd
+	checkitem ITEM_MYSTIC_TICKET
+	goto_if_eq VAR_RESULT, FALSE, PoxFerry_PushEnd
+	dynmultipush PoxFerry_Text_Option4, 4
+	addvar VAR_0x8009, 1
+	return
+PoxFerry_Push5::
+	goto_if_unset FLAG_SYS_GAME_CLEAR, PoxFerry_PushEnd
+	checkitem ITEM_OLD_SEA_MAP
+	goto_if_eq VAR_RESULT, FALSE, PoxFerry_PushEnd
+	dynmultipush PoxFerry_Text_Option5, 5
+	addvar VAR_0x8009, 1
+	return
+PoxFerry_PushEnd::
+	return
 PoxFerry_Sail0::
 	msgbox PoxFerry_Text_Sail0, MSGBOX_DEFAULT
 	call PoxFerry_BoardAtPier
 	warp MAP_BATTLE_FRONTIER_OUTSIDE_WEST, 19, 67
+	waitstate
+	release
+	end
+PoxFerry_Sail1::
+	msgbox PoxFerry_Text_Sail1, MSGBOX_DEFAULT
+	call PoxFerry_BoardAtPier
+	warp MAP_BIRTH_ISLAND_HARBOR, 8, 4
+	waitstate
+	release
+	end
+PoxFerry_Sail2::
+	msgbox PoxFerry_Text_Sail2, MSGBOX_DEFAULT
+	call PoxFerry_BoardAtPier
+	warp MAP_ONE_ISLAND_HARBOR, 8, 5
+	waitstate
+	release
+	end
+PoxFerry_Sail3::
+	msgbox PoxFerry_Text_Sail3, MSGBOX_DEFAULT
+	call PoxFerry_BoardAtPier
+	warp MAP_FIVE_ISLAND_HARBOR, 8, 5
+	waitstate
+	release
+	end
+PoxFerry_Sail4::
+	msgbox PoxFerry_Text_Sail4, MSGBOX_DEFAULT
+	call PoxFerry_BoardAtPier
+	warp MAP_NAVEL_ROCK_HARBOR, 8, 4
+	waitstate
+	release
+	end
+PoxFerry_Sail5::
+	msgbox PoxFerry_Text_Sail5, MSGBOX_DEFAULT
+	call PoxFerry_BoardAtPier
+	warp MAP_FARAWAY_ISLAND_ENTRANCE, 13, 38
 	waitstate
 	release
 	end
@@ -170,6 +262,9 @@ PoxFerry_Text_CaptainStay::
 PoxFerry_Text_CaptainMore::
 	.string "The FRONTIER is the only run on my\nchart today. Find me a chart for\lsomewhere else and we'll talk.$"
 
+PoxFerry_Text_CaptainMoreIslands::
+	.string "My chart has room on it yet. Bring\nme a ticket or a heading I don't\lhave and we'll talk.$"
+
 PoxFerry_Text_OptionStay::
 	.string "STAY ASHORE$"
 
@@ -190,4 +285,34 @@ PoxFerry_Text_Option0::
 
 PoxFerry_Text_Sail0::
 	.string "CAPTAIN: The BATTLE FRONTIER it\nis. Mind the gap, she rides low at\lthis tide.$"
+
+PoxFerry_Text_Option1::
+	.string "BIRTH ISLAND$"
+
+PoxFerry_Text_Sail1::
+	.string "CAPTAIN: An AURORA TICKET. I've\ncarried that heading in my head\lfor years and never once had a\lfare for it.$"
+
+PoxFerry_Text_Option2::
+	.string "ONE ISLAND$"
+
+PoxFerry_Text_Sail2::
+	.string "CAPTAIN: ONE ISLAND, on the\nINSTITUTE's say-so. Keep that orb\lin your BAG and off my compass.$"
+
+PoxFerry_Text_Option3::
+	.string "FIVE ISLAND$"
+
+PoxFerry_Text_Sail3::
+	.string "CAPTAIN: FIVE ISLAND, on the\nINSTITUTE's say-so. Oilskins are\lin the locker. You'll want them.$"
+
+PoxFerry_Text_Option4::
+	.string "NAVEL ROCK$"
+
+PoxFerry_Text_Sail4::
+	.string "CAPTAIN: A MYSTIC TICKET, and\nECRUTEAK's seal on it. NAVEL ROCK,\lthen. She's a long pull south.$"
+
+PoxFerry_Text_Option5::
+	.string "FARAWAY ISLAND$"
+
+PoxFerry_Text_Sail5::
+	.string "CAPTAIN: That map's older than my\nboat. Hold it where I can see it\land I'll steer by it.$"
 

@@ -46,13 +46,27 @@ SHIP = (15, 14)
 PIER_ARRIVAL = (14, 10)        # stepping off the ferry, facing the captain
 FRONTIER_ARRIVAL = (19, 67)    # the Frontier dock, facing its attendant
 
-# The captain's chart: (label, text shown on choosing it, map constant, x, y).
-# Every row needs the S.S. TICKET; add an item check in captain() for a
-# destination that needs its own pass.
+# The captain's chart: (label, text shown on choosing it, map constant, x, y,
+# key item, flag). Every row needs the S.S. TICKET. A row with a key item is a
+# postgame island (plastic_ox/alpha/POSTGAME_LEGENDARIES.md): it is on the
+# menu only after the Hall of Fame, while the item is in the BAG and, if a
+# flag is named, once that flag is set. Nothing is taken from the BAG. The
+# islands' sailors sail back (postgame.py DOCKS).
 DESTINATIONS = [
     ('BATTLE FRONTIER', "The BATTLE FRONTIER it is. Mind the gap, she rides low at this tide.",
-     'MAP_BATTLE_FRONTIER_OUTSIDE_WEST', *FRONTIER_ARRIVAL),
+     'MAP_BATTLE_FRONTIER_OUTSIDE_WEST', *FRONTIER_ARRIVAL, None, None),
+    ('BIRTH ISLAND', "An AURORA TICKET. I've carried that heading in my head for years and never once had a fare for it.",
+     'MAP_BIRTH_ISLAND_HARBOR', 8, 4, 'ITEM_AURORA_TICKET', None),
+    ('ONE ISLAND', "ONE ISLAND, on the INSTITUTE's say-so. Keep that orb in your BAG and off my compass.",
+     'MAP_ONE_ISLAND_HARBOR', 8, 5, 'ITEM_RED_ORB', 'FLAG_POX_PG_ONE_ISLAND_AUTH'),
+    ('FIVE ISLAND', "FIVE ISLAND, on the INSTITUTE's say-so. Oilskins are in the locker. You'll want them.",
+     'MAP_FIVE_ISLAND_HARBOR', 8, 5, 'ITEM_BLUE_ORB', 'FLAG_POX_PG_FIVE_ISLAND_AUTH'),
+    ('NAVEL ROCK', "A MYSTIC TICKET, and ECRUTEAK's seal on it. NAVEL ROCK, then. She's a long pull south.",
+     'MAP_NAVEL_ROCK_HARBOR', 8, 4, 'ITEM_MYSTIC_TICKET', None),
+    ('FARAWAY ISLAND', "That map's older than my boat. Hold it where I can see it and I'll steer by it.",
+     'MAP_FARAWAY_ISLAND_ENTRANCE', 13, 38, 'ITEM_OLD_SEA_MAP', None),
 ]
+STAY = 99   # menu id of STAY ASHORE; B gives MULTI_B_PRESSED, which also stays
 
 # The south road is x 13..15 at y 24. SNORLAX lies in the middle; an object
 # only blocks its own tile, so two invisible stand-ins under its bulk close the
@@ -74,6 +88,7 @@ LINES = {
     'CaptainWhereTo': "CAPTAIN: An S.S. TICKET, and OAK's own hand on it. That'll do.|Where are you bound?",
     'CaptainStay': "CAPTAIN: Then she stays tied up. The tide's in no hurry and neither am I.",
     'CaptainMore': "The FRONTIER is the only run on my chart today. Find me a chart for somewhere else and we'll talk.",
+    'CaptainMoreIslands': "My chart has room on it yet. Bring me a ticket or a heading I don't have and we'll talk.",
     'OptionStay': 'STAY ASHORE',
     'FrontierNoTicket': "I'm sorry, the ferry is for S.S. TICKET holders. Yours must be in another BAG.",
     'FrontierAsk': "May I see your S.S. TICKET? Thank you.|This sailing is for the pier at LAVENDER TOWN. Would you like to board?",
@@ -94,7 +109,9 @@ def text(label, body):
 
 
 def captain():
-    options = ''.join(f'{P}Text_Option{i}, ' for i in range(len(DESTINATIONS)))
+    pushes = ''
+    for i, (_, _, _, _, _, item, flag) in enumerate(DESTINATIONS):
+        pushes += f'\tcall {P}Push{i}\n' if item else f'\tdynmultipush {P}Text_Option{i}, {i}\n'
     cases = ''.join(f'\tcase {i}, {P}Sail{i}\n' for i in range(len(DESTINATIONS)))
     body = f'''{P}Captain::
 	lock
@@ -105,20 +122,43 @@ def captain():
 {P}CaptainAsk::
 	message {P}Text_CaptainWhereTo
 	waitmessage
-	dynmultichoice 1, 1, FALSE, 6, 0, DYN_MULTICHOICE_CB_NONE, {options}{P}Text_OptionStay
+	setvar VAR_0x8009, 0
+{pushes}	dynmultipush {P}Text_OptionStay, {STAY}
+	dynmultistack 1, 1, FALSE, 6, FALSE, 0, DYN_MULTICHOICE_CB_NONE
 	switch VAR_RESULT
 {cases}	msgbox {P}Text_CaptainStay, MSGBOX_DEFAULT
-'''
-    if len(DESTINATIONS) == 1:
-        body += f'\tmsgbox {P}Text_CaptainMore, MSGBOX_DEFAULT\n'
-    body += f'''	release
+	goto_if_ne VAR_0x8009, 0, {P}CaptainMoreIslands
+	msgbox {P}Text_CaptainMore, MSGBOX_DEFAULT
+	release
+	end
+{P}CaptainMoreIslands::
+	msgbox {P}Text_CaptainMoreIslands, MSGBOX_DEFAULT
+	release
 	end
 {P}CaptainNoTicket::
 	msgbox {P}Text_CaptainNoTicket, MSGBOX_DEFAULT
 	release
 	end
 '''
-    for i, (_, _, dest, x, y) in enumerate(DESTINATIONS):
+    # VAR_0x8009 counts the islands on today's menu.
+    for i, (_, _, _, _, _, item, flag) in enumerate(DESTINATIONS):
+        if not item:
+            continue
+        body += f'''{P}Push{i}::
+	goto_if_unset FLAG_SYS_GAME_CLEAR, {P}PushEnd
+	checkitem {item}
+	goto_if_eq VAR_RESULT, FALSE, {P}PushEnd
+'''
+        if flag:
+            body += f'\tgoto_if_unset {flag}, {P}PushEnd\n'
+        body += f'''	dynmultipush {P}Text_Option{i}, {i}
+	addvar VAR_0x8009, 1
+	return
+'''
+    body += f'''{P}PushEnd::
+	return
+'''
+    for i, (_, _, dest, x, y, _, _) in enumerate(DESTINATIONS):
         body += f'''{P}Sail{i}::
 	msgbox {P}Text_Sail{i}, MSGBOX_DEFAULT
 	call {P}BoardAtPier
