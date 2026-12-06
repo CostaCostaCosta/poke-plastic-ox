@@ -491,6 +491,14 @@ TOURNAMENT_PARTIES = P.ROOT / "plastic_ox/alpha/tournament/trainers.party"
 KEEP_AS_IS.update({tid: "Authored tournament/sage set; alpha/tournament/trainers.party"
                    for tid in re.findall(r"^=== (\w+) ===", TOURNAMENT_PARTIES.read_text(), re.M)})
 
+# Postgame Kimono Girls (Ho-Oh questline): five Lv. 100 ADV OU sixes, outside
+# every story checkpoint on purpose (the postgame cap is 64). Legality is
+# checked by plastic_ox/demo/test_postgame_hooh.py.
+KIMONO_PG_PARTIES = P.ROOT / "plastic_ox/alpha/postgame_hooh/trainers.party"
+KIMONO_PG_TRAINERS = set(re.findall(r"^=== (\w+) ===", KIMONO_PG_PARTIES.read_text(), re.M))
+KEEP_AS_IS.update({tid: "Authored Lv. 100 ADV OU postgame set; alpha/postgame_hooh/trainers.party"
+                   for tid in KIMONO_PG_TRAINERS})
+
 # The Dance Theater troupe fights with its five Eeveelutions, but
 # Vaporeon/Jolteon/Espeon/Umbreon are UUBL/OU and the fight unlocks at two
 # badges (NU). The signature is kept as designed and reported as an exception;
@@ -874,7 +882,7 @@ def legalise_moves(species: str, level: int, moves: list[str],
 # Victory Road and Ridge trainers run authored ADV OU sets (Substitute
 # included) even though their class is not a boss class.
 SUBSTITUTE_TRAINERS = {"TRAINER_PLASTIC_OX_VICTORYROAD"} | {
-    f"TRAINER_PLASTIC_OX_RIDGE_{s}" for s in ("RAIN", "SAND", "STALL", "OFFENSE", "BALANCE")}
+    f"TRAINER_PLASTIC_OX_RIDGE_{s}" for s in ("RAIN", "SAND", "STALL", "OFFENSE", "BALANCE")} | KIMONO_PG_TRAINERS
 
 SUBSTITUTE_CLASSES = {
     "Leader", "Elite Four", "Elite Four Frlg", "Champion", "Rival",
