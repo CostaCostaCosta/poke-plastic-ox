@@ -116,7 +116,7 @@ Pox_Treecko::
     msgbox Pox_Text_Treecko, MSGBOX_YESNO
     goto_if_eq VAR_RESULT, NO, Pox_StarterDeclined
     hidemonpic
-    givemon SPECIES_TREECKO, 5
+    givemon SPECIES_TREECKO, 5, , , , , , , , , , , , 31, 31, 31, 31, 31, 31
     goto_if_eq VAR_RESULT, MON_CANT_GIVE, Pox_NoRoom
     setflag FLAG_POX_HIDE_TREECKO_BALL
     removeobject 5
@@ -137,7 +137,7 @@ Pox_Squirtle::
     msgbox Pox_Text_Squirtle, MSGBOX_YESNO
     goto_if_eq VAR_RESULT, NO, Pox_StarterDeclined
     hidemonpic
-    givemon SPECIES_SQUIRTLE, 5
+    givemon SPECIES_SQUIRTLE, 5, , , , , , , , , , , , 31, 31, 31, 31, 31, 31
     goto_if_eq VAR_RESULT, MON_CANT_GIVE, Pox_NoRoom
     setflag FLAG_POX_HIDE_SQUIRTLE_BALL
     removeobject 6
@@ -158,7 +158,7 @@ Pox_Cyndaquil::
     msgbox Pox_Text_Cyndaquil, MSGBOX_YESNO
     goto_if_eq VAR_RESULT, NO, Pox_StarterDeclined
     hidemonpic
-    givemon SPECIES_CYNDAQUIL, 5
+    givemon SPECIES_CYNDAQUIL, 5, , , , , , , , , , , , 31, 31, 31, 31, 31, 31
     goto_if_eq VAR_RESULT, MON_CANT_GIVE, Pox_NoRoom
     setflag FLAG_POX_HIDE_CYNDAQUIL_BALL
     removeobject 7
