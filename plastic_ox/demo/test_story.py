@@ -369,6 +369,38 @@ def gift_tests():
 
 
 
+def cottage_dex_tests():
+    """Bill's grandpa shows the Pokédex page of each fossil-sighting target and returns to the field."""
+    g=StoryGame()
+    g.run('Pox_Treecko')
+    g.flag('FLAG_POX_GIFT_COTTAGE',True)
+    progress=int(g.defs.get('VAR_POX_GRANDPA_PROGRESS','0x40FB'),16) if 'VAR_POX_GRANDPA_PROGRESS' in g.defs else 0x40FB
+    preview=g.syms['CB2_PoxDexPreview']
+    callback2=g.syms['gMain']+4
+    preview|=1  # Thumb function pointer
+    for step,name in enumerate(['RALTS','PHANPY','TEDDIURSA','YANMA','FEEBAS']):
+        g.setvar(progress,step)
+        where=(g.state()['group'],g.state()['num'])
+        g.begin('Pox_Cottage')
+        shown=False
+        for _ in range(400):
+            if g.u32(callback2)==preview and not shown:
+                g.frame(150)
+                assert g.u32(callback2)==preview,'dex page closed without input'
+                g.shot('cottage_dex_'+name.lower())
+                shown=True
+            g.tap(K.KEY_A,hold=2,wait=10)
+            if g.u8(g.syms['sGlobalScriptContextStatus'])==2 and g.u32(callback2)!=preview:
+                break
+        else:
+            raise AssertionError('cottage script did not finish: '+name+' '+g.describe())
+        g.frame(120)
+        assert shown,'no Pokédex page for '+name
+        assert (g.state()['group'],g.state()['num'])==where,('did not return to field',name,g.describe())
+        assert g.var(progress)==step,'progress changed without the species'
+        print('Cottage: grandpa shows the '+name+' Pokédex page and returns to the field PASS',flush=True)
+
+
 def gate_tests():
     groups=json.loads((ROOT/'data/maps/map_groups.json').read_text())
     ids={m:(i,j) for i,group in enumerate(groups['group_order']) for j,m in enumerate(groups[group])}
@@ -568,8 +600,8 @@ def travel_tests():
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser()
-    parser.add_argument('suite',choices=['starters','ivs','gifts','gates','travel','battles','callbacks','all'],default='all',nargs='?')
+    parser.add_argument('suite',choices=['starters','ivs','gifts','cottage','gates','travel','battles','callbacks','all'],default='all',nargs='?')
     args=parser.parse_args()
-    for name,fn in [('starters',starter_tests),('ivs',iv_tests),('gifts',gift_tests),('gates',gate_tests),('travel',travel_tests),('battles',battle_tests),('callbacks',callback_tests)]:
+    for name,fn in [('starters',starter_tests),('ivs',iv_tests),('gifts',gift_tests),('cottage',cottage_dex_tests),('gates',gate_tests),('travel',travel_tests),('battles',battle_tests),('callbacks',callback_tests)]:
         if args.suite in [name,'all']:
             fn()

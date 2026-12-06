@@ -64,6 +64,7 @@ gSpecials::
 	def_special PoxProfStarters_BufferChoices
 	def_special PoxProfStarters_GetChoice
 	def_special PoxProfStarters_Claim
+	def_special PoxShowDexPage, waitstate=1
 	def_special ChooseHalfPartyForBattle, waitstate=1
 	def_special Script_ShowLinkTrainerCard, waitstate=1
 	def_special ObjectEventInteractionGetBerryTreeData

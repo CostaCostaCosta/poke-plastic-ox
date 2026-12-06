@@ -1303,8 +1303,8 @@ Pox_CottageRalts::
 	checkspecies SPECIES_RALTS
 	goto_if_eq VAR_RESULT, TRUE, Pox_CottageGiveDomeFossil
 	msgbox Pox_Text_CottageAskRalts, MSGBOX_DEFAULT
-	releaseall
-	end
+	setvar VAR_0x8004, SPECIES_RALTS
+	goto Pox_CottageShowDex
 Pox_CottageGiveDomeFossil::
 	checkitemspace ITEM_DOME_FOSSIL
 	goto_if_eq VAR_RESULT, FALSE, Pox_NoRoom
@@ -1315,8 +1315,8 @@ Pox_CottagePhanpy::
 	checkspecies SPECIES_PHANPY
 	goto_if_eq VAR_RESULT, TRUE, Pox_CottageGiveClawFossil
 	msgbox Pox_Text_CottageAskPhanpy, MSGBOX_DEFAULT
-	releaseall
-	end
+	setvar VAR_0x8004, SPECIES_PHANPY
+	goto Pox_CottageShowDex
 Pox_CottageGiveClawFossil::
 	checkitemspace ITEM_CLAW_FOSSIL
 	goto_if_eq VAR_RESULT, FALSE, Pox_NoRoom
@@ -1327,20 +1327,27 @@ Pox_CottageTeddiursa::
 	checkspecies SPECIES_TEDDIURSA
 	goto_if_eq VAR_RESULT, TRUE, Pox_CottageGiveRootFossil
 	msgbox Pox_Text_CottageAskTeddiursa, MSGBOX_DEFAULT
-	releaseall
-	end
+	setvar VAR_0x8004, SPECIES_TEDDIURSA
+	goto Pox_CottageShowDex
 Pox_CottageGiveRootFossil::
 	checkitemspace ITEM_ROOT_FOSSIL
 	goto_if_eq VAR_RESULT, FALSE, Pox_NoRoom
 	giveitem_msg Pox_Text_CottageGiveRootFossil, ITEM_ROOT_FOSSIL, 1, MUS_RG_OBTAIN_KEY_ITEM
 	setvar VAR_POX_GRANDPA_PROGRESS, 3
 	goto Pox_CottageFossils
+Pox_CottageShowDex::
+	closemessage
+	special SetSeenMon
+	fadescreen FADE_TO_BLACK
+	special PoxShowDexPage
+	releaseall
+	end
 Pox_CottageYanma::
 	checkspecies SPECIES_YANMA
 	goto_if_eq VAR_RESULT, TRUE, Pox_CottageGiveHelixFossil
 	msgbox Pox_Text_CottageAskYanma, MSGBOX_DEFAULT
-	releaseall
-	end
+	setvar VAR_0x8004, SPECIES_YANMA
+	goto Pox_CottageShowDex
 Pox_CottageGiveHelixFossil::
 	checkitemspace ITEM_HELIX_FOSSIL
 	goto_if_eq VAR_RESULT, FALSE, Pox_NoRoom
@@ -1348,11 +1355,11 @@ Pox_CottageGiveHelixFossil::
 	setvar VAR_POX_GRANDPA_PROGRESS, 4
 	goto Pox_CottageFossils
 Pox_CottageMagikarp::
-	checkspecies SPECIES_MAGIKARP
+	checkspecies SPECIES_FEEBAS
 	goto_if_eq VAR_RESULT, TRUE, Pox_CottageGiveOldAmber
 	msgbox Pox_Text_CottageAskMagikarp, MSGBOX_DEFAULT
-	releaseall
-	end
+	setvar VAR_0x8004, SPECIES_FEEBAS
+	goto Pox_CottageShowDex
 Pox_CottageGiveOldAmber::
 	checkitemspace ITEM_OLD_AMBER
 	goto_if_eq VAR_RESULT, FALSE, Pox_NoRoom
@@ -1367,34 +1374,34 @@ Pox_Text_Cottage::
 	.string "I'm BILL's grandfather. My\ngrandson designed the POKéMON\pStorage System on the PC. He's\naway on a project right now.\pThis EEVEE needs a good TRAINER.\nTake it!$"
 
 Pox_Text_CottageAskRalts::
-	.string "I'd love to see a RALTS. Bring\none along sometime.$"
+	.string "I'd love to see a RALTS. Bring\none along sometime.\pHere's its POKéDEX page, so you\nknow what to look for.$"
 
 Pox_Text_CottageGiveDomeFossil::
 	.string "Ah, RALTS! Just as I hoped.\nPlease take this DOME FOSSIL.$"
 
 Pox_Text_CottageAskPhanpy::
-	.string "Next, I'd love to see a PHANPY.\nBring one along.$"
+	.string "Next, I'd love to see a PHANPY.\nBring one along.\pHere's its POKéDEX page, so you\nknow what to look for.$"
 
 Pox_Text_CottageGiveClawFossil::
 	.string "What a fine PHANPY! Please take\nthis CLAW FOSSIL.$"
 
 Pox_Text_CottageAskTeddiursa::
-	.string "Now I'd love to see a TEDDIURSA.\nBring one along.$"
+	.string "Now I'd love to see a TEDDIURSA.\nBring one along.\pHere's its POKéDEX page, so you\nknow what to look for.$"
 
 Pox_Text_CottageGiveRootFossil::
 	.string "TEDDIURSA is delightful! Please\ntake this ROOT FOSSIL.$"
 
 Pox_Text_CottageAskYanma::
-	.string "Next, I'd love to see a YANMA.\nBring one along.$"
+	.string "Next, I'd love to see a YANMA.\nBring one along.\pHere's its POKéDEX page, so you\nknow what to look for.$"
 
 Pox_Text_CottageGiveHelixFossil::
 	.string "That's a splendid YANMA! Please\ntake this HELIX FOSSIL.$"
 
 Pox_Text_CottageAskMagikarp::
-	.string "Finally, I'd love to see a\nMAGIKARP. Bring one along.$"
+	.string "Finally, I'd love to see a\nFEEBAS. Bring one along.\pHere's its POKéDEX page, so you\nknow what to look for.$"
 
 Pox_Text_CottageGiveOldAmber::
-	.string "MAGIKARP never disappoints!\nPlease take this OLD AMBER.$"
+	.string "FEEBAS never disappoints!\nPlease take this OLD AMBER.$"
 
 Pox_Text_CottageFossilsDone::
 	.string "Thank you for showing me all\nthose wonderful POKéMON!$"
