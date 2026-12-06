@@ -73,6 +73,20 @@ def emulator_checks() -> None:
                  "FLAG_BADGE01_GET", "FLAG_BADGE02_GET", "FLAG_BADGE03_GET"):
         g.flag(name, True)
 
+    g.warp("FortreeCity", 6, 18)
+    g.frame(60)
+    r = talk(g, K.KEY_UP)
+    text = " ".join(r["text"])
+    assert "SUPER ROD" in text and "Want it" in text, r["text"]
+    print("  ok  Fortree fisherman offers the SUPER ROD")
+    settle(g)
+    g.flag("FLAG_RECEIVED_SUPER_ROD", True)
+    r = talk(g, K.KEY_UP)
+    text = " ".join(r["text"])
+    assert "FEEBAS" in text and "SUPER ROD" in text, r["text"]
+    print("  ok  Fortree fisherman: FEEBAS ignores the SUPER ROD")
+    settle(g)
+
     g.warp("FortreeCity_House2", 2, 4)
     g.frame(60)
     r = talk(g, K.KEY_UP)

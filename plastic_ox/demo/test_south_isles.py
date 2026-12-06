@@ -237,7 +237,7 @@ def emulator_checks() -> None:
     said('MossdeepCity_House1', 7, 5, K.KEY_UP, 'canteen')
     said('MossdeepCity_House2', 6, 7, K.KEY_UP, 'the worrying')
     said('MossdeepCity_House2', 3, 4, K.KEY_RIGHT, 'better than the ferry')
-    said('MossdeepCity_House3', 4, 5, K.KEY_UP, 'starter rod')
+    said('MossdeepCity_House3', 4, 5, K.KEY_UP, 'Thirty years', 'OLD ROD')
     said('MossdeepCity_House4', 3, 5, K.KEY_UP, 'hideouts in the bushes')
     said('MossdeepCity_GameCorner_1F', 4, 3, K.KEY_UP, 'aerial', shot='mossdeep_game_corner')
     said('MossdeepCity_GameCorner_1F', 6, 3, K.KEY_UP, 'six summers')

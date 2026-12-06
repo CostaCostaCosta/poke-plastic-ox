@@ -161,3 +161,52 @@ FortreeCity_Text_EastJunctionSign:
 	.string "Coast road below.\p"
 	.string "Cycling deck above.\n"
 	.string "Mind the rope on the turn.$"
+
+FortreeCity_EventScript_SuperRodFisherman::
+	lock
+	faceplayer
+	goto_if_set FLAG_RECEIVED_SUPER_ROD, FortreeCity_EventScript_SuperRodAlreadyGave
+	msgbox FortreeCity_Text_YouWantSuperRod, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, FortreeCity_EventScript_DeclineSuperRod
+	msgbox FortreeCity_Text_SuperRodHereYouGo, MSGBOX_DEFAULT
+	giveitem ITEM_SUPER_ROD
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
+	setflag FLAG_RECEIVED_SUPER_ROD
+	msgbox FortreeCity_Text_SuperRodNoFeebas, MSGBOX_DEFAULT
+	release
+	end
+
+FortreeCity_EventScript_SuperRodAlreadyGave::
+	msgbox FortreeCity_Text_SuperRodAfter, MSGBOX_DEFAULT
+	release
+	end
+
+FortreeCity_EventScript_DeclineSuperRod::
+	msgbox FortreeCity_Text_DeclineSuperRod, MSGBOX_DEFAULT
+	release
+	end
+
+FortreeCity_Text_YouWantSuperRod:
+	.string "I drop a line from the walkway into\n"
+	.string "the river under the town. It's a\l"
+	.string "long way down.\p"
+	.string "I've got a spare SUPER ROD with\n"
+	.string "the line for it. Want it?$"
+
+FortreeCity_Text_SuperRodHereYouGo:
+	.string "Here. Mind the knots.$"
+
+FortreeCity_Text_SuperRodNoFeebas:
+	.string "One thing before you go hunting.\p"
+	.string "FEEBAS won't bite a SUPER ROD.\n"
+	.string "Doesn't matter how long you sit.\p"
+	.string "Use a smaller rod in the right\n"
+	.string "spot for that one.$"
+
+FortreeCity_Text_SuperRodAfter:
+	.string "Still no FEEBAS on the SUPER ROD?\n"
+	.string "Told you. It ignores the big lure.$"
+
+FortreeCity_Text_DeclineSuperRod:
+	.string "Suit yourself. It'll stay on the\n"
+	.string "hook by the door.$"

@@ -1,42 +1,54 @@
 MossdeepCity_House3_MapScripts::
 	.byte 0
 
-MossdeepCity_House3_EventScript_SuperRodFisherman::
+MossdeepCity_House3_EventScript_OldRodFisherman::
 	lock
 	faceplayer
-	goto_if_set FLAG_RECEIVED_SUPER_ROD, MossdeepCity_House3_EventScript_ReceivedSuperRod
-	msgbox MossdeepCity_House3_Text_YouWantSuperRod, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, NO, MossdeepCity_House3_EventScript_DeclineSuperRod
-	msgbox MossdeepCity_House3_Text_SuperRodIsSuper, MSGBOX_DEFAULT
-	giveitem ITEM_SUPER_ROD
-	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
-	setflag FLAG_RECEIVED_SUPER_ROD
-	msgbox MossdeepCity_House3_Text_TryDroppingRodInWater, MSGBOX_DEFAULT
+	goto_if_set FLAG_RECEIVED_OLD_ROD, MossdeepCity_House3_EventScript_OldRodAlreadyGave
+	goto_if_unset FLAG_BADGE06_GET, MossdeepCity_House3_EventScript_OldRodNotReady
+	msgbox MossdeepCity_House3_Text_OldRodFisherman, MSGBOX_DEFAULT
+	giveitem ITEM_OLD_ROD
+	goto_if_eq VAR_RESULT, FALSE, MossdeepCity_House3_EventScript_OldRodBagFull
+	setflag FLAG_RECEIVED_OLD_ROD
+	msgbox MossdeepCity_House3_Text_ReceivedOldRod, MSGBOX_DEFAULT
 	release
 	end
 
-MossdeepCity_House3_EventScript_ReceivedSuperRod::
-	msgbox MossdeepCity_House3_Text_GoAfterSeafloorPokemon, MSGBOX_DEFAULT
+MossdeepCity_House3_EventScript_OldRodAlreadyGave::
+	msgbox MossdeepCity_House3_Text_OldRodAfter, MSGBOX_DEFAULT
 	release
 	end
 
-MossdeepCity_House3_EventScript_DeclineSuperRod::
-	msgbox MossdeepCity_House3_Text_DontYouLikeToFish, MSGBOX_DEFAULT
+MossdeepCity_House3_EventScript_OldRodNotReady::
+	msgbox MossdeepCity_House3_Text_OldRodNotReady, MSGBOX_DEFAULT
 	release
 	end
 
-MossdeepCity_House3_Text_YouWantSuperRod:
-	.string "You crossed the sound with a\nstarter rod? I have a SUPER ROD\lhere I've outgrown.\pIt drops past the shelf to where\nthe big ones sit. Do you want\lit?$"
+MossdeepCity_House3_EventScript_OldRodBagFull::
+	msgbox MossdeepCity_House3_Text_OldRodBagFull, MSGBOX_DEFAULT
+	release
+	end
 
-MossdeepCity_House3_Text_SuperRodIsSuper:
-	.string "Good. Don't let the tide take\nit.$"
+MossdeepCity_House3_Text_OldRodFisherman:
+	.string "Thirty years I've fished off the\n"
+	.string "steps out front, and I've caught\n"
+	.string "mostly MAGNEMITE.\p"
+	.string "I've hung the line up for good.\n"
+	.string "Take this OLD ROD off my hands.$"
 
-MossdeepCity_House3_Text_TryDroppingRodInWater:
-	.string "Try it off the east pier at the\nturn of the tide. That's when\lthe deep water comes up to look.$"
+MossdeepCity_House3_Text_ReceivedOldRod:
+	.string "{PLAYER} received the OLD ROD!$"
 
-MossdeepCity_House3_Text_DontYouLikeToFish:
-	.string "No? Suit yourself. It'll keep.$"
+MossdeepCity_House3_Text_OldRodBagFull:
+	.string "Make room in your KEY ITEMS pocket,\n"
+	.string "then come back for the OLD ROD.$"
 
-MossdeepCity_House3_Text_GoAfterSeafloorPokemon:
-	.string "Caught anything off the shelf\nyet? Don't tell me the size.\lEverybody on this island lies\labout the size.$"
+MossdeepCity_House3_Text_OldRodAfter:
+	.string "Try it in the tide pools past the\n"
+	.string "SPACE CENTER. Watch your footing.$"
 
+MossdeepCity_House3_Text_OldRodNotReady:
+	.string "Hold on there.\p"
+	.string "Nobody on this island fishes before\n"
+	.string "they've proven something at the GYM.\p"
+	.string "TATE & LIZA live above the sign.$"

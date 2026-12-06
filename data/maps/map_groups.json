@@ -96,7 +96,7 @@
     "EverGrandeCity",
     "LittlerootTown",
     "OldaleTown",
-    "DewfordTown",
+    "PoxRetired_DewfordTown",
     "LavaridgeTown",
     "FallarborTown",
     "VerdanturfTown",
@@ -157,14 +157,7 @@
     "OldaleTown_PokemonCenter_2F",
     "OldaleTown_Mart"
   ],
-  "gMapGroup_IndoorDewford": [
-    "DewfordTown_House1",
-    "DewfordTown_PokemonCenter_1F",
-    "DewfordTown_PokemonCenter_2F",
-    "DewfordTown_Gym",
-    "DewfordTown_Hall",
-    "DewfordTown_House2"
-  ],
+  "gMapGroup_IndoorDewford": [],
   "gMapGroup_IndoorLavaridge": [
     "LavaridgeTown_HerbShop",
     "LavaridgeTown_Gym_1F",
@@ -858,7 +851,7 @@
     "PewterCity_Frlg",
     "CeruleanCity_Frlg",
     "LavenderTown_Frlg",
-    "VermilionCity_Frlg",
+    "PoxRetired_VermilionCity_Frlg",
     "CeladonCity_Frlg",
     "PoxRetired_FuchsiaCity_Frlg",
     "CinnabarIsland_Frlg",
@@ -883,7 +876,7 @@
     "Route9_Frlg",
     "Route10_Frlg",
     "Route11_Frlg",
-    "Route12_Frlg",
+    "PoxRetired_Route12_Frlg",
     "Route13_Frlg",
     "Route14_Frlg",
     "Route15_Frlg",
@@ -953,16 +946,7 @@
     "LavenderTown_House2_Frlg",
     "LavenderTown_Mart_Frlg"
   ],
-  "gMapGroup_IndoorVermilion_Frlg": [
-    "VermilionCity_House1_Frlg",
-    "VermilionCity_PokemonCenter_1F_Frlg",
-    "VermilionCity_PokemonCenter_2F_Frlg",
-    "VermilionCity_PokemonFanClub_Frlg",
-    "VermilionCity_House2_Frlg",
-    "VermilionCity_Mart_Frlg",
-    "VermilionCity_Gym_Frlg",
-    "VermilionCity_House3_Frlg"
-  ],
+  "gMapGroup_IndoorVermilion_Frlg": [],
   "gMapGroup_IndoorCeladon_Frlg": [
     "CeladonCity_DepartmentStore_1F_Frlg",
     "CeladonCity_DepartmentStore_2F_Frlg",
@@ -1043,11 +1027,7 @@
     "Route11_EastEntrance_1F_Frlg",
     "Route11_EastEntrance_2F_Frlg"
   ],
-  "gMapGroup_IndoorRoute12_Frlg": [
-    "Route12_NorthEntrance_1F_Frlg",
-    "Route12_NorthEntrance_2F_Frlg",
-    "Route12_FishingHouse_Frlg"
-  ],
+  "gMapGroup_IndoorRoute12_Frlg": [],
   "gMapGroup_IndoorRoute15_Frlg": [
     "Route15_WestEntrance_1F_Frlg",
     "Route15_WestEntrance_2F_Frlg"
@@ -1246,7 +1226,7 @@
     "IndigoPlateau_hns",
     "Route7_hns",
     "LavenderTown_hns",
-    "Route12_hns",
+    "PoxRetired_Route12_hns",
     "Route21_hns",
     "CinnabarIsland_hns"
   ],

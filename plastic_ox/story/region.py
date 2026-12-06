@@ -75,7 +75,6 @@ STORY_ORDER = [
     "route8-frlg",
     "route7-hns",
     "route103",
-    "route12-hns",
     "cinnabarisland-frlg",
     "plasticox-route20west",
     "route21-north-frlg",
