@@ -162,6 +162,70 @@
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
       "script": "PoxDragonsDen_ShrineDoor"
+    },
+    {
+      "type": "sign",
+      "x": 30,
+      "y": 38,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "PoxDragonsDen_RayquazaBody"
+    },
+    {
+      "type": "sign",
+      "x": 31,
+      "y": 38,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "PoxDragonsDen_RayquazaBody"
+    },
+    {
+      "type": "sign",
+      "x": 32,
+      "y": 38,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "PoxDragonsDen_RayquazaBody"
+    },
+    {
+      "type": "sign",
+      "x": 30,
+      "y": 39,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "PoxDragonsDen_RayquazaBody"
+    },
+    {
+      "type": "sign",
+      "x": 31,
+      "y": 39,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "PoxDragonsDen_RayquazaBody"
+    },
+    {
+      "type": "sign",
+      "x": 32,
+      "y": 39,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "PoxDragonsDen_RayquazaBody"
+    },
+    {
+      "type": "sign",
+      "x": 30,
+      "y": 40,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "PoxDragonsDen_RayquazaBody"
+    },
+    {
+      "type": "sign",
+      "x": 32,
+      "y": 40,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "PoxDragonsDen_RayquazaBody"
     }
   ],
   "region": "REGION_HOENN"
