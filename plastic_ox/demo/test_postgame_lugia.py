@@ -99,7 +99,9 @@ def static_checks():
     learnset = re.search(r'sLugiaLevelUpLearnset\[\] = \{(.*?)\};', (ROOT / 'src/data/pokemon/level_up_learnsets/gen_3.h').read_text(), re.S)[1]
     assert all(m + ')' in learnset for m in MOVES), 'explicit moves must be Gen 3 LUGIA level-up moves'
     enc = json.loads((ROOT / 'src/data/wild_encounters.json').read_text())['wild_encounter_groups'][0]['encounters']
-    assert not [e for e in enc if BYID.get(e['map']) in OWNED], 'no wild tables on the Lugia side of Navel Rock'
+    # Rod tables for the island's fishable water are fishing.py's (BORROWED).
+    assert not [e for e in enc if BYID.get(e['map']) in OWNED and set(e) - {'map', 'base_label', 'fishing_mons'}], \
+        'no land or surf tables on the Lugia side of Navel Rock'
     print(f'ok  static: {len(strings)} unique lines, no vanilla flags or trainers on {len(OWNED)} maps, '
           'ladder ringed by SILVER WING triggers, fork ungated, LUGIA Lv. 100 with Gen 3 moves', flush=True)
 
@@ -340,7 +342,7 @@ def refused(g, why):
         g.frame(30)
         assert said(texts, 'ONLY THE BEARER OF THE SILVER WING GOES DOWN'), (why, tile, texts)
         assert at(g, GATE_ROOM) and here(g) == back, (why, tile, g.describe())
-    assert not g.flag('FLAG_POX_PG_SPARE_LUGIA_0')
+    assert not g.flag('FLAG_POX_PG_NAVEL_DESCENT_OPENED')
     print(f'ok  Down01, {why}: turned back from both tiles beside the ladder with the SILVER WING line', flush=True)
 
 
@@ -367,7 +369,7 @@ def gate(g):
         assert here(g) == tile, (tile, g.describe())
         if n == 0:
             assert said(texts, 'The wind up the ladder shaft drops'), texts
-            assert g.flag('FLAG_POX_PG_SPARE_LUGIA_0')
+            assert g.flag('FLAG_POX_PG_NAVEL_DESCENT_OPENED')
             shot(g, 'gate_open')
         else:
             assert not texts, ('the wind line was said twice', texts)

@@ -39,7 +39,16 @@ The story bible still wins on tone; this adds the island content the bible's
   authorisation flag). Nothing is consumed. Each island's sailor
   (`PoxPostgame_Dock<n>`) sails back to the pier without asking for anything.
   A blackout returns to the last mainland heal location.
-- **Maps:** only existing layouts. No new layouts, tilesets or buildings.
+- **Maps:** only existing layouts. No new layouts, tilesets or buildings. The
+  FRLG donors (One Island, Mt. Ember, Five Island) were in `data/maps` but not in
+  the Emerald ROM; their quest modules put them there (`REGION_HOENN`, tileset
+  declarations, script labels) and `postgame.install` calls each module's
+  `enable_layouts` for `data/layouts/layouts.json`.
+- **Fishing:** every reachable map with fishable water needs a rod table
+  (`test_fishing.py`). Five Island's are `postgame_kyogre.py`'s; the other islands
+  borrow that table through `fishing.py BORROWED`.
+- **Orbs:** the RED ORB and BLUE ORB are both key items (the BLUE ORB was upstream's
+  holdable item; `src/data/items.h`). `P_PRIMAL_REVERSIONS` is `FALSE`.
 - **Dialogue:** no two NPCs share a line; NPCs are citizens, not narrators.
 
 ## Ownership
@@ -66,6 +75,14 @@ checks each wing on its own in one conversation:
 - Rainbow Wing: Entei, Raikou and Suicune registered as caught sets
   `FLAG_POX_PG_KIMONO_CHALLENGE`; all five `FLAG_POX_PG_KIMONO_WON_*` then earn the wing.
 - The Mystic Ticket comes with whichever wing is first, once.
+
+Before the Hall of Fame the gym Morty is untouched (`PoxPostgame_GymMorty` falls
+through to `Pox_Morty`). Verified by `plastic_ox/demo/test_postgame_morty.py`.
+
+Known overlap: a Champion who has badge 3 but has not caught Suicune also has the
+Clear Bell chain's Morty waiting in `PlasticOx_BurnedTowerB1F` (`clear_bell.py`).
+The street Morty is not hidden for that, because doing so would make Lugia's wing
+wait on Suicune. If it matters, change the tower side.
 
 At Navel Rock the Ho-Oh branch checks `ITEM_RAINBOW_WING` in `NavelRock_Up1` and
 the Lugia branch checks `ITEM_SILVER_WING` in `NavelRock_Down01`. Neither edits the fork.
@@ -104,7 +121,7 @@ covered by `plastic_ox/demo/test_postgame_morty.py`.
 |---|---|
 | `FLAG_POX_PG_GOT_SILVER_WING`, `FLAG_POX_PG_GOT_MYSTIC_TICKET` | set by MORTY (postgame.py) |
 | `FLAG_POX_PG_CAUGHT_LUGIA` / `FLAG_POX_PG_GONE_LUGIA` | contract outcome flags |
-| `FLAG_POX_PG_SPARE_LUGIA_0` | the wind dropped for the SILVER WING in Down01 (one-time line shown) |
+| `FLAG_POX_PG_NAVEL_DESCENT_OPENED` | the wind dropped for the SILVER WING in Down01 (one-time line shown) |
 | `FLAG_POX_PG_SPARE_LUGIA_1`, `_2` | unused |
 | `FLAG_TEMP_1` on `NavelRock_Bottom` | hides LUGIA; set on transition when CAUGHT or GONE |
 | `VAR_TEMP_1` on `NavelRock_Down01` | 0 on map load: gate armed; 1 once the wing has passed |
@@ -219,7 +236,7 @@ Source: `plastic_ox/alpha/postgame_hooh.py` (scripts in
    - The sixth is the troupe's mistress by the door ((5,15), the old woman who
      gives the EEVEE and already speaks of "my five girls"). She explains
      HO-OH, the tower and the five figures once
-     (`FLAG_POX_PG_SPARE_HOOH_1`), reports the count for 0-5 wins, sends the
+     (`FLAG_POX_PG_KIMONO_BRIEFED`), reports the count for 0-5 wins, sends the
      player to MORTY outside the sage office at five, points at the ferry and
      Navel Rock once the wing is held, says HO-OH returns after the next Hall
      of Fame when `FLAG_POX_PG_GONE_HO_OH` is set, and has an epilogue once it
@@ -237,7 +254,7 @@ Source: `plastic_ox/alpha/postgame_hooh.py` (scripts in
    player is walked one tile back with a line naming the wing and Ecruteak;
    the SILVER WING and Lugia's flags are never read. With it the triggers
    disarm for the visit; the "wing grows warm" line shows once
-   (`FLAG_POX_PG_SPARE_HOOH_0`). Nothing is consumed.
+   (`FLAG_POX_PG_NAVEL_SUMMIT_OPENED`). Nothing is consumed.
 6. **`NavelRock_Top`**: the Emerald descent scene unchanged (trigger at (12,10)),
    then `setwildbattle SPECIES_HO_OH, 100`, `createmon` to pin the moves,
    `BattleSetup_StartLegendaryBattle`, `pox_pg_battle_result`. HO-OH's object is
@@ -251,8 +268,8 @@ Source: `plastic_ox/alpha/postgame_hooh.py` (scripts in
 `FLAG_POX_PG_KIMONO_CHALLENGE`, `FLAG_POX_PG_GOT_RAINBOW_WING` (MORTY sets),
 `FLAG_POX_PG_KIMONO_WON_{JOLTEON,FLAREON,VAPOREON,ESPEON,UMBREON}`,
 `FLAG_POX_PG_CAUGHT_HO_OH`, `FLAG_POX_PG_GONE_HO_OH`. Spares used:
-`FLAG_POX_PG_SPARE_HOOH_0` = the wing has opened the Up1 ladder (one-time line),
-`FLAG_POX_PG_SPARE_HOOH_1` = the mistress has explained the challenge.
+`FLAG_POX_PG_NAVEL_SUMMIT_OPENED` = the wing has opened the Up1 ladder (one-time line),
+`FLAG_POX_PG_KIMONO_BRIEFED` = the mistress has explained the challenge.
 `FLAG_POX_PG_SPARE_HOOH_2` is unused. Trainer ids 999-1003 fall in the
 `POX_KANTO_TRAINER_FLAGS` window, so the engine also sets its own win flags;
 the scripts read only the WON flags above.
@@ -573,3 +590,33 @@ key item that cannot be held.
 - No fly spot, no respawn point and no mart on the island.
 - The summit maps stay in the ROM, sealed and empty.
 - The rockfall uses the breakable-rock sprite with its own message; ROCK SMASH does nothing to it.
+
+## Verification
+
+Run on the integrated branch (`agent/postgame-legendaries`):
+
+- `make pox-build`, `make pox-check-static` (all passed).
+- `plastic_ox/demo/test_postgame_{deoxys,groudon,kyogre,hooh,lugia,morty,mew}.py`:
+  one harness per questline plus the Morty hub. Each walks its quest in the real
+  ROM: locked before the Hall of Fame, every step, the ferry there and back, the
+  Lv. 100 encounter, caught / won / ran / blackout, respawn, save and reload.
+- Regressions: `test_ferry`, `test_dance_theater`, `test_ecruteak_*`,
+  `test_tournament --runtime`, `test_weather_institute`, `test_seafoam`,
+  `test_seafoam_puzzle`, `test_lavender`, `test_south_isles`, `test_league`,
+  `test_fishing`, `test_story`, `test_dragons_den`, `test_frontier`,
+  `test_cinnabar_blaine`.
+
+## Known limitations
+
+- The two-Morty overlap described under "Morty and the wings".
+- `OBJ_EVENT_GFX_MAN_3` is Morty's sprite everywhere in Plastic Ox; there is no
+  dedicated Morty overworld sprite.
+- The RAINBOW WING and SILVER WING reuse the Pretty Feather icon with two palettes.
+- The sixth Kimono NPC is the troupe's mistress (old-woman sprite), not a sixth
+  kimono sprite.
+- `ou_base_teams_v2.txt` is not in the repository. The Kimono teams come from
+  `plastic_ox/frontier/gen3_ou_constructed_225.txt` with one Eeveelution swapped
+  into each (see the Ho-Oh section).
+- The islands have no fly spot, mart or respawn point: a blackout returns to the
+  last mainland heal location.
+- Mansion records are a flag, not a BAG item.

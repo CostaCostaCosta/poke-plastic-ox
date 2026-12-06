@@ -26,8 +26,8 @@ PoxPgLugia_GateCheck::
 	checkitem ITEM_SILVER_WING
 	goto_if_eq VAR_RESULT, FALSE, PoxPgLugia_GateShut
 	setvar VAR_TEMP_1, 1
-	goto_if_set FLAG_POX_PG_SPARE_LUGIA_0, PoxPgLugia_GatePass
-	setflag FLAG_POX_PG_SPARE_LUGIA_0
+	goto_if_set FLAG_POX_PG_NAVEL_DESCENT_OPENED, PoxPgLugia_GatePass
+	setflag FLAG_POX_PG_NAVEL_DESCENT_OPENED
 	msgbox PoxPgLugia_Text_GateOpen, MSGBOX_DEFAULT
 	closemessage
 PoxPgLugia_GatePass::

@@ -582,14 +582,14 @@
 #define FLAG_POX_PG_SPARE_KYOGRE_1 (POX_EXT_FLAGS_START + 231)
 // Spare for the kyogre questline; rename when used.
 #define FLAG_POX_PG_SPARE_KYOGRE_2 (POX_EXT_FLAGS_START + 232)
-// Spare for the hooh questline; rename when used.
-#define FLAG_POX_PG_SPARE_HOOH_0 (POX_EXT_FLAGS_START + 233)
-// Spare for the hooh questline; rename when used.
-#define FLAG_POX_PG_SPARE_HOOH_1 (POX_EXT_FLAGS_START + 234)
+// Navel Rock Up1: the RAINBOW WING stilled the wind (one-time line shown).
+#define FLAG_POX_PG_NAVEL_SUMMIT_OPENED (POX_EXT_FLAGS_START + 233)
+// Dance Theater: the mistress explained the Kimono challenge.
+#define FLAG_POX_PG_KIMONO_BRIEFED (POX_EXT_FLAGS_START + 234)
 // Spare for the hooh questline; rename when used.
 #define FLAG_POX_PG_SPARE_HOOH_2 (POX_EXT_FLAGS_START + 235)
-// Spare for the lugia questline; rename when used.
-#define FLAG_POX_PG_SPARE_LUGIA_0 (POX_EXT_FLAGS_START + 236)
+// Navel Rock Down01: the SILVER WING stilled the wind (one-time line shown).
+#define FLAG_POX_PG_NAVEL_DESCENT_OPENED (POX_EXT_FLAGS_START + 236)
 // Spare for the lugia questline; rename when used.
 #define FLAG_POX_PG_SPARE_LUGIA_1 (POX_EXT_FLAGS_START + 237)
 // Spare for the lugia questline; rename when used.

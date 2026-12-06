@@ -25,7 +25,7 @@ INC = 'data/scripts/plastic_ox_postgame_lugia.inc'
 EXTERIOR, GATE_ROOM, BOTTOM = 'NavelRock_Exterior', 'NavelRock_Down01', 'NavelRock_Bottom'
 HIDE = 'FLAG_TEMP_1'                      # not otherwise used on NavelRock_Bottom
 GATE_VAR = 'VAR_TEMP_1'                   # 0 on every map load: the gate is armed
-GATE_SEEN = 'FLAG_POX_PG_SPARE_LUGIA_0'   # the wind dropped for the SILVER WING (one-time line)
+GATE_SEEN = 'FLAG_POX_PG_NAVEL_DESCENT_OPENED'   # the wind dropped for the SILVER WING (one-time line)
 # The ladder down is (5,5); it can only be stepped on from these two tiles.
 # (x, y, script suffix, the step back)
 GATE_TILES = ((4, 5, 'West', 'walk_left'), (5, 4, 'North', 'walk_up'))

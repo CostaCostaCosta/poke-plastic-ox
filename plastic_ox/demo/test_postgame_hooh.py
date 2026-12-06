@@ -306,10 +306,10 @@ def kimono(g):
         g.flag('FLAG_POX_KIMONO_' + s, True)
     texts, battle = talk_to(g, 'MATRON')
     assert g.flag('FLAG_POX_GIFT_KIMONO') and said(texts, 'dance partner') and not battle, texts
-    assert not g.flag('FLAG_POX_PG_SPARE_HOOH_1')
+    assert not g.flag('FLAG_POX_PG_KIMONO_BRIEFED')
     texts, battle = talk_to(g, 'MATRON')
     assert said(texts, 'five figures') and said(texts, COUNTS[0]) and not battle, texts
-    assert g.flag('FLAG_POX_PG_SPARE_HOOH_1')
+    assert g.flag('FLAG_POX_PG_KIMONO_BRIEFED')
     shot(g, 'matron')
     texts, battle = talk_to(g, 'MATRON')
     assert not said(texts, 'five figures') and said(texts, COUNTS[0]) and not battle, texts
@@ -375,7 +375,7 @@ def kimono(g):
     assert said(texts, 'Go to MORTY') and said(texts, "outside the sages' office"), texts
     shot(g, 'matron_all_five')
     # A save that never heard the briefing still gets the five-win line, not the briefing.
-    g.flag('FLAG_POX_PG_SPARE_HOOH_1', False)
+    g.flag('FLAG_POX_PG_KIMONO_BRIEFED', False)
     texts, battle = talk_to(g, 'MATRON')
     assert said(texts, COUNTS[5]) and not said(texts, 'five figures') and not battle, texts
     print('ok  five wins: the mistress sends the player to MORTY outside the sage office; she never battled', flush=True)
@@ -437,7 +437,7 @@ def gate(g):
         assert at(g, UPS[0]) and pos(g) == back, (g.describe(), back)
         if back == (5, 3):
             shot(g, 'gate_shut')
-    assert not g.flag('FLAG_POX_PG_SPARE_HOOH_0')
+    assert not g.flag('FLAG_POX_PG_NAVEL_SUMMIT_OPENED')
     print('ok  Up1 with only the SILVER WING: both tiles beside the ladder turn the player back and say why', flush=True)
     # Back out to the fork and in again: no lock-in.
     through(g, (5, 5), FORK)
@@ -449,7 +449,7 @@ def gate(g):
     step(g, K.KEY_UP, 2)
     step(g, K.KEY_LEFT)
     texts = drive(g, idle)
-    assert said(texts, 'RAINBOW WING grows warm') and pos(g) == (4, 3) and g.flag('FLAG_POX_PG_SPARE_HOOH_0'), (texts, pos(g))
+    assert said(texts, 'RAINBOW WING grows warm') and pos(g) == (4, 3) and g.flag('FLAG_POX_PG_NAVEL_SUMMIT_OPENED'), (texts, pos(g))
     shot(g, 'gate_open')
     step(g, K.KEY_LEFT)
     g.frame(120)

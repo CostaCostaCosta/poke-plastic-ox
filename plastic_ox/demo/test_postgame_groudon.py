@@ -99,7 +99,9 @@ def static_checks():
     assert 'WEATHER INSTITUTE' in tournament and 'ROUTE 119' in tournament
     # Wild tables: Gen 1-3 fire, ground and rock species at Lv. 55-68, only on our maps.
     wild = json.loads((ROOT / 'src/data/wild_encounters.json').read_text())
-    ours = [e for g in wild['wild_encounter_groups'] for e in g.get('encounters', []) if e['base_label'].startswith('gPoxPgGroudon')]
+    # (fishing.py adds rod-only siblings for the coast maps; those are not ours.)
+    ours = [e for g in wild['wild_encounter_groups'] for e in g.get('encounters', [])
+            if e['base_label'].startswith('gPoxPgGroudon') and set(e) - {'map', 'base_label', 'fishing_mons'}]
     assert len(ours) == 27
     species = {m['species'] for e in ours for f in e.values() if isinstance(f, dict) for m in f['mons']}
     levels = {l for e in ours for f in e.values() if isinstance(f, dict) for m in f['mons'] for l in (m['min_level'], m['max_level'])}

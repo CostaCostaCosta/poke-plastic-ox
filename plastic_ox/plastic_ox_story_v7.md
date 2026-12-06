@@ -812,6 +812,29 @@ After the player enters the Hall of Fame the elder steps aside: he stays beside 
 
 This is a deliberate exception to staging Ubers on the postgame islands. The scene explains nothing: Rayquaza is not a clue and nobody says why it is there.
 
+## Postgame islands — six legendary quests
+
+After the Hall of Fame the captain at Lavender's pier sails to five islands besides the Battle Frontier. Each appears on his chart only while the player holds the right key item, and nothing is taken from the BAG. Each island's sailor sails home without asking for anything.
+
+| Pokémon | How the player earns the sailing | Island |
+|---|---|---|
+| Deoxys | A Space Center scientist tracks a pulse to a fresh meteorite in Meteor Falls; the fragment gives a bearing and he hands over the AURORA TICKET | Birth Island |
+| Groudon | MR. POKéMON's RED ORB (Underground tournament, round 4) goes past MR. STONE to the Weather Institute, which authorises the sailing | One Island, Kindle Road, Mt. Ember |
+| Kyogre | The Weather Institute tracks an unnatural storm to the BLUE ORB on a Seafoam ledge and authorises the sailing | Five Island, the sea road, Marine Cave |
+| Ho-Oh | Entei, Raikou and Suicune caught; five Kimono Girls beaten one by one; Morty gives the RAINBOW WING | Navel Rock, summit |
+| Lugia | Articuno, Zapdos and Moltres caught; Morty gives the SILVER WING | Navel Rock, depths |
+| Mew | MR. FUJI confides and asks for his last records from the Pokémon Mansion, then gives the OLD SEA MAP | Faraway Island |
+
+All six are met at Lv. 100 as ordinary wild legendaries: no sage and no guaranteed capture. One that is beaten or runs is gone until the player next enters the Hall of Fame; one that is caught never returns. The six quests do not depend on each other.
+
+Morty stands outside the Ecruteak sage office from the Hall of Fame until both wings are handed over, and is away from his Gym for exactly that long. The MYSTIC TICKET comes with whichever wing is first. On Navel Rock each wing opens only its own branch.
+
+The Kimono Girls' postgame rite is five single battles against Lv. 100 teams built around Jolteon, Flareon, Vaporeon, Espeon and Umbreon. The troupe's mistress keeps count and never battles.
+
+Deoxys changes forme only at the Space Center, where the scientist keeps the fragment in a shielded rig.
+
+Implementation contract, flags and per-quest details: `plastic_ox/alpha/POSTGAME_LEGENDARIES.md`.
+
 ---
 
 # Final Reveal Ladder — Version 7

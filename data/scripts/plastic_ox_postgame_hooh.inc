@@ -136,9 +136,9 @@ PoxPgHoOh_MatronTalk::
 	call_if_set FLAG_POX_PG_KIMONO_WON_ESPEON, PoxPgHoOh_MatronCount
 	call_if_set FLAG_POX_PG_KIMONO_WON_UMBREON, PoxPgHoOh_MatronCount
 	goto_if_eq VAR_0x8008, 5, PoxPgHoOh_MatronReport
-	goto_if_set FLAG_POX_PG_SPARE_HOOH_1, PoxPgHoOh_MatronReport
+	goto_if_set FLAG_POX_PG_KIMONO_BRIEFED, PoxPgHoOh_MatronReport
 	msgbox PoxPgHoOh_Text_MatronBrief, MSGBOX_DEFAULT
-	setflag FLAG_POX_PG_SPARE_HOOH_1
+	setflag FLAG_POX_PG_KIMONO_BRIEFED
 PoxPgHoOh_MatronReport::
 	switch VAR_0x8008
 	case 1, PoxPgHoOh_MatronSay1
@@ -212,8 +212,8 @@ PoxPgHoOh_GateSouth::
 	end
 PoxPgHoOh_GateOpen::
 	setvar VAR_TEMP_1, 1
-	goto_if_set FLAG_POX_PG_SPARE_HOOH_0, PoxPgHoOh_GateEnd
-	setflag FLAG_POX_PG_SPARE_HOOH_0
+	goto_if_set FLAG_POX_PG_NAVEL_SUMMIT_OPENED, PoxPgHoOh_GateEnd
+	setflag FLAG_POX_PG_NAVEL_SUMMIT_OPENED
 	msgbox PoxPgHoOh_Text_GateOpen, MSGBOX_DEFAULT
 PoxPgHoOh_GateEnd::
 	releaseall

@@ -72,10 +72,10 @@ EXT_FLAGS = [
     ('FLAG_POX_PG_SPARE_KYOGRE_0', 230, "Spare for the kyogre questline; rename when used."),
     ('FLAG_POX_PG_SPARE_KYOGRE_1', 231, "Spare for the kyogre questline; rename when used."),
     ('FLAG_POX_PG_SPARE_KYOGRE_2', 232, "Spare for the kyogre questline; rename when used."),
-    ('FLAG_POX_PG_SPARE_HOOH_0', 233, "Spare for the hooh questline; rename when used."),
-    ('FLAG_POX_PG_SPARE_HOOH_1', 234, "Spare for the hooh questline; rename when used."),
+    ('FLAG_POX_PG_NAVEL_SUMMIT_OPENED', 233, "Navel Rock Up1: the RAINBOW WING stilled the wind (one-time line shown)."),
+    ('FLAG_POX_PG_KIMONO_BRIEFED', 234, "Dance Theater: the mistress explained the Kimono challenge."),
     ('FLAG_POX_PG_SPARE_HOOH_2', 235, "Spare for the hooh questline; rename when used."),
-    ('FLAG_POX_PG_SPARE_LUGIA_0', 236, "Spare for the lugia questline; rename when used."),
+    ('FLAG_POX_PG_NAVEL_DESCENT_OPENED', 236, "Navel Rock Down01: the SILVER WING stilled the wind (one-time line shown)."),
     ('FLAG_POX_PG_SPARE_LUGIA_1', 237, "Spare for the lugia questline; rename when used."),
     ('FLAG_POX_PG_SPARE_LUGIA_2', 238, "Spare for the lugia questline; rename when used."),
     ('FLAG_POX_PG_SPARE_MEW_0', 239, "Spare for the mew questline; rename when used."),
@@ -362,7 +362,11 @@ def install(read, put):
     # --- the six questlines ---
     import importlib
     for quest in QUESTS:
-        importlib.import_module('postgame_' + quest).install(read, put)
+        module = importlib.import_module('postgame_' + quest)
+        module.install(read, put)
+        # The FRLG island layouts join the Emerald build (layouts.json is shared).
+        if hasattr(module, 'enable_layouts'):
+            module.enable_layouts(read, put)
         include(read, put, f'\t.include "data/scripts/plastic_ox_postgame_{quest}.inc"\n')
 
 

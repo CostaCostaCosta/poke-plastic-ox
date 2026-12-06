@@ -400,6 +400,10 @@ def install(read, put):
     path = 'src/data/wild_encounters.json'
     wild = json.loads(read(path))
     group = next(g for g in wild['wild_encounter_groups'] if g['label'] == 'gWildMonHeaders')
+    # A rod-only sibling of one of these tables is fishing.py's (BORROWED). It
+    # sits straight after the timed tables it belongs to; keep it there.
+    mine = [e for e in group['encounters'] if e['base_label'].startswith('gPoxPgGroudon')]
+    siblings = {e['base_label']: e for e in mine if set(e) <= {'map', 'base_label', 'fishing_mons'}}
     group['encounters'] = [e for e in group['encounters'] if not e['base_label'].startswith('gPoxPgGroudon')]
     ours = []
     for map_id, label, fields in WILD:
@@ -408,6 +412,8 @@ def install(read, put):
             for field, (rate, table) in fields.items():
                 entry[field] = dict(encounter_rate=rate, mons=[dict(m) for m in table])
             ours.append(entry)
+        if f'gPoxPgGroudon{label}' in siblings:
+            ours.append(siblings[f'gPoxPgGroudon{label}'])
     # After the Dragon's Den tables, not at the end: league.py keeps the
     # Victory Road table last and other modules append there.
     labels = [e['base_label'] for e in group['encounters']]
