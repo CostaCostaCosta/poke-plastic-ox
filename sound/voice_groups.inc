@@ -206,3 +206,6 @@
 .include "sound/voicegroups/rg_sevii_45.inc"
 .include "sound/voicegroups/rg_sevii_67.inc"
 .include "sound/voicegroups/drumsets/rg_credits.inc"
+.include "sound/voicegroups/drumsets/hg_legend.inc"
+.include "sound/voicegroups/keysplits/hg_legend.inc"
+.include "sound/voicegroups/hg_legend.inc"
