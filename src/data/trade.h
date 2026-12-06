@@ -1197,8 +1197,7 @@ static const struct InGameTrade sIngameTrades[] =
         .requestedSpecies = SPECIES_VENONAT
     },
     // Plastic Ox: Cinnabar Lab experiment room trade is ZANGOOSE for SMEARGLE.
-    // The id and FLAG_DID_SEELOR_TRADE keep their FRLG names.
-    [INGAME_TRADE_SEEL] = 
+    [INGAME_TRADE_SMEARGLE] = 
     {
         .nickname = _("LITMUS"),
         .species = SPECIES_SMEARGLE,
