@@ -34,12 +34,14 @@ def static_checks():
     objs = json.loads((ROOT / f'data/maps/{MAP}/map.json').read_text())['object_events']
     stage = {o['script']: (o['x'], o['y'], o['movement_type']) for o in objs
              if o['graphics_id'] == 'OBJ_EVENT_GFX_KIMONO_HNS'}
+    # Each object runs its postgame wrapper (postgame_hooh.py), which falls
+    # through to the build_story script until MORTY opens the challenge.
     assert stage == {
-        'Pox_KimonoJolteon': (6, 4, 'MOVEMENT_TYPE_FACE_RIGHT'),
-        'Pox_KimonoEspeon': (8, 3, 'MOVEMENT_TYPE_FACE_DOWN'),
-        'Pox_KimonoTroupe': (10, 2, 'MOVEMENT_TYPE_FACE_DOWN'),
-        'Pox_KimonoUmbreon': (12, 3, 'MOVEMENT_TYPE_FACE_DOWN'),
-        'Pox_KimonoFlareon': (14, 4, 'MOVEMENT_TYPE_FACE_LEFT'),
+        'PoxPgHoOh_Sayo': (6, 4, 'MOVEMENT_TYPE_FACE_RIGHT'),
+        'PoxPgHoOh_Kuni': (8, 3, 'MOVEMENT_TYPE_FACE_DOWN'),
+        'PoxPgHoOh_Naoko': (10, 2, 'MOVEMENT_TYPE_FACE_DOWN'),
+        'PoxPgHoOh_Miki': (12, 3, 'MOVEMENT_TYPE_FACE_DOWN'),
+        'PoxPgHoOh_Zuki': (14, 4, 'MOVEMENT_TYPE_FACE_LEFT'),
     }, stage
     # Symmetric arc around NAOKO's column, open toward the audience.
     xs = sorted(x for x, _, _ in stage.values())
