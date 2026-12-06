@@ -60,7 +60,7 @@ EXT_FLAGS = [
     ('FLAG_POX_DOJO_PRIZE', 24, 'Fighting Dojo: took HITMONLEE or HITMONCHAN (hides both prize balls).'),
     ('FLAG_POX_SILPH_MASTER_BALL', 25, "Silph Co. 11F: the PRESIDENT's MASTER BALL was handed over."),
     ('FLAG_POX_HIDE_SILPH_STAFF', 26, 'Silph Co. 11F: hides the PRESIDENT and SECRETARY until Silph is resolved (set on transition).'),
-    ('FLAG_POX_GOT_POKE_FLUTE', 44, 'Saffron street: the station busker gave the POKe FLUTE (after the LEAGUE).'),
+    ('FLAG_POX_GOT_POKE_FLUTE', 46, 'Saffron street: the station busker gave the POKe FLUTE (after the LEAGUE).'),
     ('FLAG_POX_HIDE_LAVENDER_SNORLAX', 45, "Lavender south road: SNORLAX woken by the POKe FLUTE and battled (ferry.py)."),
 ]
 
