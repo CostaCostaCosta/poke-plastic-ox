@@ -8,7 +8,7 @@ depth: full
 wiki: plasticox-route20west
 maps: [PlasticOx_Route20West]
 also_maps: [SeafoamIslands_1F_Frlg, SeafoamIslands_B1F_Frlg, SeafoamIslands_B2F_Frlg, SeafoamIslands_B3F_Frlg, SeafoamIslands_B4F_Frlg]
-flags: [FLAG_POX_TRIGGERS_ENABLED, FLAG_POX_STOPPED_SEAFOAM_B3F_CURRENT, FLAG_POX_STOPPED_SEAFOAM_B4F_CURRENT]
+flags: [FLAG_POX_TRIGGERS_ENABLED, FLAG_POX_STOPPED_SEAFOAM_B3F_CURRENT, FLAG_POX_STOPPED_SEAFOAM_B4F_CURRENT, FLAG_POX_PG_KYOGRE_QUEST, FLAG_POX_PG_GOT_BLUE_ORB]
 trainers: [TRAINER_TARA, TRAINER_DEAN, TRAINER_MISSY, TRAINER_ALICE]
 status: implemented
 ---
@@ -49,6 +49,7 @@ The landing holds one angler and one sign; the cave has one worker at each door.
 | Ice cutter | Seafoam 1F `(4,18)` `PoxIsles_IceCutter` | `FLAG_POX_STOPPED_SEAFOAM_B4F_CURRENT` | cuts ice for the Mossdeep boats; says the water "takes the rocks back" if you leave early; once the lower current is stopped, hears the quiet | shipped |
 | Swimmer | Seafoam 1F `(34,18)` `PoxIsles_Swimmer` | always | flat water to Mossdeep; the launch tower shows before the beach | shipped |
 | B4F signs and sage | Seafoam B4F `(14,18)`, `(30,2)`; `PoxSeafoam_ArticunoSage` | always | the boulder hint is scratched into the rock, the current warning is a tin plate on a rope; the sage keeps Articuno "the cold and the quiet" | shipped |
+| BLUE ORB (postgame) | Seafoam B4F `(24,2)` `PoxPgKyogre_BlueOrb` | `FLAG_POX_PG_KYOGRE_QUEST` set and `FLAG_POX_PG_GOT_BLUE_ORB` unset; `FLAG_TEMP_5` (set on entry) hides it otherwise | an item ball on the ledge above the fast current, by the tin plate; the WEATHER INSTITUTE's Director sends the Champion for it (`plastic_ox/alpha/postgame_kyogre.py`); taken once, and the pickup line points back to him | shipped |
 | Cinnabar crossing | west edge, rows 0–19 | always | map connection to `CinnabarIsland_Frlg`, both ways | shipped 2026-11-28 |
 | Swimmers | `(8,11)`, `(23,10)`, `(34,7)`, `(54,11)` | sight | `TRAINER_TARA`, `TRAINER_DEAN` (boss), `TRAINER_MISSY`, `TRAINER_ALICE` | shipped 2026-11-28 |
 | Arrival reset | map load | `FLAG_POX_STOPPED_SEAFOAM_B3F_CURRENT` / `...B4F` unset | restores the Seafoam boulders; the ice cutter says so in his own words | shipped |

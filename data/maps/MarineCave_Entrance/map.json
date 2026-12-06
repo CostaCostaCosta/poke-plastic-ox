@@ -22,6 +22,13 @@
       "elevation": 3,
       "dest_map": "MAP_MARINE_CAVE_END",
       "dest_warp_id": "0"
+    },
+    {
+      "x": 11,
+      "y": 2,
+      "elevation": 3,
+      "dest_map": "MAP_FIVE_ISLAND_LOST_CAVE_ENTRANCE",
+      "dest_warp_id": "1"
     }
   ],
   "coord_events": [],

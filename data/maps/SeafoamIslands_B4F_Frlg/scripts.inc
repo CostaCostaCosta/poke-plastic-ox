@@ -1,7 +1,7 @@
 .equ NUM_BOULDERS_PRESENT, VAR_TEMP_2
 
 SeafoamIslands_B4F_Frlg_MapScripts::
-	map_script MAP_SCRIPT_ON_TRANSITION, SeafoamIslands_B4F_OnTransition
+	map_script MAP_SCRIPT_ON_TRANSITION, PoxPgKyogre_SeafoamOnTransition
 	map_script MAP_SCRIPT_ON_LOAD, SeafoamIslands_B4F_OnLoad
 	map_script MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE, SeafoamIslands_B4F_OnWarp
 	map_script MAP_SCRIPT_ON_FRAME_TABLE, SeafoamIslands_B4F_OnFrame

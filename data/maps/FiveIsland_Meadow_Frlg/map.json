@@ -16,11 +16,6 @@
   "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
   "connections": [
     {
-      "map": "MAP_FIVE_ISLAND",
-      "offset": 0,
-      "direction": "left"
-    },
-    {
       "map": "MAP_FIVE_ISLAND_MEMORIAL_PILLAR",
       "offset": 20,
       "direction": "right"
@@ -136,9 +131,7 @@
       "dest_warp_id": "0"
     }
   ],
-  "coord_events": [
-
-  ],
+  "coord_events": [],
   "bg_events": [
     {
       "type": "sign",
