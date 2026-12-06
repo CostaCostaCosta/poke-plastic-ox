@@ -4,7 +4,9 @@
   "layout": "LAYOUT_ROUTE13",
   "music": "MUS_RG_ROUTE11",
   "region": "REGION_KANTO",
-  "include_in_versions": ["emerald"],
+  "include_in_versions": [
+    "emerald"
+  ],
   "region_map_section": "MAPSEC_ROUTE_13",
   "requires_flash": false,
   "weather": "WEATHER_SUNNY",
@@ -16,11 +18,6 @@
   "floor_number": 0,
   "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
   "connections": [
-    {
-      "map": "MAP_ROUTE12",
-      "offset": 48,
-      "direction": "up"
-    },
     {
       "map": "MAP_ROUTE14",
       "offset": 0,

@@ -4,7 +4,9 @@
   "layout": "LAYOUT_SSANNE_EXTERIOR",
   "music": "MUS_RG_SS_ANNE",
   "region": "REGION_KANTO",
-  "include_in_versions": ["emerald"],
+  "include_in_versions": [
+    "emerald"
+  ],
   "region_map_section": "MAPSEC_S_S_ANNE",
   "requires_flash": false,
   "weather": "WEATHER_NONE",
@@ -38,15 +40,15 @@
       "x": 31,
       "y": 5,
       "elevation": 0,
-      "dest_map": "MAP_VERMILION_CITY",
-      "dest_warp_id": "0"
+      "dest_map": "MAP_DYNAMIC",
+      "dest_warp_id": "WARP_ID_DYNAMIC"
     },
     {
       "x": 32,
       "y": 5,
       "elevation": 3,
-      "dest_map": "MAP_VERMILION_CITY",
-      "dest_warp_id": "1"
+      "dest_map": "MAP_DYNAMIC",
+      "dest_warp_id": "WARP_ID_DYNAMIC"
     },
     {
       "x": 32,
@@ -66,13 +68,11 @@
       "x": 33,
       "y": 5,
       "elevation": 0,
-      "dest_map": "MAP_VERMILION_CITY",
-      "dest_warp_id": "2"
+      "dest_map": "MAP_DYNAMIC",
+      "dest_warp_id": "WARP_ID_DYNAMIC"
     }
   ],
-  "coord_events": [
-
-  ],
+  "coord_events": [],
   "bg_events": [
     {
       "type": "hidden_item",

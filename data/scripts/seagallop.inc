@@ -90,7 +90,7 @@ EventScript_SailToDest::
 	end
 
 EventScript_DepartingVermilion::
-	msgbox VermilionCity_Text_Seagallop7Departing
+	msgbox Text_AllAboardSeagallopNum
 	goto EventScript_SetSail
 	end
 
@@ -115,7 +115,6 @@ EventScript_CancelSail::
 
 VermilionCity_EventScript_WalkUpPier::
 	closemessage
-	applymovement LOCALID_VERMILION_FERRY_SAILOR, Common_Movement_FaceOriginalDirection
 	applymovement LOCALID_PLAYER, VermilionCity_Movement_WalkUp
 	waitmovement 0
 	releaseall

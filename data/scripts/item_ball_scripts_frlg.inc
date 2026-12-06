@@ -182,14 +182,6 @@ PokemonTower_6F_EventScript_ItemXAccuracy::
 	finditem ITEM_X_ACCURACY
 	end
 
-Route12_EventScript_ItemTM48::
-	finditem ITEM_BIG_MUSHROOM
-	end
-
-Route12_EventScript_ItemIron::
-	finditem ITEM_IRON
-	end
-
 Route15_EventScript_ItemTM18::
 	finditem ITEM_BIG_PEARL
 	end

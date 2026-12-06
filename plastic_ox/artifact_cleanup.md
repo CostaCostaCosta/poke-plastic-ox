@@ -838,7 +838,6 @@ entire groups. Names may be retained for shared mechanics or other build version
 ### gMapGroup_PlasticOxJohtoKanto (13)
 
 - `CinnabarIsland_hns`
-- `Route12_hns`
 - `Route14_hns`
 - `Route16_hns`
 - `Route21_hns`
@@ -881,3 +880,13 @@ After actual cleanup, rerun the audit, update these counts and groups, run
 `python3 plastic_ox/alpha/build_story.py --check`. For ROM changes, rebuild using
 the build skill and run the affected story, league or travel checks. Record
 existing generator drift separately from regressions introduced by cleanup.
+
+- **2026-12-06 — Dewford Town, Vermilion City (FRLG) and Route 12 (FRLG and HNS), 21 maps.** Deleted `DewfordTown` and its 6 interiors, `VermilionCity_Frlg` and its 8 interiors, `Route12_Frlg` with its 3 interiors (north entrance 1F/2F, fishing house), and `Route12_hns`. None was in the audit's protected set. Also deleted: the 9 layouts that only these maps used (`LAYOUT_DEWFORD_TOWN`, `_GYM`, `_HALL`, `LAYOUT_VERMILION_CITY`, `_GYM`, `_POKEMON_FAN_CLUB`, `LAYOUT_ROUTE12`, `LAYOUT_ROUTE12_HNS`, `LAYOUT_ROUTE12_NORTH_ENTRANCE_1F`). The four outdoor slots are now placeholders: `PoxRetired_DewfordTown` (`gMapGroup_TownsAndRoutes`), `PoxRetired_VermilionCity_Frlg` and `PoxRetired_Route12_Frlg` (`gMapGroup_TownsAndRoutes_Frlg`), and `PoxRetired_Route12_hns` (`gMapGroup_PlasticOxJohtoKanto`). `gMapGroup_IndoorDewford`, `gMapGroup_IndoorVermilion_Frlg` and `gMapGroup_IndoorRoute12_Frlg` stay as empty groups.
+  - **Connections and warps removed or redirected:** the connections from `Route106`, `Route107`, `Route6_Frlg`, `Route11_Frlg`, `Route13_Frlg`, `LavenderTown_Frlg` and `Route21_hns` into the deleted maps are gone. The `SSAnne_Exterior_Frlg` exits now point to `MAP_DYNAMIC`, and its departure script no longer warps to Vermilion.
+  - **Encounters, heal locations and Mr. Briney's boat:** the one Dewford wild table is gone. The Dewford and Vermilion heal locations stay, with `respawn_npc` set to `0`. Mr. Briney's boat scripts on `Route104` and `Route109` (both unused donor maps) now stop at the dock instead of landing in Dewford.
+  - **Route 12 scripts:** the Route 12 trainer, rematch and item ball scripts in `trainers_frlg.inc`, `data/text/trainers_frlg.inc` and `item_ball_scripts_frlg.inc` are gone. The shared PokéFlute and Snorlax texts that lived in `Route12_Frlg/scripts.inc` moved to `data/scripts/static_pokemon.inc`.
+  - **Seagallop:** the ferry script uses the generic departure line and no longer turns the Vermilion sailor.
+  - **Story notes:** `route12-hns.md` was removed, and the region total is now 72 stops (32 supporting).
+  - **Kept:** the C references (`region_map.c`, `seagallop.c`, `field_specials.c`, `battle_setup.c`, `item_use.c`, `save_location.c`, `credits_frlg.c`). They build against mapjson's placeholder defines.
+  - **Rods:** in the same change, the Old Rod giver moved from Mossdeep City into `MossdeepCity_House3`, and the Super Rod moved to a new fisherman in Fortree City. This removed the duplicate Old Rod and Super Rod givers.
+  - **Checks:** `make pox-build`, `make pox-check-static`, `check_map_refs.py --changed`, and the emulator harnesses `test_fortree_interiors`, `test_south_isles`, `test_fishing` and `test_story`.

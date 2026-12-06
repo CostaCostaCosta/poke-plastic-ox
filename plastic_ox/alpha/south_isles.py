@@ -296,13 +296,6 @@ REWRITES = {
         'MossdeepCity_House2_Text_SisterMailsBoyfriendInFortree': "My sister writes to a boy in FORTREE. The WINGULL does the flying and I do the worrying.",
         'MossdeepCity_House2_Text_PokemonCarriesMailBackAndForth': "My WINGULL takes MAIL to FORTREE and back. It knows the way better than the ferry does.|My friend writes about trees. I write about the sea. We both think the other one has it better.",
     },
-    M % 'MossdeepCity_House3': {
-        'MossdeepCity_House3_Text_YouWantSuperRod': "You crossed the sound with a starter rod? I have a SUPER ROD here I've outgrown.|It drops past the shelf to where the big ones sit. Do you want it?",
-        'MossdeepCity_House3_Text_SuperRodIsSuper': "Good. Don't let the tide take it.",
-        'MossdeepCity_House3_Text_TryDroppingRodInWater': "Try it off the east pier at the turn of the tide. That's when the deep water comes up to look.",
-        'MossdeepCity_House3_Text_DontYouLikeToFish': "No? Suit yourself. It'll keep.",
-        'MossdeepCity_House3_Text_GoAfterSeafloorPokemon': "Caught anything off the shelf yet? Don't tell me the size. Everybody on this island lies about the size.",
-    },
     M % 'MossdeepCity_House4': {
         'MossdeepCity_House4_Text_BrotherLikesToFindBases': "My little brother finds hideouts in the bushes. He never says whose they are.",
         'MossdeepCity_House4_Text_BrotherLikesToVisitBasesAndBattle': "My brother says the hideouts all have people in them now, and every one of them wants a battle.|He comes home sunburnt and happy.",

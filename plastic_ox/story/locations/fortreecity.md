@@ -85,6 +85,10 @@ A town built at canopy height: plank walkways between trunk platforms, rope and 
 - Trainers: `TRAINER_PLASTIC_OX_WINONA` (Lv.33–36, RU)
 - Known gaps: the arrival script sets `FLAG_KECLEON_FLED_FORTREE` unconditionally (must be removed); the Kecleon object is gated by `FLAG_POX_HIDE_UNUSED_ACTOR`, a flag with no story meaning; the vanilla `FortreeCity_Gym_EventScript_Winona` (badge 6, `TRAINER_WINONA_1`, TM Aerial Ace) is still present but not called by the live object; the cottage guide's directions mix Hoenn and Kanto; the sky watcher references Route 131 and a volcano; both edge signs are identical; GABBY and TY are the last live remnant of the roaming reporter system.
 
+## Super Rod fisherman (2026-12-06)
+
+- A fisherman at `(6,17)` (`FortreeCity_EventScript_SuperRodFisherman`) drops a line from the walkway to the river below and gives `ITEM_SUPER_ROD` (`FLAG_RECEIVED_SUPER_ROD`); there is no badge gate. When he hands it over, he warns that FEEBAS won't bite a SUPER ROD. That matches the engine: Route 119 Feebas sits only in the Old Rod slots (`test_fortree_interiors.py` checks both).
+
 ## Professor Birch's field station (2026-11-23)
 
 - `FortreeCity_House3` (door `(25,3)`) is now PROF. BIRCH's field station. Littleroot isn't in the playable world, and the wilderness around Fortree suits his fieldwork. He gives a Hoenn starter for every 25 Gen 3 species owned (`PoxProf_Birch`, `data/scripts/plastic_ox_professor_starters.inc`).

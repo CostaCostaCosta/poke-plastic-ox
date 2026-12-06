@@ -31,7 +31,7 @@ The island at the bottom of the map: white rock and wish tags on the shore, a ha
 4. **Saffron opens — step 12.** The same flag releases the Route 19 → Saffron gates and the Route 8, Route 7, and Route 34 gates. Nothing else is required; Bruno and Silph remain unresolved and the report must not pretend otherwise.
 5. **Eevee, fifth gift.** After the report, the scientist at 1F `(5,7)` hands over `SPECIES_EEVEE` (Lv 5) under `FLAG_POX_GIFT_SPACE`. Frame it as a study animal being retired to a good home, not a prize for clearing a Gym.
 5a. **South shore → Route 127.** `PoxRegion_mossdeep_route127_a` at `(34,38)-(34,39)` opens with no flag onto Route 127's north edge `(39,1)`. The three island caves (`DesertRuins` mouth `(28,5)`, `IslandCave` `(29,33)`, `AncientTomb` `(69,12)`) are empty side areas now: each inner room stands open and bare, with no sage, no Regi and no tablet check, and one line of wall text about the broken seal. Regirock, Regice and Registeel wait in the Ruins of Alph chambers behind Route 36 instead (`RuinsOfAlph_PuzzleAndRewardChambers_hns`; see the `ruinsofalph-puzzleandrewardchambers-hns` note). Their rules did not change: each back wall opens only while the player carries its tablet (`ITEM_ANCIENT_ROCK_TABLET` / `_ICE_` from Mt. Moon, `_STEEL_` from the second round of the Underground tournament), and the sage beside each Regi keeps its badge gate (5 for Regirock and Regice, 6 for Registeel). Nothing in Mossdeep or on Route 127 should send the player to the islands for them.
-6. **The town turns over.** The Old Rod fisherman `(54,4)` only parts with `ITEM_OLD_ROD` after `FLAG_BADGE06_GET`; use the badge as the signal to stop being polite to the player. The Pokéfan's "letter" rumour should point at the launch schedule, not at a threat.
+6. **The town turns over.** The Old Rod fisherman in `MossdeepCity_House3` only parts with `ITEM_OLD_ROD` after `FLAG_BADGE06_GET`; use the badge as the signal to stop being polite to the player. The Pokéfan's "letter" rumour should point at the launch schedule, not at a threat.
 7. **Must not:** stage a villain occupation of the Space Center; mention Magma, Aqua, or Rocket; name Bill; let anyone say "convergence"; explain who built anything or why; resolve the mystery. Silph may be named as a destination only.
 
 ## Key interactions
@@ -53,7 +53,7 @@ The island at the bottom of the map: white rock and wish tags on the shore, a ha
 | White rock | city `(56,21)`, sign `(57,21)` | always | wish tags every launch window; the rock reads "SAFE FLIGHT" and one tag hoping it is not a Monday | shipped |
 | School kid | city `(65,16)` `PoxIsles_SchoolKid` | always | reads the Space Center sign: the board has said "soon" since his brother was little | shipped |
 | King's Rock boy | city `(23,13)` | `FLAG_RECEIVED_KINGS_ROCK` | Steven's neighbour hands over a rock he cannot use; "don't tell him what for" | shipped |
-| Old Rod | city `(54,4)` | `FLAG_BADGE06_GET` | gives `ITEM_OLD_ROD`, mostly MAGNEMITE | keep |
+| Old Rod | `MossdeepCity_House3` `(4,4)` | `FLAG_BADGE06_GET` | gives `ITEM_OLD_ROD`, mostly MAGNEMITE | keep |
 | Net Ball | city `(62,35)` | `FLAG_ITEM_MOSSDEEP_CITY_NET_BALL` | `ITEM_NET_BALL` | keep |
 | Townspeople | city, Center, Mart | always | tide-watcher, Wailmer counter, ferry passenger, black belt training against the tide, mart regulars: island register, no vanilla Hoenn lines | shipped |
 | Scott | city `(61,29)` | `VAR_SCOTT_STATE`; object removed after one talk | a travelling talent scout who came to see the twins; no Battle Frontier, no letter | shipped |
@@ -94,7 +94,7 @@ The island at the bottom of the map: white rock and wish tags on the shore, a ha
 - Trainers / items: `TRAINER_PLASTIC_OX_TATELIZA` (singles, six mons at Lv 50, hand-authored in `plastic_ox/tools/authored_trainers.party`; Miltank and Regirock are signature exceptions), `ITEM_KINGS_ROCK`, `ITEM_OLD_ROD`, `ITEM_NET_BALL`
 - Town, Gym, Center, Mart and Space Center wording for this pass is authored in `plastic_ox/alpha/south_isles.py` (emits `data/scripts/plastic_ox_south_isles.inc`, prefix `PoxIsles_`). Harness: `plastic_ox/demo/test_south_isles.py`.
 - Magma removed (2026-11-27): the fourteen Magma objects (five in town, nine in the Space Center) are gone from the map data. `south_isles.prune` also drops every block of the town and Space Center scripts that nothing reaches any more, including the Magma/Aqua sailor text. The debug menu's Steven multi battle still reaches one 2F block, which keeps its lines minus the Magma movements.
-- Interiors (2026-11-27): the houses (taster, Fortree mail, Super Rod, hideout family), Steven's house (Steven, rock display, postgame letter) and the Game Corner (two people beside the dark link cabinets) speak their own lines. Mechanics are unchanged.
+- Interiors (2026-11-27): the houses (taster, Fortree mail, Old Rod, hideout family), Steven's house (Steven, rock display, postgame letter) and the Game Corner (two people beside the dark link cabinets) speak their own lines. Mechanics are unchanged.
 - Gym guide: `PoxIsles_MossdeepGymGuide` runs `CheckMossdeepGymUUBLRules` (ADV UUBL: species at UUBL or below, no Ubers, OHKO/evasion/Assist/Swagger clauses) and names the first offender as the twins' rule. It warns but does not block.
 - Known gaps: `FLAG_DEFEATED_MOSSDEEP_GYM` and `FLAG_RECEIVED_HM_DIVE` are never set here, so anything still keyed on them is dead (the Gym guide and statues now use `FLAG_BADGE06_GET`); Steven is not in the Space Center at all (removed 2026-11-29: he is first revealed at the Elite Four); the leader record uses `Pic: Leader Roxanne` with `Gender: Male` for a two-person team.
 
@@ -105,3 +105,8 @@ The island at the bottom of the map: white rock and wish tags on the shore, a ha
 - ~~Split the report at the flag?~~ Done (2026-11-29): the flag is set after both beats, then a third box (`Pox_Text_SC_ReportOpen`) says Saffron asked the Space Center to hold its gates until an outsider had seen the numbers, so the moment Saffron opens is spoken.
 - ~~Should Steven appear in the Space Center at all?~~ No (2026-11-29): he is first revealed at the Elite Four.
 - Is the Old Rod's Badge 6 gate deliberate? It is the only gift tied to the Gym, and it makes the badge feel civic rather than heroic.
+
+## Rods (2026-12-06)
+
+- The Old Rod fisherman moved off the steps at `(54,4)` into `MossdeepCity_House3`, the house the Super Rod fisherman used to live in. His badge 6 gate and `FLAG_RECEIVED_OLD_ROD` are unchanged.
+- The Super Rod is now given by a fisherman in Fortree City (see `fortreecity.md`).

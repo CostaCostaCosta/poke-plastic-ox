@@ -123,17 +123,6 @@
       "layout_version": "emerald"
     },
     {
-      "id": "LAYOUT_DEWFORD_TOWN",
-      "name": "DewfordTown_Layout",
-      "width": 20,
-      "height": 20,
-      "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_Dewford",
-      "border_filepath": "data/layouts/DewfordTown/border.bin",
-      "blockdata_filepath": "data/layouts/DewfordTown/map.bin",
-      "layout_version": "emerald"
-    },
-    {
       "id": "LAYOUT_LAVARIDGE_TOWN",
       "name": "LavaridgeTown_Layout",
       "width": 20,
@@ -703,28 +692,6 @@
       "secondary_tileset": "gTileset_GenericBuilding",
       "border_filepath": "data/layouts/House3/border.bin",
       "blockdata_filepath": "data/layouts/House3/map.bin",
-      "layout_version": "emerald"
-    },
-    {
-      "id": "LAYOUT_DEWFORD_TOWN_GYM",
-      "name": "DewfordTown_Gym_Layout",
-      "width": 18,
-      "height": 28,
-      "primary_tileset": "gTileset_Building",
-      "secondary_tileset": "gTileset_DewfordGym",
-      "border_filepath": "data/layouts/DewfordTown_Gym/border.bin",
-      "blockdata_filepath": "data/layouts/DewfordTown_Gym/map.bin",
-      "layout_version": "emerald"
-    },
-    {
-      "id": "LAYOUT_DEWFORD_TOWN_HALL",
-      "name": "DewfordTown_Hall_Layout",
-      "width": 17,
-      "height": 9,
-      "primary_tileset": "gTileset_Building",
-      "secondary_tileset": "gTileset_GenericBuilding",
-      "border_filepath": "data/layouts/DewfordTown_Hall/border.bin",
-      "blockdata_filepath": "data/layouts/DewfordTown_Hall/map.bin",
       "layout_version": "emerald"
     },
     {
@@ -5016,22 +4983,6 @@
       ]
     },
     {
-      "id": "LAYOUT_VERMILION_CITY_GYM",
-      "name": "VermilionCity_Gym_Layout",
-      "width": 11,
-      "height": 21,
-      "border_width": 2,
-      "border_height": 2,
-      "primary_tileset": "gTileset_BuildingFrlg",
-      "secondary_tileset": "gTileset_VermilionGym",
-      "border_filepath": "data/layouts/VermilionCity_Gym_Frlg/border.bin",
-      "blockdata_filepath": "data/layouts/VermilionCity_Gym_Frlg/map.bin",
-      "layout_version": "frlg",
-      "include_in_versions": [
-        "emerald"
-      ]
-    },
-    {
       "id": "LAYOUT_CERULEAN_CITY_BIKE_SHOP",
       "name": "CeruleanCity_BikeShop_Layout",
       "width": 11,
@@ -5362,22 +5313,6 @@
       ]
     },
     {
-      "id": "LAYOUT_VERMILION_CITY",
-      "name": "VermilionCity_Layout",
-      "width": 48,
-      "height": 40,
-      "border_width": 2,
-      "border_height": 2,
-      "primary_tileset": "gTileset_General_Frlg",
-      "secondary_tileset": "gTileset_VermilionCity",
-      "border_filepath": "data/layouts/VermilionCity_Frlg/border.bin",
-      "blockdata_filepath": "data/layouts/VermilionCity_Frlg/map.bin",
-      "layout_version": "frlg",
-      "include_in_versions": [
-        "emerald"
-      ]
-    },
-    {
       "id": "LAYOUT_CELADON_CITY",
       "name": "CeladonCity_Layout",
       "width": 60,
@@ -5609,22 +5544,6 @@
       "secondary_tileset": "gTileset_VermilionCity",
       "border_filepath": "data/layouts/Route11_Frlg/border.bin",
       "blockdata_filepath": "data/layouts/Route11_Frlg/map.bin",
-      "layout_version": "frlg",
-      "include_in_versions": [
-        "emerald"
-      ]
-    },
-    {
-      "id": "LAYOUT_ROUTE12",
-      "name": "Route12_Layout",
-      "width": 24,
-      "height": 120,
-      "border_width": 2,
-      "border_height": 2,
-      "primary_tileset": "gTileset_General_Frlg",
-      "secondary_tileset": "gTileset_LavenderTown",
-      "border_filepath": "data/layouts/Route12_Frlg/border.bin",
-      "blockdata_filepath": "data/layouts/Route12_Frlg/map.bin",
       "layout_version": "frlg",
       "include_in_versions": [
         "emerald"
@@ -6727,22 +6646,6 @@
       "secondary_tileset": "gTileset_UndergroundPath",
       "border_filepath": "data/layouts/UndergroundPath_NorthSouthTunnel_Frlg/border.bin",
       "blockdata_filepath": "data/layouts/UndergroundPath_NorthSouthTunnel_Frlg/map.bin",
-      "layout_version": "frlg",
-      "include_in_versions": [
-        "emerald"
-      ]
-    },
-    {
-      "id": "LAYOUT_ROUTE12_NORTH_ENTRANCE_1F",
-      "name": "Route12_NorthEntrance_1F_Layout",
-      "width": 11,
-      "height": 13,
-      "border_width": 2,
-      "border_height": 2,
-      "primary_tileset": "gTileset_BuildingFrlg",
-      "secondary_tileset": "gTileset_GenericBuilding2",
-      "border_filepath": "data/layouts/Route12_NorthEntrance_1F_Frlg/border.bin",
-      "blockdata_filepath": "data/layouts/Route12_NorthEntrance_1F_Frlg/map.bin",
       "layout_version": "frlg",
       "include_in_versions": [
         "emerald"
@@ -8043,22 +7946,6 @@
       "border_filepath": "data/layouts/TwoIsland_JoyfulGameCorner_Frlg/border.bin",
       "blockdata_filepath": "data/layouts/TwoIsland_JoyfulGameCorner_Frlg/map.bin",
       "layout_version": "frlg"
-    },
-    {
-      "id": "LAYOUT_VERMILION_CITY_POKEMON_FAN_CLUB",
-      "name": "VermilionCity_PokemonFanClub_Layout",
-      "width": 12,
-      "height": 12,
-      "border_width": 2,
-      "border_height": 2,
-      "primary_tileset": "gTileset_BuildingFrlg",
-      "secondary_tileset": "gTileset_FanClubDaycare",
-      "border_filepath": "data/layouts/VermilionCity_PokemonFanClub_Frlg/border.bin",
-      "blockdata_filepath": "data/layouts/VermilionCity_PokemonFanClub_Frlg/map.bin",
-      "layout_version": "frlg",
-      "include_in_versions": [
-        "emerald"
-      ]
     },
     {
       "id": "LAYOUT_LAVENDER_TOWN_VOLUNTEER_POKEMON_HOUSE",
@@ -10145,20 +10032,6 @@
       "secondary_tileset": "gTileset_LavenderTown_Hns",
       "border_filepath": "data/layouts/LavenderTown_hns/border.bin",
       "blockdata_filepath": "data/layouts/LavenderTown_hns/map.bin",
-      "layout_version": "hns",
-      "include_in_versions": [
-        "emerald"
-      ]
-    },
-    {
-      "id": "LAYOUT_ROUTE12_HNS",
-      "name": "Route12_hns_Layout",
-      "width": 38,
-      "height": 90,
-      "primary_tileset": "gTileset_Kanto_General_Hns",
-      "secondary_tileset": "gTileset_Route40_Hns",
-      "border_filepath": "data/layouts/Route12_hns/border.bin",
-      "blockdata_filepath": "data/layouts/Route12_hns/map.bin",
       "layout_version": "hns",
       "include_in_versions": [
         "emerald"

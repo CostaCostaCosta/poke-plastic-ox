@@ -126,7 +126,7 @@
       "x": 2,
       "y": 11,
       "respawn_map": "MAP_DEWFORD_TOWN_POKEMON_CENTER_1F",
-      "respawn_npc": "LOCALID_DEWFORD_NURSE"
+      "respawn_npc": "0"
     },
     {
       "id": "HEAL_LOCATION_LAVARIDGE_TOWN",
@@ -236,7 +236,7 @@
       "x": 15,
       "y": 7,
       "respawn_map": "MAP_VERMILION_CITY_POKEMON_CENTER_1F",
-      "respawn_npc": "LOCALID_VERMILION_NURSE"
+      "respawn_npc": "0"
     },
     {
       "id": "HEAL_LOCATION_CELADON_CITY",
