@@ -28,6 +28,8 @@ SecretBase_EventScript_CheckEntrance::
 	special GetSecretBaseTypeInFrontOfPlayer
 	special CheckPlayerHasSecretBase
 	goto_if_eq VAR_RESULT, TRUE, SecretBase_EventScript_AlreadyHasSecretBase
+	checkitem ITEM_SECRET_BASE_KEY
+	goto_if_eq VAR_RESULT, TRUE, SecretBase_EventScript_UseKey
 	checkfieldmove FIELD_MOVE_SECRET_POWER
 	setfieldeffectargument 0, VAR_RESULT
 	buffermovename STR_VAR_2, MOVE_SECRET_POWER
@@ -185,6 +187,8 @@ SecretBase_EventScript_EnterPlayersBase::
 	end
 
 SecretBase_EventScript_AlreadyHasSecretBase::
+	checkitem ITEM_SECRET_BASE_KEY
+	goto_if_eq VAR_RESULT, TRUE, SecretBase_EventScript_MoveWithKey
 	checkfieldmove FIELD_MOVE_SECRET_POWER
 	goto_if_eq VAR_RESULT, PARTY_SIZE, SecretBase_EventScript_NoSecretPower
 	setfieldeffectargument 0, VAR_RESULT
@@ -214,6 +218,77 @@ SecretBase_EventScript_AlreadyHasSecretBase::
 	goto_if_eq VAR_0x8007, SECRET_BASE_SHRUB, SecretBase_EventScript_ShrubUseSecretPower
 	releaseall
 	end
+
+@ Plastic Ox: the SECRET BASE KEY opens an entrance the way the field-move
+@ keys work (see EventScript_CutTreeWithTool): no party mon or animation needed.
+SecretBase_EventScript_UseKey::
+	lockall
+	bufferitemname STR_VAR_1, ITEM_SECRET_BASE_KEY
+	goto_if_eq VAR_0x8007, SECRET_BASE_TREE, SecretBase_EventScript_TreeKey
+	goto_if_eq VAR_0x8007, SECRET_BASE_SHRUB, SecretBase_EventScript_ShrubKey
+	msgbox SecretBase_Text_IndentUseKey, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, SecretBase_EventScript_CancelOnEntrance
+	call SecretBase_EventScript_UsedKey
+	goto SecretBase_EventScript_CaveEnter
+	end
+
+SecretBase_EventScript_TreeKey::
+	msgbox SecretBase_Text_TreeUseKey, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, SecretBase_EventScript_CancelOnEntrance
+	call SecretBase_EventScript_UsedKey
+	goto SecretBase_EventScript_TreeEnter
+	end
+
+SecretBase_EventScript_ShrubKey::
+	msgbox SecretBase_Text_ClumpUseKey, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, SecretBase_EventScript_CancelOnEntrance
+	call SecretBase_EventScript_UsedKey
+	goto SecretBase_EventScript_ShrubEnter
+	end
+
+SecretBase_EventScript_UsedKey::
+	bufferitemname STR_VAR_1, ITEM_SECRET_BASE_KEY
+	msgbox Text_PlayerUsedFieldKey, MSGBOX_DEFAULT
+	closemessage
+	return
+
+SecretBase_EventScript_MoveWithKey::
+	lockall
+	special GetSecretBaseNearbyMapName
+	msgbox SecretBase_Text_WouldYouLikeToMoveBases, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, SecretBase_EventScript_CancelOnEntrance
+	msgbox SecretBase_Text_AllDecorationsWillBeReturned, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, SecretBase_EventScript_CancelOnEntrance
+	fadescreenswapbuffers FADE_TO_BLACK
+	special MoveOutOfSecretBaseFromOutside
+	closemessage
+	fadescreenswapbuffers FADE_FROM_BLACK
+	bufferitemname STR_VAR_1, ITEM_SECRET_BASE_KEY
+	msgbox SecretBase_Text_MovingCompletedUseKey, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, SecretBase_EventScript_CancelOnEntrance
+	call SecretBase_EventScript_UsedKey
+	goto_if_eq VAR_0x8007, SECRET_BASE_TREE, SecretBase_EventScript_TreeEnter
+	goto_if_eq VAR_0x8007, SECRET_BASE_SHRUB, SecretBase_EventScript_ShrubEnter
+	goto SecretBase_EventScript_CaveEnter
+	end
+
+SecretBase_Text_IndentUseKey:
+	.string "There's a small indent in the wall.\p"
+	.string "Use the {STR_VAR_1}?$"
+
+SecretBase_Text_TreeUseKey:
+	.string "If some vines drop down, this tree can\n"
+	.string "be climbed.\p"
+	.string "Use the {STR_VAR_1}?$"
+
+SecretBase_Text_ClumpUseKey:
+	.string "If this clump of grass can be moved,\n"
+	.string "it might be possible to go inside.\p"
+	.string "Use the {STR_VAR_1}?$"
+
+SecretBase_Text_MovingCompletedUseKey:
+	.string "Moving completed.\p"
+	.string "Would you like to use the {STR_VAR_1}?$"
 
 SecretBase_EventScript_NoSecretPower::
 	lockall

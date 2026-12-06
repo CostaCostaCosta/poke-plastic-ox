@@ -15830,6 +15830,22 @@ const struct ItemInfo gItemsInfo[] =
         .iconPalette = gItemIconPalette_SootheBell,
     },
 
+    [ITEM_SECRET_BASE_KEY] =
+    {
+        .name = ITEM_NAME("Secret Base Key"),
+        .price = 0,
+        .description = COMPOUND_STRING(
+            "Opens SECRET BASE\n"
+            "entrances without\n"
+            "SECRET POWER."),
+        .importance = 1,
+        .pocket = POCKET_KEY_ITEMS,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .iconPic = gItemIcon_SecretKey,
+        .iconPalette = gItemIconPalette_SecretKey,
+    },
+
     [ITEM_TRAINING_KIT] =
     {
         .name = ITEM_NAME("Training Kit"),
