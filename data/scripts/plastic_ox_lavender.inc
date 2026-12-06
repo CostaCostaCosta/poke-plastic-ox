@@ -28,18 +28,6 @@ PoxLavender_Mourner::
 	msgbox PoxLavender_Text_Mourner, MSGBOX_NPC
 	end
 
-PoxLavender_Clerk::
-	msgbox PoxLavender_Text_Clerk, MSGBOX_NPC
-	end
-
-PoxLavender_Fisherman::
-	msgbox PoxLavender_Text_Fisherman, MSGBOX_NPC
-	end
-
-PoxLavender_Kid::
-	msgbox PoxLavender_Text_Kid, MSGBOX_NPC
-	end
-
 PoxLavender_TownSign::
 	msgbox PoxLavender_Text_TownSign, MSGBOX_SIGN
 	end
@@ -320,15 +308,6 @@ PoxLavender_Text_Neighbour_After::
 
 PoxLavender_Text_Mourner::
 	.string "My NIDORINO is buried on the\nfourth floor. Thirty years now.\pI don't cry anymore. I just like\nto tell him what the weather is\pdoing.$"
-
-PoxLavender_Text_Clerk::
-	.string "Ferry's not running. Hasn't been\nsince the roads moved.\pCome back when you're famous.\nThey'll find a boat for you\pthen.$"
-
-PoxLavender_Text_Fisherman::
-	.string "I used to fish off the end of\nthe harbour road. Now there's a\pbarrier and a man with a\nclipboard.\pThe fish didn't go anywhere. I\nchecked.$"
-
-PoxLavender_Text_Kid::
-	.string "My dad says the big boat goes to\nan island full of strong\pTRAINERS.\pHe says only CHAMPIONS get a\nticket. I'm going to be one.$"
 
 PoxLavender_Text_TownSign::
 	.string "LAVENDER TOWN\nThe Noble Purple Town$"

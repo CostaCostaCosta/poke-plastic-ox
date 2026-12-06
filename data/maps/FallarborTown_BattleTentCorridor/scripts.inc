@@ -48,12 +48,6 @@ FallarborTown_ContestHall_Text_DoAllRightInPreliminary:
 	.string "other contestants are doing…$"
 
 @ Unused
-FallarborTown_ContestHall_Text_MonAllTheseRibbons:
-	.string "See!\n"
-	.string "My POKéMON won all these RIBBONS!\p"
-	.string "Have your POKéMON earned any RIBBONS?\n"
-	.string "You can check them on your POKéNAV.$"
-
 @ Unused
 FallarborTown_ContestHall_Text_CantWinEverywhere:
 	.string "I can't beat GYM LEADERS…\p"

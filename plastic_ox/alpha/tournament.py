@@ -12,7 +12,7 @@ TRAINERS = ['TOURNAMENT_1', 'TOURNAMENT_2', 'TOURNAMENT_3', 'TOURNAMENT_4',
             'RAIKOU_SAGE', 'REGIROCK_SAGE', 'REGICE_SAGE', 'REGISTEEL_SAGE']
 # The PU/NU/RU opening rounds came later. Their ids sit in the Kanto
 # trainer-flag window (975+), so TRAINER_FLAG() gives them persistent wins.
-LATE_TRAINERS = {'TOURNAMENT_PU': 994, 'TOURNAMENT_NU': 995, 'TOURNAMENT_RU': 996}
+LATE_TRAINERS = {'TOURNAMENT_PU': 996, 'TOURNAMENT_NU': 997, 'TOURNAMENT_RU': 998}
 HALL = 'GoldenrodCity_UndergroundSwitches_hns'
 FLAG_BLOCK = '''// Goldenrod Underground: switch puzzle solved (3 -> 2 -> 1), so the shutters to
 // the tournament hall stay open. Set by PoxGoldenrod_Switches_Panel1.

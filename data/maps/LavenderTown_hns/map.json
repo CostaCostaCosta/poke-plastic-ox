@@ -44,47 +44,6 @@
       "flag": "0"
     },
     {
-      "graphics_id": "OBJ_EVENT_GFX_SAILOR",
-      "x": 13,
-      "y": 24,
-      "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_FACE_UP",
-      "movement_range_x": 0,
-      "movement_range_y": 0,
-      "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "0",
-      "script": "PoxFerry_LavenderClerk",
-      "flag": "0",
-      "local_id": "LOCALID_POX_LAVENDER_CLERK"
-    },
-    {
-      "graphics_id": "OBJ_EVENT_GFX_FISHERMAN",
-      "x": 14,
-      "y": 24,
-      "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_FACE_UP",
-      "movement_range_x": 0,
-      "movement_range_y": 0,
-      "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "0",
-      "script": "PoxLavender_Fisherman",
-      "flag": "FLAG_POX_SS_TICKET"
-    },
-    {
-      "graphics_id": "OBJ_EVENT_GFX_BOY_1",
-      "x": 15,
-      "y": 24,
-      "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_FACE_UP",
-      "movement_range_x": 0,
-      "movement_range_y": 0,
-      "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "0",
-      "script": "PoxFerry_LavenderKid",
-      "flag": "0",
-      "local_id": "LOCALID_POX_LAVENDER_KID"
-    },
-    {
       "graphics_id": "OBJ_EVENT_GFX_OLD_WOMAN",
       "x": 17,
       "y": 7,
@@ -122,6 +81,48 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "PoxLavender_Mourner",
       "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_POX_LAVENDER_SNORLAX",
+      "graphics_id": "OBJ_EVENT_GFX_SNORLAX",
+      "x": 14,
+      "y": 24,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PoxFerry_Snorlax",
+      "flag": "FLAG_POX_HIDE_LAVENDER_SNORLAX"
+    },
+    {
+      "local_id": "LOCALID_POX_LAVENDER_SNORLAX_W",
+      "graphics_id": "OBJ_EVENT_GFX_SNORLAX",
+      "x": 13,
+      "y": 24,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_INVISIBLE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PoxFerry_Snorlax",
+      "flag": "FLAG_POX_HIDE_LAVENDER_SNORLAX"
+    },
+    {
+      "local_id": "LOCALID_POX_LAVENDER_SNORLAX_E",
+      "graphics_id": "OBJ_EVENT_GFX_SNORLAX",
+      "x": 15,
+      "y": 24,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_INVISIBLE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PoxFerry_Snorlax",
+      "flag": "FLAG_POX_HIDE_LAVENDER_SNORLAX"
     }
   ],
   "warp_events": [

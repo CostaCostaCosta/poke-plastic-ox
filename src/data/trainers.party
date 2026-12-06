@@ -24312,6 +24312,84 @@ Jolly Nature
 - Sky Uppercut
 - Mach Punch
 
+=== TRAINER_PLASTIC_OX_ROUTE34_MAI ===
+Name: MAI
+Class: Cooltrainer
+Pic: Cooltrainer F
+Gender: Female
+Music: Cool
+Double Battle: No
+AI: Basic Trainer / Smart Switching / PP Stall Prevention
+
+Jumpluff @ Leftovers
+Level: 50
+Ability: Chlorophyll
+EVs: 148 HP / 140 Atk / 220 Spe
+Jolly Nature
+- Hidden Power
+- Swords Dance
+- Leech Seed
+- Sleep Powder
+
+Granbull @ Leftovers
+Level: 50
+Ability: Intimidate
+EVs: 196 HP / 252 Atk / 36 Def / 24 SpD
+Adamant Nature
+- Focus Punch
+- Hidden Power
+- Return
+- Shadow Ball
+
+Vileplume @ Leftovers
+Level: 51
+Ability: Chlorophyll
+EVs: 224 HP / 252 Atk / 32 Spe
+Adamant Nature
+- Sleep Powder
+- Swords Dance
+- Sludge Bomb
+- Moonlight
+
+=== TRAINER_PLASTIC_OX_ROUTE34_SAYA ===
+Name: SAYA
+Class: Cooltrainer
+Pic: Cooltrainer F
+Gender: Female
+Music: Cool
+Double Battle: No
+AI: Basic Trainer / Smart Switching / PP Stall Prevention
+
+Ninjask @ Choice Band
+Level: 50
+Ability: Speed Boost
+EVs: 60 HP / 252 Atk / 196 Spe
+Adamant Nature
+- Hyper Beam
+- Aerial Ace
+- Hidden Power
+- Shadow Ball
+
+Pinsir @ Leftovers
+Level: 50
+Ability: Hyper Cutter
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Swords Dance
+- Earthquake
+- Hidden Power
+- Rock Slide
+
+Scizor @ Leftovers
+Level: 51
+Ability: Swarm
+EVs: 108 HP / 252 Atk / 148 Spe
+Adamant Nature
+- Swords Dance
+- Hyper Beam
+- Hidden Power
+- Agility
+
 === TRAINER_PLASTIC_OX_TOURNAMENT_PU ===
 Name: TOBY
 Class: Camper

@@ -434,6 +434,8 @@
 // Pokémon League: set from the entry save until the run ends. Locks the field
 // Bag, Save, and party Switch/Item while the challenge is live.
 #define FLAG_POX_LEAGUE_CHALLENGE (POX_EXT_FLAGS_START + 40)
+// Victory Road: Nugget item ball at the end of the old south-west dead end.
+#define FLAG_POX_LEAGUE_REWARD_NUGGET (POX_EXT_FLAGS_START + 44)
 
 // Goldenrod Underground: switch puzzle solved (3 -> 2 -> 1), so the shutters to
 // the tournament hall stay open. Set by PoxGoldenrod_Switches_Panel1.
@@ -470,6 +472,10 @@
 #define FLAG_POX_SILPH_MASTER_BALL (POX_EXT_FLAGS_START + 25)
 // Silph Co. 11F: hides the PRESIDENT and SECRETARY until Silph is resolved (set on transition).
 #define FLAG_POX_HIDE_SILPH_STAFF (POX_EXT_FLAGS_START + 26)
+// Saffron street: the station busker gave the POKe FLUTE (after the LEAGUE).
+#define FLAG_POX_GOT_POKE_FLUTE (POX_EXT_FLAGS_START + 46)
+// Lavender south road: SNORLAX woken by the POKe FLUTE and battled (ferry.py).
+#define FLAG_POX_HIDE_LAVENDER_SNORLAX (POX_EXT_FLAGS_START + 45)
 // End Saffron flags.
 
 // Battle Frontier (plastic_ox/alpha/frontier.py).

@@ -362,17 +362,6 @@
     ],
     "direction": "S"
   },
-  "route103_cinnabar_a": {
-    "tile": [
-      75,
-      15
-    ],
-    "approach": [
-      75,
-      14
-    ],
-    "direction": "S"
-  },
   "cherry_route2_a": {
     "tile": [
       33,
@@ -403,17 +392,6 @@
     "approach": [
       48,
       14
-    ],
-    "direction": "N"
-  },
-  "route103_cinnabar_b": {
-    "tile": [
-      12,
-      12
-    ],
-    "approach": [
-      12,
-      13
     ],
     "direction": "N"
   },

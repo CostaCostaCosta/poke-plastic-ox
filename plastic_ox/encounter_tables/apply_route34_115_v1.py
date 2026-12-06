@@ -8,7 +8,8 @@ and its nine MB_HEADBUTT_TREE tiles get their own Headbutt table.
 
 Route 115 is the post-Mossdeep OU road to Meteor Falls and Blackthorn. Its
 tables were vanilla Emerald (Lv. 23-26); this rescales them to the OU band and
-adds the late game's Chansey (grass, 5%) and Heracross (Headbutt, 10%).
+adds Heracross (Headbutt, 10%). Chansey is not here: wild Chansey lives only
+in Seafoam Islands (2026-12-06).
 Route 115 has no Headbutt tiles, so region_v7.py places a
 PlasticOx_EventScript_HeadbuttTree bg event on one tree.
 
@@ -39,18 +40,24 @@ ROUTE34_SURF = (44, 48, [(40, "TENTACRUEL"), (25, "QUAGSIRE"), (20, "PELIPPER"),
 ROUTE34_FISHING = (40, 48, [(25, "OCTILLERY"), (20, "QWILFISH"), (15, "GYARADOS"),
                             (15, "SEAKING"), (15, "KINGLER"), (10, "CORSOLA")])
 ROUTE34_HEADBUTT = {
-    # HERACROSS lives only in the headbutt trees north of Saffron (Routes 34
-    # and 115), not in Victory Road or Cerulean Cave (2026-11-30).
-    "Day":   (44, 48, [(30, "LEDIAN"), (20, "FEAROW"), (15, "NOCTOWL"),
-                       (15, "BEAUTIFLY"), (10, "ARIADOS"), (10, "HERACROSS")]),
-    "Night": (44, 48, [(30, "NOCTOWL"), (20, "ARIADOS"), (15, "LEDIAN"),
-                       (15, "DUSTOX"), (10, "FEAROW"), (10, "HERACROSS")]),
+    "Day":   (44, 48, [(30, "LEDIAN"), (20, "FEAROW"), (20, "NOCTOWL"),
+                       (15, "BEAUTIFLY"), (15, "ARIADOS")]),
+    "Night": (44, 48, [(30, "NOCTOWL"), (25, "ARIADOS"), (15, "LEDIAN"),
+                       (15, "DUSTOX"), (15, "FEAROW")]),
+}
+# HERACROSS on Route 34 lives only in the six golden trees south of the river,
+# by the sisters' grove (rows 77+, reached by Surf), at a 100% rate; the
+# generic trees above lost it (2026-12-06). GetHeadbuttTable() picks this
+# table from the tree's position. Route 115's trees keep their own 10%.
+ROUTE34_GOLDEN_HEADBUTT = {
+    "Day":   (44, 48, [(100, "HERACROSS")]),
+    "Night": (44, 48, [(100, "HERACROSS")]),
 }
 
 # ----------------------------------------------------------------- Route 115
 ROUTE115_GRASS = (46, 50, [(20, "SWELLOW"), (15, "MACHOKE"), (15, "ALTARIA"),
-                           (15, "WIGGLYTUFF"), (10, "TAUROS"), (10, "HARIYAMA"),
-                           (10, "PELIPPER"), (5, "CHANSEY")])
+                           (15, "WIGGLYTUFF"), (15, "TAUROS"), (10, "HARIYAMA"),
+                           (10, "PELIPPER")])
 ROUTE115_SURF = (45, 50, [(40, "TENTACRUEL"), (30, "PELIPPER"), (20, "MANTINE"),
                           (10, "WAILORD")])
 # One weighted pool for every rod (the weights bypass rod-slot selection).
@@ -65,6 +72,7 @@ ROUTE115_HEADBUTT = {
 }
 
 HEADBUTT = {"sPoxRoute34Headbutt": ROUTE34_HEADBUTT,
+            "sPoxRoute34GoldenHeadbutt": ROUTE34_GOLDEN_HEADBUTT,
             "sPoxRoute115Headbutt": ROUTE115_HEADBUTT}
 
 

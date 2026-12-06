@@ -121,7 +121,9 @@
     "PoxTournament_Text_Won": "Goldenrod Underground tournament: the host and the round challenger run the same reward/status event (e.g. a bag-full retry through MR. POKéMON), so it is one line, not two NPCs",
     "PoxTournament_Text_RewardPU": "Goldenrod Underground tournament: the host and the round challenger run the same reward/status event (e.g. a bag-full retry through MR. POKéMON), so it is one line, not two NPCs",
     "PoxTournament_Text_RewardNU": "Goldenrod Underground tournament: the host and the round challenger run the same reward/status event (e.g. a bag-full retry through MR. POKéMON), so it is one line, not two NPCs",
-    "PoxTournament_Text_RewardRU": "Goldenrod Underground tournament: the host and the round challenger run the same reward/status event (e.g. a bag-full retry through MR. POKéMON), so it is one line, not two NPCs"
+    "PoxTournament_Text_RewardRU": "Goldenrod Underground tournament: the host and the round challenger run the same reward/status event (e.g. a bag-full retry through MR. POKéMON), so it is one line, not two NPCs",
+    "Route34_Text_MaiDefeat": "Route 34 sisters: one two-trainer double battle; both sisters start it, so both scripts carry both defeat lines",
+    "Route34_Text_SayaDefeat": "Route 34 sisters: one two-trainer double battle; both sisters start it, so both scripts carry both defeat lines"
   },
   "shared_scripts": {
     "Pox_Blaine": "same leader on the native gym map and the story gym room",
@@ -139,7 +141,8 @@
     "PoxTournament_Regirock": "pox_legendary_sage: the sage and its legendary sprite share one script; seal/challenge/defeat lines are the shared legendary-sage order (follow-up: give each sage its own line)",
     "PoxTournament_Regice": "pox_legendary_sage: the sage and its legendary sprite share one script; seal/challenge/defeat lines are the shared legendary-sage order (follow-up: give each sage its own line)",
     "PoxTournament_Registeel": "pox_legendary_sage: the sage and its legendary sprite share one script; seal/challenge/defeat lines are the shared legendary-sage order (follow-up: give each sage its own line)",
-    "PoxCelebi_Sage": "pox_legendary_sage: the Ilex sage and Celebi share one script (the sage speaks; Celebi is the reward)"
+    "PoxCelebi_Sage": "pox_legendary_sage: the Ilex sage and Celebi share one script (the sage speaks; Celebi is the reward)",
+    "PoxFerry_Snorlax": "Lavender's south-road SNORLAX and its two invisible flanks (one sleeper across a three-tile road, ferry.py)"
   },
   "sprite_ok": {
     "Pox_Treecko": "starter ball runs the three-professor scene; the professors speak, not the ball",
