@@ -2233,6 +2233,28 @@ const struct Tileset gTileset_HoennOrasMossdeep = {
     .metatiles = gMetatiles_HoennOrasMossdeep, .metatileAttributes = gMetatileAttributes_HoennOrasMossdeep,
     .callback = InitTilesetAnim_Mossdeep,
 };
+
+// Postgame Groudon (One Island, Mt. Ember): FRLG tilesets opted into the Emerald build.
+const struct Tileset gTileset_MtEmber = {
+    .isCompressed = TRUE, .isSecondary = TRUE,
+    .tiles = gTilesetTiles_MtEmber, .palettes = gTilesetPalettes_MtEmber,
+    .metatiles = gMetatiles_MtEmber, .metatileAttributes = gMetatileAttributes_MtEmber,
+    .callback = InitTilesetAnim_MtEmber,
+};
+
+const struct Tileset gTileset_SeviiIslands123 = {
+    .isCompressed = TRUE, .isSecondary = TRUE,
+    .tiles = gTilesetTiles_SeviiIslands123, .palettes = gTilesetPalettes_SeviiIslands123,
+    .metatiles = gMetatiles_SeviiIslands123, .metatileAttributes = gMetatileAttributes_SeviiIslands123,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_IslandHarbor_Frlg = {
+    .isCompressed = TRUE, .isSecondary = TRUE,
+    .tiles = gTilesetTiles_IslandHarbor_Frlg, .palettes = gTilesetPalettes_IslandHarbor_Frlg,
+    .metatiles = gMetatiles_IslandHarbor_Frlg, .metatileAttributes = gMetatileAttributes_IslandHarbor_Frlg,
+    .callback = NULL,
+};
 #endif
 
 
