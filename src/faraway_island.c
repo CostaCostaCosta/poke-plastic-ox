@@ -349,7 +349,10 @@ bool8 IsMewPlayingHideAndSeek(void)
     if (gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_FARAWAY_ISLAND_INTERIOR)
      && gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_FARAWAY_ISLAND_INTERIOR))
     {
-        if (FlagGet(FLAG_CAUGHT_MEW) != TRUE && FlagGet(FLAG_HIDE_MEW) != TRUE)
+        // Plastic Ox: the postgame contract's flags (plastic_ox/alpha/postgame_mew.py).
+        // FLAG_TEMP_1 is the Mew object's hide flag for this visit.
+        if (FlagGet(FLAG_POX_PG_CAUGHT_MEW) != TRUE && FlagGet(FLAG_POX_PG_GONE_MEW) != TRUE
+         && FlagGet(FLAG_TEMP_1) != TRUE)
             return TRUE;
     }
 
