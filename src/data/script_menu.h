@@ -721,7 +721,7 @@ static const struct MenuAction MultichoiceList_BattlePyramidRules[] =
 
 static const struct MenuAction MultichoiceList_BattlePikeRules[] =
 {
-    {COMPOUND_STRING("POKéNAV AND BAG")},
+    {COMPOUND_STRING("BAG")},
     {COMPOUND_STRING("HELD ITEMS")},
     {COMPOUND_STRING("POKéMON ORDER")},
     {gText_Exit},

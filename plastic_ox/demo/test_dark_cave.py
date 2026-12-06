@@ -10,6 +10,9 @@ one-way North Side ledges, played in mGBA.
   out, so the early cave has no route to Blackthorn.
 * Route 45's cave mouth (14,4) and the North Side's (45,9) are linked both ways.
 * The North Side land tables are UU, Lv 33-37.
+* Route 46: the south cave mouth (20,11) is cut off from the Route 45 shelf
+  (x 25-26, rows 10-13) by west-jumping ledges at (24,12-13): from the cave
+  you cannot walk east onto Route 45, but Route 45 can still drop west.
 """
 import json
 import sys
@@ -22,7 +25,7 @@ from test_sudowoodo_v1 import const
 from walklib import K
 
 ROOT = Path(__file__).resolve().parents[2]
-SOUTH, NORTH, R45 = 'DarkCave_SouthSide_hns', 'DarkCave_NorthSide_hns', 'Route45_hns'
+SOUTH, NORTH, R45, R46 = 'DarkCave_SouthSide_hns', 'DarkCave_NorthSide_hns', 'Route45_hns', 'Route46_hns'
 
 
 def pos(g):
@@ -135,6 +138,23 @@ def test_route45(g):
     print(f'  ok  Route 45 (14,4) <-> North Side (45,9)', flush=True)
 
 
+def test_route46_shelf(g):
+    # From the cave side the ledge column at x=24 never lets the player east.
+    for y in (12, 13):
+        g.warp(R46, 23, y)
+        g.frame(60)
+        for _ in range(4):
+            hold(g, K.KEY_RIGHT, 16)
+        assert current(g) == R46 and pos(g) == (23, y), ('climbed onto the Route 45 shelf', y, current(g), pos(g))
+    # From the shelf it is a one-way drop west, back toward the cave mouth.
+    g.warp(R46, 25, 12)
+    g.frame(60)
+    hold(g, K.KEY_LEFT, 16)
+    g.frame(60)
+    assert current(g) == R46 and pos(g) == (23, 12), ('ledge did not drop west', pos(g))
+    print('  ok  Route 46 (24,12-13) ledges: cave mouth cannot reach Route 45; Route 45 drops west', flush=True)
+
+
 def main():
     static_checks()
     g = make_playtest()
@@ -142,6 +162,7 @@ def main():
     test_platform_surf(g)
     test_one_way(g)
     test_route45(g)
+    test_route46_shelf(g)
     print('PASS: Dark Cave', flush=True)
 
 

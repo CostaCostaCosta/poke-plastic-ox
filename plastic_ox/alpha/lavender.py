@@ -62,9 +62,6 @@ LINES = {
     'Neighbour': ("I live next door to MR. FUJI. His POKéMON have been crying at the window every night.|He always comes home by supper. Always.",
                   "MR. FUJI is back. I brought him soup and he fell asleep before it cooled.|The POKéMON stopped crying. That is how I knew before anyone told me."),
     'Mourner': "My NIDORINO is buried on the fourth floor. Thirty years now.|I don't cry anymore. I just like to tell him what the weather is doing.",
-    'Clerk': "Ferry's not running. Hasn't been since the roads moved.|Come back when you're famous. They'll find a boat for you then.",
-    'Fisherman': "I used to fish off the end of the harbour road. Now there's a barrier and a man with a clipboard.|The fish didn't go anywhere. I checked.",
-    'Kid': "My dad says the big boat goes to an island full of strong TRAINERS.|He says only CHAMPIONS get a ticket. I'm going to be one.",
     # --- signs ---
     'TownSign': "LAVENDER TOWN\nThe Noble Purple Town",
     'TowerSign': "POKéMON TOWER\nBecalm the spirits of POKéMON.\\pPlease keep voices low.",
@@ -299,9 +296,7 @@ def install(read, put):
         if s == 'LavenderTown_EventScript_Npc4':
             continue
         if s.startswith('LavenderTown_EventScript_SouthRoadClosed'):
-            role = {'': ('Clerk', 'OBJ_EVENT_GFX_SAILOR'), '_2': ('Fisherman', 'OBJ_EVENT_GFX_FISHERMAN'),
-                    '_3': ('Kid', 'OBJ_EVENT_GFX_BOY_1')}[s[len('LavenderTown_EventScript_SouthRoadClosed'):]]
-            o['script'], o['graphics_id'] = P + role[0], role[1]
+            continue  # the donor's road guards: ferry.py's SNORLAX blocks the south road now
         keep.append(o)
     keep += [npc('OBJ_EVENT_GFX_OLD_WOMAN', 17, 7, 'Caretaker'),
              npc('OBJ_EVENT_GFX_WOMAN_2', 12, 10, 'Neighbour'),

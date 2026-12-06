@@ -3,10 +3,10 @@
 
 One continuous Champion's trip, with the D-pad and the A button only:
 
-* before OAK's S.S. TICKET, three people stand across Lavender's south road
-  and there is no way past them;
+* a sleeping SNORLAX lies across Lavender's south road and there is no way
+  past it (test_lavender_snorlax.py wakes it with the POKe FLUTE);
 * OAK hands over the S.S. TICKET (not the retired FRONTIER INVITE);
-* fly to LAVENDER TOWN, walk down the open south road, over the map seam and
+* fly to LAVENDER TOWN, SNORLAX gone, walk down the south road, over the map seam and
   out along the pier;
 * the CAPTAIN asks where to: STAY ASHORE keeps the player on the pier, BATTLE
   FRONTIER boards the ferry and lands on the Frontier's dock;
@@ -128,12 +128,17 @@ def little_cup_party(g):
 def closed_road(g):
     g.warp(TOWN, 14, 21)
     settle(g)
-    assert pathfind(g, lambda x, y: (x, y) == (14, 26), set()) is None, 'south road open without the ticket'
-    walk_to(g, 13, 23)
+    for x in (13, 14, 15):   # the walker ignores SNORLAX's invisible flanks, so walk for real
+        g.warp(TOWN, x, 23)
+        settle(g)
+        for _ in range(4):
+            g.tap(K.KEY_DOWN, hold=17, wait=4)
+        assert here(g)[1] == 23, ('south road open with SNORLAX asleep', g.describe())
+    walk_to(g, 14, 23)
     texts = talk(g, K.KEY_DOWN)
-    assert said(texts, "Ferry's not running"), texts
+    assert said(texts, 'asleep across the road') and not in_battle(g), texts
     shot(g, 'ferry_road_closed')
-    print('ok  no ticket: three people block the south road and the clerk says no', flush=True)
+    print('ok  no flute: SNORLAX blocks the south road', flush=True)
 
 
 def ticket_from_oak(g):
@@ -162,17 +167,13 @@ def fly_to_lavender(g):
 
 
 def road_to_pier(g):
-    walk_to(g, 13, 23)
-    texts = talk(g, K.KEY_LEFT)
-    assert said(texts, "Road's open"), texts
-    shot(g, 'ferry_road_open')
     walk_to(g, 14, 30)
     cross(g, 'S', PIER)
     assert here(g)[0] == 14, g.describe()
     shot(g, 'ferry_seam')
     walk_to(g, *ARRIVAL)
     shot(g, 'ferry_pier')
-    print('ok  ticket out: the crew stand aside, the road runs over the seam and onto the pier', flush=True)
+    print('ok  SNORLAX gone: the road runs over the seam and onto the pier', flush=True)
 
 
 def sail_to_frontier(g):
@@ -273,6 +274,7 @@ def journey():
     little_cup_party(g)
     closed_road(g)
     ticket_from_oak(g)
+    g.flag('FLAG_POX_HIDE_LAVENDER_SNORLAX', True)   # woken in test_lavender_snorlax.py
     fly_to_lavender(g)
     road_to_pier(g)
     sail_to_frontier(g)

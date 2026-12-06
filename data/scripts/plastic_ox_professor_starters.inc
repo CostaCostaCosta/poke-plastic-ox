@@ -44,7 +44,7 @@ PoxProf_Talk::
 	copyvar VAR_0x8005, VAR_RESULT
 	special PoxProfStarters_GetChoice
 	goto_if_eq VAR_0x8006, SPECIES_NONE, PoxProf_Declined
-	givemon VAR_0x8006, 5
+	givemon VAR_0x8006, 5, , , , , , , , , , , , 31, 31, 31, 31, 31, 31
 	goto_if_eq VAR_RESULT, MON_CANT_GIVE, PoxProf_NoRoom
 	copyvar VAR_0x8009, VAR_RESULT
 	special PoxProfStarters_Claim

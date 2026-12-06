@@ -81,6 +81,8 @@ def static():
     assert g.data['map_type']=='MAP_TYPE_ROUTE' and not g.data['requires_flash']
     for o in g.data['object_events']:
         assert (o['x'],o['y']) in c,o
+    # The south-west pocket (behind the (10,42) ledge) must walk back north to the summit.
+    assert (14,2) in g.component((3,49)) and (27,48) in g.component((3,49)), 'south-west pocket is a dead end'
     assert len([o for o in g.data['object_events'] if o['trainer_type']=='TRAINER_TYPE_NORMAL'])==6
     assert sum(g.tile(x,y)[2]=='MB_TALL_GRASS' for x,y in c)>50
     sys.path.insert(0,str(ROOT/'plastic_ox/tools'))
@@ -287,6 +289,7 @@ def battles():
     # runs over the seam onto the pier.
     g.flag('FLAG_POX_TRIGGERS_ENABLED',True)
     g.flag('FLAG_POX_SS_TICKET',True)
+    g.flag('FLAG_POX_HIDE_LAVENDER_SNORLAX',True)  # woken with the POKe FLUTE (test_lavender_snorlax.py)
     g.warp('LavenderTown_hns',14,23)
     for _ in range(12):
         g.tap(K.KEY_DOWN,hold=17,wait=4)
@@ -458,6 +461,22 @@ def reload():
     print('PASS: reloading the sign-in save counts one whiteout and ends the challenge; a plain lobby Continue does not',flush=True)
 
 
+def deadend():
+    """Walk out of the old south-west dead end with the D-pad and take its Nugget."""
+    from test_sudowoodo_v1 import bag,POCKET_ITEMS
+    nugget=int(re.search(r'ITEM_NUGGET = (\d+)',(ROOT/'include/constants/items.h').read_text())[1])
+    g=prepare(('PlasticOx_VictoryRoad',3,49))
+    assert not g.flag('FLAG_POX_LEAGUE_REWARD_NUGGET')
+    before=bag(g,nugget,POCKET_ITEMS)
+    g.tap(K.KEY_DOWN,hold=2,wait=12);g.tap(K.KEY_A,wait=20);settle(g)
+    assert g.flag('FLAG_POX_LEAGUE_REWARD_NUGGET') and bag(g,nugget,POCKET_ITEMS)==before+1,('nugget',bag(g,nugget,POCKET_ITEMS),before)
+    print('PASS: Nugget item ball at the old dead end (3,50) is collected and its flag set',flush=True)
+    navigate(g,lambda x,y:(x,y)==(9,33))
+    assert current(g)=='PlasticOx_VictoryRoad' and (g.state()['x'],g.state()['y'])==(9,33),g.describe()
+    shot(g,'victory_road_pocket_exit')
+    print('PASS: walked from the south-west pocket north through (8..9,36) back onto the terraces',flush=True)
+
+
 def persistence():
     from test_sudowoodo_v1 import pocket,bag,POCKET_ITEMS
     for i,(x,y,key,reward) in enumerate([(10,34,K.KEY_LEFT,472),(15,29,K.KEY_UP,52),(20,12,K.KEY_UP,102)]):
@@ -495,7 +514,7 @@ def persistence():
 
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('--static',action='store_true');p.add_argument('--travel',action='store_true');p.add_argument('--battles',action='store_true');p.add_argument('--route',action='store_true');p.add_argument('--ai',action='store_true');p.add_argument('--persistence',action='store_true');p.add_argument('--reload',action='store_true');p.add_argument('--postgame',action='store_true');a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('--static',action='store_true');p.add_argument('--travel',action='store_true');p.add_argument('--battles',action='store_true');p.add_argument('--route',action='store_true');p.add_argument('--ai',action='store_true');p.add_argument('--persistence',action='store_true');p.add_argument('--reload',action='store_true');p.add_argument('--postgame',action='store_true');p.add_argument('--deadend',action='store_true');a=p.parse_args()
     if a.static:static()
     if a.travel:travel()
     if a.battles:battles()
@@ -506,3 +525,4 @@ if __name__=='__main__':
     if a.persistence:persistence()
     if a.reload:reload()
     if a.postgame:postgame()
+    if a.deadend:deadend()

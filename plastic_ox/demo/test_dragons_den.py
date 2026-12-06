@@ -23,8 +23,10 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 TOWN, ENTRANCE, CAVERN = "BlackthornCity_hns", "DragonsDen_Entrance_hns", "DragonsDen_Cavern_hns"
-DOOR, ELDER = (26, 12), (26, 13)
+DOOR, ELDER, ELDER_ASIDE = (26, 12), (26, 13), (27, 13)
 RAYQUAZA_XY, PLAZA_STEP = (31, 40), (31, 36)
+# RAYQUAZA's 64x64 body around its object tile: solid, and A on it battles.
+BODY = {(x, y) for y in (38, 39, 40) for x in (30, 31, 32)} - {RAYQUAZA_XY}
 
 
 def load_map(name):
@@ -80,8 +82,12 @@ def static_checks() -> None:
     assert entrance["warp_events"][3]["dest_map"] == cavern["id"] and entrance["warp_events"][3]["dest_warp_id"] == "0"
     assert cavern["warp_events"] == [dict(cavern["warp_events"][0], dest_map=entrance["id"], dest_warp_id="3")]
     elder = [o for o in town["object_events"] if o["script"] == "BlackthornCity_EventScript_DenElder"]
-    assert len(elder) == 1 and (elder[0]["x"], elder[0]["y"]) == ELDER and elder[0]["flag"] == "FLAG_SYS_GAME_CLEAR"
-    print("  ok  Blackthorn door <-> Den entrance <-> cavern; elder in the doorway hides on FLAG_SYS_GAME_CLEAR")
+    assert len(elder) == 1 and (elder[0]["x"], elder[0]["y"]) == ELDER and elder[0]["flag"] == "0"
+    town_scripts = (ROOT / "data/maps" / TOWN / "scripts.inc").read_text()
+    assert f"setobjectxyperm LOCALID_BLACKTHORN_DEN_ELDER, {ELDER_ASIDE[0]}, {ELDER_ASIDE[1]}" in town_scripts
+    assert "call_if_set FLAG_SYS_GAME_CLEAR, BlackthornCity_EventScript_DenElderStepAside" in (
+        ROOT / "data/scripts/plastic_ox_region.inc").read_text()
+    print("  ok  Blackthorn door <-> Den entrance <-> cavern; elder in the doorway, steps aside on FLAG_SYS_GAME_CLEAR")
 
     _, _, walk, water = grid(TOWN)
     shore = reach(ELDER, walk)
@@ -90,7 +96,9 @@ def static_checks() -> None:
     centre = (town["warp_events"][0]["x"], town["warp_events"][0]["y"] + 1)  # outside the Pokémon Center
     assert centre in walk and centre not in shore, "the Den shore is joined to town by land"
     assert centre in reach(ELDER, walk | water), "the Den shore cannot be reached by Surf"
+    town_walk = walk
     _, _, walk, water = grid(CAVERN)
+    script_text = (ROOT / "data/maps" / CAVERN / "scripts.inc").read_text()
     arrive = (cavern["warp_events"][0]["x"], cavern["warp_events"][0]["y"] + 1)
     assert RAYQUAZA_XY not in reach(arrive, walk) and RAYQUAZA_XY in reach(arrive, walk | water)
     # Every way onto the plaza crosses one of the three arrival triggers.
@@ -99,6 +107,18 @@ def static_checks() -> None:
         "PoxDragonsDen_RayquazaArrives"}
     assert RAYQUAZA_XY not in reach(arrive, walk | water, blocked=triggers)
     print("  ok  Surf is needed to reach the Den door and the shrine plaza; the plaza is only entered over the triggers")
+
+    assert ELDER_ASIDE in town_walk and ELDER_ASIDE not in around, "the elder's post-game tile must be off the door path"
+    body = {(b["x"], b["y"]) for b in cavern["bg_events"] if b["script"] == "PoxDragonsDen_RayquazaBody"}
+    assert body == BODY, sorted(body ^ BODY)
+    for x, y in BODY:
+        assert re.search(rf"setmetatile {x}, {y}, 0x\w+, TRUE", script_text), (x, y)
+        assert re.search(rf"setmetatile {x}, {y}, 0x\w+, FALSE", script_text), (x, y)
+    assert "map_script MAP_SCRIPT_ON_LOAD, PoxDragonsDen_OnLoad" in script_text
+    print("  ok  RAYQUAZA's body (30-32,38-40) is solid while it is there and every tile of it starts the battle")
+    music = (ROOT / "src/overworld.c").read_text()
+    assert "MapKeepsMusicWhileSurfing" in music and "MAP_DRAGONS_DEN_CAVERN_HNS" in music
+    assert "Overworld_CurrentMapKeepsMusicWhileSurfing()" in (ROOT / "src/field_effect.c").read_text()
 
     ray = [o for o in cavern["object_events"] if o["graphics_id"] == "OBJ_EVENT_GFX_RAYQUAZA"]
     assert len(ray) == 1 and (ray[0]["x"], ray[0]["y"]) == RAYQUAZA_XY and ray[0]["script"] == "PoxDragonsDen_Rayquaza"
@@ -175,7 +195,13 @@ def emulator_checks() -> None:
     g.warp(TOWN, 26, 14)
     g.frame(60)
     step(K.KEY_UP)
-    assert pos() == ELDER, ("elder still there", pos())
+    assert pos() == ELDER, ("elder still in the doorway", pos())
+    r = talk(g, K.KEY_RIGHT)
+    text = " ".join(r["text"])
+    assert "HALL OF FAME" in text and "sweep the step" in text, r["text"]
+    settle(g)
+    shot(g, "dragons_den_elder_aside")
+    print(f"  ok  after the Hall of Fame the elder stands aside at {ELDER_ASIDE} and still talks")
     step(K.KEY_UP)
     g.frame(120)
     assert at(g, ENTRANCE), g.describe()
@@ -248,7 +274,8 @@ def emulator_checks() -> None:
         party_level(i, 50)
     top = max(party_level(i) for i in range(6))
     step(K.KEY_DOWN, 3)
-    assert pos() == (31, 39), pos()
+    assert pos() == (31, 37), ("walked into RAYQUAZA's body", pos())
+    shot(g, "dragons_den_body_blocked")
     r = talk(g, K.KEY_DOWN, max_taps=400)
     assert r["battle"], r
     assert wait_for_battle(g), "no action menu"
@@ -282,12 +309,16 @@ def emulator_checks() -> None:
     g.frame(30)
     assert pos() == PLAZA_STEP and not script_running(g), "arrival scene replayed"
     party_level(0, 80)
-    step(K.KEY_DOWN, 3)
-    assert pos() == (31, 39), pos()
+    step(K.KEY_DOWN)        # (31,37), above the coils
+    step(K.KEY_LEFT, 2)     # (29,37)
+    step(K.KEY_DOWN)        # (29,38), beside the body
+    assert pos() == (29, 38), pos()
+    step(K.KEY_RIGHT)
+    assert pos() == (29, 38), ("walked into RAYQUAZA's side", pos())
     poke_ball, master_ball = const("ITEM_POKE_BALL", "items.h"), const("ITEM_MASTER_BALL", "items.h")
     assert run_code(g, opcode(g, "removeitem") + struct.pack("<HH", poke_ball, 20))
     give_item(g, master_ball, 1)
-    r = talk(g, K.KEY_DOWN, max_taps=400)
+    r = talk(g, K.KEY_RIGHT, max_taps=400)
     assert r["battle"], r
     assert wait_for_battle(g), "no action menu"
     foe = battle_mon(g, 1)
@@ -303,8 +334,10 @@ def emulator_checks() -> None:
     box = [g.box_species(storage + 4 + slot * 80) for slot in range(30) if g.u8(storage + 4 + slot * 80 + 19) & 7 == 2]
     assert rayquaza in box, box
     shot(g, "dragons_den_after_catch")
-    r = talk(g, K.KEY_DOWN)
+    r = talk(g, K.KEY_RIGHT)
     assert not r["battle"] and not r["text"], ("RAYQUAZA still there", r)
+    step(K.KEY_RIGHT)       # talk() may already have walked onto the freed (30,38)
+    assert pos() in ((30, 38), (31, 38)), ("body tiles still solid after the catch", pos())
     g.warp(CAVERN, 31, 35)
     g.frame(60)
     step(K.KEY_DOWN, 4)
@@ -312,6 +345,35 @@ def emulator_checks() -> None:
     r = talk(g, K.KEY_DOWN)
     assert not r["battle"] and not r["text"], ("RAYQUAZA came back", r)
     print("  ok  Lv.80 party -> Lv.80 RAYQUAZA; caught, sent to the PC, and gone from the plaza for good")
+
+    # 6. Surfing in the Den keeps the Den's own theme.
+    g.warp(CAVERN, 30, 34)
+    g.frame(90)
+    step(K.KEY_DOWN)        # (30,35)
+    g.tap(K.KEY_LEFT, hold=2, wait=20)  # face the water at (29,35)
+    assert pos() == (30, 35), pos()
+    songs = (ROOT / "include/constants/songs.h").read_text()
+    song_id = lambda n: int(re.search(rf"#define {n}\s+(\d+)", songs)[1])
+    cave = song_id("MUS_RG_SEVII_CAVE")
+    surf_songs = {song_id("MUS_SURF"), song_id("MUS_RG_SURF")}
+
+    def playing():
+        """The song id whose header the BGM player is running (gSongTable entries are 8 bytes)."""
+        header = g.u32(g.syms["gMPlayInfo_BGM"])
+        return next((i for i in sorted({cave} | surf_songs) if g.u32(g.syms["gSongTable"] + 8 * i) == header), hex(header))
+    assert playing() == cave, playing()
+    fldeff = int(re.search(r"FLDEFF_USE_SURF\s+(\d+)", (ROOT / "include/constants/field_effects.h").read_text())[1])
+    run_code(g, opcode(g, "lockall") + opcode(g, "setfieldeffectargument") + struct.pack("<BH", 0, 0)
+             + opcode(g, "dofieldeffect") + struct.pack("<H", fldeff)
+             + opcode(g, "waitfieldeffect") + struct.pack("<H", fldeff) + opcode(g, "releaseall"), frames=600)
+    g.frame(120)
+    assert pos() == (29, 35), ("Surf did not start", pos())
+    step(K.KEY_LEFT)
+    g.frame(120)
+    song = playing()
+    assert song == cave and song not in surf_songs, ("surf music replaced the Den theme", song)
+    shot(g, "dragons_den_surf_music")
+    print("  ok  surfing in the Den keeps MUS_RG_SEVII_CAVE (no surf theme)")
     print("\nPASS: Dragon's Den")
 
 

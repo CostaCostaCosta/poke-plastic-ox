@@ -135,6 +135,7 @@ u16 GetCurrLocationDefaultMusic(void);
 u16 GetWarpDestinationMusic(void);
 void Overworld_ResetMapMusic(void);
 void Overworld_PlaySpecialMapMusic(void);
+bool32 Overworld_CurrentMapKeepsMusicWhileSurfing(void);
 void Overworld_SetSavedMusic(u16 songNum);
 void Overworld_ClearSavedMusic(void);
 void Overworld_ChangeMusicToDefault(void);

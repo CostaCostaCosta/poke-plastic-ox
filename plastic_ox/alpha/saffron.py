@@ -2,7 +2,8 @@
 
 Installed last by region_v7.apply_region, so it owns the final shape of:
 
-* SaffronCity_hns: nine residents, real doors and building signs. The wooden
+* SaffronCity_hns: ten residents (the station busker holds the POKe FLUTE
+  for Lavender's SNORLAX, ferry.py), real doors and building signs. The wooden
   hall's doorway (45,12) is the FIGHTING DOJO, the tower door (33,30) is SILPH
   CO. and the red-roofed door (18,38) is the shared Kanto POKeMON CENTER; the
   two purple doors (21,21) and (47,38) open onto FRLG house interiors.
@@ -59,6 +60,8 @@ EXT_FLAGS = [
     ('FLAG_POX_DOJO_PRIZE', 24, 'Fighting Dojo: took HITMONLEE or HITMONCHAN (hides both prize balls).'),
     ('FLAG_POX_SILPH_MASTER_BALL', 25, "Silph Co. 11F: the PRESIDENT's MASTER BALL was handed over."),
     ('FLAG_POX_HIDE_SILPH_STAFF', 26, 'Silph Co. 11F: hides the PRESIDENT and SECRETARY until Silph is resolved (set on transition).'),
+    ('FLAG_POX_GOT_POKE_FLUTE', 46, 'Saffron street: the station busker gave the POKe FLUTE (after the LEAGUE).'),
+    ('FLAG_POX_HIDE_LAVENDER_SNORLAX', 45, "Lavender south road: SNORLAX woken by the POKe FLUTE and battled (ferry.py)."),
 ]
 
 # Dojo trainers get their own ids after the existing ones. Party bodies belong
@@ -86,6 +89,11 @@ LINES = {
     'Schoolkid': "I look through the DOJO door after school. Nobody shouts. Somebody says 'again' and everyone does it again.|It's scarier than shouting.",
     'TrainKid': "The station says the trains aren't stopping, but they still go past. I counted six while I waited for my sister.|She says the drivers are waiting for somebody to tell them where the next station is.",
     'Overtime': "I haven't been home since the roads opened. Everyone who was stuck outside for a month wants their paperwork stamped today.|The POKéMON CENTER lets me nap in the chairs. Don't tell them I said so.",
+    # The station busker: the POKe FLUTE for Lavender's SNORLAX (ferry.py), postgame only.
+    'Busker': "I used to play the station platform for coins. With no trains stopping, nobody stands still long enough to listen.|Folk from LAVENDER say something the size of a van is asleep on their harbour road. No boats are running anyway, so nobody's in a hurry to shift it.",
+    'BuskerGive': "You're the new CHAMPION. The whole street has been humming about it.|They say the LAVENDER ferry sails for CHAMPIONS. Only, that sleeper is still lying across the road down to it.|Here. My old POKé FLUTE. One tune by its ear and it'll wake up, cross as anything. Be ready for that.",
+    'BuskerAfter': "A tune that wakes the heaviest sleeper on the coast, and I mostly used it to wake myself for the early shift.|If you ever cross on that ferry, tell me how the sea sounds.",
+    'BuskerFull': "Your BAG is stuffed. Make a little room and I'll hand it over.",
     'OldHall': "That hall with the GYM plate has been dark as long as I've lived here. Good step for tying your shoes.|The real challengers go next door. You can tell which ones by how quiet they are coming out.",
     # --- street signs and dead doors ---
     'DojoSign': "SAFFRON FIGHTING DOJO\nPOKéMON LEAGUE GYM  MASTER: BRUNO\\pShoes off. Voices down.",
@@ -237,6 +245,31 @@ def scripts():
                    f'{P}{label}_After::\n\tmsgbox {P}Text_{label}_After, MSGBOX_DEFAULT\n\trelease\n\tend\n')
     for label in SIMPLE['sign']:
         out.append(f'{P}{label}::\n\tmsgbox {P}Text_{label}, MSGBOX_SIGN\n\tend\n')
+    out.append(f'''{P}Busker::
+	lock
+	faceplayer
+	goto_if_set FLAG_POX_GOT_POKE_FLUTE, {P}BuskerAfter
+	goto_if_unset FLAG_SYS_GAME_CLEAR, {P}BuskerBefore
+	msgbox {P}Text_BuskerGive, MSGBOX_DEFAULT
+	checkitemspace ITEM_POKE_FLUTE
+	goto_if_eq VAR_RESULT, FALSE, {P}BuskerFull
+	giveitem ITEM_POKE_FLUTE
+	setflag FLAG_POX_GOT_POKE_FLUTE
+	release
+	end
+{P}BuskerBefore::
+	msgbox {P}Text_Busker, MSGBOX_DEFAULT
+	release
+	end
+{P}BuskerAfter::
+	msgbox {P}Text_BuskerAfter, MSGBOX_DEFAULT
+	release
+	end
+{P}BuskerFull::
+	msgbox {P}Text_BuskerFull, MSGBOX_DEFAULT
+	release
+	end
+''')
     out.append(f'''{P}Return::
 	return
 
@@ -742,6 +775,7 @@ def install(read, put):
         street('OBJ_EVENT_GFX_BOY_2_HNS', 11, 15, P + 'TrainKid'),
         street('OBJ_EVENT_GFX_WOMAN_1', 20, 39, P + 'Overtime'),
         street('OBJ_EVENT_GFX_BUG_CATCHER_HNS', 50, 13, P + 'OldHall'),
+        street('OBJ_EVENT_GFX_GENTLEMAN', 15, 16, P + 'Busker'),
     ] + [o for o in city['object_events'] if region_owned(o)]
     # Warps 8.. are the north and south gatehouse doors that region_v7.py
     # (GATE_ROOMS) appends; their gate rooms point back at those indices.
