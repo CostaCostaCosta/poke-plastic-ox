@@ -244,6 +244,7 @@ def starter_tests():
         if g.flag('FLAG_POX_STARTER_SUPPLIES') and g.u8(g.syms['sGlobalScriptContextStatus'])==2:
             break
     assert g.count()==1 and g.party_species()==7,'middle ball must give Squirtle'
+    assert g.box_ivs(g.syms['gParties'])==[31]*6, ('starter IVs must all be 31', g.box_ivs(g.syms['gParties']))
     assert g.flag('FLAG_POX_ELM_EXP_ALL') and g.flag('FLAG_POX_ELM_TMS'), 'visiting professors did not finish their gifts'
     g.shot('pallet_lab_starter.png')
     g.warp('PalletTown_Frlg',16,14)
