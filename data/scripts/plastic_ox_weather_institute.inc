@@ -47,6 +47,7 @@ Pox_WI_Director_Halfway::
 	end
 
 Pox_WI_Director_After::
+	goto_if_set FLAG_SYS_GAME_CLEAR, Pox_WI_Director_Postgame
 	goto_if_set FLAG_POX_STORY_SPACE_CENTER, Pox_WI_Director_Mossdeep
 	msgbox Pox_Text_WI_DirectorAfter, MSGBOX_DEFAULT
 	release
@@ -71,6 +72,101 @@ Pox_Text_WI_DirectorAfter::
 
 Pox_Text_WI_DirectorMossdeep::
 	.string "MOSSDEEP ran our survey against\nthe whole region. It held\leverywhere.\pThey confirmed it. I'd rather\nthey hadn't.$"
+
+Pox_WI_Director_Postgame::
+	setvar VAR_0x8008, 0
+	call Pox_WI_PG_Blue
+	call Pox_WI_PG_Red
+	goto_if_ne VAR_0x8008, 0, Pox_WI_PG_Release
+	call Pox_WI_PG_BlueStatus
+	call Pox_WI_PG_RedStatus
+Pox_WI_PG_Release::
+	release
+	end
+
+Pox_WI_PG_Blue::
+	goto_if_set FLAG_POX_PG_FIVE_ISLAND_AUTH, Pox_WI_PG_Return
+	call_if_unset FLAG_POX_PG_KYOGRE_QUEST, Pox_WI_PG_Brief
+	checkitem ITEM_BLUE_ORB
+	goto_if_eq VAR_RESULT, FALSE, Pox_WI_PG_Return
+	msgbox Pox_Text_WI_PG_BlueOrb, MSGBOX_DEFAULT
+	setflag FLAG_POX_PG_FIVE_ISLAND_AUTH
+	setvar VAR_0x8008, 1
+	return
+
+Pox_WI_PG_Brief::
+	msgbox Pox_Text_WI_PG_Storm, MSGBOX_DEFAULT
+	setflag FLAG_POX_PG_KYOGRE_QUEST
+	setvar VAR_0x8008, 1
+	return
+
+Pox_WI_PG_Red::
+	goto_if_set FLAG_POX_PG_ONE_ISLAND_AUTH, Pox_WI_PG_Return
+	checkitem ITEM_RED_ORB
+	goto_if_eq VAR_RESULT, FALSE, Pox_WI_PG_Return
+	msgbox Pox_Text_WI_PG_RedOrb, MSGBOX_DEFAULT
+	setflag FLAG_POX_PG_ONE_ISLAND_AUTH
+	setvar VAR_0x8008, 1
+Pox_WI_PG_Return::
+	return
+
+Pox_WI_PG_BlueStatus::
+	goto_if_set FLAG_POX_PG_CAUGHT_KYOGRE, Pox_WI_PG_BlueDone
+	goto_if_unset FLAG_POX_PG_FIVE_ISLAND_AUTH, Pox_WI_PG_BluePending
+	goto_if_set FLAG_POX_PG_GONE_KYOGRE, Pox_WI_PG_BlueGone
+	msgbox Pox_Text_WI_PG_BlueSail, MSGBOX_DEFAULT
+	return
+Pox_WI_PG_BluePending::
+	msgbox Pox_Text_WI_PG_BluePending, MSGBOX_DEFAULT
+	return
+Pox_WI_PG_BlueGone::
+	msgbox Pox_Text_WI_PG_BlueGone, MSGBOX_DEFAULT
+	return
+Pox_WI_PG_BlueDone::
+	msgbox Pox_Text_WI_PG_BlueDone, MSGBOX_DEFAULT
+	return
+
+Pox_WI_PG_RedStatus::
+	goto_if_set FLAG_POX_PG_CAUGHT_GROUDON, Pox_WI_PG_RedDone
+	goto_if_set FLAG_POX_PG_ONE_ISLAND_AUTH, Pox_WI_PG_RedSail
+	msgbox Pox_Text_WI_PG_RedNone, MSGBOX_DEFAULT
+	return
+Pox_WI_PG_RedSail::
+	msgbox Pox_Text_WI_PG_RedSail, MSGBOX_DEFAULT
+	return
+Pox_WI_PG_RedDone::
+	msgbox Pox_Text_WI_PG_RedDone, MSGBOX_DEFAULT
+	return
+
+Pox_Text_WI_PG_Storm::
+	.string "You hold the LEAGUE title now.\nGood. This needs someone the\lpier will listen to.\pA storm has sat over one small\nisland for nineteen days. It\ldoes not drift and it does not\lweaken. Our model says it cannot\lexist.\pThe old logbooks describe\nweather like it. They blame a\lPOKéMON of the deep sea, and\lthey name what stirs it: the\lBLUE ORB.\pThe last record puts that orb in\nthe SEAFOAM ISLANDS: lowest\lfloor, on the ledge above the\lfast current. Nobody on my staff\lcan get down there.\pBring it to me. I want to see\nwhat it does to our instruments.$"
+
+Pox_Text_WI_PG_BlueOrb::
+	.string "That's it. The BLUE ORB. Hold it\nnear the barometer.\pThere. The needle fell, and the\nstorm on our chart pulsed with\lit. The orb is answering that\lstorm.\pThe island under it is FIVE\nISLAND. Whatever sleeps beneath\lit has started to wake.\pI've wired LAVENDER TOWN. The\nCAPTAIN at the pier will take\lyou to FIVE ISLAND for as long\las you carry the orb.\pFrom its harbor, go north by\nsea, then east along the resort\lcoast. The eye of the storm sits\lover a cave there.$"
+
+Pox_Text_WI_PG_RedOrb::
+	.string "Is that a second orb? Keep it\naway from the barometer.\pThe RED ORB. MR. STONE of DEVON\nwrote to us about one. He has\lchased a heat reading for\lmonths.\pEvery thermometer in this room\njust climbed. So did the ground\lunder MT. EMBER, far to the\lsouth. The orb and the mountain\lare answering each other.\pNew vents, dry riverbeds, a\nvolcano that should be asleep.\lSomething under it is waking.\pI've wired LAVENDER TOWN. The\nCAPTAIN at the pier will take\lyou to ONE ISLAND for as long as\lyou carry the orb. Follow the\lheat up MT. EMBER.$"
+
+Pox_Text_WI_PG_BluePending::
+	.string "The storm has not moved. The\nBLUE ORB was last recorded in\lthe SEAFOAM ISLANDS: lowest\lfloor, on the ledge above the\lfast current.$"
+
+Pox_Text_WI_PG_BlueSail::
+	.string "The storm still sits over FIVE\nISLAND. The CAPTAIN at\lLAVENDER's pier will take you\lthere while you carry the BLUE\lORB.$"
+
+Pox_Text_WI_PG_BlueGone::
+	.string "The storm still sits over FIVE\nISLAND, but its eye has gone\lquiet. Whatever you met there\lwent deep.\pThe old logs say it rose again\neach time a CHAMPION entered the\lHALL OF FAME.$"
+
+Pox_Text_WI_PG_BlueDone::
+	.string "The storm over FIVE ISLAND broke\nthe hour you left that cave.\lWeeks of rain, gone from the\lchart in one afternoon.$"
+
+Pox_Text_WI_PG_RedNone::
+	.string "One more reading I can't place:\nheat, far to the south, where\lnothing should be warm. MR.\lSTONE of DEVON is chasing the\lsame thing.\pIf an orb the colour of embers\never comes your way, bring it\lhere.$"
+
+Pox_Text_WI_PG_RedSail::
+	.string "MT. EMBER is still running hot.\nThe CAPTAIN at LAVENDER's pier\lwill take you to ONE ISLAND\lwhile you carry the RED ORB.$"
+
+Pox_Text_WI_PG_RedDone::
+	.string "MT. EMBER has gone quiet. The\nvents closed the day you came\ldown. MR. STONE keeps asking for\lyour notes.$"
 
 Pox_WI_Devon::
 	goto_if_unset FLAG_POX_TRIGGERS_ENABLED, Pox_End
@@ -276,7 +372,7 @@ Pox_WI_File005::
 	end
 
 Pox_Text_WI_File005::
-	.string "PROJECT EQUILIBRIUM\nFILE 005: GEOLOGICAL OBSERVATIONS\pDEVON reports unusual energy\nsignatures beneath several\ldistant sites, among them the\ldeep seafloor and the root of an\lold volcano.\pNo definitive relationship\nbetween these observations has\lbeen established.$"
+	.string "PROJECT EQUILIBRIUM\nFILE 005: GEOLOGICAL OBSERVATIONS\pDEVON reports unusual energy\nsignatures beneath several\ldistant sites, among them the\ldeep seafloor and the root of an\lold volcano.\pThe INSTITUTE's oldest logbooks\nblame such places on POKéMON\lsaid to move the climate itself:\lone that brought the rains, one\lthat dried the seas.\pThose entries are filed as\nfolklore. No definitive\lrelationship between these\lobservations has been\lestablished.$"
 
 Pox_WI_File006::
 	msgbox Pox_Text_WI_File006, MSGBOX_SIGN

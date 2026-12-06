@@ -14,6 +14,11 @@ State machine (all persistent, no new key item):
 
 FLAG_POX_STORY_WEATHER is the flag the Route 119 -> Fortree crossing, Fortree's
 arrival script and Winona already require, so nothing downstream changes.
+
+Postgame (plastic_ox/alpha/POSTGAME_LEGENDARIES.md): after the Hall of Fame the
+Director briefs the player on the FIVE ISLAND storm (FLAG_POX_PG_KYOGRE_QUEST)
+and authorises the two orb sailings (FLAG_POX_PG_FIVE_ISLAND_AUTH for the BLUE
+ORB, FLAG_POX_PG_ONE_ISLAND_AUTH for the RED ORB). File 005 foreshadows both.
 """
 from __future__ import annotations
 
@@ -117,6 +122,7 @@ script(f"""
     	end
 
     Pox_WI_Director_After::
+    	goto_if_set FLAG_SYS_GAME_CLEAR, Pox_WI_Director_Postgame
     	goto_if_set FLAG_POX_STORY_SPACE_CENTER, Pox_WI_Director_Mossdeep
     	msgbox Pox_Text_WI_DirectorAfter, MSGBOX_DEFAULT
     	release
@@ -150,6 +156,133 @@ string("Pox_Text_WI_DirectorAfter",
 string("Pox_Text_WI_DirectorMossdeep",
        "MOSSDEEP ran our survey against the whole region. It held everywhere.|"
        "They confirmed it. I'd rather they hadn't.")
+
+# --------------------------------------------------------------------------
+# Postgame (plastic_ox/alpha/POSTGAME_LEGENDARIES.md): after the Hall of Fame
+# the Director is where both orb quests turn. One conversation handles
+# whatever is actionable, in either order:
+#   storm briefing            -> FLAG_POX_PG_KYOGRE_QUEST (the BLUE ORB appears in SEAFOAM)
+#   BLUE ORB in the BAG       -> FLAG_POX_PG_FIVE_ISLAND_AUTH (ferry lists FIVE ISLAND)
+#   RED ORB in the BAG        -> FLAG_POX_PG_ONE_ISLAND_AUTH  (ferry lists ONE ISLAND)
+# VAR_0x8008 counts what moved; when nothing did he reports where things stand.
+# --------------------------------------------------------------------------
+script("""
+    Pox_WI_Director_Postgame::
+    	setvar VAR_0x8008, 0
+    	call Pox_WI_PG_Blue
+    	call Pox_WI_PG_Red
+    	goto_if_ne VAR_0x8008, 0, Pox_WI_PG_Release
+    	call Pox_WI_PG_BlueStatus
+    	call Pox_WI_PG_RedStatus
+    Pox_WI_PG_Release::
+    	release
+    	end
+
+    Pox_WI_PG_Blue::
+    	goto_if_set FLAG_POX_PG_FIVE_ISLAND_AUTH, Pox_WI_PG_Return
+    	call_if_unset FLAG_POX_PG_KYOGRE_QUEST, Pox_WI_PG_Brief
+    	checkitem ITEM_BLUE_ORB
+    	goto_if_eq VAR_RESULT, FALSE, Pox_WI_PG_Return
+    	msgbox Pox_Text_WI_PG_BlueOrb, MSGBOX_DEFAULT
+    	setflag FLAG_POX_PG_FIVE_ISLAND_AUTH
+    	setvar VAR_0x8008, 1
+    	return
+
+    Pox_WI_PG_Brief::
+    	msgbox Pox_Text_WI_PG_Storm, MSGBOX_DEFAULT
+    	setflag FLAG_POX_PG_KYOGRE_QUEST
+    	setvar VAR_0x8008, 1
+    	return
+
+    Pox_WI_PG_Red::
+    	goto_if_set FLAG_POX_PG_ONE_ISLAND_AUTH, Pox_WI_PG_Return
+    	checkitem ITEM_RED_ORB
+    	goto_if_eq VAR_RESULT, FALSE, Pox_WI_PG_Return
+    	msgbox Pox_Text_WI_PG_RedOrb, MSGBOX_DEFAULT
+    	setflag FLAG_POX_PG_ONE_ISLAND_AUTH
+    	setvar VAR_0x8008, 1
+    Pox_WI_PG_Return::
+    	return
+
+    Pox_WI_PG_BlueStatus::
+    	goto_if_set FLAG_POX_PG_CAUGHT_KYOGRE, Pox_WI_PG_BlueDone
+    	goto_if_unset FLAG_POX_PG_FIVE_ISLAND_AUTH, Pox_WI_PG_BluePending
+    	goto_if_set FLAG_POX_PG_GONE_KYOGRE, Pox_WI_PG_BlueGone
+    	msgbox Pox_Text_WI_PG_BlueSail, MSGBOX_DEFAULT
+    	return
+    Pox_WI_PG_BluePending::
+    	msgbox Pox_Text_WI_PG_BluePending, MSGBOX_DEFAULT
+    	return
+    Pox_WI_PG_BlueGone::
+    	msgbox Pox_Text_WI_PG_BlueGone, MSGBOX_DEFAULT
+    	return
+    Pox_WI_PG_BlueDone::
+    	msgbox Pox_Text_WI_PG_BlueDone, MSGBOX_DEFAULT
+    	return
+
+    Pox_WI_PG_RedStatus::
+    	goto_if_set FLAG_POX_PG_CAUGHT_GROUDON, Pox_WI_PG_RedDone
+    	goto_if_set FLAG_POX_PG_ONE_ISLAND_AUTH, Pox_WI_PG_RedSail
+    	msgbox Pox_Text_WI_PG_RedNone, MSGBOX_DEFAULT
+    	return
+    Pox_WI_PG_RedSail::
+    	msgbox Pox_Text_WI_PG_RedSail, MSGBOX_DEFAULT
+    	return
+    Pox_WI_PG_RedDone::
+    	msgbox Pox_Text_WI_PG_RedDone, MSGBOX_DEFAULT
+    	return
+    """)
+string("Pox_Text_WI_PG_Storm",
+       "You hold the LEAGUE title now. Good. This needs someone the pier will listen to.|"
+       "A storm has sat over one small island for nineteen days. It does not drift and it "
+       "does not weaken. Our model says it cannot exist.|"
+       "The old logbooks describe weather like it. They blame a POKéMON of the deep sea, "
+       "and they name what stirs it: the BLUE ORB.|"
+       "The last record puts that orb in the SEAFOAM ISLANDS: lowest floor, on the ledge "
+       "above the fast current. Nobody on my staff can get down there.|"
+       "Bring it to me. I want to see what it does to our instruments.")
+string("Pox_Text_WI_PG_BlueOrb",
+       "That's it. The BLUE ORB. Hold it near the barometer.|"
+       "There. The needle fell, and the storm on our chart pulsed with it. The orb is "
+       "answering that storm.|"
+       "The island under it is FIVE ISLAND. Whatever sleeps beneath it has started to wake.|"
+       "I've wired LAVENDER TOWN. The CAPTAIN at the pier will take you to FIVE ISLAND for "
+       "as long as you carry the orb.|"
+       "From its harbor, go north by sea, then east along the resort coast. The eye of the "
+       "storm sits over a cave there.")
+string("Pox_Text_WI_PG_RedOrb",
+       "Is that a second orb? Keep it away from the barometer.|"
+       "The RED ORB. MR. STONE of DEVON wrote to us about one. He has chased a heat "
+       "reading for months.|"
+       "Every thermometer in this room just climbed. So did the ground under MT. EMBER, "
+       "far to the south. The orb and the mountain are answering each other.|"
+       "New vents, dry riverbeds, a volcano that should be asleep. Something under it is "
+       "waking.|"
+       "I've wired LAVENDER TOWN. The CAPTAIN at the pier will take you to ONE ISLAND for "
+       "as long as you carry the orb. Follow the heat up MT. EMBER.")
+string("Pox_Text_WI_PG_BluePending",
+       "The storm has not moved. The BLUE ORB was last recorded in the SEAFOAM ISLANDS: "
+       "lowest floor, on the ledge above the fast current.")
+string("Pox_Text_WI_PG_BlueSail",
+       "The storm still sits over FIVE ISLAND. The CAPTAIN at LAVENDER's pier will take "
+       "you there while you carry the BLUE ORB.")
+string("Pox_Text_WI_PG_BlueGone",
+       "The storm still sits over FIVE ISLAND, but its eye has gone quiet. Whatever you "
+       "met there went deep.|"
+       "The old logs say it rose again each time a CHAMPION entered the HALL OF FAME.")
+string("Pox_Text_WI_PG_BlueDone",
+       "The storm over FIVE ISLAND broke the hour you left that cave. Weeks of rain, gone "
+       "from the chart in one afternoon.")
+string("Pox_Text_WI_PG_RedNone",
+       "One more reading I can't place: heat, far to the south, where nothing should be "
+       "warm. MR. STONE of DEVON is chasing the same thing.|"
+       "If an orb the colour of embers ever comes your way, bring it here.")
+string("Pox_Text_WI_PG_RedSail",
+       "MT. EMBER is still running hot. The CAPTAIN at LAVENDER's pier will take you to "
+       "ONE ISLAND while you carry the RED ORB.")
+string("Pox_Text_WI_PG_RedDone",
+       "MT. EMBER has gone quiet. The vents closed the day you came down. MR. STONE keeps "
+       "asking for your notes.")
 
 # --------------------------------------------------------------------------
 # 2F: Devon field researcher, trial 1.
@@ -271,7 +404,7 @@ script(f"""
     	goto_if_unset FLAG_POX_TRIGGERS_ENABLED, Pox_End
     	lock
     	faceplayer
-    	goto_if_unset FLAG_BADGE06_GET, Pox_NotReady
+    	goto_if_unset FLAG_BADGE06_GET, PoxIsles_ReportBusy
     	goto_if_set {SPACE}, Pox_SC_Report_After
     	msgbox Pox_Text_SC_ReportSurvey, MSGBOX_DEFAULT
     	closemessage
@@ -401,6 +534,9 @@ FILES = [
      "GEOLOGICAL OBSERVATIONS",
      "DEVON reports unusual energy signatures beneath several distant sites, among "
      "them the deep seafloor and the root of an old volcano.|"
+     "The INSTITUTE's oldest logbooks blame such places on POKéMON said to move the "
+     "climate itself: one that brought the rains, one that dried the seas.|"
+     "Those entries are filed as folklore. "
      "No definitive relationship between these observations has been established."),
     ("Route119_WeatherInstitute_1F", "006", [(16, 4), (17, 4), (16, 5), (17, 5), (16, 6), (17, 6)],
      "EXTERNAL CORRESPONDENCE",
