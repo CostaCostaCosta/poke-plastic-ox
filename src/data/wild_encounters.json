@@ -20535,27 +20535,27 @@
               {
                 "min_level": 46,
                 "max_level": 50,
-                "species": "SPECIES_CHANSEY"
+                "species": "SPECIES_PELIPPER"
               },
               {
                 "min_level": 46,
                 "max_level": 50,
-                "species": "SPECIES_CHANSEY"
+                "species": "SPECIES_PELIPPER"
               },
               {
                 "min_level": 46,
                 "max_level": 50,
-                "species": "SPECIES_CHANSEY"
+                "species": "SPECIES_PELIPPER"
               },
               {
                 "min_level": 46,
                 "max_level": 50,
-                "species": "SPECIES_CHANSEY"
+                "species": "SPECIES_PELIPPER"
               },
               {
                 "min_level": 46,
                 "max_level": 50,
-                "species": "SPECIES_CHANSEY"
+                "species": "SPECIES_PELIPPER"
               }
             ],
             "weights": [
@@ -20563,10 +20563,10 @@
               15,
               15,
               15,
+              15,
               10,
               10,
-              10,
-              5,
+              0,
               0,
               0,
               0,

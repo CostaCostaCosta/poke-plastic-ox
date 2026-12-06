@@ -13069,6 +13069,187 @@
      "flagged": false
     }
    ]
+  },
+  "TRAINER_PLASTIC_OX_ROUTE34_MAI": {
+   "checkpoint": "saffron",
+   "cap": 55,
+   "tier": "OU",
+   "monsters": [
+    {
+     "species": "SPECIES_JUMPLUFF",
+     "level": 50,
+     "moves": [
+      "MOVE_HIDDEN_POWER",
+      "MOVE_SWORDS_DANCE",
+      "MOVE_LEECH_SEED",
+      "MOVE_SLEEP_POWDER"
+     ],
+     "ability": "Chlorophyll",
+     "item": "Leftovers",
+     "nature": "Jolly",
+     "evs": {
+      "hp": 148,
+      "atk": 140,
+      "spe": 220
+     },
+     "set_name": "Offensive",
+     "set_source": "gen3_movesets.json",
+     "notes": [
+      "Hidden Power type Flying dropped: trainerproc has no HP-type field in the .party format"
+     ],
+     "ivs": null,
+     "hp_type": "Flying",
+     "why_available": "wild / special acquisition",
+     "tier": "UU",
+     "flagged": false
+    },
+    {
+     "species": "SPECIES_GRANBULL",
+     "level": 50,
+     "moves": [
+      "MOVE_FOCUS_PUNCH",
+      "MOVE_HIDDEN_POWER",
+      "MOVE_RETURN",
+      "MOVE_SHADOW_BALL"
+     ],
+     "ability": "Intimidate",
+     "item": "Leftovers",
+     "nature": "Adamant",
+     "evs": {
+      "hp": 196,
+      "atk": 252,
+      "def": 36,
+      "spd": 24
+     },
+     "set_name": "SubPunch",
+     "set_source": "gen3_movesets.json",
+     "notes": [],
+     "ivs": null,
+     "hp_type": null,
+     "why_available": "wild / special acquisition",
+     "tier": "UU",
+     "flagged": false
+    },
+    {
+     "species": "SPECIES_VILEPLUME",
+     "level": 51,
+     "moves": [
+      "MOVE_SLEEP_POWDER",
+      "MOVE_SWORDS_DANCE",
+      "MOVE_SLUDGE_BOMB",
+      "MOVE_MOONLIGHT"
+     ],
+     "ability": "Chlorophyll",
+     "item": "Leftovers",
+     "nature": "Adamant",
+     "evs": {
+      "hp": 224,
+      "atk": 252,
+      "spe": 32
+     },
+     "set_name": "Swords Dance",
+     "set_source": "gen3_movesets.json",
+     "notes": [],
+     "ivs": null,
+     "hp_type": null,
+     "why_available": "wild / special acquisition",
+     "tier": "UU",
+     "flagged": false
+    }
+   ]
+  },
+  "TRAINER_PLASTIC_OX_ROUTE34_SAYA": {
+   "checkpoint": "saffron",
+   "cap": 55,
+   "tier": "OU",
+   "monsters": [
+    {
+     "species": "SPECIES_NINJASK",
+     "level": 50,
+     "moves": [
+      "MOVE_HYPER_BEAM",
+      "MOVE_AERIAL_ACE",
+      "MOVE_HIDDEN_POWER",
+      "MOVE_SHADOW_BALL"
+     ],
+     "ability": "Speed Boost",
+     "item": "Choice Band",
+     "nature": "Adamant",
+     "evs": {
+      "hp": 60,
+      "atk": 252,
+      "spe": 196
+     },
+     "set_name": "All-out Attacker",
+     "set_source": "gen3_movesets.json",
+     "notes": [
+      "Silver Wind -> Hyper Beam (egg or special-case only)",
+      "Hidden Power type Rock dropped: trainerproc has no HP-type field in the .party format"
+     ],
+     "ivs": null,
+     "hp_type": "Rock",
+     "why_available": "evolves from Nincada at Lv20",
+     "tier": "UU",
+     "flagged": false
+    },
+    {
+     "species": "SPECIES_PINSIR",
+     "level": 50,
+     "moves": [
+      "MOVE_SWORDS_DANCE",
+      "MOVE_EARTHQUAKE",
+      "MOVE_HIDDEN_POWER",
+      "MOVE_ROCK_SLIDE"
+     ],
+     "ability": "Hyper Cutter",
+     "item": "Leftovers",
+     "nature": "Adamant",
+     "evs": {
+      "hp": 4,
+      "atk": 252,
+      "spe": 252
+     },
+     "set_name": "Swords Dance",
+     "set_source": "gen3_movesets.json",
+     "notes": [
+      "Hidden Power type Bug dropped: trainerproc has no HP-type field in the .party format"
+     ],
+     "ivs": null,
+     "hp_type": "Bug",
+     "why_available": "wild / special acquisition",
+     "tier": "UU",
+     "flagged": false
+    },
+    {
+     "species": "SPECIES_SCIZOR",
+     "level": 51,
+     "moves": [
+      "MOVE_SWORDS_DANCE",
+      "MOVE_HYPER_BEAM",
+      "MOVE_HIDDEN_POWER",
+      "MOVE_AGILITY"
+     ],
+     "ability": "Swarm",
+     "item": "Leftovers",
+     "nature": "Adamant",
+     "evs": {
+      "hp": 108,
+      "atk": 252,
+      "spe": 148
+     },
+     "set_name": "Swords Dance",
+     "set_source": "gen3_movesets.json",
+     "notes": [
+      "Silver Wind -> Hyper Beam (egg or special-case only)",
+      "Hidden Power type Rock dropped: trainerproc has no HP-type field in the .party format"
+     ],
+     "ivs": null,
+     "hp_type": "Rock",
+     "why_available": "evolves from SCYTHER (Metal_Coat)",
+     "tier": "UUBL",
+     "flagged": false
+    }
+   ]
   }
  }
 }

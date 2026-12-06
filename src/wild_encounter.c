@@ -595,6 +595,18 @@ static bool8 GenerateWeightedWildMon(const struct WildPokemonInfo *info, u8 flag
 // have a live table here. Route 29, Route 46, Route 44, Route 24 and Route 25
 // had tables but no tree, so they were unreachable and have been removed; their
 // species are still obtainable elsewhere (see the follow-up report).
+// Route 34's golden trees: the six headbutt trees in the sisters' grove south
+// of the river (rows 77 and below) hold only HERACROSS.
+#define ROUTE34_GOLDEN_GROVE_TOP 77
+
+static bool32 IsFacingRoute34GoldenTree(void)
+{
+    s16 x, y;
+
+    GetXYCoordsOneStepInFrontOfPlayer(&x, &y);
+    return y - MAP_OFFSET >= ROUTE34_GOLDEN_GROVE_TOP;
+}
+
 static const struct WildPokemonInfo *GetHeadbuttTable(void)
 {
     bool32 night = GetTimeOfDay() == TIME_NIGHT;
@@ -613,6 +625,8 @@ static const struct WildPokemonInfo *GetHeadbuttTable(void)
     case LAYOUT_ROUTE37_HNS:
         return night ? &sPoxRoute37HeadbuttNight : &sPoxRoute37HeadbuttDay;
     case LAYOUT_ROUTE34_HNS:
+        if (IsFacingRoute34GoldenTree())
+            return night ? &sPoxRoute34GoldenHeadbuttNight : &sPoxRoute34GoldenHeadbuttDay;
         return night ? &sPoxRoute34HeadbuttNight : &sPoxRoute34HeadbuttDay;
     case LAYOUT_ROUTE115:
         return night ? &sPoxRoute115HeadbuttNight : &sPoxRoute115HeadbuttDay;
