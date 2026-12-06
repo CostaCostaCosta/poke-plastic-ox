@@ -37,7 +37,8 @@ sys.path.insert(0, str(ROOT / 'plastic_ox/tools'))
 
 import south_isles as S  # noqa: E402
 
-MAP_DIR = {'MAP_CINNABAR_ISLAND': 'CinnabarIsland_Frlg', 'MAP_ROUTE20': 'Route20_Frlg', 'MAP_MOSSDEEP_CITY': 'MossdeepCity'}
+MAP_DIR = {'MAP_CINNABAR_ISLAND': 'CinnabarIsland_Frlg', 'MAP_ROUTE20': 'Route20_Frlg', 'MAP_MOSSDEEP_CITY': 'MossdeepCity',
+           'MAP_ROUTE19': 'Route19_Frlg'}
 TIERS = ['LC', 'PU', 'NU', 'RU', 'UU', 'UUBL']
 
 
@@ -50,14 +51,18 @@ def trainer_ids():
     return {m[1]: int(m[2]) for m in re.finditer(r'#define (TRAINER_\w+)\s+(\d+)\s*$', text, re.M)}
 
 
+def mine_id(name):
+    return next(k for k, v in MAP_DIR.items() if v == name)
+
+
 def static_checks():
     import pox_progression as P
     for name, direction, other, offset in S.SEAMS:
         conns = [c for c in load(name)['connections'] if c['map'] == other]
         assert conns == [dict(map=other, offset=offset, direction=direction)], (name, conns)
-        back = {'left': 'right', 'right': 'left'}[direction]
-        mine = next(n for n, d, o, _ in S.SEAMS if n == MAP_DIR[other] and d == back)
-        assert mine, (name, other)
+        back = {'left': 'right', 'right': 'left', 'up': 'down', 'down': 'up'}[direction]
+        # Every seam has its mirror: same edge pair, opposite offset.
+        assert (MAP_DIR[other], back, mine_id(name), -offset) in S.SEAMS, (name, direction, other)
     for path in list((ROOT / 'data/maps').glob('*/map.json')) + list((ROOT / 'data/scripts').glob('*.inc')):
         assert not re.search(r'PoxRegion_(cinnabar_sea|sea_mossdeep)', path.read_text()), path
     print('  ok  Cinnabar <-> Route 20 <-> Mossdeep are map connections; the old portals are gone')
@@ -77,6 +82,9 @@ def static_checks():
                 if m['species'] == 'SPECIES_CHANSEY':
                     chansey.add(mapname)
     assert chansey == {'MAP_SEAFOAM_ISLANDS_B4F'}, chansey
+    # ZANGOOSE's only source, for GARETT's SMEARGLE trade at the Cinnabar Lab.
+    mansion1f = next(e for e in enc if e['map'] == 'MAP_POKEMON_MANSION_1F')
+    assert 'SPECIES_ZANGOOSE' in [m['species'] for m in mansion1f['land_mons']['mons']]
     assert 'gPoxUUBLPokemonMansion#' in next(c for c in P.CHECKPOINTS if c[0] == 'mossdeep')[3]
     print(f'  ok  {len(S.CAVES)} Mansion / Seafoam floors carry their own tables, UUBL at most; CHANSEY on Seafoam B4F')
 

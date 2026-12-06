@@ -2074,7 +2074,7 @@
 #define FLAG_GOT_HELIX_FOSSIL                            0
 #define FLAG_DID_ESPHERE_TRADE                           0
 #define FLAG_DID_TANGENY_TRADE                           0
-#define FLAG_DID_SEELOR_TRADE                            0
+#define FLAG_DID_SMEARGLE_TRADE                          0
 #define FLAG_0x277                                       0
 #define FLAG_GOT_HITMON_FROM_DOJO                        0
 #define FLAG_0x279                                       0

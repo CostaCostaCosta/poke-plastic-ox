@@ -726,10 +726,11 @@ SEA_FISHING = [('MAGIKARP', 36, 38), ('SEAKING', 36, 39), ('KINGLER', 37, 40), (
 CAVE_FISHING = [('MAGIKARP', 40, 42), ('SEAKING', 40, 43), ('SEADRA', 42, 44), ('KINGLER', 42, 44), ('SEAKING', 42, 45),
                 ('KINGLER', 43, 46), ('SEADRA', 43, 46), ('LANTURN', 44, 46), ('OCTILLERY', 44, 47), ('KINGDRA', 45, 48)]
 CAVES = {
-    # Ground floor: the burned hall. Fire and the rats and sludge that moved in.
+    # Ground floor: the burned hall. Fire and the rats and sludge that moved in,
+    # and a rare ZANGOOSE (5%) for the Cinnabar Lab's SMEARGLE trade.
     'MAP_POKEMON_MANSION_1F': ('gPoxUUBLPokemonMansion1F', 7, [
         ('RATICATE', 40, 42), ('MAGMAR', 40, 42), ('MUK', 40, 42), ('NINETALES', 41, 43), ('RATICATE', 41, 43),
-        ('RAPIDASH', 41, 43), ('TORKOAL', 41, 43), ('MUK', 42, 43), ('ELECTRODE', 42, 43), ('MAGMAR', 42, 43),
+        ('RAPIDASH', 41, 43), ('TORKOAL', 41, 43), ('ZANGOOSE', 41, 43), ('ELECTRODE', 42, 43), ('MAGMAR', 42, 43),
         ('WEEZING', 42, 44), ('HOUNDOOM', 42, 44)], None, None),
     # Upstairs labs: the machines still hum.
     'MAP_POKEMON_MANSION_2F': ('gPoxUUBLPokemonMansion2F', 7, [
