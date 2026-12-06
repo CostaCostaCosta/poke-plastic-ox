@@ -22,6 +22,8 @@ OFFICE = 'EcruteakCity_SageOffice2_hns'
 ZAPDOS, ZAPDOS_SAGE, ENGINEER = 4, 5, 6      # after the three Goldenrod import NPCs
 MORTY, SUICUNE = 17, 18                      # after the sixteen story-scene objects
 GYM_MORTY = 1
+CITY = 'EcruteakCity_hns'
+DOOR_MORTY = 9                               # after the eight Ecruteak NPCs
 OFFICE_ZAPDOS = 11                           # keeper 2, home sages 3..10 (Celebi 10), Zapdos sage 11
 
 
@@ -96,8 +98,9 @@ def test_zapdos_caught_bell_and_home():
     print('PASS: caught ZAPDOS hides the pair; engineer gives the CLEAR BELL once; sage is home', flush=True)
 
 
-def tower(g, badge, bell=False, rang=False, caught=False):
+def tower(g, badge, bell=False, rang=False, caught=False, below=False):
     g.flag('FLAG_POX_STORY_BURNED_TOWER', True)
+    g.flag('FLAG_POX_MORTY_WENT_BELOW', below)
     g.flag('FLAG_BADGE03_GET', badge)
     g.flag('FLAG_POX_RANG_CLEAR_BELL', rang)
     g.flag('FLAG_POX_CAUGHT_SUICUNE', caught)
@@ -123,9 +126,38 @@ def test_morty_waits():
     print('PASS: after badge 3 MORTY waits under the Burned Tower and is away from his Gym', flush=True)
 
 
+def test_door_morty():
+    g = game()
+    g.flag('FLAG_BADGE03_GET', True)
+    g.flag('FLAG_POX_MORTY_WENT_BELOW', False)
+    g.warp(CITY, 22, 15)
+    g.frame(120)
+    assert DOOR_MORTY not in visible(g), visible(g)          # no bell: still below
+    give_item(g, const('ITEM_CLEAR_BELL', 'items.h'))
+    g.warp(CITY, 22, 15)
+    g.frame(120)
+    assert DOOR_MORTY in visible(g), visible(g)
+    shot(g, 'door_morty')
+    ids = tower(g, True, bell=True)
+    assert MORTY not in ids, ids                              # up at the door instead
+    g.warp(CITY, 22, 15)
+    g.frame(120)
+    r = talk(g, K.KEY_RIGHT)
+    assert 'cellar' in text_of(r), r
+    g.frame(240)
+    assert g.flag('FLAG_POX_MORTY_WENT_BELOW'), 'went-below flag not set'
+    assert DOOR_MORTY not in visible(g), visible(g)
+    g.warp(CITY, 21, 15)
+    g.frame(120)
+    assert DOOR_MORTY not in visible(g), visible(g)
+    ids = tower(g, True, bell=True, below=True)
+    assert MORTY in ids, ids
+    print('PASS: holding the CLEAR BELL moves MORTY to the tower door; he goes in and waits below', flush=True)
+
+
 def test_bell_calls_suicune():
     g = game()
-    tower(g, True, bell=True)
+    tower(g, True, bell=True, below=True)
     r = talk(g, K.KEY_UP)
     text = text_of(r)
     assert 'Shall I ring' in text and r['battle'] and wait_for_battle(g), r
@@ -154,6 +186,7 @@ if __name__ == '__main__':
     test_zapdos_sage_battle()
     test_zapdos_caught_bell_and_home()
     test_morty_waits()
+    test_door_morty()
     test_bell_calls_suicune()
     test_rang_and_caught_states()
     print('Clear Bell: PASS', flush=True)

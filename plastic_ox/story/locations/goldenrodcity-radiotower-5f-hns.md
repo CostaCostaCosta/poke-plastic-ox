@@ -17,7 +17,7 @@ status: drafted
 
 ## Snapshot
 
-The director's floor at the top of the Radio Tower: an office on the west side, a studio on the east, and the aerial overhead. For most of the game it is three people at work. Once New Mauville's generator is quiet and the OU region is open, Zapdos has moved into the closed east studio with a sage beside it. Catching it earns the CLEAR BELL, which sends the player back to Morty under the Burned Tower.
+The director's floor at the top of the Radio Tower: an office on the west side, a studio on the east, and the aerial overhead. For most of the game it is three people at work. Once New Mauville's generator is quiet and the OU region is open, Zapdos has moved into the closed east studio with a sage beside it. Catching it earns the CLEAR BELL, which brings Morty up to the Burned Tower door in Ecruteak; he meets the player again below.
 
 ## Plot points
 

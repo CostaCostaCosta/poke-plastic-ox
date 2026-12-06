@@ -99,9 +99,12 @@ PoxRadioTower_Text_EngineerAfter::
 
 @ ---- Burned Tower B1F: MORTY and SUICUNE ----
 
+@ Before the bell MORTY waits here. Once the player holds it he is up at the
+@ tower door instead, and comes back down after he has met them there.
 PoxClearBell_TowerOnTransition::
 	call_if_unset FLAG_BADGE03_GET, PoxClearBell_HideMorty
 	call_if_set FLAG_POX_CAUGHT_SUICUNE, PoxClearBell_HideMorty
+	call PoxClearBell_TowerMortyCheck
 	call_if_unset FLAG_POX_RANG_CLEAR_BELL, PoxClearBell_HideSuicune
 	call_if_set FLAG_POX_CAUGHT_SUICUNE, PoxClearBell_HideSuicune
 	goto PoxTower_InitGraphics
@@ -111,6 +114,56 @@ PoxClearBell_HideMorty::
 PoxClearBell_HideSuicune::
 	setflag FLAG_TEMP_2
 	return
+PoxClearBell_TowerMortyCheck::
+	goto_if_set FLAG_POX_RANG_CLEAR_BELL, PoxClearBell_Return
+	goto_if_set FLAG_POX_MORTY_WENT_BELOW, PoxClearBell_Return
+	checkitem ITEM_CLEAR_BELL
+	goto_if_eq VAR_RESULT, TRUE, PoxClearBell_HideMorty
+PoxClearBell_Return::
+	return
+
+@ ---- Ecruteak: MORTY at the Burned Tower door ----
+
+@ Shown after badge 3 while the player holds the CLEAR BELL and MORTY has not
+@ yet gone below. Temp flag 1 hides him.
+PoxClearBell_EcruteakOnTransition::
+	call PoxClearBell_DoorMortyCheck
+	goto PoxRegion_Arrival_EcruteakCity_hns
+PoxClearBell_DoorMortyCheck::
+	goto_if_unset FLAG_BADGE03_GET, PoxClearBell_HideMorty
+	goto_if_set FLAG_POX_MORTY_WENT_BELOW, PoxClearBell_HideMorty
+	goto_if_set FLAG_POX_RANG_CLEAR_BELL, PoxClearBell_HideMorty
+	goto_if_set FLAG_POX_CAUGHT_SUICUNE, PoxClearBell_HideMorty
+	checkitem ITEM_CLEAR_BELL
+	goto_if_eq VAR_RESULT, FALSE, PoxClearBell_HideMorty
+	return
+
+@ The doorway row is one tile deep: the player can only stand at (22,15),
+@ between MORTY (23,15) and the path, so they step aside to let him in.
+PoxClearBell_DoorMorty::
+	lock
+	faceplayer
+	msgbox PoxClearBell_Text_DoorMorty, MSGBOX_DEFAULT
+	closemessage
+	setflag FLAG_POX_MORTY_WENT_BELOW
+	applymovement OBJ_EVENT_ID_PLAYER, PoxClearBell_PlayerStepAside
+	waitmovement 0
+	applymovement LOCALID_POX_DOOR_MORTY, PoxClearBell_DoorMortyEnter
+	waitmovement 0
+	playse SE_EXIT
+	removeobject LOCALID_POX_DOOR_MORTY
+	release
+	end
+
+PoxClearBell_PlayerStepAside:
+	walk_left
+	face_right
+	step_end
+
+PoxClearBell_DoorMortyEnter:
+	walk_left
+	walk_up
+	step_end
 
 @ The gym MORTY is away from badge 3 until SUICUNE is caught.
 PoxClearBell_GymOnTransition::
@@ -174,9 +227,18 @@ PoxClearBell_Text_MortyWaiting::
 	.string "I think it would come. I'll wait.$"
 
 PoxClearBell_Text_MortyBell::
-	.string "MORTY: That sound in your bag...\n"
-	.string "That is the tower's own bell.\p"
+	.string "MORTY: Here, where it looked\n"
+	.string "back at you. Give me the bell.\p"
 	.string "Shall I ring it?$"
+
+PoxClearBell_Text_DoorMorty::
+	.string "MORTY: There you are. The tower\n"
+	.string "shivered this morning. I came\l"
+	.string "up to see why.\p"
+	.string "That sound in your bag...\n"
+	.string "That is the tower's own bell.\p"
+	.string "Come down to the cellar.\n"
+	.string "I'll meet you there.$"
 
 PoxClearBell_Text_MortyNotYet::
 	.string "MORTY: Then not yet. It has\n"
