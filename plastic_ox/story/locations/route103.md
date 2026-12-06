@@ -17,12 +17,12 @@ status: drafted
 
 ## Snapshot
 
-A low Hoenn coastal road that has been dropped between Saffron's west gate and Cinnabar's approach: sea on one side, grass banks on the other, an eighty-tile strip that ends at a ferry-less shore. The player arrives from Route 7 at `(78,11)`, walks west past berry trees and swimmers, and leaves south-west at `(75,15)` toward Cinnabar; the `down` connection to Oldale is a real road, not a story exit. It is the only place in the game where an act-3 player walks through the *shape* of a starter route, and the emotional result should be nostalgia with a small sting.
+A low Hoenn coastal road that has been dropped between Saffron's west gate and Cinnabar's approach: sea on one side, grass banks on the other, an eighty-tile strip that ends at a ferry-less shore. The player arrives from Route 7 at `(78,11)`, walks west past berry trees and swimmers, and leaves south to Oldale; no road from here reaches Cinnabar any more (the island is reached by Surf down Route 21 from Pallet). It is the only place in the game where an act-3 player walks through the *shape* of a starter route, and the emotional result should be nostalgia with a small sting.
 
 ## Plot points
 
 1. **Out of the junction.** `(78,11)` is the Route 7 crossing, opened by `FLAG_POX_STORY_FUJI`; the player lands on Route 103 at its eastern end, with the sea already audible. Reveal-ladder **step 8** ends here: the bypass around Saffron is complete and Cinnabar's records are next.
-2. **Cinnabar is the forward exit.** `(75,15)` (`PoxRegion_route103_cinnabar_a`) is the road the story actually uses. Signs at `(75,13)` and `(78,10)` must point at Cinnabar and Route 7 — not at map names.
+2. **No Cinnabar crossing.** The old `(75,15)` portal (`PoxRegion_route103_cinnabar_a`) and its sign were removed (2026-12-06). Cinnabar is reached by sea from Pallet's Route 21.
 3. **Oldale is a real road.** The `down` connection at the south edge leads to `OldaleTown` and back into the opening network. It is a traversal payoff, not a scene: no cutscene, no guide, no quest. The bible's "return through geography adjacent to earlier portions of the world" is this connection.
 4. **The locals are already written.** The man at `(49,12)`, the boy at `(20,10)`, the twins at `(64,12)`/`(65,12)`, the fisherman at `(50,8)`, the swimmers at `(36,6)`/`(36,13)`, Miguel at `(56,13)`, and Rhett/Marcos at `(67,5)`/`(67,9)` all speak in a consistent, gentle POX voice. Keep those voices; they need age and specificity, not replacement.
 5. **The battle content does not match the act.** May at `(10,3)` is the RSE opening rival fight with `TRAINER_MAY_ROUTE_103_TREECKO` (a Lv. 5 Torchic), and `PoxRouteTrainer_Route103` at `(71,11)` is a six-Pokémon Lv. 5 team. Both are the first thing a late-game player meets. The other seven trainers sit at Lv. 15. This is the map's central implementation problem.
@@ -33,7 +33,6 @@ A low Hoenn coastal road that has been dropped between Saffron's west gate and C
 | Interaction | Where | Trigger / state | Current behavior | Target behavior |
 | --- | --- | --- | --- | --- |
 | Route 7 crossing | `Route103` `(79,11)` | `FLAG_POX_STORY_FUJI` | `PoxRegion_route7_route103_b` warps to `Route7_hns` `(1,6)` on its west road | keep |
-| Cinnabar crossing | `(75,15)` | always | `PoxRegion_route103_cinnabar_a` warps onward | keep; sign at `(75,13)` should name the island and the ferry |
 | Oldale connection | south edge | always | walkable connection to `OldaleTown` | keep; no NPC should comment on it as unusual |
 | May | `(10,3)` | none — ungated | `Route103_EventScript_May` battles `TRAINER_MAY_ROUTE_103_TREECKO`, Torchic Lv. 5 | retire, or gate behind a flag and re-cast as a local kid; do not leave a Lv. 5 rival in act 3 |
 | Route trainer | `(71,11)` | none | `PoxRouteTrainer_Route103` battles a six-Pokémon Lv. 5 team — first NPC met from Route 7 | retune to act-3 levels, or convert to a non-battling local who talks about the weather |

@@ -363,28 +363,6 @@ PoxRegion_route7_route103_b_Closed::
 	end
 
 
-PoxRegion_route103_cinnabar_a::
-	lockall
-	goto_if_unset FLAG_POX_TRIGGERS_ENABLED, PoxRegion_route103_cinnabar_a_Open
-	goto_if_unset FLAG_POX_STORY_FUJI, PoxRegion_route103_cinnabar_a_Closed
-PoxRegion_route103_cinnabar_a_Open::
-	warp MAP_CINNABAR_ISLAND, 12, 13
-	waitstate
-	releaseall
-	end
-PoxRegion_route103_cinnabar_a_Closed::
-	msgbox PoxRegion_ClosedText, MSGBOX_DEFAULT
-	warp MAP_ROUTE103, 75, 14
-	waitstate
-	releaseall
-	end
-
-PoxRegion_route103_cinnabar_a_Sign::
-	msgbox PoxRegion_route103_cinnabar_a_Text, MSGBOX_SIGN
-	end
-PoxRegion_route103_cinnabar_a_Text::
-	.string "CINNABAR ISLAND\nFollow the passage south.$"
-
 PoxRegion_mossdeep_route127_a::
 	lockall
 	goto_if_unset FLAG_POX_TRIGGERS_ENABLED, PoxRegion_mossdeep_route127_a_Open
@@ -728,7 +706,6 @@ PoxRegion_Arrival_IndigoPlateau_hns_End::
 	end
 
 PoxRegion_Arrival_LavenderTown_hns::
-	call PoxFerry_LavenderArrival
 PoxRegion_Arrival_LavenderTown_hns_End::
 	end
 

@@ -460,6 +460,10 @@
 #define FLAG_POX_SILPH_MASTER_BALL (POX_EXT_FLAGS_START + 25)
 // Silph Co. 11F: hides the PRESIDENT and SECRETARY until Silph is resolved (set on transition).
 #define FLAG_POX_HIDE_SILPH_STAFF (POX_EXT_FLAGS_START + 26)
+// Saffron street: the station busker gave the POKe FLUTE (after the LEAGUE).
+#define FLAG_POX_GOT_POKE_FLUTE (POX_EXT_FLAGS_START + 44)
+// Lavender south road: SNORLAX woken by the POKe FLUTE and battled (ferry.py).
+#define FLAG_POX_HIDE_LAVENDER_SNORLAX (POX_EXT_FLAGS_START + 45)
 // End Saffron flags.
 
 // Battle Frontier (plastic_ox/alpha/frontier.py).

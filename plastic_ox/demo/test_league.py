@@ -287,6 +287,7 @@ def battles():
     # runs over the seam onto the pier.
     g.flag('FLAG_POX_TRIGGERS_ENABLED',True)
     g.flag('FLAG_POX_SS_TICKET',True)
+    g.flag('FLAG_POX_HIDE_LAVENDER_SNORLAX',True)  # woken with the POKe FLUTE (test_lavender_snorlax.py)
     g.warp('LavenderTown_hns',14,23)
     for _ in range(12):
         g.tap(K.KEY_DOWN,hold=17,wait=4)
