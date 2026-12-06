@@ -19,11 +19,11 @@ status: implemented
 
 ## Snapshot
 
-A bare volcanic island at the end of the southern water road: one street, a gym, a burned mansion, a lab, and a harbour that no longer runs. The player comes in from the Route 103 passage, beats Blaine with no preamble, and uses the key he hands over to read what survived of the island's research. Stage 9 is where the game stops asking *what happened* and starts asking *who wrote it down*; the next thing the player hears is cold water.
+A bare volcanic island at the end of the southern water road: one street, a gym, a burned mansion, a lab, and a harbour that no longer runs. The player comes in by sea down Route 21 from Pallet, beats Blaine with no preamble, and uses the key he hands over to read what survived of the island's research. Stage 9 is where the game stops asking *what happened* and starts asking *who wrote it down*; the next thing the player hears is cold water.
 
 ## Plot points
 
-1. **Arrival from Route 103.** `PoxRegion_route103_cinnabar_a` is gated on `FLAG_POX_STORY_FUJI` and puts the player at `(12,13)`, one tile under the return trigger at `(12,12)`. No cutscene, no greeter; the gym door at `(20,4)` is eight tiles east and nine north.
+1. **Arrival by sea.** The Route 103 passage is retired (2026-12-06); the player surfs down Route 21 from Pallet (Surf Key from Fuji) onto the beach connection. No cutscene, no greeter; the gym door at `(20,4)` is eight tiles east and nine north.
 2. **Gym 5 is open immediately.** No lock, no gatekeeper. The live gym is the FRLG quiz-door maze — six questions, seven trainers — with Blaine at `(5,4)`. The gym guide at `(24,20)` runs `CheckCinnabarGymUURules`, an ADV UU check: every species at UU or below in `evolution_tier_gates.h`, no Ubers, and the OHKO, evasion and Assist/Swagger clauses. It names the first offender as Blaine's house rule. It warns but does not block (see hooks).
 3. **Blaine loses the badge but gives something better.** `Pox_Blaine` requires `FLAG_BADGE04_GET` and `FLAG_POX_STORY_FUJI`, fights `TRAINER_PLASTIC_OX_BLAINE` (fixed Lv.42 six: Omastar/Vileplume/Arcanine/Kangaskhan/Misdreavus/Solrock, none shiny), sets `FLAG_BADGE05_GET`, then runs `Pox_MansionKey`.
 4. **The key comes with an errand he will not explain.** `ITEM_SECRET_KEY` plus `ITEM_HM04` and `ITEM_HM06`; his line says Fuji sent the player and the old records may explain him. He is a firefighter by temperament, not a theorist.

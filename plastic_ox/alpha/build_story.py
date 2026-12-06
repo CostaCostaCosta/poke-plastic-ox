@@ -314,7 +314,7 @@ def travel(name, destination, x, y, text, prerequisites=()):
         'WeatherRoad':'Take the east road to ROUTE 119 and the WEATHER INSTITUTE.',
         'CottageGuide':'BILL\'s SEA COTTAGE is near RUSTBORO, beyond ROUTES 24 and 25.',
         'LavenderRoad':'The east road joins ROUTE 110. Follow it south to LAVENDER.',
-        'CinnabarRoad':'Take ROUTE 8 west. The UNDERGROUND PATH bypasses closed SAFFRON.|From ROUTE 7, cross ROUTE 103 to CINNABAR.',
+        'CinnabarRoad':'Take ROUTE 8 west. The UNDERGROUND PATH bypasses closed SAFFRON.|No road runs to CINNABAR. Surf south from PALLET TOWN.',
         'MossdeepRoad':'Follow the southern coast through SEAFOAM ISLANDS to MOSSDEEP.',
         'SaffronRoad':'The northern coast leads through ROUTE 19 to SAFFRON.',
         'BlackthornRoad':"Pavement is murder on my boots. I'm out the north gate myself as soon as these laces are done.|ROUTE 34, then ROUTE 115, then down through METEOR FALLS to BLACKTHORN. The gate's open, same as everything else here. Nobody asks what you've done first.",

@@ -27,7 +27,7 @@ Major changes from the prior story draft:
 - **Ecruteak's east exit connects directly to Route 119**, establishing the canonical post-Morty path to the Weather Institute and Fortree.
 - **Route 36 east connects to Route 110 west**, but this connection is blocked from the early-game side until the player reaches Fortree. It then unlocks as a world-folding shortcut.
 - **Bill's Sea Cottage moves to the early game** and becomes the location of the player's **first gift Eevee**.
-- **Lavender → Cinnabar progression runs beneath locked Saffron** using the Route 8 Underground Path connection to Route 7, then across Route 103 and south to Cinnabar.
+- **Lavender → Cinnabar progression runs beneath locked Saffron**: the player surfs south from Pallet Town down Route 21 to Cinnabar.
 - **Saffron City remains inaccessible until after Mossdeep**, even though the player physically travels around and beneath it earlier.
 - **Seafoam Islands replace Whirl Islands** as the mandatory southern water dungeon between Cinnabar and Mossdeep.
 - **Ecruteak's west exit is reserved for Victory Road and the Pokémon League** and remains sealed until all eight Badges are obtained.
@@ -416,9 +416,7 @@ Instead, he points the player toward the old underground passage around Saffron.
 
 The practical route is:
 
-**Lavender → Route 8 → Underground Path → Route 7 → Route 103 → south to Cinnabar**
-
-This lets the story and geography reinforce one another: the player must physically pass beneath/around Saffron because the city itself is still sealed.
+**Lavender → Pallet Town → Route 21 (Surf) → Cinnabar**
 
 ## Lavender South — Postgame Foreshadowing
 

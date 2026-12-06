@@ -52,7 +52,7 @@ LANE_PORTALS = {
     'rustboro_route44','route33_goldenrod','goldenrod_route35',
     'route119_fortree','route36_shortcut',
     'route110_lavender','lavender_route8',
-    'route7_route103','oldale_route103','route103_cinnabar',
+    'route7_route103','oldale_route103',
     'mossdeep_route127','route34_route115','blackthorn_route45','route46_route45',
 }
 
@@ -153,9 +153,9 @@ GATE_TEXT = {
 SIGNLESS_TRAILS = {'rustboro_route44'}
 # Single endpoints whose approach is an open road edge; a sign would stand in a lane.
 SIGNLESS_ENDPOINTS = {'route7_route103_a', 'route7_route103_b'}
-# Trails with no reverse portal. Route 103 drops south to Cinnabar; nothing on
-# the island leads back (map bible, Stage 7).
-ONE_WAY_TRAILS = {'route103_cinnabar'}
+# Trails with no reverse portal. (Route 103 -> Cinnabar was the last one; it is
+# retired: Cinnabar is reached by sea from Pallet's Route 21, see below.)
+ONE_WAY_TRAILS = set()
 
 # Explicit source/destination port targets. A target may name a compass edge;
 # coordinates denote a native gate plaza, cave mouth, or dock.
@@ -170,7 +170,8 @@ TRAILS = [
     ('lavender_route8','LavenderTown_hns','W','Route8_Frlg','E',FUJI),
     ('route7_route103','Route7_hns','W','Route103','E',FUJI),
     ('oldale_route103','OldaleTown','N','Route103',(10,20),FUJI),
-    ('route103_cinnabar','Route103',(10,15),'CinnabarIsland_Frlg',(12,12),FUJI),
+    # Route 103 -> Cinnabar is retired: no road from the Saffron side reaches the
+    # island. Cinnabar is reached by Surf down Route 21 from Pallet.
     # Cinnabar -> Route 20 West and Route 20 East -> Mossdeep are open sea
     # connections, not portals: south_isles.py (SEAMS) owns them.
     # Open sea south of Mossdeep: the three Regi caves, each sealed by its tablet.
@@ -464,7 +465,7 @@ def apply_region(read, put):
     ports={k:v for k,v in ports.items() if not k.startswith(('cherry_route1','route1_route31','ilex_route104',
                                                              'lavender_route8','route8_saffron','route7_saffron','route2_rustboro',
                                                              'route24_route25','route35_park','park_route36','ecruteak_route119',
-                                                             'underground_west','route45_route46',
+                                                             'underground_west','route45_route46','route103_cinnabar',
                                                              'lavender_harbor','harbor_frontier'))}
     # Route 46 meets Route 45 at their native seam (route46_route45); the old
     # one-way portal in Route 45's south-west pocket is retired.
@@ -473,6 +474,12 @@ def apply_region(read, put):
     for field in ('object_events','bg_events'):
         d[field]=[o for o in d[field] if not o.get('script','').startswith('PoxRegion_route45_route46_a')]
     save('Route45_hns',d)
+    # Route 103's old Cinnabar crossing (75,15) and its sign are retired too.
+    d=load('Route103')
+    d['coord_events']=[c for c in d['coord_events'] if not c.get('script','').startswith('PoxRegion_route103_cinnabar')]
+    for field in ('object_events','bg_events'):
+        d[field]=[o for o in d[field] if not o.get('script','').startswith('PoxRegion_route103_cinnabar')]
+    save('Route103',d)
     ports.update(copy.deepcopy(PINNED_PORTS))
     reserved={}
     for key,a,at,b,bt,requirements in TRAILS:
@@ -487,7 +494,6 @@ def apply_region(read, put):
     scripts.append('PoxRustboroNorthSign::\n\tmsgbox PoxRustboroNorthSign_Text, MSGBOX_SIGN\n\tend\nPoxRustboroNorthSign_Text::\n\t.string "ROUTE 24 - NORTH\\nBILL\'S COTTAGE via ROUTE 25$"')
     sign_text = {
         'route7_route103_b': 'ROUTE 7\\nKeep to the marked passage.$',
-        'route103_cinnabar_a': 'CINNABAR ISLAND\\nFollow the passage south.$',
     }
     # Route 34 is Saffron's north road now, so its old Act I door off
     # Route 116 (an up-connection with no return and a dangling warp) is shut.
@@ -687,8 +693,7 @@ def apply_region(read, put):
             scripts.append(f'{script}_Sign::\n\tmsgbox {script}_Text, MSGBOX_SIGN\n\tend\n{script}_Text::\n\t.string "{text}"')
 
     for key,a,at,b,bt,requirements in TRAILS:
-        overrides={('route2_rustboro','Route2_Frlg'):((6,0),(6,5)),
-                   ('route103_cinnabar','Route103'):((75,15),(78,11))}
+        overrides={('route2_rustboro','Route2_Frlg'):((6,0),(6,5))}
         pa_target,pa_anchor=overrides.get((key,a),(at,None))
         pa=port(key+'_a',a,pa_target,pa_anchor)
         pb=port(key+'_b',b,bt)
