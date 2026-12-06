@@ -24390,3 +24390,227 @@ Adamant Nature
 - Hidden Power
 - Agility
 
+=== TRAINER_PLASTIC_OX_TOURNAMENT_PU ===
+Name: TOBY
+Class: Camper
+Pic: Camper
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Basic Trainer / Smart Switching / PP Stall Prevention
+
+Graveler @ Oran Berry
+Level: 20
+Ability: Rock Head
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 Atk / 4 Def / 252 Spe
+Adamant Nature
+- Rock Slide
+- Earthquake
+- Explosion
+- Toxic
+
+Mightyena @ Leftovers
+Level: 20
+Ability: Intimidate
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 4 Atk / 252 Def
+Impish Nature
+- Bite
+- Roar
+- Toxic
+- Iron Tail
+
+Kingler @ Silk Scarf
+Level: 20
+Ability: Hyper Cutter
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 Atk / 4 Def / 252 Spe
+Adamant Nature
+- Swords Dance
+- Surf
+- Return
+- Metal Claw
+
+Skiploom @ Leftovers
+Level: 20
+Ability: Chlorophyll
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 4 Def / 252 Spe
+Timid Nature
+- Sleep Powder
+- Stun Spore
+- Giga Drain
+- Synthesis
+
+Voltorb @ Magnet
+Level: 20
+Ability: Soundproof
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Thunderbolt
+- Thunder Wave
+- Explosion
+- Protect
+
+Noctowl @ Leftovers
+Level: 20
+Ability: Insomnia
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 4 SpA / 252 SpD
+Calm Nature
+- Hypnosis
+- Psychic
+- Return
+- Reflect
+
+=== TRAINER_PLASTIC_OX_TOURNAMENT_NU ===
+Name: HANA
+Class: Picnicker
+Pic: Picnicker
+Gender: Female
+Music: Female
+Double Battle: No
+AI: Basic Trainer / Smart Switching / PP Stall Prevention
+
+Machoke @ Leftovers
+Level: 30
+Ability: Guts
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 Atk / 4 Def / 252 Spe
+Adamant Nature
+- Brick Break
+- Rock Slide
+- Bulk Up
+- Seismic Toss
+
+Haunter @ Leftovers
+Level: 30
+Ability: Levitate
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Shadow Ball
+- Hypnosis
+- Dream Eater
+- Thunderbolt
+
+Piloswine @ Leftovers
+Level: 30
+Ability: Oblivious
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Atk / 4 SpD
+Adamant Nature
+- Earthquake
+- Ice Beam
+- Rest
+- Blizzard
+
+Pelipper @ Leftovers
+Level: 30
+Ability: Keen Eye
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Def / 4 SpA
+Bold Nature
+- Surf
+- Ice Beam
+- Toxic
+- Protect
+
+Vigoroth @ Leftovers
+Level: 30
+Ability: Vital Spirit
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 Atk / 4 Def / 252 Spe
+Jolly Nature
+- Bulk Up
+- Return
+- Shadow Ball
+- Rock Slide
+
+Bellossom @ Leftovers
+Level: 30
+Ability: Chlorophyll
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 4 HP / 252 SpA / 252 Spe
+Modest Nature
+- Sleep Powder
+- Giga Drain
+- Sunny Day
+- Solar Beam
+
+=== TRAINER_PLASTIC_OX_TOURNAMENT_RU ===
+Name: MILO
+Class: Psychic
+Pic: Psychic M
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Basic Trainer / Smart Switching / PP Stall Prevention
+
+Xatu @ Leftovers
+Level: 36
+Ability: Synchronize
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 4 SpA / 252 Spe
+Timid Nature
+- Psychic
+- Giga Drain
+- Shadow Ball
+- Reflect
+
+Azumarill @ Leftovers
+Level: 36
+Ability: Huge Power
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Atk / 4 Spe
+Adamant Nature
+- Return
+- Surf
+- Ice Beam
+- Brick Break
+
+Raichu @ Leftovers
+Level: 36
+Ability: Static
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Thunderbolt
+- Thunder Wave
+- Surf
+- Focus Punch
+
+Ninetales @ Leftovers
+Level: 36
+Ability: Flash Fire
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Flamethrower
+- Will-O-Wisp
+- Confuse Ray
+- Fire Blast
+
+Aggron @ Leftovers
+Level: 36
+Ability: Rock Head
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Atk / 4 Def
+Adamant Nature
+- Iron Tail
+- Rock Slide
+- Earthquake
+- Double-Edge
+
+Shiftry @ Leftovers
+Level: 36
+Ability: Chlorophyll
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 Atk / 4 Def / 252 Spe
+Adamant Nature
+- Fake Out
+- Swords Dance
+- Shadow Ball
+- Explosion

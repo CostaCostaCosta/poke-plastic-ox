@@ -3,6 +3,12 @@ PoxTournament_Host::
 	lockall
 	faceplayer
 
+	goto_if_unset FLAG_POX_TOURNAMENT_REWARD_PU, PoxTournament_HostPU
+
+	goto_if_unset FLAG_POX_TOURNAMENT_REWARD_NU, PoxTournament_HostNU
+
+	goto_if_unset FLAG_POX_TOURNAMENT_REWARD_RU, PoxTournament_HostRU
+
 	goto_if_unset FLAG_POX_TOURNAMENT_REWARD_1, PoxTournament_Host1
 
 	goto_if_unset FLAG_POX_TOURNAMENT_REWARD_2, PoxTournament_Host2
@@ -12,6 +18,36 @@ PoxTournament_Host::
 	goto_if_unset FLAG_POX_TOURNAMENT_REWARD_4, PoxTournament_Host4
 
 	msgbox PoxTournament_Text_Done, MSGBOX_DEFAULT
+	goto PoxTournament_End
+
+PoxTournament_HostPU::
+	goto_if_defeated TRAINER_PLASTIC_OX_TOURNAMENT_PU, PoxTournament_RewardPU
+
+	goto_if_set FLAG_BADGE01_GET, PoxTournament_ReadyPU
+	msgbox PoxTournament_Text_NextPU, MSGBOX_DEFAULT
+	goto PoxTournament_End
+PoxTournament_ReadyPU::
+	msgbox PoxTournament_Text_ReadyPU, MSGBOX_DEFAULT
+	goto PoxTournament_End
+
+PoxTournament_HostNU::
+	goto_if_defeated TRAINER_PLASTIC_OX_TOURNAMENT_NU, PoxTournament_RewardNU
+
+	goto_if_set FLAG_BADGE02_GET, PoxTournament_ReadyNU
+	msgbox PoxTournament_Text_NextNU, MSGBOX_DEFAULT
+	goto PoxTournament_End
+PoxTournament_ReadyNU::
+	msgbox PoxTournament_Text_ReadyNU, MSGBOX_DEFAULT
+	goto PoxTournament_End
+
+PoxTournament_HostRU::
+	goto_if_defeated TRAINER_PLASTIC_OX_TOURNAMENT_RU, PoxTournament_RewardRU
+
+	goto_if_set FLAG_BADGE03_GET, PoxTournament_ReadyRU
+	msgbox PoxTournament_Text_NextRU, MSGBOX_DEFAULT
+	goto PoxTournament_End
+PoxTournament_ReadyRU::
+	msgbox PoxTournament_Text_ReadyRU, MSGBOX_DEFAULT
 	goto PoxTournament_End
 
 PoxTournament_Host1::
@@ -45,12 +81,75 @@ PoxTournament_Host4::
 
 	goto PoxTournament_Check4
 
+PoxTournament_RoundPU::
+	lockall
+	faceplayer
+	goto_if_set FLAG_POX_TOURNAMENT_REWARD_PU, PoxTournament_Won
+	goto_if_unset FLAG_BADGE01_GET, PoxTournament_WaitPU
+	goto_if_defeated TRAINER_PLASTIC_OX_TOURNAMENT_PU, PoxTournament_RewardPU
+	msgbox PoxTournament_Text_AskPU, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, PoxTournament_End
+	trainerbattle_single TRAINER_PLASTIC_OX_TOURNAMENT_PU, PoxTournament_Text_IntroPU, PoxTournament_Text_DefeatPU, PoxTournament_RewardPU
+	goto PoxTournament_RewardPU
+PoxTournament_RewardPU::
+	giveitem ITEM_LUCKY_EGG
+	goto_if_eq VAR_RESULT, FALSE, PoxTournament_End
+	setflag FLAG_POX_TOURNAMENT_REWARD_PU
+	msgbox PoxTournament_Text_RewardPU, MSGBOX_DEFAULT
+	goto PoxTournament_End
+PoxTournament_WaitPU::
+	msgbox PoxTournament_Text_WaitPU, MSGBOX_DEFAULT
+	goto PoxTournament_End
+
+PoxTournament_RoundNU::
+	lockall
+	faceplayer
+	goto_if_unset FLAG_POX_TOURNAMENT_REWARD_PU, PoxTournament_Order
+	goto_if_set FLAG_POX_TOURNAMENT_REWARD_NU, PoxTournament_Won
+	goto_if_unset FLAG_BADGE02_GET, PoxTournament_WaitNU
+	goto_if_defeated TRAINER_PLASTIC_OX_TOURNAMENT_NU, PoxTournament_RewardNU
+	msgbox PoxTournament_Text_AskNU, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, PoxTournament_End
+	trainerbattle_single TRAINER_PLASTIC_OX_TOURNAMENT_NU, PoxTournament_Text_IntroNU, PoxTournament_Text_DefeatNU, PoxTournament_RewardNU
+	goto PoxTournament_RewardNU
+PoxTournament_RewardNU::
+	giveitem ITEM_LEFTOVERS
+	goto_if_eq VAR_RESULT, FALSE, PoxTournament_End
+	setflag FLAG_POX_TOURNAMENT_REWARD_NU
+	msgbox PoxTournament_Text_RewardNU, MSGBOX_DEFAULT
+	goto PoxTournament_End
+PoxTournament_WaitNU::
+	msgbox PoxTournament_Text_WaitNU, MSGBOX_DEFAULT
+	goto PoxTournament_End
+
+PoxTournament_RoundRU::
+	lockall
+	faceplayer
+	goto_if_unset FLAG_POX_TOURNAMENT_REWARD_NU, PoxTournament_Order
+	goto_if_set FLAG_POX_TOURNAMENT_REWARD_RU, PoxTournament_Won
+	goto_if_unset FLAG_BADGE03_GET, PoxTournament_WaitRU
+	goto_if_defeated TRAINER_PLASTIC_OX_TOURNAMENT_RU, PoxTournament_RewardRU
+	msgbox PoxTournament_Text_AskRU, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, PoxTournament_End
+	trainerbattle_single TRAINER_PLASTIC_OX_TOURNAMENT_RU, PoxTournament_Text_IntroRU, PoxTournament_Text_DefeatRU, PoxTournament_RewardRU
+	goto PoxTournament_RewardRU
+PoxTournament_RewardRU::
+	giveitem ITEM_TM26
+	goto_if_eq VAR_RESULT, FALSE, PoxTournament_End
+	setflag FLAG_POX_TOURNAMENT_REWARD_RU
+	msgbox PoxTournament_Text_RewardRU, MSGBOX_DEFAULT
+	goto PoxTournament_End
+PoxTournament_WaitRU::
+	msgbox PoxTournament_Text_WaitRU, MSGBOX_DEFAULT
+	goto PoxTournament_End
+
 PoxTournament_Round1::
 	lockall
 	faceplayer
 PoxTournament_Check1::
 
 	goto_if_set FLAG_POX_TOURNAMENT_REWARD_1, PoxTournament_Won
+	goto_if_unset FLAG_POX_TOURNAMENT_REWARD_RU, PoxTournament_Order
 	goto_if_unset FLAG_BADGE04_GET, PoxTournament_Wait1
 	goto_if_defeated TRAINER_PLASTIC_OX_TOURNAMENT_1, PoxTournament_Reward1
 	msgbox PoxTournament_Text_Ask1, MSGBOX_YESNO
@@ -148,42 +247,145 @@ PoxTournament_End::
 	releaseall
 	end
 
+PoxTournament_Text_NextPU::
+	.string "MR. POKéMON: Welcome to my little\n"
+	.string "tournament under GOLDENROD!\p"
+	.string "I collect curiosities, and the\n"
+	.string "battle records of rising stars.\p"
+	.string "Seven rounds, one per tier. Win\n"
+	.string "each in order for a prize from\l"
+	.string "my collection!\p"
+	.string "Earn your first BADGE, then try\n"
+	.string "TOBY and his PU team.$"
+
+PoxTournament_Text_ReadyPU::
+	.string "MR. POKéMON: Welcome to my little\n"
+	.string "tournament under GOLDENROD!\p"
+	.string "I collect curiosities, and the\n"
+	.string "battle records of rising stars.\p"
+	.string "Seven rounds, one per tier. Win\n"
+	.string "each in order for a prize from\l"
+	.string "my collection!\p"
+	.string "TOBY opens with a PU team. He is\n"
+	.string "the camper right beside me.$"
+
+PoxTournament_Text_NextNU::
+	.string "MR. POKéMON: A fine start!\p"
+	.string "HANA brings an NU team. Beat\n"
+	.string "WHITNEY first, then face her.$"
+
+PoxTournament_Text_ReadyNU::
+	.string "MR. POKéMON: WHITNEY's BADGE!\n"
+	.string "HANA is ready with her NU team.\p"
+	.string "She is second in our line.$"
+
+PoxTournament_Text_NextRU::
+	.string "MR. POKéMON: Two rounds won!\p"
+	.string "MILO plays RU. Earn MORTY's\n"
+	.string "BADGE in ECRUTEAK, then return.$"
+
+PoxTournament_Text_ReadyRU::
+	.string "MR. POKéMON: MORTY's BADGE!\n"
+	.string "MILO is waiting with his RU team,\l"
+	.string "just past the item on the floor.$"
+
+PoxTournament_Text_AskPU::
+	.string "TOBY: Round one, PU rules!\n"
+	.string "Want to give it a go?$"
+
+PoxTournament_Text_AskNU::
+	.string "HANA: Round two. My NU team\n"
+	.string "picnics on tougher grass. Ready?$"
+
+PoxTournament_Text_AskRU::
+	.string "MILO: Round three, RU. I foresaw\n"
+	.string "you coming. Shall we?$"
+
+PoxTournament_Text_IntroPU::
+	.string "TOBY: Here goes!$"
+
+PoxTournament_Text_IntroNU::
+	.string "HANA: Don't hold back!$"
+
+PoxTournament_Text_IntroRU::
+	.string "MILO: Exactly as I saw it.$"
+
+PoxTournament_Text_DefeatPU::
+	.string "Aw, I need a bigger campfire.$"
+
+PoxTournament_Text_DefeatNU::
+	.string "That was a full basket of wins!$"
+
+PoxTournament_Text_DefeatRU::
+	.string "I did not see that coming.$"
+
+PoxTournament_Text_WaitPU::
+	.string "TOBY: Come back with a BADGE.\n"
+	.string "Then we'll battle PU style.$"
+
+PoxTournament_Text_WaitNU::
+	.string "HANA: WHITNEY's BADGE first,\n"
+	.string "then it's you and my NU team.$"
+
+PoxTournament_Text_WaitRU::
+	.string "MILO: Earn MORTY's BADGE first.\n"
+	.string "Our RU match will keep.$"
+
+PoxTournament_Text_RewardPU::
+	.string "MR. POKéMON: Your first prize,\n"
+	.string "a LUCKY EGG! Partners who hold it\l"
+	.string "learn more from every battle.\p"
+	.string "Come back after WHITNEY for\n"
+	.string "round two.$"
+
+PoxTournament_Text_RewardNU::
+	.string "MR. POKéMON: LEFTOVERS, for you!\n"
+	.string "A partner holding them nibbles\l"
+	.string "its way back to health.\p"
+	.string "MILO waits for round three once\n"
+	.string "you have MORTY's BADGE.$"
+
+PoxTournament_Text_RewardRU::
+	.string "MR. POKéMON: TM26, EARTHQUAKE!\n"
+	.string "Felt one rattle this hall once.\p"
+	.string "Next is IRIS and my oddest\n"
+	.string "curio. Earn four BADGES first.$"
+
 PoxTournament_Text_Next1::
-	.string "MR. POKéMON: I collect curiosities,\n"
-	.string "and promising battle records!\p"
-	.string "Our first challenger is IRIS.\n"
-	.string "She is standing just to my right.\p"
+	.string "MR. POKéMON: Three rounds down!\n"
+	.string "IRIS is next, with a UU team.\p"
 	.string "Her prize is my oddest curio: a set\n"
 	.string "of solid-gold dentures!\p"
-	.string "A sailor sold them to me in the\n"
-	.string "SAFFRON market. Beat her UU team\l"
+	.string "A sailor sold them to me at a stall\n"
+	.string "right here in the UNDERGROUND.\p"
+	.string "Earn four BADGES and beat her,\n"
 	.string "and they are yours!$"
 
 PoxTournament_Text_Next2::
-	.string "MR. POKéMON: One fine victory!\p"
+	.string "MR. POKéMON: Four fine victories!\p"
 	.string "CEDRIC is our UUBL challenger.\n"
 	.string "He will face you after BLAINE.\p"
 	.string "His prize is an ancient tablet\n"
 	.string "covered in BRAILLE.$"
 
 PoxTournament_Text_Next3::
-	.string "MR. POKéMON: Two wins already!\p"
+	.string "MR. POKéMON: Five wins already!\p"
 	.string "Beat TATE and LIZA at MOSSDEEP,\n"
 	.string "then try REX and his OU team.\p"
 	.string "Win the key to NEW MAUVILLE.\n"
 	.string "A sage awaits beyond its generator.$"
 
 PoxTournament_Text_Ask1::
-	.string "IRIS: Ready for round one?\n"
+	.string "IRIS: Ready for round four?\n"
 	.string "Six partners, one shared purpose!$"
 
 PoxTournament_Text_Ask2::
-	.string "CEDRIC: Round two calls for poise.\n"
+	.string "CEDRIC: Round five calls for poise.\n"
 	.string "Shall we test your UUBL team?$"
 
 PoxTournament_Text_Ask3::
 	.string "REX: OU leaves no room for slack!\n"
-	.string "Ready for round three?$"
+	.string "Ready for round six?$"
 
 PoxTournament_Text_Ask4::
 	.string "MR. POKéMON: A CHAMPION at last!\p"
@@ -227,9 +429,10 @@ PoxTournament_Text_Wait3::
 	.string "Then come back for our OU match.$"
 
 PoxTournament_Text_Wait4::
-	.string "MR. POKéMON: Three wins! Splendid!\p"
-	.string "Defeat the ELITE FOUR and CHAMPION\n"
-	.string "BILL, then you and I shall battle.$"
+	.string "MR. POKéMON: Six wins! Splendid!\p"
+	.string "Go and prove yourself at the\n"
+	.string "POKéMON LEAGUE. Come back as\l"
+	.string "CHAMPION, and we shall battle.$"
 
 PoxTournament_Text_Reward1::
 	.string "MR. POKéMON: The GOLD TEETH are\n"
@@ -240,7 +443,7 @@ PoxTournament_Text_Reward1::
 	.string "NATIONAL PARK every Thursday.\p"
 	.string "Bring his teeth back, and he'll\n"
 	.string "put you on his guest list.\p"
-	.string "Return after BLAINE for round two.$"
+	.string "Return after BLAINE for round five.$"
 
 PoxTournament_Text_Reward2::
 	.string "Take this ancient STEEL tablet.\n"
@@ -249,7 +452,7 @@ PoxTournament_Text_Reward2::
 	.string "REGIROCK belongs to the UUBL stage.\n"
 	.string "The other seals await your OU BADGE.\p"
 	.string "Return after TATE and LIZA\n"
-	.string "for the third round.$"
+	.string "for the sixth round.$"
 
 PoxTournament_Text_Reward3::
 	.string "Use the NEW MAUVILLE KEY at the\n"
@@ -273,7 +476,7 @@ PoxTournament_Text_Won::
 	.string "Speak with MR. POKéMON.$"
 
 PoxTournament_Text_Done::
-	.string "MR. POKéMON: All four rounds!\n"
+	.string "MR. POKéMON: All seven rounds!\n"
 	.string "Your record is a treasure.\p"
 	.string "Keep exploring! A collection\n"
 	.string "is never truly complete.$"
@@ -368,12 +571,12 @@ PoxTournament_Text_StoneOrb::
 
 PoxTournament_Text_Ready2::
 	.string "MR. POKéMON: BLAINE's BADGE!\n"
-	.string "CEDRIC is ready for round two.\p"
-	.string "He is the gentleman to my right.\n"
+	.string "CEDRIC is ready for round five.\p"
+	.string "He is the gentleman next to IRIS.\n"
 	.string "His UUBL team awaits you!$"
 
 PoxTournament_Text_Ready3::
 	.string "MR. POKéMON: MOSSDEEP's BADGE!\n"
-	.string "REX is ready for round three.\p"
+	.string "REX is ready for round six.\p"
 	.string "Find him at the far end of our\n"
 	.string "line of challengers. Good luck!$"

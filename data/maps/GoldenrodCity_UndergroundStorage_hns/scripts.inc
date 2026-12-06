@@ -23,4 +23,4 @@ PoxGoldenrod_UndergroundStorage_Guard::
 	msgbox PoxGoldenrod_UndergroundStorage_Guard_Text, MSGBOX_NPC
 	end
 PoxGoldenrod_UndergroundStorage_Guard_Text:
-	.string "Storage ends here. The old switch\nchamber is closed for now.$"
+	.string "Storage ends here. Tournament\nentrants come in by the tunnel\pstairs and work the shutters.\nNo shortcuts through my door!$"

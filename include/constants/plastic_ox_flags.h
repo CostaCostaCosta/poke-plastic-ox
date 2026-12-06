@@ -437,6 +437,16 @@
 // Victory Road: Nugget item ball at the end of the old south-west dead end.
 #define FLAG_POX_LEAGUE_REWARD_NUGGET (POX_EXT_FLAGS_START + 44)
 
+// Goldenrod Underground: switch puzzle solved (3 -> 2 -> 1), so the shutters to
+// the tournament hall stay open. Set by PoxGoldenrod_Switches_Panel1.
+#define FLAG_POX_GOLDENROD_SWITCHES_DONE (POX_EXT_FLAGS_START + 47)
+// Goldenrod Underground tournament: PU, NU and RU round prizes received.
+#define FLAG_POX_TOURNAMENT_REWARD_PU (POX_EXT_FLAGS_START + 48)
+#define FLAG_POX_TOURNAMENT_REWARD_NU (POX_EXT_FLAGS_START + 49)
+#define FLAG_POX_TOURNAMENT_REWARD_RU (POX_EXT_FLAGS_START + 50)
+// Goldenrod Underground switch hall: hidden RARE CANDY picked up.
+#define FLAG_POX_HIDDEN_GOLDENROD_UNDERGROUND_CANDY (POX_EXT_FLAGS_START + 51)
+
 // Lavender / Pokemon Tower (plastic_ox/alpha/lavender.py).
 // Pokemon Tower 7F: FUJI walked home after the three grunts.
 #define FLAG_POX_FUJI_RESCUED (POX_EXT_FLAGS_START + 0)
