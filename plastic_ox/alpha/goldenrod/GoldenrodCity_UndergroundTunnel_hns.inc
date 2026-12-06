@@ -50,7 +50,7 @@ PoxGoldenrod_GoldenrodCity_UndergroundTunnel_hns_6::
 	msgbox PoxGoldenrod_GoldenrodCity_UndergroundTunnel_hns_6_Text, MSGBOX_NPC
 	end
 PoxGoldenrod_GoldenrodCity_UndergroundTunnel_hns_6_Text:
-	.string "You can hear the repair crews\nthrough the wall. Just faintly.$"
+	.string "Hear the cheering through the wall?\nMR. POKéMON runs a tournament in\pthe old switch hall now. Take the\nstairs past the barbers.$"
 
 PoxGoldenrod_GoldenrodCity_UndergroundTunnel_hns_7::
 	finditem ITEM_COIN_CASE
@@ -67,12 +67,6 @@ PoxGoldenrod_GoldenrodCity_UndergroundTunnel_hns_9::
 PoxGoldenrod_GoldenrodCity_UndergroundTunnel_hns_10::
 	finditem ITEM_SUPER_POTION
 	end
-
-PoxGoldenrod_GoldenrodCity_UndergroundTunnel_hns_11::
-	msgbox PoxGoldenrod_GoldenrodCity_UndergroundTunnel_hns_11_Text, MSGBOX_NPC
-	end
-PoxGoldenrod_GoldenrodCity_UndergroundTunnel_hns_11_Text:
-	.string "The stair is open. The switch\nchamber is just past it.\pThe inner chamber stays sealed.\nI keep watch on the door anyway.$"
 
 @ Bitter-herb counter. The donor Lavaridge clerk label and its stock were not
 @ usable here, so the HERB SHOP inventory is rebuilt in this map.

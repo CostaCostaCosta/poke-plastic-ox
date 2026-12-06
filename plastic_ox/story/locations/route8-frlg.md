@@ -8,8 +8,8 @@ depth: full
 wiki: route8-frlg
 maps: [Route8_Frlg]
 also_maps: [UndergroundPath_EastEntrance_Frlg, UndergroundPath_EastWestTunnel_Frlg, UndergroundPath_WestEntrance_Frlg]
-flags: [FLAG_POX_STORY_FUJI, FLAG_POX_STORY_SPACE_CENTER, FLAG_POX_TRIGGERS_ENABLED, FLAG_POX_TOURNAMENT_REWARD_1]
-trainers: [TRAINER_PLASTIC_OX_TOURNAMENT_1]
+flags: [FLAG_POX_STORY_FUJI, FLAG_POX_STORY_SPACE_CENTER, FLAG_POX_TRIGGERS_ENABLED]
+trainers: []
 items: [ITEM_RAWST_BERRY, ITEM_LUM_BERRY, ITEM_LEPPA_BERRY]
 status: drafted
 ---
@@ -26,7 +26,7 @@ A fenced east–west road on the outside of Saffron, wide enough for two carts a
 2. **The road is inhabited, not hostile.** Thirteen FRLG residents stand along it and not one battles: every object is a plain NPC and its script only prints a post-battle line. Treat them as the road's population — gate-waiters, foragers, couriers — not as a trainer gauntlet.
 3. **The Saffron gate is the promise.** The gatehouse arrow at `(3,21)` leads into `Route8_WestEntrance_Frlg`, whose guard (`PoxRegion_route8_saffron_Guard`) turns the player back until `FLAG_POX_STORY_SPACE_CENTER`; past him the room opens onto Saffron's east gate `(62,27)`. The player should read a wall, a queue and a guard; the city stays shut for three more Badges.
 4. **The stair down.** The hut door `(12,18)` warps into `UndergroundPath_EastEntrance_Frlg`; the tunnel runs beneath the city and surfaces at `UndergroundPath_WestEntrance_Frlg`, which is Route 7's problem.
-5. **MR. POKéMON's sideshow.** In the tunnel at `(33,2)`, `PoxTournament_Host` opens round one to anyone holding Badge 4 — just earned at Fortree. Optional, loud, and the only cheerful person in the bypass.
+5. **No sideshow any more.** MR. POKéMON's tournament moved to the Goldenrod Underground switch hall (`GoldenrodCity_UndergroundSwitches_hns`, `plastic_ox/alpha/tournament.py`). The tunnel is an empty road again.
 6. **The berries are the reward.** Three hidden berries at `(40,21)`, `(36,23)`, `(40,31)`; two cuttable trees at `(31,31)` and `(44,25)` hide nothing story-critical. Add no quest item here.
 
 **Must not:** name Bill, Silph, the adaptive system, or the reason Saffron is sealed; stage a Rocket appearance (their three scenes are Mt. Moon, Pokémon Tower, Silph); make residents into Gym aspirants; allow Saffron entry from this map before the Space Center.
@@ -44,7 +44,6 @@ A fenced east–west road on the outside of Saffron, wide enough for two carts a
 | Twins | `(38,6)` Eli, `(39,6)` Anne | always | two halves of one twin joke | keep the pair, give them a job (counting carts, selling water) |
 | Bikers | `(13,33)` Ricardo, `(23,35)` Jaren | always | "grass caught up in my spokes" / "Don't think you're all special" | couriers who race the closed straight; the second is the sore loser |
 | Berries | `(40,21)` Rawst, `(36,23)` Lum, `(40,31)` Leppa | hidden items | three hidden pickups | keep; let a resident say who planted them |
-| Tunnel host | `UndergroundPath_EastWestTunnel_Frlg` `(33,2)` | `FLAG_POX_TOURNAMENT_REWARD_1` unset, Badge 4 | `PoxTournament_Host`, `TRAINER_PLASTIC_OX_TOURNAMENT_1` | keep; his patter is the only music down there |
 | East entrance woman | `UndergroundPath_EastEntrance_Frlg` `(5,6)` | always | vanilla: "The DEPARTMENT STORE in CELADON has a great selection." | rewrite: she is going the other way, and Celadon is not on this road |
 | West entrance man | `UndergroundPath_WestEntrance_Frlg` `(5,6)` | always | vanilla: "a sleepy POKéMON appeared out near CELADON CITY, too" | rewrite to a tunnel attendant's own business |
 
@@ -79,14 +78,14 @@ A fenced east–west road on the outside of Saffron, wide enough for two carts a
 
 - Wiki page: `route8-frlg.html`
 - Maps: `Route8_Frlg` (`MAP_ROUTE8`, donor layout `LAYOUT_ROUTE8_HNS`), `UndergroundPath_EastEntrance_Frlg` (`MAP_UNDERGROUND_PATH_EAST_ENTRANCE`), `UndergroundPath_EastWestTunnel_Frlg` (`MAP_UNDERGROUND_PATH_EAST_WEST_TUNNEL`), `UndergroundPath_WestEntrance_Frlg` (`MAP_UNDERGROUND_PATH_WEST_ENTRANCE`)
-- Scripts: `data/maps/Route8_Frlg/scripts.inc`, the three `data/maps/UndergroundPath_*/scripts.inc`, generated `data/scripts/plastic_ox_region.inc`, `data/scripts/plastic_ox_tournament.inc`
+- Scripts: `data/maps/Route8_Frlg/scripts.inc`, the three `data/maps/UndergroundPath_*/scripts.inc`, generated `data/scripts/plastic_ox_region.inc`
 - Gates: `FLAG_POX_STORY_FUJI` (east), `FLAG_POX_STORY_SPACE_CENTER` (west), `FLAG_POX_TRIGGERS_ENABLED` (walkable-build bypass inside every portal script)
-- Trainers / items: `TRAINER_PLASTIC_OX_TOURNAMENT_1` is the only battle in the whole bypass; `ITEM_RAWST_BERRY`, `ITEM_LUM_BERRY`, `ITEM_LEPPA_BERRY` hidden on the road; `ITEM_GOLD_TEETH` from round one (returned to the Warden for the Thursday contest).
+- Trainers / items: no battles in the bypass; `ITEM_RAWST_BERRY`, `ITEM_LUM_BERRY`, `ITEM_LEPPA_BERRY` hidden on the road.
 - Known gaps: the dossier lists 12 `TRAINER_*` parties but every object is a plain NPC and the generated `Route8_EventScript_*` wrappers only print post-battle text — the battle bodies sit inside `.if IS_FRLG` blocks in `data/scripts/trainers_frlg.inc` and are compiled out, so the route has **zero trainer battles**; both signs are generated map-name placeholders and the tunnel sign still reads "CELADON CITY - LAVENDER TOWN"; two entrance NPCs speak vanilla Celadon text; the tunnel's seven hidden items are all low-tier heals, which leaves the long walk unrewarded; `LavenderTown_Frlg`, `SaffronCity_Frlg` and `SaffronCity_Connection_Frlg` all still hold one-way connections into this map while the live route holds none.
 
 ## Open questions
 
 - Restore the twelve FRLG battles at act-3 levels, or keep Route 8 quiet and let the tunnel be the only combat? Right now it is neither: parties exist, nobody fights.
 - The `(9,20)` warp into `Route8_WestEntrance_Frlg` was removed in the 2026-11-21 trigger audit. Retire the dangling legacy connections too?
-- Should the tournament stay in a public tunnel, or move to a dedicated facility once the underground stops being the main road?
+- Resolved: the tournament moved to the Goldenrod Underground (behind the switch puzzle).
 - Route 8 rolls `gPoxUURoute8` (Lv 36–38, UU-capped for the cinnabar checkpoint): evolved forms only: Persian, Pidgeot, Raticate, Arbok, Ninetales, Sandslash, Primeape, Hypno, Mightyena, Rapidash, Fearow and a rare Arcanine. Verified by `plastic_ox/demo/test_kanto_uu_encounters.py`.

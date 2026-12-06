@@ -10,6 +10,21 @@ from pathlib import Path
 BASE = Path(__file__).with_suffix('')
 TRAINERS = ['TOURNAMENT_1', 'TOURNAMENT_2', 'TOURNAMENT_3', 'TOURNAMENT_4',
             'RAIKOU_SAGE', 'REGIROCK_SAGE', 'REGICE_SAGE', 'REGISTEEL_SAGE']
+# The PU/NU/RU opening rounds came later. Their ids sit in the Kanto
+# trainer-flag window (975+), so TRAINER_FLAG() gives them persistent wins.
+LATE_TRAINERS = {'TOURNAMENT_PU': 994, 'TOURNAMENT_NU': 995, 'TOURNAMENT_RU': 996}
+HALL = 'GoldenrodCity_UndergroundSwitches_hns'
+FLAG_BLOCK = '''// Goldenrod Underground: switch puzzle solved (3 -> 2 -> 1), so the shutters to
+// the tournament hall stay open. Set by PoxGoldenrod_Switches_Panel1.
+#define FLAG_POX_GOLDENROD_SWITCHES_DONE (POX_EXT_FLAGS_START + 44)
+// Goldenrod Underground tournament: PU, NU and RU round prizes received.
+#define FLAG_POX_TOURNAMENT_REWARD_PU (POX_EXT_FLAGS_START + 45)
+#define FLAG_POX_TOURNAMENT_REWARD_NU (POX_EXT_FLAGS_START + 46)
+#define FLAG_POX_TOURNAMENT_REWARD_RU (POX_EXT_FLAGS_START + 47)
+// Goldenrod Underground switch hall: hidden RARE CANDY picked up.
+#define FLAG_POX_HIDDEN_GOLDENROD_UNDERGROUND_CANDY (POX_EXT_FLAGS_START + 48)
+'''
+OLD_HALL = 'UndergroundPath_EastWestTunnel_Frlg'
 
 
 def install(read, put):
@@ -29,11 +44,23 @@ def install(read, put):
                     movement_range_x=0, movement_range_y=0, trainer_type='TRAINER_TYPE_NONE',
                     trainer_sight_or_berry_tree_id='0', script=script, flag=flag)
 
-    actors('UndergroundPath_EastWestTunnel_Frlg', [
-        npc('TOURNAMENT_HOST', 'OLD_MAN', 33, 2, 'PoxTournament_Host'),
-        npc('TOURNAMENT_1', 'COOLTRAINER_F', 36, 2, 'PoxTournament_Round1'),
-        npc('TOURNAMENT_2', 'GENTLEMAN', 39, 2, 'PoxTournament_Round2'),
-        npc('TOURNAMENT_3', 'COOLTRAINER_M', 42, 2, 'PoxTournament_Round3')])
+    # The tournament moved from the Saffron Underground Path to the hall
+    # behind the Goldenrod Underground shutter puzzle (goldenrod.py owns the
+    # puzzle). Challengers stand in tier order along the south-east corridor,
+    # facing the walkway; x 14-16 stay clear for the shutter-5 passage.
+    path = f'data/maps/{OLD_HALL}/map.json'
+    data = json.loads(read(path))
+    data['object_events'] = [o for o in data['object_events']
+                             if not o.get('local_id', '').startswith('LOCALID_POX_TOURNAMENT_')]
+    put(path, json.dumps(data, indent=2) + '\n')
+    actors(HALL, [
+        npc('TOURNAMENT_HOST', 'OLD_MAN', 17, 13, 'PoxTournament_Host', elevation=0),
+        npc('TOURNAMENT_PU', 'CAMPER', 18, 13, 'PoxTournament_RoundPU', elevation=0),
+        npc('TOURNAMENT_NU', 'PICNICKER', 19, 13, 'PoxTournament_RoundNU', elevation=0),
+        npc('TOURNAMENT_RU', 'PSYCHIC_M', 21, 13, 'PoxTournament_RoundRU', elevation=0),
+        npc('TOURNAMENT_1', 'COOLTRAINER_F', 22, 13, 'PoxTournament_Round1', elevation=0),
+        npc('TOURNAMENT_2', 'GENTLEMAN', 23, 13, 'PoxTournament_Round2', elevation=0),
+        npc('TOURNAMENT_3', 'COOLTRAINER_M', 24, 13, 'PoxTournament_Round3', elevation=0)])
     actors('NewMauville_Inside', [
         npc('RAIKOU_SAGE', 'SAGE_HNS', 31, 6, 'PoxTournament_Raikou', 'FLAG_POX_BEAT_RAIKOU_SAGE'),
         npc('RAIKOU', 'RAIKOU', 31, 7, 'PoxTournament_Raikou', 'FLAG_POX_CAUGHT_RAIKOU')])
@@ -67,6 +94,17 @@ def install(read, put):
         d['object_events'] = [o for o in d['object_events'] if o['graphics_id'] not in gone]
         put(path, json.dumps(d, indent=2) + '\n')
 
+    # The Goldenrod hall's own flags: the shutter puzzle that gates it (scripted
+    # in goldenrod/GoldenrodCity_UndergroundSwitches_hns.inc), the PU/NU/RU
+    # prizes and the hall's hidden item. Extended SaveBlock3 range.
+    path = 'include/constants/plastic_ox_flags.h'
+    s = read(path)
+    if FLAG_BLOCK not in s:
+        anchor = '// End Battle Frontier flags.\n'
+        s = s.replace(anchor, anchor + '\n' + FLAG_BLOCK) if anchor in s else \
+            s.replace('#endif // GUARD_CONSTANTS_PLASTIC_OX_FLAGS_H', FLAG_BLOCK + '\n#endif // GUARD_CONSTANTS_PLASTIC_OX_FLAGS_H')
+    put(path, s)
+
     put('data/scripts/plastic_ox_tournament.inc', (BASE / 'events.inc').read_text())
     line = '\t.include "data/scripts/plastic_ox_tournament.inc"\n'
     edit('data/event_scripts.s', lambda s: s if line in s else s + '\n' + line)
@@ -76,23 +114,30 @@ def install(read, put):
         define = f'#define TRAINER_PLASTIC_OX_{trainer} {i}\n'
         if define not in s:
             s = s.replace('// End Plastic Ox story trainers.', define + '// End Plastic Ox story trainers.')
+    for trainer, i in LATE_TRAINERS.items():
+        define = f'#define TRAINER_PLASTIC_OX_{trainer} {i}\n'
+        if define not in s:
+            s = s.replace('// End Plastic Ox story trainers.', define + '// End Plastic Ox story trainers.')
+    top = max(LATE_TRAINERS.values()) + 1
     for c in ['TRAINERS_COUNT_EMERALD', 'MAX_TRAINERS_COUNT_EMERALD']:
-        s = re.sub(r'(#define ' + c + r'\s+)(\d+)', lambda m: m[1] + str(max(953, int(m[2]))), s)
+        s = re.sub(r'(#define ' + c + r'\s+)(\d+)', lambda m: m[1] + str(max(top, int(m[2]))), s)
     put(path, s)
     # Replace each party where it already stands, so trainers that later
     # generators append after ours keep their place and a re-run changes nothing.
     s = read('src/data/trainers.party')
     block = r'=== TRAINER_PLASTIC_OX_%s ===\n.*?(?=\n=== |\Z)'
+    parties = TRAINERS + list(LATE_TRAINERS)
     ours = (BASE / 'trainers.party').read_text()
-    if all(re.search(block % trainer, s, flags=re.S) for trainer in TRAINERS):
-        for trainer in TRAINERS:
-            new = re.search(block % trainer, ours, flags=re.S)[0].rstrip()
+    missing = []
+    for trainer in parties:
+        new = re.search(block % trainer, ours, flags=re.S)[0].rstrip()
+        if re.search(block % trainer, s, flags=re.S):
             s = re.sub(block % trainer, lambda m: new + re.search(r'\n*\Z', m[0])[0], s, flags=re.S)
-        put('src/data/trainers.party', s)
-    else:
-        for trainer in TRAINERS:
-            s = re.sub(block % trainer, '', s, flags=re.S)
-        put('src/data/trainers.party', s.rstrip() + '\n\n' + ours)
+        else:
+            missing.append(new)
+    if missing:
+        s = s.rstrip() + '\n\n' + '\n\n'.join(missing) + '\n'
+    put('src/data/trainers.party', s)
 
 
 if __name__ == '__main__':

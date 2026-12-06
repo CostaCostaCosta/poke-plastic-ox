@@ -21,7 +21,7 @@ A sealed power plant under Route 110 with an old generator still running hot and
 
 ## Plot points
 
-1. **Key.** `ITEM_NEW_MAUVILLE_KEY` is REX's round-three prize at the Underground Path tournament (`PoxTournament_Reward3`, `FLAG_POX_TOURNAMENT_REWARD_3`). REX tells the player to quiet the generator, then meet the sage.
+1. **Key.** `ITEM_NEW_MAUVILLE_KEY` is REX's OU-round (sixth) prize at the Goldenrod Underground tournament (`PoxTournament_Reward3`, `FLAG_POX_TOURNAMENT_REWARD_3`). REX tells the player to quiet the generator, then meet the sage.
 2. **Door.** `NewMauville_Entrance` (owned by the `route110` note) opens only with the key and `FLAG_BADGE06_GET`. Without both, `PoxTournament_ResetMauvilleDoor` keeps it shut.
 3. **The plant.** Blue and green floor switches move the barriers. Three Voltorb sit disguised as item balls. Both are vanilla and stay that way.
 4. **Sage before the switch.** `PoxTournament_Raikou` at `(31,6)` with `VAR_NEW_MAUVILLE_STATE` ≠ 2: the generator is upsetting Raikou, so find the red stop switch.

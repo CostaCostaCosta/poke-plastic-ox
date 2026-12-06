@@ -86,7 +86,7 @@ NationalPark_Normal_EventScript_Npc2_Text:
 	.string "I come here to watch POKéMON\nmove through the tall grass.$"
 
 NationalPark_Normal_EventScript_Npc3_Text:
-	.string "The Warden lost his gold teeth\non the Magnet Train!\pI bet a Saffron collector has\nthem. Collectors have everything.\pFind those teeth and he'll let\nyou into the Thursday contest!$"
+	.string "The Warden lost his gold teeth\non the Magnet Train!\pA sailor found them and sold them\nin the GOLDENROD UNDERGROUND.\pFind those teeth and he'll let\nyou into the Thursday contest!$"
 
 NationalPark_Normal_EventScript_Npc4_Text:
 	.string "I teach my class beneath these\ntrees.\pThe children remember a real\ncaterpillar better than a\ppicture in a book.$"

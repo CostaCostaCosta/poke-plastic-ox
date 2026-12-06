@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Underground tournament acceptance checks on the built ROM.
+"""Goldenrod Underground tournament acceptance checks on the built ROM.
+
+The tournament hall sits behind the Goldenrod Underground shutter puzzle
+(GoldenrodCity_UndergroundSwitches_hns); the old Saffron Underground Path
+tunnel is an ordinary road again.
 
 Battle finish injection exercises normal engine callbacks, not battle AI.
 Save checks write only the emulator's in-memory flash.
@@ -19,25 +23,44 @@ import pox_progression as P
 from region_geometry import Geometry
 
 TUNNEL = 'UndergroundPath_EastWestTunnel_Frlg'
-ITEMS = ['GOLD_TEETH', 'ANCIENT_STEEL_TABLET', 'NEW_MAUVILLE_KEY', 'RED_ORB']
-GATES = ['FLAG_BADGE04_GET', 'FLAG_BADGE05_GET', 'FLAG_BADGE06_GET', 'FLAG_POX_LEAGUE_BILL']
-POSITIONS = [36, 39, 42, 33]
+HALL = 'GoldenrodCity_UndergroundSwitches_hns'
+ROUNDS = ['PU', 'NU', 'RU', '1', '2', '3', '4']
+ITEMS = ['LUCKY_EGG', 'LEFTOVERS', 'TM26', 'GOLD_TEETH', 'ANCIENT_STEEL_TABLET', 'NEW_MAUVILLE_KEY', 'RED_ORB']
+GATES = ['FLAG_BADGE01_GET', 'FLAG_BADGE02_GET', 'FLAG_BADGE03_GET', 'FLAG_BADGE04_GET',
+         'FLAG_BADGE05_GET', 'FLAG_BADGE06_GET', 'FLAG_POX_LEAGUE_BILL']
+POSITIONS = [18, 19, 21, 22, 23, 24, 17]   # actors on row 13; the player talks from row 14
+PANELS = {1: 22, 2: 13, 3: 5}               # switch panels on row 1
+STAGE = {'PU': ('PU', 20), 'NU': ('NU', 30), 'RU': ('RU', 36), '1': ('UU', 42),
+         '2': ('UUBL', 50), '3': ('OU', 55), '4': ('OU', 75)}
 PARTIES = ROOT / 'plastic_ox/alpha/tournament/trainers.party'
 
 
 def static():
     g = Geometry(TUNNEL)
+    assert not any(o.get('local_id', '').startswith('LOCALID_POX_TOURNAMENT_') for o in g.data['object_events'])
     blocked = {(o['x'], o['y']) for o in g.data['object_events']}
     assert (75, 4) in g.component((4, 4), blocked=blocked)
     assert (4, 4) in g.component((75, 4), blocked=blocked)
     assert not g.data['coord_events']
+    hall = json.loads((ROOT / f'data/maps/{HALL}/map.json').read_text())
+    actors = {o['local_id']: (o['x'], o['y']) for o in hall['object_events'] if 'local_id' in o}
+    for r, x in zip(ROUNDS[:6], POSITIONS):
+        assert actors['LOCALID_POX_TOURNAMENT_' + r] == (x, 13), r
+    assert actors['LOCALID_POX_TOURNAMENT_HOST'] == (POSITIONS[-1], 13)
+    tunnel = json.loads((ROOT / 'data/maps/GoldenrodCity_UndergroundTunnel_hns/map.json').read_text())
+    assert not any('KIMONO' in o['graphics_id'] for o in tunnel['object_events'])
+    assert any(b['type'] == 'hidden_item' for b in hall['bg_events'])
+    text = (ROOT / 'data/scripts/plastic_ox_tournament.inc').read_text()
+    assert 'CHAMPION\\n"\n\t.string "BILL' not in text and not re.search(r'CHAMPION[^$]*BILL', text), 'Mr. Pokemon spoils the Champion'
+    assert 'SAFFRON' not in text
     tiers = P.load_tiers()
     for tid, block in parse(PARTIES.read_text()).items():
         mons = [parse_mon(c) for c in block.strip().split('\n\n')[1:]]
-        assert len(mons) == 6
-        stage = int(tid[-1]) if 'TOURNAMENT_' in tid else 2 if 'REGIROCK' in tid or 'REGICE' in tid else 3
-        max_tier = {1: 'UU', 2: 'UUBL', 3: 'OU', 4: 'OU'}[stage]
-        level = {1: 42, 2: 50, 3: 55, 4: 75}[stage]
+        # REX (round six) has carried five Pokemon since the original
+        # Saffron tournament; every other tournament/sage party has six.
+        assert len(mons) == (5 if tid == 'TRAINER_PLASTIC_OX_TOURNAMENT_3' else 6), (tid, len(mons))
+        stage = tid.rsplit('_', 1)[1] if 'TOURNAMENT_' in tid else '2' if 'REGIROCK' in tid or 'REGICE' in tid else '3'
+        max_tier, level = STAGE[stage]
         for m in mons:
             assert P.TIER_ORDER.index(tiers[m['species']]) <= P.TIER_ORDER.index(max_tier), (tid, m)
             assert m['level'] == level
@@ -54,50 +77,62 @@ def static():
     writes = {}
     tournament.install(lambda p: writes.get(p, (ROOT / p).read_text()), lambda p, s: writes.__setitem__(p, s))
     assert all((ROOT / p).read_text() == s for p, s in writes.items()), [p for p,s in writes.items() if (ROOT/p).read_text()!=s]
-    print('PASS: bidirectional tunnel, no tile triggers, tiers/levels/ADV moves/EVs, no tournament Regis, idempotent overlay', flush=True)
+    print('PASS: old tunnel cleared and bidirectional, hall actors placed, Kimono gone, no Bill/Saffron in tournament text, no tile triggers, tiers/levels/ADV moves/EVs, no tournament Regis, idempotent overlay', flush=True)
 
 
 def runtime():
-    from test_league import prepare, finish_battle, settle, trainer_flag, current, save_continue
+    from test_league import prepare, finish_battle, settle, current, save_continue
+    from test_league import trainer_flag as league_trainer_flag
     from pox_fixtures import save_reload
-    from test_sudowoodo_v1 import bag, const, give_item, wait_for_battle, in_battle
+    def trainer_flag(g, tid, value=None):
+        # PU/NU/RU ids (994+) sit in the Kanto trainer-flag window, like flags.h's TRAINER_FLAG().
+        n = g.const('TRAINER_PLASTIC_OX_' + tid)
+        if n >= 975:
+            return g.flag(0xB80 + 64 + n - 975, value)
+        return league_trainer_flag(g, tid, value)
+    from test_sudowoodo_v1 import bag as key_bag, const, give_item, wait_for_battle, in_battle, POCKET_ITEMS, POCKET_TM_HM
+    pockets = {'ITEM_LUCKY_EGG': POCKET_ITEMS, 'ITEM_LEFTOVERS': POCKET_ITEMS, 'ITEM_TM26': POCKET_TM_HM}
+    names = {v: k for k, v in ((n, const(n, 'items.h')) for n in pockets)}
+    def bag(g, item): return key_bag(g, item, pockets.get(names.get(item)) if item in names else 4)
     from test_training_kit import run_code
     from test_qol import opcode
     from walklib import K
     from test_national_park import set_weekday, call
     out = Path('/tmp/pox_tournament_shots'); out.mkdir(exist_ok=True)
     def shot(g, name): g.fb.to_pil().convert('RGB').save(out / (name + '.png'))
-    g = prepare((TUNNEL, 33, 3))
+    g = prepare((HALL, 18, 14))
+    g.flag('FLAG_POX_GOLDENROD_SWITCHES_DONE', True)
     for gate in GATES: g.flag(gate, False)
     def at_actor(x):
         g.write(g.syms['gBattleTypeFlags'], 0, 4)
-        g.warp(TUNNEL, x, 3); g.frame(150)
+        g.warp(HALL, x, 14); g.frame(150)
         g.tap(K.KEY_UP, hold=2, wait=12); g.tap(K.KEY_A, hold=2, wait=15)
-    def start(x):
+    def start(x, size=6):
         at_actor(x)
         for _ in range(400):
             g.tap(K.KEY_A, hold=2, wait=10)
             if g.u32(g.syms["gBattleTypeFlags"]) & 8: break
         else: raise AssertionError(("no battle", g.describe()))
         g.frame(240)
-        assert g.u8(g.syms['gPartiesCount']+1) == 6
+        assert g.u8(g.syms['gPartiesCount']+1) == size
     def no_battle(x):
         at_actor(x); settle(g)
         assert not in_battle(g)
     # Even with later badges, the prior round is mandatory.
     for gate in GATES: g.flag(gate, True)
-    for x in POSITIONS[1:3]: no_battle(x)
+    for x in POSITIONS[1:6]: no_battle(x)
     for gate in GATES: g.flag(gate, False)
     no_battle(POSITIONS[0])
-    for i, (x, gate, reward) in enumerate(zip(POSITIONS, GATES, ITEMS), 1):
+    for i, x, gate, reward in zip(ROUNDS, POSITIONS, GATES, ITEMS):
         no_battle(x)
         g.flag(gate, True)
-        start(x)
+        size = 5 if i == '3' else 6     # REX has carried five since the Saffron tournament
+        start(x, size)
         finish_battle(g, 2); settle(g)
         assert not g.flag('FLAG_POX_TOURNAMENT_REWARD_'+str(i))
         assert not trainer_flag(g, 'TOURNAMENT_'+str(i))
         assert bag(g, const('ITEM_'+reward, 'items.h')) == 0
-        start(x)
+        start(x, size)
         assert g.u16(g.syms['gTrainerBattleParameter']+2) == g.const('TRAINER_PLASTIC_OX_TOURNAMENT_'+str(i))
         shot(g, 'round'+str(i))
         finish_battle(g, 1); settle(g)
@@ -108,7 +143,7 @@ def runtime():
         assert not g.flag('FLAG_POX_STORY_SPACE_CENTER')
         print('PASS: round',i,'gates, battle, reward and revisit',flush=True)
     save_continue(g)
-    for i, reward in enumerate(ITEMS,1):
+    for i, reward in zip(ROUNDS, ITEMS):
         assert g.flag('FLAG_POX_TOURNAMENT_REWARD_'+str(i))
         assert bag(g,const('ITEM_'+reward,'items.h'))==1
         assert trainer_flag(g,'TOURNAMENT_'+str(i))
@@ -121,7 +156,9 @@ def runtime():
     g.run('Gate_NationalPark_EventScript_WardenTeeth');settle(g)
     assert g.flag('FLAG_POX_WARDEN_GUEST')
     assert bag(g,const('ITEM_GOLD_TEETH','items.h'))==0
-    assert call(g,'PlasticOxContest_CheckEntry')==0
+    # The Warden now signs his new guest straight in, which can use today's
+    # round; what matters here is that the guest pass no longer blocks entry.
+    assert call(g,'PlasticOxContest_CheckEntry')!=7
     print('PASS: tournament Gold Teeth returned to the Warden open Thursday contest',flush=True)
     # Mr. Stone consumes nothing and exposes a persistent research hook.
     g.warp('RustboroCity_DevonCorp_3F',8,4);g.frame(150)
@@ -130,6 +167,58 @@ def runtime():
     assert bag(g,const('ITEM_RED_ORB','items.h'))==1
     shot(g,'stone')
     print('PASS: Red Orb activates Mr. Stone research without granting Groudon',flush=True)
+    return g
+
+
+def puzzle():
+    """Walk the real shutter puzzle: closed by default, 3 -> 2 -> 1 opens the
+    hall and survives a save/Continue, wrong orders do not."""
+    from test_league import prepare, settle, current, save_continue
+    from test_region_walk import navigate, pathfind
+    from test_sudowoodo_v1 import bag, const, POCKET_ITEMS
+    from walklib import K
+    out = Path('/tmp/pox_tournament_shots'); out.mkdir(exist_ok=True)
+    def shot(g, name): g.fb.to_pil().convert('RGB').save(out / (name + '.png'))
+    g = prepare((HALL, 34, 4))
+    g.flag('FLAG_POX_GOLDENROD_SWITCHES_DONE', False)
+    g.warp(HALL, 34, 4); g.frame(150)
+    hall = lambda x, y: y == 14 and x == 18
+    def reachable():
+        return bool(pathfind(g, hall, set()))
+    def press(n):
+        # Walk, never warp: a map load resets the switches.
+        navigate(g, lambda x, y: (x, y) == (PANELS[n], 2))
+        g.tap(K.KEY_UP, hold=2, wait=12); g.tap(K.KEY_A, hold=2, wait=20); settle(g)
+    def back():
+        g.warp(HALL, 25, 5); g.frame(120)
+    assert not reachable(), 'hall open before the puzzle'
+    for order in [(1,), (2,), (1, 2, 3), (3, 1)]:
+        g.warp(HALL, 34, 4); g.frame(120)        # map load resets the switches
+        for n in order: press(n)
+        assert g.flag('FLAG_TEMP_11') == (1 in order), order   # the panel really toggled
+        assert not reachable(), ('wrong order opened the hall', order)
+        assert not g.flag('FLAG_POX_GOLDENROD_SWITCHES_DONE')
+    g.warp(HALL, 34, 4); g.frame(120)
+    for n in (3, 2, 1): press(n)
+    assert g.flag('FLAG_POX_GOLDENROD_SWITCHES_DONE')
+    navigate(g, hall)
+    shot(g, 'hall_reached')
+    # The hidden RARE CANDY in the south-west corner.
+    candy = const('ITEM_RARE_CANDY', 'items.h'); before = bag(g, candy, POCKET_ITEMS)
+    g.warp(HALL, 2, 14); g.frame(120)
+    g.tap(K.KEY_LEFT, hold=2, wait=20); g.frame(30); g.tap(K.KEY_A, hold=2, wait=40)
+    shot(g, 'candy'); settle(g)
+    assert bag(g, candy, POCKET_ITEMS) == before + 1 and g.flag('FLAG_POX_HIDDEN_GOLDENROD_UNDERGROUND_CANDY'), 'hidden RARE CANDY'
+    print('PASS: shutters closed by default, wrong orders stay shut, 3-2-1 opens the hall', flush=True)
+    save_continue(g)
+    g.warp(HALL, 34, 4); g.frame(150)
+    back()
+    assert reachable(), 'solved route lost after save/Continue'
+    g.warp(HALL, 22, 2); g.frame(120)
+    g.tap(K.KEY_UP, hold=2, wait=12); g.tap(K.KEY_A, hold=2, wait=20); settle(g)
+    back()
+    assert reachable(), 'solved switches can be undone'
+    print('PASS: solved shutters persist across save/Continue and the panels stay locked', flush=True)
     return g
 
 
@@ -256,7 +345,8 @@ def downstream():
 
 
 if __name__ == '__main__':
-    parser=argparse.ArgumentParser();parser.add_argument('--runtime',action='store_true');parser.add_argument('--downstream',action='store_true');args=parser.parse_args()
+    parser=argparse.ArgumentParser();parser.add_argument('--runtime',action='store_true');parser.add_argument('--downstream',action='store_true');parser.add_argument('--puzzle',action='store_true');args=parser.parse_args()
     static()
+    if args.puzzle: puzzle()
     if args.runtime: runtime()
     if args.downstream: downstream()

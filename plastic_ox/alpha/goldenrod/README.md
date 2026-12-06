@@ -33,7 +33,12 @@ Local behavior:
   These are below the RTC daily flags and outside the trainer-flag range.
 - The elevator has a floor menu including basement and rooftop, remembers the
   originating floor for an ordinary exit, and has a physical basement door.
-- Former Rocket gates are baked open using the donor's own metatiles. Donor
+- The Underground switch room (`GoldenrodCity_UndergroundSwitches_hns`) re-closes
+  its six baked-open shutters on load and runs the donor's 3 -> 2 -> 1 switch
+  puzzle again (`FLAG_POX_GOLDENROD_SWITCHES_DONE` keeps it solved). It gates
+  MR. POKéMON's tournament hall in the south-east corridor; the hall actors come
+  from `plastic_ox/alpha/tournament.py`. The tunnel's Kimono Girl is gone.
+- Other former Rocket gates are baked open using the donor's own metatiles. Donor
   automatic story triggers are removed. People are pinned; redundant Rocket
   actors, story duplicates, train sprites and animated monster actors are
   omitted. Existing city NPCs are moved only as needed for usable doors and

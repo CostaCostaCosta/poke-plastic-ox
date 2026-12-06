@@ -116,7 +116,12 @@
     "PoxProf_Text_TakeCare": "Professor starter rewards: one shared script for Oak/Elm/Birch; region name and counts are filled in at runtime",
     "PoxProf_Text_Declined": "Professor starter rewards: one shared script for Oak/Elm/Birch; region name and counts are filled in at runtime",
     "PoxProf_Text_Progress": "Professor starter rewards: one shared script for Oak/Elm/Birch; region name and counts are filled in at runtime",
-    "PoxProf_Text_SentToPC": "Professor starter rewards: one shared script for Oak/Elm/Birch; region name and counts are filled in at runtime"
+    "PoxProf_Text_SentToPC": "Professor starter rewards: one shared script for Oak/Elm/Birch; region name and counts are filled in at runtime",
+    "PoxTournament_Text_Order": "Goldenrod Underground tournament: the host and the round challenger run the same reward/status event (e.g. a bag-full retry through MR. POKéMON), so it is one line, not two NPCs",
+    "PoxTournament_Text_Won": "Goldenrod Underground tournament: the host and the round challenger run the same reward/status event (e.g. a bag-full retry through MR. POKéMON), so it is one line, not two NPCs",
+    "PoxTournament_Text_RewardPU": "Goldenrod Underground tournament: the host and the round challenger run the same reward/status event (e.g. a bag-full retry through MR. POKéMON), so it is one line, not two NPCs",
+    "PoxTournament_Text_RewardNU": "Goldenrod Underground tournament: the host and the round challenger run the same reward/status event (e.g. a bag-full retry through MR. POKéMON), so it is one line, not two NPCs",
+    "PoxTournament_Text_RewardRU": "Goldenrod Underground tournament: the host and the round challenger run the same reward/status event (e.g. a bag-full retry through MR. POKéMON), so it is one line, not two NPCs"
   },
   "shared_scripts": {
     "Pox_Blaine": "same leader on the native gym map and the story gym room",

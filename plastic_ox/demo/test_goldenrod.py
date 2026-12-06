@@ -10,6 +10,7 @@ sys.path.insert(0,str(ROOT/'plastic_ox/alpha'))
 from region_geometry import Geometry
 from goldenrod import BASE, install
 import clear_bell
+import tournament
 
 MANIFEST=json.loads((BASE/'source_manifest.json').read_text())
 NAMES=['GoldenrodCity_hns','GoldenrodCity_BillsHouse_hns',*MANIFEST['maps']]
@@ -30,13 +31,16 @@ def same_map(g,n):return (g.state()['group'],g.state()['num'])==IDS[n]
 
 def sources():
     # Replay the Goldenrod import, then the Clear Bell layer that adds the
-    # Radio Tower 5F Zapdos scene, and require the live files to match.
+    # Radio Tower 5F Zapdos scene and the tournament layer, and require the
+    # live files to match.
     staged={}
     read=lambda p:staged.get(p) if p in staged else (ROOT/p).read_text()
     def put(p,s):staged[p]=s
     install(read,put)
     owned=set(staged)
     clear_bell.install(read,put)
+    # The tournament layer seats its hall actors in the switch room.
+    tournament.install(read,put)
     changes={p:staged[p] for p in owned if (ROOT/p).read_text()!=staged[p]}
     assert not changes,list(changes)
     # Maps no warp leads into (the retired donor gym) have nothing to round-trip.

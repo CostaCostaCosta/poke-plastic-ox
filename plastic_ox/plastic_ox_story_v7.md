@@ -499,7 +499,7 @@ The site is optional and opens after the Pokémon Mansion. Until then a single r
 Each chamber's back wall opens only for the player carrying its tablet:
 
 - **ANCIENT ROCK TABLET** and **ANCIENT ICE TABLET**: the player takes one of the two at Mt. Moon, and earns the other with a clean run on Route 110's Cycling Road.
-- **ANCIENT STEEL TABLET**: the round-two prize of the Underground Path tournament.
+- **ANCIENT STEEL TABLET**: the UUBL-round (fifth) prize of the Goldenrod Underground tournament.
 
 Regirock is in the north chamber, on the main site. Registeel (south-west) and Regice (south-east) are across the pond and need Surf. Behind the wall, the sage and the Regi follow the standard sage + legendary mechanic: beat the sage and the Regi can be caught on the first try. The sages will not battle before the fifth badge for Regirock and Regice, or the sixth for Registeel. Afterwards each sage goes home to the Ecruteak sage office and counts toward the five the Tin Tower keeper waits for.
 
@@ -570,7 +570,7 @@ Completing the Mossdeep event sets the global progression flag that **opens Saff
 
 When the beasts scattered from the Burned Tower, Raikou went looking for thunder and found the abandoned power plant beneath Route 110. The old generator still runs, hot and unattended, and the storm it throws off is close enough to what Raikou left behind that it stayed. A sage followed it there, as Morty ordered, and has kept watch at the generator's foot ever since.
 
-The site is optional and opens after Gym 6. The NEW MAUVILLE KEY is the round-three prize of the Underground Path tournament, and the door off Route 110 holds until the player has both the key and the sixth badge.
+The site is optional and opens after Gym 6. The NEW MAUVILLE KEY is the OU-round (sixth) prize of the Goldenrod Underground tournament, and the door off Route 110 holds until the player has both the key and the sixth badge.
 
 Inside, the sage asks the player to quiet the generator first. The runaway machine keeps Raikou agitated, and nobody can earn its trust over that noise. Once the red stop switch is pressed, the sage and Raikou follow the standard sage + legendary mechanic: beat the sage and Raikou can be caught on the first try. Afterwards the sage goes home to the Ecruteak sage office.
 
