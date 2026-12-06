@@ -909,8 +909,8 @@ Pox_CottageRalts::
 \tcheckspecies SPECIES_RALTS
 \tgoto_if_eq VAR_RESULT, TRUE, Pox_CottageGiveDomeFossil
 \tmsgbox Pox_Text_CottageAskRalts, MSGBOX_DEFAULT
-\treleaseall
-\tend
+\tsetvar VAR_0x8004, SPECIES_RALTS
+\tgoto Pox_CottageShowDex
 Pox_CottageGiveDomeFossil::
 \tcheckitemspace ITEM_DOME_FOSSIL
 \tgoto_if_eq VAR_RESULT, FALSE, Pox_NoRoom
@@ -921,8 +921,8 @@ Pox_CottagePhanpy::
 \tcheckspecies SPECIES_PHANPY
 \tgoto_if_eq VAR_RESULT, TRUE, Pox_CottageGiveClawFossil
 \tmsgbox Pox_Text_CottageAskPhanpy, MSGBOX_DEFAULT
-\treleaseall
-\tend
+\tsetvar VAR_0x8004, SPECIES_PHANPY
+\tgoto Pox_CottageShowDex
 Pox_CottageGiveClawFossil::
 \tcheckitemspace ITEM_CLAW_FOSSIL
 \tgoto_if_eq VAR_RESULT, FALSE, Pox_NoRoom
@@ -933,20 +933,27 @@ Pox_CottageTeddiursa::
 \tcheckspecies SPECIES_TEDDIURSA
 \tgoto_if_eq VAR_RESULT, TRUE, Pox_CottageGiveRootFossil
 \tmsgbox Pox_Text_CottageAskTeddiursa, MSGBOX_DEFAULT
-\treleaseall
-\tend
+\tsetvar VAR_0x8004, SPECIES_TEDDIURSA
+\tgoto Pox_CottageShowDex
 Pox_CottageGiveRootFossil::
 \tcheckitemspace ITEM_ROOT_FOSSIL
 \tgoto_if_eq VAR_RESULT, FALSE, Pox_NoRoom
 \tgiveitem_msg Pox_Text_CottageGiveRootFossil, ITEM_ROOT_FOSSIL, 1, MUS_RG_OBTAIN_KEY_ITEM
 \tsetvar VAR_POX_GRANDPA_PROGRESS, 3
 \tgoto Pox_CottageFossils
+Pox_CottageShowDex::
+\tclosemessage
+\tspecial SetSeenMon
+\tfadescreen FADE_TO_BLACK
+\tspecial PoxShowDexPage
+\treleaseall
+\tend
 Pox_CottageYanma::
 \tcheckspecies SPECIES_YANMA
 \tgoto_if_eq VAR_RESULT, TRUE, Pox_CottageGiveHelixFossil
 \tmsgbox Pox_Text_CottageAskYanma, MSGBOX_DEFAULT
-\treleaseall
-\tend
+\tsetvar VAR_0x8004, SPECIES_YANMA
+\tgoto Pox_CottageShowDex
 Pox_CottageGiveHelixFossil::
 \tcheckitemspace ITEM_HELIX_FOSSIL
 \tgoto_if_eq VAR_RESULT, FALSE, Pox_NoRoom
@@ -954,11 +961,11 @@ Pox_CottageGiveHelixFossil::
 \tsetvar VAR_POX_GRANDPA_PROGRESS, 4
 \tgoto Pox_CottageFossils
 Pox_CottageMagikarp::
-\tcheckspecies SPECIES_MAGIKARP
+\tcheckspecies SPECIES_FEEBAS
 \tgoto_if_eq VAR_RESULT, TRUE, Pox_CottageGiveOldAmber
 \tmsgbox Pox_Text_CottageAskMagikarp, MSGBOX_DEFAULT
-\treleaseall
-\tend
+\tsetvar VAR_0x8004, SPECIES_FEEBAS
+\tgoto Pox_CottageShowDex
 Pox_CottageGiveOldAmber::
 \tcheckitemspace ITEM_OLD_AMBER
 \tgoto_if_eq VAR_RESULT, FALSE, Pox_NoRoom
@@ -968,16 +975,16 @@ Pox_CottageGiveOldAmber::
 finish()
 speech('Pox_Text_Cottage', "I'm BILL's grandfather. My grandson designed the POKéMON Storage System on the PC. He's away on a project right now.|This EEVEE needs a good TRAINER. Take it!")
 for name,text in [
- ('CottageAskRalts','I\'d love to see a RALTS. Bring one along sometime.'),
+ ('CottageAskRalts','I\'d love to see a RALTS. Bring one along sometime.|Here\'s its POKéDEX page, so you know what to look for.'),
  ('CottageGiveDomeFossil','Ah, RALTS! Just as I hoped. Please take this DOME FOSSIL.'),
- ('CottageAskPhanpy','Next, I\'d love to see a PHANPY. Bring one along.'),
+ ('CottageAskPhanpy','Next, I\'d love to see a PHANPY. Bring one along.|Here\'s its POKéDEX page, so you know what to look for.'),
  ('CottageGiveClawFossil','What a fine PHANPY! Please take this CLAW FOSSIL.'),
- ('CottageAskTeddiursa','Now I\'d love to see a TEDDIURSA. Bring one along.'),
+ ('CottageAskTeddiursa','Now I\'d love to see a TEDDIURSA. Bring one along.|Here\'s its POKéDEX page, so you know what to look for.'),
  ('CottageGiveRootFossil','TEDDIURSA is delightful! Please take this ROOT FOSSIL.'),
- ('CottageAskYanma','Next, I\'d love to see a YANMA. Bring one along.'),
+ ('CottageAskYanma','Next, I\'d love to see a YANMA. Bring one along.|Here\'s its POKéDEX page, so you know what to look for.'),
  ('CottageGiveHelixFossil','That\'s a splendid YANMA! Please take this HELIX FOSSIL.'),
- ('CottageAskMagikarp','Finally, I\'d love to see a MAGIKARP. Bring one along.'),
- ('CottageGiveOldAmber','MAGIKARP never disappoints! Please take this OLD AMBER.'),
+ ('CottageAskMagikarp','Finally, I\'d love to see a FEEBAS. Bring one along.|Here\'s its POKéDEX page, so you know what to look for.'),
+ ('CottageGiveOldAmber','FEEBAS never disappoints! Please take this OLD AMBER.'),
  ('CottageFossilsDone','Thank you for showing me all those wonderful POKéMON!')]:
     speech('Pox_Text_'+name,text)
 replace_npc('Route25_BillsHouse_hns',0,'Cottage')

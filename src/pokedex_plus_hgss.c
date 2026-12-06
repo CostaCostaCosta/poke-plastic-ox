@@ -51,6 +51,8 @@
 #include "constants/rgb.h"
 #include "constants/songs.h"
 #include "config/pokedex_plus_hgss.h"
+#include "plastic_ox_dex_preview.h"
+#include "trainer_pokemon_sprites.h"
 
 enum
 {
@@ -4152,7 +4154,17 @@ void Task_DisplayCaughtMonDexPageHGSS(u8 taskId)
         u32 personality = ((u16)gTasks[taskId].tPersonalityHi << 16) | (u16)gTasks[taskId].tPersonalityLo;
         const u16 *paletteData = GetMonSpritePalFromSpeciesAndPersonality(species, FALSE, personality);
 
-        spriteId = Pokedex_CreateCaughtMonSprite(species, MON_PAGE_X, MON_PAGE_Y);
+        if (gPoxDexPreviewActive)
+        {
+            // Overworld preview (Plastic Ox): no battler graphics are loaded.
+            spriteId = CreateMonPicSprite(species, FALSE, personality, TRUE, MON_PAGE_X, MON_PAGE_Y, 15, TAG_NONE);
+            gSprites[spriteId].oam.priority = 0;
+            gPoxDexPreviewSpriteId = spriteId;
+        }
+        else
+        {
+            spriteId = Pokedex_CreateCaughtMonSprite(species, MON_PAGE_X, MON_PAGE_Y);
+        }
         LoadPalette(paletteData, OBJ_PLTT_ID(gSprites[spriteId].oam.paletteNum), PLTT_SIZE_4BPP);
         BeginNormalPaletteFade(PALETTES_ALL, 0, 0x10, 0, RGB_BLACK);
         SetVBlankCallback(gPokedexVBlankCB);

@@ -18,6 +18,8 @@ WIKI = Path(__file__).resolve().parent
 ROOT = WIKI.parents[1]
 sys.path.insert(0, str(ROOT / "plastic_ox/story"))
 import npc_roles  # noqa: E402
+sys.path.insert(0, str(WIKI))
+import pokedex  # noqa: E402
 import region  # noqa: E402
 import story_notes  # noqa: E402
 import story_render  # noqa: E402
@@ -256,7 +258,7 @@ def sidebar(maps: list[dict], current: str = "") -> str:
                 links.append(f'<li><a href="{page_slug(data)}.html"{" aria-current=\"page\"" if data["name"] == current else ""}>{html.escape(title)}</a></li>')
         if links:
             sections.append(f"<h2>{kind}s</h2><ul>{''.join(links)}</ul>")
-    sections.append('<h2>Design</h2><ul><li><a href="region.html">Region map</a></li><li><a href="story.html">Story notes</a></li><li><a href="triggers.html">Triggers</a></li></ul>')
+    sections.append('<h2>Design</h2><ul><li><a href="region.html">Region map</a></li><li><a href="story.html">Story notes</a></li><li><a href="triggers.html">Triggers</a></li><li><a href="pokedex.html">Pokédex</a></li></ul>')
     return "".join(sections)
 
 
@@ -264,7 +266,7 @@ def shell(title: str, body: str, maps: list[dict], current: str = "", head: str 
     return f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{html.escape(title)} — Plastic Ox Wiki</title><link rel="stylesheet" href="assets/style.css">{head}</head>
-<body><header class="topbar"><a class="brand" href="index.html">Plastic Ox Wiki</a><nav class="topnav"><a href="index.html">Locations</a><a href="region.html">Region map</a><a href="story.html">Story notes</a></nav></header>
+<body><header class="topbar"><a class="brand" href="index.html">Plastic Ox Wiki</a><nav class="topnav"><a href="index.html">Locations</a><a href="region.html">Region map</a><a href="story.html">Story notes</a><a href="pokedex.html">Pokédex</a></nav></header>
 <div class="layout"><nav class="sidebar"><a href="index.html">Main page</a>{sidebar(maps, current)}</nav>
 <main class="content">{body}<footer>Automatically generated from the Plastic Ox ROM source. Edit the game data, then rebuild the wiki.</footer></main></div>
 <script src="assets/wiki.js"></script></body></html>'''
@@ -443,6 +445,12 @@ def build(out: Path, digest: str) -> tuple[int, int, int]:
                  '<code>plastic_ox/story/triggers.py</code>, and <code>check_story_notes.py</code> fails on any it cannot explain.</p>'
                  + "".join(trig_sections))
     (out / "triggers.html").write_text(shell("Triggers", trig_body, maps), encoding="utf-8")
+    map_titles = {data["id"]: (map_title(data["name"]), page_slug(data)) for data in maps}
+    for records in encounters.values():
+        for record in records:
+            map_titles.setdefault(record["map"], (re.sub(r"(?<=Route)(?=\d)", " ", words(record["map"].removeprefix("MAP_"))), None))
+    dex_body, _ = pokedex.render_body(encounters, map_titles)
+    (out / "pokedex.html").write_text(shell("Pokédex", dex_body, maps), encoding="utf-8")
     region_data = region.build_region_data(notes, blocks, trainers)
     (out / "region.html").write_text(
         shell(
