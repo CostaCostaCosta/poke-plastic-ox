@@ -26,8 +26,8 @@
       "movement_range_y": 1,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "NavelRock_Bottom_EventScript_Lugia",
-      "flag": "FLAG_HIDE_LUGIA"
+      "script": "PoxPgLugia_Lugia",
+      "flag": "FLAG_TEMP_1"
     }
   ],
   "warp_events": [
