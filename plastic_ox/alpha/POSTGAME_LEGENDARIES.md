@@ -137,3 +137,58 @@ have been SWIFT, AEROBLAST, ANCIENT POWER, FUTURE SIGHT.
   condition; it only says LUGIA keeps the deep's own calendar.
 - The gate reads the BAG, so a save that somehow holds the SILVER WING without MORTY's flag
   still gets down. Key items cannot be tossed or stored, so the reverse cannot happen.
+
+## Mew: Mr. Fuji's Secret
+
+Source: `plastic_ox/alpha/postgame_mew.py` (scripts in `data/scripts/plastic_ox_postgame_mew.inc`,
+prefix `PoxPgMew_`), `src/faraway_island.c`. Harness: `plastic_ox/demo/test_postgame_mew.py`.
+
+| Step | Where | State | What happens |
+|---|---|---|---|
+| 0. Foreshadowing | Pokémon Mansion 2F, station log `(6,31)` | always (main story) | After the typed log, one folded page in FUJI's hand: an eyelash from an uncharted island, MEW "would not be stored", the house tried to build one, "the second one … left by the roof". MEWTWO is not named; the summit encounter stays unexplained. |
+| 1. FUJI confides | FUJI's house, Lavender `(3,3)`, `PoxPgMew_Fuji` | `FLAG_SYS_GAME_CLEAR` and `FLAG_POX_GIFT_FUJI` | Remorse, the island nobody charts, and a request: bring his last records from the Mansion basement (north-wall cabinet in the FILE 3 room). Sets `FLAG_POX_PG_MEW_QUEST`. Talking again repeats the directions. Before the Hall of Fame, or while the EEVEE is still owed, the object runs lavender.py's `PoxLavender_HouseFuji` unchanged. |
+| 2. The records | Pokémon Mansion B1F, cabinet `(18,23)`, `PoxPgMew_Records` | `FLAG_POX_PG_MEW_QUEST` | Silent before the quest. Then the nailed drawer gives FUJI's notebooks once: `FLAG_POX_PG_GOT_MEW_RECORDS` (a flag, no item) and "MR. FUJI is waiting … in LAVENDER TOWN". Empty afterwards. |
+| 3. The map | FUJI's house | `FLAG_POX_PG_GOT_MEW_RECORDS` | Closure for the Mansion story (he burns the notes), then `ITEM_OLD_SEA_MAP` and `FLAG_POX_PG_GOT_OLD_SEA_MAP`; he points at the CAPTAIN on the pier. A full KEY ITEMS pocket leaves the flag unset, so he offers it again. |
+| 4. The ferry | `PlasticOx_Harbor` | Hall of Fame + map in the BAG | `ferry.py` lists FARAWAY ISLAND; arrival `MAP_FARAWAY_ISLAND_ENTRANCE` (13,38). `PoxPostgame_Dock2` sails back. |
+| 5. MEW | `FarawayIsland_Interior` | neither CAUGHT nor GONE | Emerald's hide-and-seek, unchanged: the opening scene, MEW fleeing through the grass, `seteventmon SPECIES_MEW, 100`, `BattleSetup_StartLegendaryBattle`, then `pox_pg_battle_result`. |
+| 6. Afterwards | FUJI's house | map given | One line each: MEW not met yet (pier, tall grass), GONE (stand in the HALL OF FAME again), CAUGHT. |
+
+Flags: `FLAG_POX_PG_MEW_QUEST`, `FLAG_POX_PG_GOT_MEW_RECORDS`, `FLAG_POX_PG_GOT_OLD_SEA_MAP`,
+`FLAG_POX_PG_CAUGHT_MEW`, `FLAG_POX_PG_GONE_MEW`. `FLAG_POX_PG_SPARE_MEW_0..2` are unused.
+`FLAG_TEMP_1` is MEW's hide flag on the interior map (set on transition, cleared when MEW is
+available; also set by `removeobject` and when MEW's grass is cut).
+
+Outcomes on Faraway Island:
+
+- caught: `FLAG_POX_PG_CAUGHT_MEW`, MEW removed, never returns;
+- beaten, the player ran, or MEW left the battle itself: `FLAG_POX_PG_GONE_MEW`, "The MEW flew
+  away!", absent until `PoxPostgame_Respawn`. (Emerald let a player who ran walk back in at once;
+  the contract's GONE rule replaces that.);
+- blackout: neither flag, MEW is there on the next visit;
+- cutting the grass MEW stands in: "The feeling of being watched faded…", hidden for this visit
+  only (`FLAG_TEMP_1`), neither flag.
+
+Vanilla `FLAG_CAUGHT_MEW`, `FLAG_DEFEATED_MEW`, `FLAG_HIDE_MEW` and
+`FLAG_ARRIVED_ON_FARAWAY_ISLAND` are no longer read or written by the two maps or by
+`src/faraway_island.c`. `VAR_FARAWAY_ISLAND_STEP_COUNTER` (vanilla save var 0x403A) still drives
+the hide-and-seek.
+
+Maps and provenance: `FarawayIsland_Entrance` and `FarawayIsland_Interior` are Emerald's own
+maps and layouts (no encounter tables). The entrance sign now reads as the notice FUJI left.
+`PokemonMansion_2F_Frlg` / `PokemonMansion_B1F_Frlg` and
+`LavenderTown_VolunteerPokemonHouse_Frlg` are the FRLG maps already in use; they gain one
+bg event (the cabinet) and two repointed scripts.
+
+Encounter: MEW Lv. 100 from `seteventmon` (fateful-encounter bit set, so it obeys). The engine's
+Lv. 100 moveset from the RSE learnset is MEGA PUNCH, METRONOME, PSYCHIC, ANCIENTPOWER (read from
+RAM by the harness): all Gen 3-legal, so no explicit moves are set.
+
+Getting back into the Mansion: the SECRET KEY is a key item and still opens the front door at
+Cinnabar `(8,3)` (FLY or SURF there). With the switches unpressed the way down is 1F stairs,
+2F stairs `(9,3)`, the 3F statue, the hole at `(18..20,18)`, then the B1F stairs; with them
+pressed it is the 2F statue first. The 1F back door leads out.
+
+Limitations: the records are a flag, not an item, so nothing shows in the BAG between the
+Mansion and Lavender (FUJI and the cabinet both say where things stand). The quest waits for
+`FLAG_POX_GIFT_FUJI`: a Champion who never took the EEVEE gets that conversation first. The
+harness does not cover a blackout against MEW or the cut-grass case.
