@@ -239,6 +239,7 @@ def meet_lugia(g):
     """Walk up to LUGIA, start the scene, and return the enemy battle mon."""
     assert at(g, BOTTOM) and LUGIA_ID in visible(g), (g.describe(), visible(g))
     walk_to(g, LUGIA_XY[0], LUGIA_XY[1] + 1)
+    shot(g, 'lugia')
     g.clear_text()
     g.tap(K.KEY_UP, hold=2, wait=10)
     for _ in range(900):
@@ -333,12 +334,13 @@ def refused(g, why):
         walk_to(g, 4, 4)
         g.clear_text()
         navigate(g, lambda a, b: (a, b) == tile)
+        g.frame(40)
+        shot(g, 'gate_refused')
         texts = drive(g, idle, taps=300)
         g.frame(30)
         assert said(texts, 'ONLY THE BEARER OF THE SILVER WING GOES DOWN'), (why, tile, texts)
         assert at(g, GATE_ROOM) and here(g) == back, (why, tile, g.describe())
     assert not g.flag('FLAG_POX_PG_SPARE_LUGIA_0')
-    shot(g, 'gate_refused')
     print(f'ok  Down01, {why}: turned back from both tiles beside the ladder with the SILVER WING line', flush=True)
 
 
