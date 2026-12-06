@@ -619,6 +619,12 @@ gSongTable::
 	song mus_vs_champion_cynthia, MUSIC_PLAYER_BGM, 0
 	song mus_encounter_champion_cynthia, MUSIC_PLAYER_BGM, 0
 	song mus_hg_vs_champion, MUSIC_PLAYER_BGM, 0
+	song mus_hg_vs_entei, MUSIC_PLAYER_BGM, 0
+	song mus_hg_vs_raikou, MUSIC_PLAYER_BGM, 0
+	song mus_hg_vs_suicune, MUSIC_PLAYER_BGM, 0
+	song mus_hg_vs_ho_oh, MUSIC_PLAYER_BGM, 0
+	song mus_hg_vs_lugia, MUSIC_PLAYER_BGM, 0
+	song mus_hg_vs_kyogre_groudon, MUSIC_PLAYER_BGM, 0
 
 	.align 2
 dummy_song_header:

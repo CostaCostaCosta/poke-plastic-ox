@@ -76,3 +76,172 @@ keysplit hg_orch_hit
 	split 1, 76
 	split 2, 82
 	split 3, 128
+
+@ Plastic Ox: hg_legend (pokehns-expansion HGSS)
+keysplit hg_legend_1
+	split 0, 44
+	split 1, 56
+	split 2, 68
+	split 3, 80
+	split 4, 128
+
+keysplit hg_legend_2
+	split 0, 44
+	split 1, 56
+	split 2, 68
+	split 3, 128
+
+keysplit hg_legend_3
+	split 0, 56
+	split 1, 128
+
+keysplit hg_legend_4
+	split 0, 68
+	split 1, 128
+
+keysplit hg_legend_5
+	split 0, 66
+	split 1, 75
+	split 2, 128
+
+keysplit hg_legend_6
+	split 0, 72
+	split 1, 128
+
+keysplit hg_legend_7
+	split 0, 68
+	split 1, 128
+
+keysplit hg_legend_8
+	split 0, 68
+	split 1, 80
+	split 2, 128
+
+keysplit hg_legend_9
+	split 0, 56
+	split 1, 68
+	split 2, 128
+
+keysplit hg_legend_10
+	split 0, 56
+	split 1, 68
+	split 2, 128
+
+keysplit hg_legend_11
+	split 0, 53
+	split 1, 61
+	split 2, 70
+	split 3, 128
+
+keysplit hg_legend_12
+	split 0, 48
+	split 1, 61
+	split 2, 73
+	split 3, 128
+
+keysplit hg_legend_13
+	split 0, 48
+	split 1, 61
+	split 2, 73
+	split 3, 128
+
+keysplit hg_legend_14
+	split 0, 46
+	split 1, 128
+
+keysplit hg_legend_15
+	split 0, 54
+	split 1, 128
+
+keysplit hg_legend_16
+	split 0, 44
+	split 1, 128
+
+keysplit hg_legend_17
+	split 0, 66
+	split 1, 75
+	split 2, 84
+	split 3, 128
+
+keysplit hg_legend_18
+	split 0, 49
+	split 1, 58
+	split 2, 128
+
+keysplit hg_legend_19
+	split 0, 49
+	split 1, 58
+	split 2, 66
+	split 3, 75
+	split 4, 128
+
+keysplit hg_legend_20
+	split 0, 56
+	split 1, 68
+	split 2, 128
+
+keysplit hg_legend_21
+	split 0, 56
+	split 1, 68
+	split 2, 128
+
+keysplit hg_legend_22
+	split 0, 66
+	split 1, 75
+	split 2, 128
+
+keysplit hg_legend_23
+	split 0, 49
+	split 1, 58
+	split 2, 128
+
+keysplit hg_legend_24
+	split 0, 61
+	split 1, 66
+	split 2, 128
+
+keysplit hg_legend_25
+	split 0, 54
+	split 1, 63
+	split 2, 128
+
+keysplit hg_legend_26
+	split 0, 70
+	split 1, 77
+	split 2, 128
+
+keysplit hg_legend_27
+	split 0, 61
+	split 1, 70
+	split 2, 128
+
+keysplit hg_legend_28
+	split 0, 66
+	split 1, 75
+	split 2, 82
+	split 3, 128
+
+keysplit hg_legend_29
+	split 0, 46
+	split 1, 54
+	split 2, 128
+
+keysplit hg_legend_30
+	split 0, 68
+	split 1, 77
+	split 2, 83
+	split 3, 128
+
+keysplit hg_legend_31
+	split 0, 58
+	split 1, 68
+	split 2, 128
+
+keysplit hg_legend_32
+	split 0, 49
+	split 1, 128
+
+keysplit hg_legend_33
+	split 0, 56
+	split 1, 65
+	split 2, 128

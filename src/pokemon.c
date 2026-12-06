@@ -70,6 +70,7 @@
 #include "constants/party_menu.h"
 #include "constants/regions.h"
 #include "constants/songs.h"
+#include "plastic_ox_battle_music.h"
 #include "constants/trainers.h"
 #include "constants/union_room.h"
 #include "constants/weather.h"
@@ -5301,7 +5302,14 @@ u16 GetBattleBGM(void)
 {
     if (gBattleTypeFlags & BATTLE_TYPE_LEGENDARY)
     {
-        switch (GetMonData(&gParties[B_TRAINER_OPPONENT_A][0], MON_DATA_SPECIES))
+        u16 species = GetMonData(&gParties[B_TRAINER_OPPONENT_A][0], MON_DATA_SPECIES);
+        u16 legendSong = GetLegendaryBattleMusic(species);
+
+        // Plastic Ox: the legendary's own theme (plastic_ox_battle_music.c).
+        if (legendSong != MUS_NONE)
+            return legendSong;
+
+        switch (species)
         {
         case SPECIES_RAYQUAZA:
             return MUS_VS_RAYQUAZA;
@@ -5337,6 +5345,12 @@ u16 GetBattleBGM(void)
         // Plastic Ox League: each member gets a distinct battle theme (rematches use the same ids).
         if (!(gBattleTypeFlags & BATTLE_TYPE_FRONTIER))
         {
+            // Legendary Sages and RED (Mewtwo's Sage) play their legendary's theme.
+            u16 sageSpecies = GetTrainerLegendarySpecies(TRAINER_BATTLE_PARAM.opponentA);
+
+            if (sageSpecies != SPECIES_NONE)
+                return GetLegendaryBattleMusic(sageSpecies);
+
             switch (TRAINER_BATTLE_PARAM.opponentA)
             {
             case TRAINER_PLASTIC_OX_WALLACE:

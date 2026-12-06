@@ -1,6 +1,6 @@
-# Third-party art in Plastic Ox
+# Third-party art and music in Plastic Ox
 
-Art not drawn for this project. Record each asset's source here before it ships.
+Art and music not made for this project. Record each asset's source here before it ships.
 
 ## JESSIE and JAMES (Team Rocket)
 
@@ -14,3 +14,13 @@ Pokemon-Relics-Ultimate's `docs/PRL_JESSIE_JAMES_DONOR_CREDITS.md` traces these 
 FireRed hack **Pokémon Team Rocket Jessie & James** by **MrNightology**. It notes that individual
 graphic credits and reuse terms were not verified. Neither source repository has a licence file.
 Check the terms with the original artists before a public release.
+
+## HGSS legendary battle music
+
+| Files | Source |
+| --- | --- |
+| `sound/songs/midi/mus_hg_vs_{entei,raikou,suicune,ho_oh,lugia,kyogre_groudon}.mid` | [pokehns-expansion](https://github.com/PokemonHnS-Development/pokehns-expansion) commit `7be16745f7` ("Ported HGSS music engine-wide", dylanfalzone1). |
+| 80 `sound/direct_sound_samples/{hg,dp}_*.wav` added with them; `sound/voicegroups/hg_legend.inc` and its key splits/drumset | Same commit's samples and `voicegroup229`, trimmed by `plastic_ox/tools/port_hgss_songs.py`. The sample set matches CyanSMP64/pokeemerald@`dppt_hgss_music`, credited for Lance's `mus_hg_vs_champion`. |
+
+Neither repository has a licence file; the compositions are Nintendo/Game Freak's. Check the
+terms with the porters before a public release. Details: `docs/legendary_battle_music.md`.
