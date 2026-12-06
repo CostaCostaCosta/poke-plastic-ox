@@ -690,3 +690,7 @@ gSpecials::
 	def_special PoxShowPlayerTrainerCard, waitstate=1
 	def_special BattleSetup_StartLegendaryRewardBattle, waitstate=1
 	def_special PoxRaiseWildMonToPartyLevel
+	def_special PoxDeoxys_CountInParty
+	def_special PoxDeoxys_IsSelectedDeoxys
+	def_special PoxDeoxys_ChangeForme
+	def_special PoxDeoxys_SetWildMoves
