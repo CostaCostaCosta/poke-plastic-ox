@@ -77,9 +77,15 @@ CAVERN_SIGNS = [
      "script": "PoxDragonsDen_Statue"} for x, y in STATUES
 ] + [{"type": "sign", "x": SHRINE_DOOR[0], "y": SHRINE_DOOR[1], "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH", "script": "PoxDragonsDen_ShrineDoor"}]
+# RAYQUAZA's coiled body covers (30-32,38-40) around its object tile; the map's
+# ON_LOAD makes those tiles solid while it is there, and A on any of them
+# starts the battle.
+RAYQUAZA_BODY = [(x, y) for y in (38, 39, 40) for x in (30, 31, 32) if (x, y) != (31, 40)]
+CAVERN_SIGNS += [{"type": "sign", "x": x, "y": y, "elevation": 0, "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+                  "script": "PoxDragonsDen_RayquazaBody"} for x, y in RAYQUAZA_BODY]
 
 ELDER = obj("OBJ_EVENT_GFX_OLD_MAN_HNS", DEN_DOOR[0], DEN_DOOR[1] + 1, "BlackthornCity_EventScript_DenElder",
-            "FLAG_SYS_GAME_CLEAR", elevation=0, local_id="LOCALID_BLACKTHORN_DEN_ELDER")
+            "0", elevation=0, local_id="LOCALID_BLACKTHORN_DEN_ELDER")
 
 
 def mon(species, lo, hi):

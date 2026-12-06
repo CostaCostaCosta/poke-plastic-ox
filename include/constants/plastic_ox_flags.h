@@ -434,6 +434,8 @@
 // Pokémon League: set from the entry save until the run ends. Locks the field
 // Bag, Save, and party Switch/Item while the challenge is live.
 #define FLAG_POX_LEAGUE_CHALLENGE (POX_EXT_FLAGS_START + 40)
+// Victory Road: Nugget item ball at the end of the old south-west dead end.
+#define FLAG_POX_LEAGUE_REWARD_NUGGET (POX_EXT_FLAGS_START + 44)
 
 // Lavender / Pokemon Tower (plastic_ox/alpha/lavender.py).
 // Pokemon Tower 7F: FUJI walked home after the three grunts.

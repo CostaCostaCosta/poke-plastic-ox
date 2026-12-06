@@ -32,7 +32,10 @@ ANCHORS = {
     'MossdeepCity':(28,17), 'Route127':(40,1),
     'Route19_Frlg':(12,8), 'SaffronCity_hns':(16,23), 'Route34_hns':(36,40),
     'Route115':(27,38), 'MeteorFalls_1F_1R':(6,38), 'BlackthornCity_hns':(27,49),
-    'Route45_hns':(15,5), 'Route46_hns':(20,12), 'VictoryRoad_1F':(15,39),
+    'Route45_hns':(15,5),
+    # The Route 45 shelf on Route 46 (x 25..26, rows 10..13); a west-jumping
+    # ledge at x=24 cuts it off from the Dark Cave mouth (20,11).
+    'Route46_hns':(25,12), 'VictoryRoad_1F':(15,39),
     'IndigoPlateau_hns':(11,7), 'PlasticOx_Harbor':(14,9),
     'PlasticOx_Route20West':(50,12), 'PlasticOx_Route20East':(15,12),
     'BattleFrontier_OutsideWest':(26,66),
@@ -926,6 +929,9 @@ def apply_region(read, put):
         if name=='Route34_hns':
             # Day-care yard: show the deposited Pokemon (Route117 parity).
             body+='\tcall Route34_EventScript_ShowDaycareMons\n'
+        if name=='BlackthornCity_hns':
+            # After the Hall of Fame the Den elder steps aside from the door.
+            body+='\tcall_if_set FLAG_SYS_GAME_CLEAR, BlackthornCity_EventScript_DenElderStepAside\n'
         if name.startswith('PlasticOx_Route20'):
             body+='\tcall_if_unset FLAG_STOPPED_SEAFOAM_B3F_CURRENT, Route20_EventScript_ResetSeafoamBouldersForB3F\n\tcall_if_unset FLAG_STOPPED_SEAFOAM_B4F_CURRENT, Route20_EventScript_ResetSeafoamBouldersForB4F\n'
         body+=callback+'_End::\n\tend'

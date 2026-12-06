@@ -205,6 +205,7 @@ const struct FieldMoveInfo gFieldMoveInfo[FIELD_MOVES_COUNT] =
         .isUnlockedFunc = IsFieldMoveUnlocked_SecretPower,
         .moveID = MOVE_SECRET_POWER,
         .partyMsgID = PARTY_MSG_CANT_USE_HERE,
+        .keyItem = ITEM_SECRET_BASE_KEY,
     },
 
     [FIELD_MOVE_MILK_DRINK] =

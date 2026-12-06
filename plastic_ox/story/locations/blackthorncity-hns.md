@@ -35,8 +35,8 @@ A 59 × 60 valley city that is the last stop on the northern road: arrived from 
 
 | Interaction | Where | Trigger / state | Current behavior | Target behavior |
 | --- | --- | --- | --- | --- |
-| Gym doorman | town `(23,27)` `Pox_ClairGuide` | needs `FLAG_POX_STORY_SPACE_CENTER` | "CLAIR's challenge is this way." then warps to `MAP_PLASTIC_OX_CLAIR_GYM` `(20,57)`, just inside the hall's door; otherwise the generic `Pox_NotReady` | keep the warp, replace the refusal: the door opens when the northern road does, and he says so in hours |
-| League-road boy | town `(25,27)` `Pox_LeagueRoad` | always | one static line about Ecruteak and eight badges | three states: under eight, seven-with-Clair-beaten, eight |
+| Gym doorman | removed (was `(23,27)` `Pox_ClairGuide`) | — | nobody stands in front of the Gym; the door `(24,26)` is the way in. The `Pox_ClairGuide` script remains (harnesses call it) with no object | removed by request; do not re-add |
+| League-road boy | removed (was `(25,27)` `Pox_LeagueRoad`) | — | `build_story.py` keeps the script, places no NPC | removed by request; do not re-add |
 | Four bodies, two strings | town `(27,39)`, `(44,31)`, `(12,40)`, `(33,44)` `BlackthornCity_EventScript_Npc3`–`Npc6` | always | "Dragon training takes patience…" and "The mountain air makes every morning sharp…" alternating | four people: feed merchant, guesthouse laundress, a tamer, a baker's black belt |
 | Ice Path mouth | town `(42,22)` warp 7 | always | warps to `MeteorFalls_1F_1R` `(27,18)` | keep; add nothing to it |
 | Route 45 seam | town south edge `(19–25,59)` `PoxRegion_blackthorn_route45_a` | `FLAG_POX_STORY_SPACE_CENTER` | walk-across map connection; closed arm steps the player back up | keep |
@@ -45,7 +45,7 @@ A 59 × 60 valley city that is the last stop on the northern road: arrived from 
 | Gym door | `PlasticOx_ClairGym` `(20,58)` warp 0 | always | the hall's own door back to town warp 2 `(24,26)` | keep; the old exit attendant is gone |
 | Gym trainers | `PlasticOx_ClairGym` `(15,42)`, `(21,42)`, `(30,30)`, `(18,17)`, `(22,17)` | always | `TRAINER_PLASTIC_OX_BLACKTHORN_TOBIN`, `TRAINER_PLASTIC_OX_BLACKTHORN_MAREN`, `TRAINER_PLASTIC_OX_BLACKTHORN_KEIRAN`, `TRAINER_PLASTIC_OX_BLACKTHORN_ANSEL`, `TRAINER_PLASTIC_OX_BLACKTHORN_SERA` (ids 987–991), sight battles, one after-line each | keep; owned by `plastic_ox/alpha/blackthorn.py` |
 | Gym statues | `PlasticOx_ClairGym` `(17,55)`, `(23,55)` | `FLAG_BADGE08_GET` | plaque; adds the player's name after the badge | keep |
-| Den elder | town `(26,13)` `BlackthornCity_EventScript_DenElder` | hidden by `FLAG_SYS_GAME_CLEAR` | stands in the Dragon's Den door `(26,12)` across the lake and says the POKéMON inside are far too powerful | keep; post-game content lives in `dragonsden-entrance-hns` |
+| Den elder | town `(26,13)`; `(27,13)` after `FLAG_SYS_GAME_CLEAR` | always visible | stands in the Dragon's Den door `(26,12)` and says the POKéMON inside are far too powerful; post-game he steps aside and lets the player in | keep; post-game content lives in `dragonsden-entrance-hns` |
 | City services | town `(27,48)` → `MAP_POKEMON_CENTER_JOHTO_HNS`; `(16,48)` → `MAP_BLACKTHORN_CITY_MART_HNS` | always | the shared Johto Center; Blackthorn's own Mart (Ultra Balls, Max Potions, Full Restores, Max Repels) | keep |
 
 ## Dialogue guidance

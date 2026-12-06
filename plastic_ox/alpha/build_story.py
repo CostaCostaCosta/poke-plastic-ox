@@ -485,7 +485,10 @@ def room(name, parent, boss, source="RustboroCity_Gym", objects=None, return_xy=
 
 
 def guide(mapname, index, name, destination, text, prerequisites=()):
-    replace_npc(mapname, index, name)
+    # index None: keep the script (other scripts and harnesses call it) but
+    # place no NPC for it.
+    if index is not None:
+        replace_npc(mapname, index, name)
     if name == 'WhitneyGuide':
         emit('Pox_WhitneyGuide::\n\tmsgbox Pox_Text_WhitneyGuide, MSGBOX_NPC\n\tend')
         speech('Pox_Text_WhitneyGuide', "I like watching the GYM challengers.|WHITNEY always gives them a tough battle!")
@@ -636,7 +639,8 @@ for i, (name, display, town, prereq, level, team) in enumerate(gymdata):
             # Entered through the Dojo's own door; BRUNO stands in the FRLG hall.
             manifest_event('SaffronCity_Dojo_Frlg', 'Bruno', 6, 5)
             continue
-        guide(town, {'Whitney':0,'Morty':0,'Blaine':1,'Bruno':0,'Clair':0}[name], name+'Guide', dest, f"{display}'s challenge is this way.", prereq if name=='Clair' else ())
+        # Blackthorn's Gym door is a plain door: no doorman stands in front of it.
+        guide(town, {'Whitney':0,'Morty':0,'Blaine':1,'Bruno':0,'Clair':None}[name], name+'Guide', dest, f"{display}'s challenge is this way.", prereq if name=='Clair' else ())
 speech("Pox_Text_Badge", "You received a GYM BADGE! A new challenge waits on the next road.")
 # Fortree: after Winona, LINDEN brings the DEVON SCOPE (reveals invisible
 # KECLEON, as in Emerald). He enters along the gym's row 4 from (7,4) and stops
@@ -1069,10 +1073,13 @@ links=[('RustboroCity',0,'MoonRoad','MtMoon_Cave_hns',10,11,'The mountain trail 
  ('CinnabarIsland_Frlg',None,'MossdeepRoad','MossdeepCity',38,13,'Our next port is MOSSDEEP.',[mansion]),
  ('MossdeepCity',0,'SaffronRoad','SaffronCity_hns',16,23,'The mainland service goes to SAFFRON.',[space]),
  ('SaffronCity_hns',2,'BlackthornRoad','BlackthornCity_hns',16,29,'The northern road to BLACKTHORN is open. CLAIR welcomes challengers whenever you are ready.',northern_ou),
- ('BlackthornCity_hns',1,'LeagueRoad','IndigoPlateau_hns',11,13,'The LEAGUE approach is open to holders of all eight BADGES.',badges),]
+ ('BlackthornCity_hns',False,'LeagueRoad','IndigoPlateau_hns',11,13,'The LEAGUE approach is open to holders of all eight BADGES.',badges),]
+# index False: the script only, no NPC (nobody stands in front of Blackthorn's Gym).
 for town,index,name,dest,x,y,text,req in links:
     travel(name,dest,x,y,text,req)
-    if index is not None:
+    if index is False:
+        pass
+    elif index is not None:
         replace_npc(town,index,name)
     else:
         add_npc(town,name,*{'MtMoon_Cave_hns':(11,10),'FortreeCity':(8,7),'CinnabarIsland_Frlg':(11,12)}[town])

@@ -223,6 +223,11 @@ static EWRAM_DATA u16 sPartyMenuItemId = 0;
 EWRAM_DATA u8 gBattlePartyCurrentOrder[PARTY_SIZE / 2] = {0}; // bits 0-3 are the current pos of Slot 1, 4-7 are Slot 2, and so on
 static EWRAM_DATA u8 sInitialLevel = 0;
 static EWRAM_DATA u8 sFinalLevel = 0;
+// Plastic Ox: Candy Bag level picker state.
+static EWRAM_DATA u8 sCandyBagLevels = 0;    // levels chosen; 0 = not chosen yet
+static EWRAM_DATA u8 sCandyBagMaxLevels = 0;
+static EWRAM_DATA s16 sCandyBagQuantity = 0;
+static EWRAM_DATA TaskFunc sCandyBagTask = NULL;
 
 // IWRAM common
 COMMON_DATA void (*gItemUseCB)(u8, TaskFunc) = NULL;
@@ -5818,6 +5823,106 @@ static void UNUSED DisplayExpPoints(u8 taskId, TaskFunc task, u8 holdEffectParam
     gTasks[taskId].func = task;
 }
 
+// Plastic Ox: the Candy Bag asks how many levels to give before leveling.
+static const u8 sText_CandyBagHowManyLevels[] = _("Raise {STR_VAR_1} by how\nmany levels?");
+
+static const struct WindowTemplate sCandyBagQuantityWindowTemplate =
+{
+    .bg = 2,
+    .tilemapLeft = 23,
+    .tilemapTop = 11,
+    .width = 5,
+    .height = 2,
+    .paletteNum = 14,
+    .baseBlock = 0x2E9,
+};
+
+static u32 GetCandyBagMaxLevels(struct Pokemon *mon)
+{
+    u32 level = GetMonData(mon, MON_DATA_LEVEL);
+    u32 cap = MAX_LEVEL;
+
+    if (B_RARE_CANDY_CAP && GetCurrentLevelCap() < cap)
+        cap = GetCurrentLevelCap();
+    return (level < cap) ? cap - level : 0;
+}
+
+static void PrintCandyBagQuantity(void)
+{
+    u8 windowId = sPartyMenuInternal->windowId[0];
+    u8 text[8];
+
+    // gStringVar4 still holds the prompt being printed, so build "x00" locally.
+    text[0] = CHAR_x;
+    ConvertIntToDecimalStringN(&text[1], sCandyBagQuantity, STR_CONV_MODE_LEADING_ZEROS, 2);
+    FillWindowPixelBuffer(windowId, PIXEL_FILL(1));
+    AddTextPrinterParameterized(windowId, FONT_NORMAL, text, 8, 1, TEXT_SKIP_DRAW, NULL);
+    CopyWindowToVram(windowId, COPYWIN_FULL);
+}
+
+static void CloseCandyBagQuantityWindow(void)
+{
+    ClearStdWindowAndFrameToTransparent(sPartyMenuInternal->windowId[0], FALSE);
+    ClearWindowTilemap(sPartyMenuInternal->windowId[0]);
+    PartyMenuRemoveWindow(&sPartyMenuInternal->windowId[0]);
+    ScheduleBgCopyTilemapToVram(2);
+}
+
+static void Task_CandyBagChooseLevels(u8 taskId)
+{
+    if (IsPartyMenuTextPrinterActive() == TRUE)
+        return;
+
+    if (AdjustQuantityAccordingToDPadInput(&sCandyBagQuantity, sCandyBagMaxLevels) == TRUE)
+    {
+        PrintCandyBagQuantity();
+    }
+    else if (JOY_NEW(A_BUTTON))
+    {
+        CloseCandyBagQuantityWindow();
+        ClearStdWindowAndFrameToTransparent(WIN_MSG, FALSE);
+        ClearWindowTilemap(WIN_MSG);
+        sCandyBagLevels = sCandyBagQuantity;
+        ItemUseCB_RareCandy(taskId, sCandyBagTask);
+    }
+    else if (JOY_NEW(B_BUTTON))
+    {
+        PlaySE(SE_SELECT);
+        CloseCandyBagQuantityWindow();
+        sCandyBagLevels = 0;
+        gTasks[taskId].func = Task_ReturnToChooseMonAfterText;
+    }
+}
+
+static bool32 TryStartCandyBagLevelPicker(u8 taskId, TaskFunc task, struct Pokemon *mon)
+{
+    u32 maxLevels;
+
+    if (gSpecialVar_ItemId != ITEM_CANDY_BAG || sCandyBagLevels != 0)
+        return FALSE;
+
+    maxLevels = GetCandyBagMaxLevels(mon);
+    if (maxLevels <= 1)
+    {
+        sCandyBagLevels = 1;
+        return FALSE;
+    }
+
+    sCandyBagMaxLevels = maxLevels;
+    sCandyBagQuantity = 1;
+    sCandyBagTask = task;
+    PlaySE(SE_SELECT);
+    GetMonNickname(mon, gStringVar1);
+    StringExpandPlaceholders(gStringVar4, sText_CandyBagHowManyLevels);
+    DisplayPartyMenuMessage(gStringVar4, TRUE);
+    sPartyMenuInternal->windowId[0] = AddWindow(&sCandyBagQuantityWindowTemplate);
+    DrawStdFrameWithCustomTileAndPalette(sPartyMenuInternal->windowId[0], FALSE, 0x4F, 13);
+    PrintCandyBagQuantity();
+    ScheduleBgCopyTilemapToVram(2);
+    gTasks[taskId].func = Task_CandyBagChooseLevels;
+    return TRUE;
+}
+
 void ItemUseCB_RareCandy(u8 taskId, TaskFunc task)
 {
     struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][gPartyMenu.slotId];
@@ -5827,17 +5932,33 @@ void ItemUseCB_RareCandy(u8 taskId, TaskFunc task)
     bool8 cannotUseEffect;
     u8 holdEffectParam = GetItemHoldEffectParam(*itemPtr);
 
+    if (TryStartCandyBagLevelPicker(taskId, task, mon))
+        return;
+
     sInitialLevel = GetMonData(mon, MON_DATA_LEVEL);
     if (!(B_RARE_CANDY_CAP && sInitialLevel >= GetCurrentLevelCap()))
     {
         BufferMonStatsToTaskData(mon, arrayPtr);
         cannotUseEffect = ExecuteTableBasedItemEffect(mon, *itemPtr, gPartyMenu.slotId, 0);
+        // Plastic Ox: Candy Bag applies the remaining chosen levels one candy at a time.
+        if (*itemPtr == ITEM_CANDY_BAG && !cannotUseEffect)
+        {
+            u32 i;
+            for (i = 1; i < sCandyBagLevels; i++)
+            {
+                if (B_RARE_CANDY_CAP && GetMonData(mon, MON_DATA_LEVEL) >= GetCurrentLevelCap())
+                    break;
+                if (ExecuteTableBasedItemEffect(mon, *itemPtr, gPartyMenu.slotId, 0))
+                    break;
+            }
+        }
         BufferMonStatsToTaskData(mon, &ptr->data[NUM_STATS]);
     }
     else
     {
         cannotUseEffect = TRUE;
     }
+    sCandyBagLevels = 0;
     PlaySE(SE_SELECT);
     if (cannotUseEffect)
     {
