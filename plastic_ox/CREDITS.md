@@ -21,6 +21,7 @@ Check the terms with the original artists before a public release.
 | --- | --- |
 | `sound/songs/midi/mus_hg_vs_{entei,raikou,suicune,ho_oh,lugia,kyogre_groudon}.mid` | [pokehns-expansion](https://github.com/PokemonHnS-Development/pokehns-expansion) commit `7be16745f7` ("Ported HGSS music engine-wide", dylanfalzone1). |
 | 80 `sound/direct_sound_samples/{hg,dp}_*.wav` added with them; `sound/voicegroups/hg_legend.inc` and its key splits/drumset | Same commit's samples and `voicegroup229`, trimmed by `plastic_ox/tools/port_hgss_songs.py`. The sample set matches CyanSMP64/pokeemerald@`dppt_hgss_music`, credited for Lance's `mus_hg_vs_champion`. |
+| `sound/songs/midi/mus_hg_vs_gym_leader.mid` (Johto Gym Leader battle), 3 more samples (`dp_cabassa_16`, `dp_whistle_c5_16`, `hg_choirc5`) and `sound/voicegroups/hg_gym.inc` | Same pokehns-expansion commit and `voicegroup229`, trimmed by `plastic_ox/tools/port_hgss_songs.py`. |
 
 Neither repository has a licence file; the compositions are Nintendo/Game Freak's. Check the
 terms with the porters before a public release. Details: `docs/legendary_battle_music.md`.

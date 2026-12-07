@@ -5361,6 +5361,15 @@ u16 GetBattleBGM(void)
                 return MUS_VS_CHAMPION;
             case TRAINER_PLASTIC_OX_BLUE:
                 return MUS_RG_VS_CHAMPION;
+            // Gym Leaders battle to their home region's theme. Hoenn gyms
+            // (Rustboro, Fortree, Mossdeep) keep the default Leader theme.
+            case TRAINER_PLASTIC_OX_WHITNEY:
+            case TRAINER_PLASTIC_OX_MORTY:
+            case TRAINER_PLASTIC_OX_CLAIR:
+                return MUS_HG_VS_GYM_LEADER;
+            case TRAINER_PLASTIC_OX_BLAINE:
+            case TRAINER_PLASTIC_OX_BRUNO:
+                return MUS_RG_VS_GYM_LEADER;
             }
         }
 

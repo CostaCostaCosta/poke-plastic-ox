@@ -209,3 +209,6 @@
 .include "sound/voicegroups/drumsets/hg_legend.inc"
 .include "sound/voicegroups/keysplits/hg_legend.inc"
 .include "sound/voicegroups/hg_legend.inc"
+.include "sound/voicegroups/drumsets/hg_gym.inc"
+.include "sound/voicegroups/keysplits/hg_gym.inc"
+.include "sound/voicegroups/hg_gym.inc"

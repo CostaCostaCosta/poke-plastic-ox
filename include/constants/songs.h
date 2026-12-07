@@ -553,6 +553,7 @@
 #define MUS_HG_VS_HO_OH             616 // HGSS Ho-Oh battle
 #define MUS_HG_VS_LUGIA             617 // HGSS Lugia battle
 #define MUS_HG_VS_KYOGRE_GROUDON    618 // HGSS Super-Ancient Pokémon battle (Rayquaza)
+#define MUS_HG_VS_GYM_LEADER        619 // Johto Gym Leader battle (HGSS theme)
 
 #define MUS_ROUTE118                0x7FFF  // Map is split into 2 music sections. controlled by GetCurrLocationDefaultMusic().
 
