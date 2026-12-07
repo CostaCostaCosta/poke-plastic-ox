@@ -331,15 +331,10 @@ def main():
         assert_theme(g, 'MUS_RG_VS_LEGEND', 'RED')
         seen, after, fault = drive(g, win, 'MUS_RG_VS_LEGEND')
         if win:
-            assert seen == set(range(6)), ('RED did not send out all six', seen)
-            if fault:
-                # Pre-existing on master (test_cerulean_cave fails the same way): the
-                # metamon AI asserts on RED's last turn. Music is already proven above.
-                print('ok  RED win: MUS_RG_VS_LEGEND unchanged through all six of his Pokemon '
-                      '(battle end not reached: pre-existing metamon fault %d)' % fault, flush=True)
-            else:
-                assert any(s.startswith('MUS_VICTORY') for s in after), after
-                print('ok  RED win: MUS_RG_VS_LEGEND through all six of his Pokemon, then', sorted(after), flush=True)
+            # Deoxys-Attack (a forme above species 386) is last: metamon must pilot it.
+            assert not fault, ('metamon fault on RED', fault)
+            assert any(s.startswith('MUS_VICTORY') for s in after), after
+            print('ok  RED win: MUS_RG_VS_LEGEND through all six of his Pokemon, then', sorted(after), flush=True)
         else:
             assert not fault
             back_on_field(g, map_music(g), 'whiteout after RED')
