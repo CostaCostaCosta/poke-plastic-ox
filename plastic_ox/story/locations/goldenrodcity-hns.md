@@ -33,6 +33,8 @@ One long commercial street on a slope, entered from `Route33_hns` in the south a
 
 **Must not:** stage a Rocket appearance (their three are Mt. Moon, Pokémon Tower, Silph); name Bill beside the network, Silph, or the Weather Institute; let anyone explain badges as a system; hand out the SquirtBottle before `FLAG_BADGE02_GET`; open Route 36 east or Saffron from here; say "convergence"; turn the suspended train into a plot clue.
 
+- **The Zapdos cordon (optional, `magnet_train.py`).** While Zapdos holds the Radio Tower (`PoxTrain_Phase` 1), four officers stand at `(27,22..25)`, the plaza's only opening, which closes off both the Radio Tower door `(16,22)` and the train station door `(24,21)`. The three plaza residents stay indoors. Officers have one line for each side of the line; the street residents at `(30,21)`, `(39,22)`, `(39,15)` and `(17,36)` talk about it, and again once it lifts. The only way in is the Magnet Train from Saffron. The station's NPCs and its gate attendant follow the same phases. Beating Zapdos's sage lifts the cordon for good.
+
 ## Key interactions
 
 | Interaction | Where | Trigger / state | Current behavior | Target behavior |
@@ -72,7 +74,7 @@ One long commercial street on a slope, entered from `Route33_hns` in the south a
 
 > PAVEMENT WALKER: The shops change hands every spring. This pavement has never been sold.
 
-- **Do not:** mention Rocket, Silph, the convergence, or the adaptive system; explain the badge system; let Whitney apologise or monologue; hand another NPC the lullaby or bench line as a joke; make the train station foreshadow anything.
+- **Do not:** mention Rocket, Silph, the convergence, or the adaptive system; explain the badge system; let Whitney apologise or monologue; hand another NPC the lullaby or bench line as a joke; make the train station foreshadow anything before New Mauville's generator runs.
 
 ## Inspiration
 

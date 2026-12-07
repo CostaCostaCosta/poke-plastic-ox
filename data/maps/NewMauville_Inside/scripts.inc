@@ -1,7 +1,7 @@
 NewMauville_Inside_MapScripts::
 	map_script MAP_SCRIPT_ON_RESUME, NewMauville_Inside_OnResume
-	map_script MAP_SCRIPT_ON_TRANSITION, NewMauville_Inside_OnTransition
-	map_script MAP_SCRIPT_ON_LOAD, NewMauville_Inside_OnLoad
+	map_script MAP_SCRIPT_ON_TRANSITION, PoxTrain_MauvilleOnTransition
+	map_script MAP_SCRIPT_ON_LOAD, PoxTrain_MauvilleOnLoad
 	.byte 0
 
 NewMauville_Inside_OnResume:

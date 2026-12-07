@@ -50,7 +50,7 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "GoldenrodCity_EventScript_Npc4",
+      "script": "PoxTrain_Street4",
       "flag": "0"
     },
     {
@@ -63,7 +63,7 @@
       "movement_range_y": 2,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "GoldenrodCity_EventScript_Npc7",
+      "script": "PoxTrain_Street7",
       "flag": "0"
     },
     {
@@ -76,7 +76,7 @@
       "movement_range_y": 2,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "GoldenrodCity_EventScript_Npc8",
+      "script": "PoxTrain_Street8",
       "flag": "0"
     },
     {
@@ -90,7 +90,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "GoldenrodCity_EventScript_Npc9",
-      "flag": "0"
+      "flag": "FLAG_TEMP_7"
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_FAT_MAN_HNS",
@@ -103,7 +103,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "GoldenrodCity_EventScript_Npc12",
-      "flag": "0"
+      "flag": "FLAG_TEMP_7"
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_WOMAN_2",
@@ -128,7 +128,7 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "GoldenrodCity_EventScript_Npc19",
+      "script": "PoxTrain_Street19",
       "flag": "0"
     },
     {
@@ -180,8 +180,8 @@
       "movement_range_y": 2,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "GoldenrodCity_EventScript_Npc21",
-      "flag": "0"
+      "script": "PoxTrain_Street21",
+      "flag": "FLAG_TEMP_7"
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_OLD_MAN_HNS",
@@ -195,6 +195,62 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "GoldenrodCity_EventScript_Npc22",
       "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_POX_CORDON_1",
+      "graphics_id": "OBJ_EVENT_GFX_POLICEMAN",
+      "x": 27,
+      "y": 22,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PoxTrain_Officer1",
+      "flag": "FLAG_TEMP_6"
+    },
+    {
+      "local_id": "LOCALID_POX_CORDON_2",
+      "graphics_id": "OBJ_EVENT_GFX_POLICEMAN",
+      "x": 27,
+      "y": 23,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PoxTrain_Officer2",
+      "flag": "FLAG_TEMP_6"
+    },
+    {
+      "local_id": "LOCALID_POX_CORDON_3",
+      "graphics_id": "OBJ_EVENT_GFX_POLICEMAN",
+      "x": 27,
+      "y": 24,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PoxTrain_Officer3",
+      "flag": "FLAG_TEMP_6"
+    },
+    {
+      "local_id": "LOCALID_POX_CORDON_4",
+      "graphics_id": "OBJ_EVENT_GFX_POLICEMAN",
+      "x": 27,
+      "y": 25,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PoxTrain_Officer4",
+      "flag": "FLAG_TEMP_6"
     }
   ],
   "warp_events": [

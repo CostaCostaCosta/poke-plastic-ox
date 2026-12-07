@@ -712,7 +712,7 @@ SEA = {
     'MAP_CINNABAR_ISLAND': ('gPoxUUCinnabarIsland', 1, SEA_SURF),
     'MAP_ROUTE19': ('gPoxUURoute19', 4, SEA_SURF),
 }
-# The islet at the foot of ROUTE 19 (x 12..16, y 51..54) is a patch of tall
+# The islet at the foot of ROUTE 19 (grass x 10..15, y 52..56) is a patch of tall
 # grass the player surfs to from MOSSDEEP, before the gym or the Space Center:
 # half MILTANK, half TAUROS (slots 20/20/10/10/10/10/5/5/4/4/1/1).
 SEA_LAND = {

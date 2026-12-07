@@ -7,54 +7,42 @@ stage: "11 — Mossdeep and the Space Center (optional, after badge 6)"
 depth: supporting
 wiki: newmauville-inside
 maps: [NewMauville_Inside]
-flags: [FLAG_POX_CAUGHT_RAIKOU, FLAG_BADGE06_GET, FLAG_POX_TOURNAMENT_REWARD_3]
+flags: [FLAG_POX_CAUGHT_RAIKOU, FLAG_POX_BEAT_RAIKOU_SAGE, FLAG_BADGE06_GET]
 trainers: [TRAINER_PLASTIC_OX_RAIKOU_SAGE]
 items: [ITEM_NEW_MAUVILLE_KEY]
-status: drafted
+status: implemented
 ---
 
 # New Mauville
 
 ## Snapshot
 
-A sealed power plant under Route 110 with an old generator still running hot and nobody minding it. Raikou has settled at the generator's foot, and a sage from the Burned Tower keeps watch beside it. It's an optional legendary home after badge 6: switch the machine off, earn the sage's blessing, and Raikou can come with you. The mood is a quiet, hot, humming room that calms down once you've been through it.
+A sealed power plant under Route 110 whose generator went cold years ago, and yet the wires leaving it still carry current to every city. Raikou and Zapdos stand beside the dead machine; their charge is what keeps the region's lamps lit. The Magnet Train needs the plant's steady feed, so it is dead. A sage from the Burned Tower keeps watch. It's an optional legendary home after badge 6: earn Raikou's trust, wake the generator, and watch Zapdos leave for Goldenrod (story bible, "Raikou" and "Zapdos"; code in `plastic_ox/alpha/magnet_train.py`).
 
 ## Plot points
 
-1. **Key.** `ITEM_NEW_MAUVILLE_KEY` is REX's OU-round (sixth) prize at the Goldenrod Underground tournament (`PoxTournament_Reward3`, `FLAG_POX_TOURNAMENT_REWARD_3`). REX tells the player to quiet the generator, then meet the sage.
+1. **Key.** `ITEM_NEW_MAUVILLE_KEY` comes from the STATIONMASTER in `SaffronCity_TrainStation_hns` (`PoxTrain_Stationmaster`): Saffron has power, the rails don't, and the line has always drawn from New Mauville. (It used to be the tournament's OU prize; that is now the STEEL tablet.)
 2. **Door.** `NewMauville_Entrance` (owned by the `route110` note) opens only with the key and `FLAG_BADGE06_GET`. Without both, `PoxTournament_ResetMauvilleDoor` keeps it shut.
-3. **The plant.** Blue and green floor switches move the barriers. Three Voltorb sit disguised as item balls. Both are vanilla and stay that way.
-4. **Sage before the switch.** `PoxTournament_Raikou` at `(31,6)` with `VAR_NEW_MAUVILLE_STATE` ≠ 2: the generator is upsetting Raikou, so find the red stop switch.
-5. **Red switch.** `NewMauville_Inside_EventScript_RedButton` sets `VAR_NEW_MAUVILLE_STATE` to 2 and turns the generator tiles off.
-6. **Sage battle → Raikou.** `pox_legendary_sage` runs `TRAINER_PLASTIC_OX_RAIKOU_SAGE`, then offers Raikou at Lv.55 with a guaranteed catch. `FLAG_POX_CAUGHT_RAIKOU` hides both objects, and the sage reappears in the Ecruteak sage office (`ecruteakcity-hns`) and counts toward the Bellchime Trail keeper's five.
+3. **Cold on arrival.** `PoxTrain_MauvilleOnLoad` moves `VAR_NEW_MAUVILLE_STATE` from 1 (door open) to 2 (generator cold) and shows the cold generator tiles; ZAPDOS `(35,6)` stands by RAIKOU `(31,7)` and the sage `(31,6)`.
+4. **The sage explains, then battles.** `PoxTournament_Raikou` → `pox_legendary_sage` (`TRAINER_PLASTIC_OX_RAIKOU_SAGE`): the legends are carrying the region's power; lamps forgive a wild current, a magnet train does not; Raikou has carried enough. Beating the sage earns Raikou (Lv.55, guaranteed catch) and sends the sage home to Ecruteak.
+5. **Red switch.** `PoxTrain_RedSwitch` (coord trigger `(33,6)`, state 2) is stuck until `FLAG_POX_BEAT_RAIKOU_SAGE`. Then the generator roars to life (state 3), ZAPDOS bursts up the cooling shaft (white flash, thunder) and an uncaught RAIKOU lies down by the humming machine. ZAPDOS now waits on the Goldenrod Radio Tower (`goldenrodcity-radiotower-5f-hns`).
+6. **Voltorb and barriers** are vanilla and stay that way.
 
-**Must not:** make Raikou or the generator evidence for the convergence's cause; have anyone explain why a Johto legend chose a Hoenn ruin; turn the plant into a Team Rocket or Silph site; name the other beasts' homes.
+**Must not:** make Raikou or the generator evidence for the convergence's cause; turn the plant into a Team Rocket or Silph site; name the other beasts' homes.
 
 ## Key interactions
 
-| Interaction | Where | Trigger / state | Current behavior | Target behavior |
-| --- | --- | --- | --- | --- |
-| Sage | `(31,6)` `PoxTournament_Raikou` | no badge 6 or no key | "The ancient power remains sealed." (shared seal text) | normally unreachable because the door enforces the same gate; keep it as a fallback |
-| Sage | `(31,6)` | generator on | `PoxTournament_Text_Power`, two lines | keep the request, add one line about how long they've been keeping watch |
-| Sage | `(31,6)` | generator off | `PoxTournament_Text_Raikou` → battle | an intro that says Raikou chose this place, rather than one that only names Morty |
-| Raikou | `(31,7)` | same script as the sage | runs the sage script | keep; play `SPECIES_RAIKOU`'s cry on first talk before the generator is off |
-| Generator | bg events `(32..35,2..4)` | `VAR_NEW_MAUVILLE_STATE` | vanilla heat / quieted text | keep the vanilla text |
-| Red switch | `(33,6)` | once | stops the generator | keep |
-| Voltorb ×3 | `(25,18)`, `(6,11)`, `(13,10)` | vanilla flags | wild Lv.25 | keep; they live in the plant too |
+| Interaction | Where | Trigger / state | Behavior |
+| --- | --- | --- | --- |
+| Sage / Raikou | `(31,6)`, `(31,7)` `PoxTournament_Raikou` | badge 6 + key | power explanation, then the sage battle and the capture |
+| Zapdos | `(35,6)` `PoxTrain_MauvilleZapdos` | state 2, Zapdos not met on the tower | cry and one line; no battle here |
+| Generator | bg events `(32..35,2..4)` `PoxTrain_Generator` | state 3 or not | cold and dusty, cables warm / humming, current on the rail feed |
+| Red switch | `(33,6)` `PoxTrain_RedSwitch` | state 2 | stuck before the sage; afterwards wakes the generator and Zapdos leaves |
 
 ## Dialogue guidance
 
-- **The sage** has been here a while and smells of ozone. They're patient, practical and a little proud of Raikou's choice, like a wildlife keeper. Their voice differs from the Entei sage: this one talks about weather and sound, not heat and ash.
-- **REX** (tournament) only points the way; no lore.
+- **The sage** is patient and practical, a wildlife keeper who talks about weather and current, not heat and ash.
 - Nobody else speaks here. The plant is empty of people on purpose.
-
-> SAGE: The machine roars and it answers. Neither will rest until one of them goes quiet.
-
-> SAGE: It ran from the tower looking for a storm. This was the nearest thing.
-
-> SAGE: It stopped pacing once the hum went out. I think it will stay, or go with someone it trusts.
-
-- **Do not:** say "convergence" aloud; call Raikou lost or a prisoner (it chose this place); reuse the Entei sage's lines or `PoxTournament_Text_Regi` wording; explain where the generator's power goes.
 
 ## Inspiration
 
@@ -64,13 +52,9 @@ A sealed power plant under Route 110 with an old generator still running hot and
 
 ## Implementation hooks
 
-- Wiki page: `newmauville-inside.html` (listed in `EXTRA_PAGES` in `plastic_ox/wiki/build_wiki.py`, since no seam reaches it).
-- Map: `NewMauville_Inside`. Its one warp goes back to `NewMauville_Entrance`, which belongs to `route110`.
-- Objects `LOCALID_POX_RAIKOU_SAGE` / `LOCALID_POX_RAIKOU` are generator-owned: `plastic_ox/alpha/tournament.py` (`actors('NewMauville_Inside', ...)`). Edit there, not in `map.json`.
-- Scripts: `data/scripts/plastic_ox_tournament.inc` (`PoxTournament_Raikou`, `PoxTournament_PowerOn`, `PoxTournament_RaikouBattle`, `PoxTournament_LegendLocked`) is emitted from `plastic_ox/alpha/tournament/events.inc`. The macro lives in `data/scripts/plastic_ox_legendary_sages.inc`.
-- Trainer: `TRAINER_PLASTIC_OX_RAIKOU_SAGE` (party source `plastic_ox/alpha/tournament/trainers.party`).
-- Flags/vars: `FLAG_POX_CAUGHT_RAIKOU`, `FLAG_BADGE06_GET`, `FLAG_POX_TOURNAMENT_REWARD_3`, `VAR_NEW_MAUVILLE_STATE` (0 sealed, 1 open, 2 generator off).
-- Known gaps: all three sage lines are generic; the intro names Morty but not why Raikou is here; there's no harness for this map yet, so a `plastic_ox/demo/test_new_mauville.py` should cover the key → door → switch → sage → catch path.
+- Objects `LOCALID_POX_RAIKOU_SAGE` / `LOCALID_POX_RAIKOU` come from `plastic_ox/alpha/tournament.py`; `LOCALID_POX_MAUVILLE_ZAPDOS`, the switch and generator scripts and the map-script headers from `plastic_ox/alpha/magnet_train.py` (scripts in `magnet_train/events.inc`). Edit there, not in `map.json`.
+- `VAR_NEW_MAUVILLE_STATE`: 0 sealed, 1 door open, 2 generator cold, 3 generator running.
+- Harness: `plastic_ox/demo/test_magnet_train.py`; `test_tournament.py --downstream` covers the door and the Raikou capture.
 
 ## Open questions
 

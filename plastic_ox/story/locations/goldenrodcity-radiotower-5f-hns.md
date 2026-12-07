@@ -3,66 +3,59 @@ title: Goldenrod Radio Tower 5F
 slug: goldenrodcity-radiotower-5f-hns
 kind: Building
 act: 4
-stage: "12 — Saffron opens (optional, after New Mauville's generator and the Space Center)"
+stage: "12 — Saffron opens (optional, after New Mauville's generator wakes)"
 depth: supporting
 wiki: none
 maps: [GoldenrodCity_RadioTower_5F_hns]
-flags: [FLAG_POX_CAUGHT_ZAPDOS, FLAG_POX_STORY_SPACE_CENTER, FLAG_POX_CAUGHT_SUICUNE, FLAG_POX_RANG_CLEAR_BELL]
+also_maps: [GoldenrodCity_RadioTower_1F_hns, GoldenrodCity_RadioTower_2F_hns, GoldenrodCity_RadioTower_3F_hns, GoldenrodCity_RadioTower_4F_hns]
+flags: [FLAG_POX_CAUGHT_ZAPDOS, FLAG_POX_BEAT_ZAPDOS_SAGE, FLAG_POX_RADIO_TOP_OPEN, FLAG_POX_CAUGHT_SUICUNE, FLAG_POX_RANG_CLEAR_BELL]
 trainers: [TRAINER_PLASTIC_OX_ZAPDOS_SAGE]
 items: [ITEM_CLEAR_BELL]
-status: drafted
+status: implemented
 ---
 
 # Goldenrod Radio Tower 5F
 
 ## Snapshot
 
-The director's floor at the top of the Radio Tower: an office on the west side, a studio on the east, and the aerial overhead. For most of the game it is three people at work. Once New Mauville's generator is quiet and the OU region is open, Zapdos has moved into the closed east studio with a sage beside it. Catching it earns the CLEAR BELL, which brings Morty up to the Burned Tower door in Ecruteak; he meets the player again below.
+The director's floor at the top of the Radio Tower: an office on the west side, a studio on the east, and the mast overhead. For most of the game it is a working building with ordinary people in it. The moment New Mauville's generator wakes, Zapdos lands on the mast and settles in the east studio with a sage behind it; the city flickers, the police close the plaza, and the staff shelter inside. The player arrives by Magnet Train inside the cordon (`magnet_train.py`, story bible "Zapdos"). Catching Zapdos earns the CLEAR BELL, which brings Morty up to the Burned Tower door in Ecruteak.
 
 ## Plot points
 
-1. **An ordinary office.** The director `(11,9)`, the studio director `(29,5)` ("The roof aerial handles storms.") and the visitor `(20,12)` keep their Goldenrod import lines. Nothing here is a quest until the generator goes off.
-2. **The static.** The engineer `PoxRadioTower_Engineer` `(30,13)` has three states: clean signal (generator running); static every night and the east studio closed (generator off, no OU); and a guest in the east studio with a man in robes (generator off and OU). He never names Zapdos and never connects it to New Mauville beyond "that old generator down south went dark."
-3. **Zapdos and its sage.** ZAPDOS `(27,7)` with its sage `(27,8)` in front, both on `PoxRadioTower_ZapdosSage` (`pox_legendary_sage`, `TRAINER_PLASTIC_OX_ZAPDOS_SAGE`, Lv 55, ADV OU). They are hidden on transition by `FLAG_TEMP_1` unless `VAR_NEW_MAUVILLE_STATE == 2`, `FLAG_POX_STORY_SPACE_CENTER` is set and `FLAG_POX_CAUGHT_ZAPDOS` is clear. Beat the sage and any ball catches Zapdos. Afterwards the sage stands in the Ecruteak sage office at `(4,8)`.
-4. **The CLEAR BELL.** Once Zapdos is caught, the engineer hands over `ITEM_CLEAR_BELL` (dug from the transmitter footing; it rang on its own the night Zapdos arrived; "old Ecruteak work"). He gives it once and then has an after line.
-5. **Hand-off.** The bell is for Morty, who has waited under the Burned Tower since badge 3 (`plasticox-burnedtowerb1f`). Nobody here names him. The director's line about a bell tower in Ecruteak "before the fire" is the only pointer.
+1. **Three phases.** Every NPC on 1F–5F and in the train station reads `PoxTrain_Phase`: 0 before the generator runs (their ordinary jobs), 1 while Zapdos holds the tower (static, sheltering, the glowing mast), 2 once its sage is beaten or it is caught (the day as a story they tell). Scripts are in `plastic_ox/alpha/goldenrod/GoldenrodCity_RadioTower_*F_hns.inc`.
+2. **The stairs.** The 4F guards on both 5F staircases (`LOCALID_POX_RADIO_STUDIO_GUARD` `(19,5)`, `LOCALID_POX_RADIO_AERIAL_GUARD` `(29,5)`) refuse in phase 0. In phase 1 they let the player up for the director and set `FLAG_POX_RADIO_TOP_OPEN`, which hides them for good. Phase 2 also opens them, for a save that never came up.
+3. **Zapdos and its sage.** ZAPDOS `(27,7)` with its sage `(27,8)`, both on `PoxRadioTower_ZapdosSage` (`pox_legendary_sage`, `TRAINER_PLASTIC_OX_ZAPDOS_SAGE`, Lv 55, ADV OU). Shown while `VAR_NEW_MAUVILLE_STATE == 3` and `FLAG_POX_CAUGHT_ZAPDOS` is clear; the sage hides once `FLAG_POX_BEAT_ZAPDOS_SAGE` is set and goes home to the Ecruteak sage office `(4,8)`. A knocked-out Zapdos waits here again with no cordon outside.
+4. **The engineer** `PoxRadioTower_Engineer` `(30,13)`: clean signal (phase 0); the guest in the east studio and the man in robes (phase 1); the bird still under his mast (sage beaten, Zapdos uncaught); then the CLEAR BELL once Zapdos is caught (dug from the transmitter footing; rang on its own the night Zapdos landed; "old Ecruteak work"), and an after line.
+5. **Hand-off.** The bell is for Morty, who has waited under the Burned Tower since badge 3 (`plasticox-burnedtowerb1f`). Nobody here names him.
 
-**Must not:** say "convergence"; explain why Zapdos chose the tower beyond the storm and the aerial; name Morty, Suicune or Raikou; make the static a Rocket plot (the Radio Tower takeover is not in v7); open the aerial or the roof, since there is no roof map.
+**Must not:** say "convergence"; name Morty, Suicune or Raikou; make the static a Rocket plot (the Radio Tower takeover is not in v7); open the roof, since there is no roof map.
 
 ## Key interactions
 
 | Interaction | Where | Trigger / state | Behavior |
 | --- | --- | --- | --- |
-| Engineer | `(30,13)` `PoxRadioTower_Engineer` | `VAR_NEW_MAUVILLE_STATE`, `FLAG_POX_STORY_SPACE_CENTER`, `FLAG_POX_CAUGHT_ZAPDOS`, `checkitem ITEM_CLEAR_BELL` | four lines; gives the CLEAR BELL once Zapdos is caught |
+| Engineer | `(30,13)` `PoxRadioTower_Engineer` | `VAR_NEW_MAUVILLE_STATE`, `FLAG_POX_BEAT_ZAPDOS_SAGE`, `FLAG_POX_CAUGHT_ZAPDOS`, `checkitem ITEM_CLEAR_BELL` | four lines; gives the CLEAR BELL once Zapdos is caught |
 | Zapdos sage | `(27,8)`, ZAPDOS `(27,7)` `PoxRadioTower_ZapdosSage` | shown by the on-transition script | sage battle, then reward capture; `FLAG_POX_CAUGHT_ZAPDOS` |
-| Studio director | `(29,5)` | always | "The roof aerial handles storms." (kept: it reads differently afterwards) |
-| Sage office | `EcruteakCity_SageOffice2_hns` `(4,8)` | `FLAG_POX_CAUGHT_ZAPDOS` | the Zapdos sage is home and counts toward five |
+| Director / producer / visitor | `(11,9)`, `(29,5)`, `(20,12)` | `PoxTrain_Phase` | three lines each; the director asks the player for help in phase 1 |
+| 4F stair guards | `(19,5)`, `(29,5)` on 4F | `PoxTrain_Phase` | step aside in phases 1–2 and set `FLAG_POX_RADIO_TOP_OPEN` |
+| Sage office | `EcruteakCity_SageOffice2_hns` `(4,8)` | `FLAG_POX_BEAT_ZAPDOS_SAGE` | the Zapdos sage is home and counts toward five |
 
 ## Dialogue guidance
 
-- **The engineer** is practical and a bit fed up. He talks about bands, gauges, inspectors and footings, and goes along with the man in robes because arguing sounds like more work.
-- **The sage** is one of Morty's: courteous and unhurried, and he talks about the sky rather than the Pokémon's power.
-
-> ENGINEER: Static on every band since that old generator down south went dark. Same hour, every night.
-
-> SAGE: When the storm under HOENN went out, this one went looking for the next loudest sky.
+- **Staff** are proud, tired professionals. Before: their small jobs. During: frightened but funny, sheltering, nobody on the air. After: the day turned into a story they tell.
+- **The engineer** stays dry and technical; **the director** is formal and asks for help once.
+- **Do not:** say "convergence"; explain why Zapdos chose the tower beyond "the tallest wire".
 
 ## Inspiration
 
-- **Zapdos at the Power Plant (Red/Blue):** an electric bird living in human machinery.
-- **The Clear Bell (Crystal):** the Radio Tower director gives the bell that calls Suicune to the Tin Tower. Here an engineer gives it, and the Burned Tower answers it.
+- **Lightning strikes on broadcast masts:** off-air nights, scorched gear, meters reading full with nothing plugged in. It becomes the static and the warm cables.
+- **Police cordons around a storm-damaged block:** worried officers, residents kept indoors, one way in. It becomes the plaza line.
 
 ## Implementation hooks
 
-- Owner: `plastic_ox/alpha/clear_bell.py` (+ `clear_bell/events.inc`, `clear_bell/trainers.party`), hooked last in `region_v7.apply_region`; writes `data/scripts/plastic_ox_clear_bell.inc`.
-- Map: `GoldenrodCity_RadioTower_5F_hns`, on-transition `PoxRadioTower_OnTransition`.
-- Flags: `FLAG_POX_CAUGHT_ZAPDOS` (`POX_EXT_FLAGS_START + 14`); gates `VAR_NEW_MAUVILLE_STATE`, `FLAG_POX_STORY_SPACE_CENTER`.
-- Trainer: `TRAINER_PLASTIC_OX_ZAPDOS_SAGE` = 964.
-- Item: `ITEM_CLEAR_BELL` = 892 (key item, Soothe Bell icon).
-- Harness: `plastic_ox/demo/test_clear_bell.py`.
+- Harnesses: `plastic_ox/demo/test_magnet_train.py` (cordon, train, stairs, 5F), `plastic_ox/demo/test_clear_bell.py` (5F states, bell, Morty).
+- Generators: `plastic_ox/alpha/clear_bell.py` (5F actors and engineer), `plastic_ox/alpha/magnet_train.py` (cordon, train, 4F guard ids), `plastic_ox/alpha/goldenrod.py` (floor NPC scripts).
 
 ## Open questions
 
-- No wiki page: the wiki only builds route, town, city and cave maps, and this is an indoor map. Its content shows on the region page through this note.
-- Port a roof map so Zapdos sits on the aerial itself?
-- Should the visitor `(20,12)` react to the static too?
+- No wiki page: the floor is reached only through the tower and has no seam of its own. Should the Radio Tower get one page covering 1F–5F?

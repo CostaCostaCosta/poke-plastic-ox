@@ -24,7 +24,7 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "PoxGoldenrod_GoldenrodCity_TrainStation_hns_0",
+      "script": "PoxTrain_GoldenrodGate",
       "flag": "0",
       "local_id": "LOCALID_GOLDENROD_CITY_TRAIN_STATION_ATTENDANT"
     },

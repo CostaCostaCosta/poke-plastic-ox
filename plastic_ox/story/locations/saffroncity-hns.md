@@ -7,7 +7,7 @@ stage: "10 — Saffron hub"
 depth: full
 wiki: saffroncity-hns
 maps: [SaffronCity_hns]
-also_maps: [SaffronCity_Dojo_Frlg, SilphCo_1F_Frlg, SilphCo_11F_Frlg, SaffronCity_House_Frlg, SaffronCity_MrPsychicsHouse_Frlg, PlasticOx_BrunoGym, PlasticOx_Silph]
+also_maps: [SaffronCity_TrainStation_hns, SaffronCity_Dojo_Frlg, SilphCo_1F_Frlg, SilphCo_11F_Frlg, SaffronCity_House_Frlg, SaffronCity_MrPsychicsHouse_Frlg, PlasticOx_BrunoGym, PlasticOx_Silph]
 flags: [FLAG_POX_STORY_SPACE_CENTER, FLAG_POX_STORY_SILPH, FLAG_POX_HIDE_SILPH_GRUNT_1, FLAG_POX_HIDE_SILPH_GRUNT_2, FLAG_POX_HIDE_SILPH_GRUNT_3, FLAG_POX_HIDE_SILPH_GIOVANNI, FLAG_POX_DOJO_PRIZE, FLAG_POX_SILPH_MASTER_BALL, FLAG_POX_HIDE_SILPH_STAFF]
 badges: [7]
 trainers: [TRAINER_PLASTIC_OX_BRUNO, TRAINER_PLASTIC_OX_DOJO_KENJI, TRAINER_PLASTIC_OX_DOJO_NOB, TRAINER_PLASTIC_OX_DOJO_RYOTA, TRAINER_PLASTIC_OX_DOJO_DAISUKE, TRAINER_PLASTIC_OX_SILPHGRUNT1, TRAINER_PLASTIC_OX_SILPHGRUNT2, TRAINER_PLASTIC_OX_SILPHGRUNT3, TRAINER_PLASTIC_OX_GIOVANNI]
@@ -29,6 +29,8 @@ A grey, dense city centre that has been shut for most of the game and now stands
 5. **The world stays merged.** The terminal ends with `EXISTING GEOGRAPHY: RETAINED` and the boundaries no longer moving. Nothing un-merges, in the tower or on the street.
 6. **The north road.** `(30,6)` opens after Giovanni is beaten (not Bruno); a SILPH scientist blocks the gatehouse until then, and leads to `Route34_hns` (arriving at `(31,65)`), then Route 115 and Blackthorn (see `route34-hns.md`). It used to lead to the empty `Route5_hns`, now retired.
 7. **Must not:** name Bill anywhere in this city, say Rocket created the convergence, name or hint at the system's creator, have civilians know what is inside Silph before the player does, or let Bruno battle before Giovanni is beaten.
+
+8. **The train station.** The north door `(17,14)` opens onto `SaffronCity_TrainStation_hns` (the Goldenrod station layout). Its STATIONMASTER starts the Magnet Train line: the NEW MAUVILLE KEY first ("SAFFRON has power, but the rails are dead"), then, once New Mauville's generator runs, the RAIL PASS and the news that Goldenrod's Radio Tower plaza is closed. The gate attendant rides the train to Goldenrod with the pass. A grandmother and a commuter waiting for the line follow the same three phases (`PoxTrain_Phase`). See `plastic_ox/alpha/magnet_train.py`.
 
 ## Key interactions
 
