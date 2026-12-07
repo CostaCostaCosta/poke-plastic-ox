@@ -8,7 +8,7 @@ depth: supporting
 wiki: mtsilver-1f-waterfallroom-hns
 maps: [MtSilver_1F_WaterfallRoom_hns]
 also_maps: [MtSilver_1F_ItemRoom_hns, MtSilver_1F_MoltresRoom_hns, MtSilver_MountainSide_hns, MtSilver_2F_hns, MtSilver_Snow_hns, MtSilver_3F_hns, MtSilver_SummitDay_hns]
-flags: [FLAG_SYS_GAME_CLEAR, FLAG_POX_TRAINER_RED, FLAG_POX_CAUGHT_MEWTWO, FLAG_POX_RED_RESTING]
+flags: [FLAG_SYS_GAME_CLEAR, FLAG_POX_PG_BEAT_DR_FUJI, FLAG_POX_TRAINER_RED, FLAG_POX_CAUGHT_MEWTWO, FLAG_POX_RED_RESTING]
 trainers: [TRAINER_PLASTIC_OX_RED]
 status: implemented
 ---
@@ -21,7 +21,7 @@ The post-game dungeon. A rock knoll in the grass nook on the west bank of Route 
 
 ## Plot points
 
-1. **Sealed until the record is made.** A League officer (`Route24_EventScript_CaveGuard`, `(8,11)`) stands in the cave mouth and is hidden by `FLAG_SYS_GAME_CLEAR`. Before the Hall of Fame he explains the closure; afterwards he is simply gone.
+1. **Sealed until DR. FUJI says otherwise.** A League officer stands in the cave mouth (`CeruleanCity_Frlg` `(1,13)`). Before the Hall of Fame he explains the closure. For a Champion he says a former researcher had the cave restricted and points at BLAINE on CINNABAR (the postgame Mew line, `plastic_ox/alpha/POSTGAME_LEGENDARIES.md`). Once DR. FUJI is beaten on Faraway Island (`FLAG_POX_PG_BEAT_DR_FUJI`) he stands aside and mentions a young man in a red cap.
 2. **The climb.** Wild Pokémon are the HNS Mt. Silver tables at Lv.60–69, with UNOWN (random letters) and WOBBUFFET added to every land table. Breakable rocks on 2F stay; item balls, decorative Pokémon and donor NPCs were not imported.
 3. **RED and MEWTWO.** `MtSilver_SummitDay_hns` `(10,6)` RED, `(11,6)` MEWTWO, both running into `PoxCeruleanCave_RedBattle`. RED's ADV Ubers six (Mewtwo, Kyogre, Metagross, Snorlax, Latios, Deoxys-Attack) is the final battle of the game.
 4. **The ending.** A win sets `FLAG_POX_TRAINER_RED`, shows the player's trainer card (`PoxShowPlayerTrainerCard`), then `GameClear`: the Hall of Fame records and displays the team, and the credits roll. A loss is an ordinary whiteout after RED's "…"; RED stays.
@@ -33,7 +33,7 @@ The post-game dungeon. A rock knoll in the grass nook on the west bank of Route 
 
 | Interaction | Where | Trigger / state | Current behavior | Target behavior |
 | --- | --- | --- | --- | --- |
-| Cave guard | `Route24_hns` `(8,11)` `Route24_EventScript_CaveGuard` | hidden by `FLAG_SYS_GAME_CLEAR` | explains the closure | keep |
+| Cave guard | `CeruleanCity_Frlg` `(1,13)` `CeruleanCity_EventScript_CeruleanCaveGuard` | always present; aside at `(2,13)` on `FLAG_POX_PG_BEAT_DR_FUJI` | closure / BLAINE breadcrumb / "free to enter", red cap | keep |
 | Cave door | `Route24_hns` `(8,10)` | warp 0 | to `MtSilver_1F_WaterfallRoom_hns` warp 0 `(43,46)` | keep |
 | RED | `MtSilver_SummitDay_hns` `(10,6)` `PoxCeruleanCave_Red` | `TRAINER_PLASTIC_OX_RED`, hidden by `FLAG_POX_RED_RESTING` | silent battle, then trainer card, Hall of Fame, credits; returns after each new League win | keep |
 | MEWTWO | `MtSilver_SummitDay_hns` `(11,6)` `PoxCeruleanCave_Mewtwo` | hidden by `FLAG_POX_CAUGHT_MEWTWO` | before RED is beaten: cry, one line, then RED's battle; after: reward battle, any ball catches it | keep |

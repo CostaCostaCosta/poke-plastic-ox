@@ -3,11 +3,11 @@
 
 Static part: Cerulean City's FRLG cave mouth (reached by surfing south from
 Route 24) and the waterfall room warp to each other;
-the cave guard hides on FLAG_SYS_GAME_CLEAR; every imported cave table offers
+the cave guard stays until DR. FUJI is beaten (postgame_mew.py); every imported cave table offers
 UNOWN and WOBBUFFET; RED (trainer 958) carries exactly the requested team and
 records his win in FLAG_POX_TRAINER_RED.
 Emulator part (mGBA, needs pokeemerald.gba): before the Hall of Fame the guard
-blocks the cave; after it the player walks into the cave and back out with
+blocks the cave, and still does after it until DR. FUJI is beaten; then the player walks into the cave and back out with
 the D-pad; a loss to RED leaves him on the summit; a win shows the player's
 trainer card, then the Hall of Fame and credits, and records the victory.
 """
@@ -51,12 +51,12 @@ def static_checks() -> None:
         1, 12, "MAP_MT_SILVER_1F_WATERFALL_ROOM_HNS", "0"), mouth
     assert fall["warp_events"][0]["dest_map"] == "MAP_CERULEAN_CITY" and fall["warp_events"][0]["dest_warp_id"] == "7"
     guard = [o for o in cer["object_events"] if o.get("script") == "CeruleanCity_EventScript_CeruleanCaveGuard"]
-    assert len(guard) == 1 and (guard[0]["x"], guard[0]["y"]) == (1, 13) and guard[0]["flag"] == "FLAG_SYS_GAME_CLEAR"
+    assert len(guard) == 1 and (guard[0]["x"], guard[0]["y"]) == (1, 13) and guard[0]["flag"] == "0"
     ids = {load_map(m)["id"] for m in CAVE_MAPS + ["MtSilver_SummitDay_hns", "CeruleanCity_Frlg"]}
     for m in CAVE_MAPS + ["MtSilver_SummitDay_hns"]:
         for w in load_map(m)["warp_events"]:
             assert w["dest_map"] in ids, (m, w)
-    print("  ok  Cerulean City mouth <-> waterfall room; guard hides on FLAG_SYS_GAME_CLEAR; no dangling warps")
+    print("  ok  Cerulean City mouth <-> waterfall room; guard stays until DR. FUJI is beaten (postgame_mew.py); no dangling warps")
 
     enc = json.loads((ROOT / "src/data/wild_encounters.json").read_text())["wild_encounter_groups"][0]["encounters"]
     for m in CAVE_MAPS:
@@ -154,8 +154,15 @@ def emulator_checks() -> None:
     shot(g, "cerulean_cave_guard")
     print("  ok  guard blocks the Cerulean City cave mouth before the Hall of Fame")
 
-    # 2. After the Hall of Fame: walk in through the mouth, then back out.
+    # 2. After the Hall of Fame the guard is still there (test_postgame_mew.py
+    # covers his lines); once DR. FUJI is beaten he stands aside: walk in
+    # through the mouth, then back out.
     g.flag("FLAG_SYS_GAME_CLEAR", True)
+    g.warp("CeruleanCity_Frlg", 1, 14)
+    g.frame(60)
+    step(K.KEY_UP, 2)
+    assert at(g, "CeruleanCity_Frlg") and pos() == (1, 14), ("the Hall of Fame alone opened the cave", g.state(), pos())
+    g.flag("FLAG_POX_PG_BEAT_DR_FUJI", True)
     g.warp("CeruleanCity_Frlg", 1, 14)
     g.frame(60)
     step(K.KEY_UP, 2)

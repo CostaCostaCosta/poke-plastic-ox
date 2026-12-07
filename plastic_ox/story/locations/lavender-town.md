@@ -8,7 +8,7 @@ depth: full
 wiki: lavendertown-hns
 maps: [LavenderTown_hns]
 also_maps: [PokemonTower_1F_Frlg, PokemonTower_2F_Frlg, PokemonTower_3F_Frlg, PokemonTower_4F_Frlg, PokemonTower_5F_Frlg, PokemonTower_6F_Frlg, PokemonTower_7F_Frlg, LavenderTown_VolunteerPokemonHouse_Frlg, LavenderTown_House1_Frlg, PlasticOx_PokemonTower, PlasticOx_FujiHouse]
-flags: [FLAG_POX_STORY_FUJI, FLAG_POX_GIFT_FUJI, FLAG_POX_FUJI_RESCUED, FLAG_POX_HIDE_HOUSE_FUJI, FLAG_POX_HIDE_LAVENDER_GRUNT_1, FLAG_POX_HIDE_LAVENDER_GRUNT_2, FLAG_POX_HIDE_LAVENDER_GRUNT_3, FLAG_POX_SS_TICKET, FLAG_POX_HIDE_LAVENDER_SNORLAX, FLAG_POX_PG_MEW_QUEST, FLAG_POX_PG_GOT_MEW_RECORDS, FLAG_POX_PG_GOT_OLD_SEA_MAP, FLAG_POX_PG_CAUGHT_MEW, FLAG_POX_PG_GONE_MEW]
+flags: [FLAG_POX_STORY_FUJI, FLAG_POX_GIFT_FUJI, FLAG_POX_FUJI_RESCUED, FLAG_POX_HIDE_HOUSE_FUJI, FLAG_POX_HIDE_LAVENDER_GRUNT_1, FLAG_POX_HIDE_LAVENDER_GRUNT_2, FLAG_POX_HIDE_LAVENDER_GRUNT_3, FLAG_POX_SS_TICKET, FLAG_POX_HIDE_LAVENDER_SNORLAX, FLAG_POX_PG_GOT_OLD_SEA_MAP, FLAG_POX_PG_BEAT_DR_FUJI, FLAG_POX_PG_CAUGHT_MEW, FLAG_POX_PG_GONE_MEW]
 badges: []
 trainers: [TRAINER_PLASTIC_OX_TOWERGRUNT1, TRAINER_PLASTIC_OX_TOWERGRUNT2, TRAINER_PLASTIC_OX_TOWERGRUNT3]
 status: implemented
@@ -79,7 +79,7 @@ original beat).
 | FUJI rescue | 7F `(11,4)` | after grunt 3 | relief, then walks the player to his house; sets `FLAG_POX_FUJI_RESCUED` |
 | SURF KEY | FUJI's house `(3,3)` | rescued | two beats (what they asked, where the records are), SURF KEY, sets `FLAG_POX_STORY_FUJI` (opens Route 8), then the EEVEE foster |
 | Signs | town `(16,4)`, `(19,7)`, `(12,13)`, `(19,18)` | always | town, tower, volunteer house, Soul House |
-| FUJI's secret (postgame) | FUJI's house `(3,3)` `PoxPgMew_Fuji` | `FLAG_SYS_GAME_CLEAR` and `FLAG_POX_GIFT_FUJI`; otherwise falls through to `PoxLavender_HouseFuji` | confides about MEW and asks for his last records from the Mansion basement (`FLAG_POX_PG_MEW_QUEST`); repeats where they are; with `FLAG_POX_PG_GOT_MEW_RECORDS` closes the Mansion story and gives the OLD SEA MAP (`FLAG_POX_PG_GOT_OLD_SEA_MAP`), pointing at the CAPTAIN on the pier; afterwards one line each for MEW not yet met, gone (`FLAG_POX_PG_GONE_MEW`: back to the HALL OF FAME) and caught. Source: `plastic_ox/alpha/postgame_mew.py`, `plastic_ox/alpha/POSTGAME_LEGENDARIES.md`; harness `plastic_ox/demo/test_postgame_mew.py` |
+| FUJI's journey (postgame) | FUJI's house: FUJI `(3,3)` `PoxPgMew_Fuji`, girl `(7,2)` `PoxPgMew_HouseGirl`, youngster `(3,5)` `PoxPgMew_HouseYoungster` | `FLAG_POX_PG_GOT_OLD_SEA_MAP` (from BLAINE) until `FLAG_POX_PG_BEAT_DR_FUJI`; outside that span everything falls through to the `PoxLavender_House*` scripts | with the map out, FUJI is gone: the girl says he left restless for one last visit, the youngster that he chartered a boat south of town (neither names MEW or the island). Once DR. FUJI is beaten on Faraway Island he is home with new lines (the island, peace, the League told about Cerulean Cave), greets MEW if it is in the party, and the two children say he is back. Source: `plastic_ox/alpha/postgame_mew.py`, `plastic_ox/alpha/POSTGAME_LEGENDARIES.md`; harness `plastic_ox/demo/test_postgame_mew.py` |
 
 The SILPH SCOPE comes from VALE at the Weather Institute (`Pox_WI_Vale_Scope`), before Fortree, so every player reaches the tower with it; without it the engine turns tower wild battles into unidentifiable GHOST encounters.
 

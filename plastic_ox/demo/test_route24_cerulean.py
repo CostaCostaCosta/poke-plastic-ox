@@ -5,7 +5,7 @@ NPC, and the river into the natural Cerulean Cave mouth.
 Static part: Route 24 has no cave warp or guard and two south connections
 (Rustboro's road, Cerulean City's north pond); Cerulean City's FRLG cave mouth
 (warp 7) leads into the post-game cave and back, and the League guard stands
-there, hidden on FLAG_SYS_GAME_CLEAR; Route 25 keeps one Misty.
+there until DR. FUJI is beaten (postgame_mew.py); Route 25 keeps one Misty.
 Emulator part (mGBA): beating the Route 24 Rocket sends him walking south out
 of sight, and he stays gone after a reload of the map; the NPC near the
 cottage speaks its own line; walking south on the road still reaches
@@ -40,7 +40,7 @@ def static_checks() -> None:
         1, 12, "MAP_MT_SILVER_1F_WATERFALL_ROOM_HNS", "0"), mouth
     assert (fall["warp_events"][0]["dest_map"], fall["warp_events"][0]["dest_warp_id"]) == ("MAP_CERULEAN_CITY", "7")
     guard = [o for o in cer["object_events"] if o.get("script") == "CeruleanCity_EventScript_CeruleanCaveGuard"]
-    assert len(guard) == 1 and (guard[0]["x"], guard[0]["y"], guard[0]["flag"]) == (1, 13, "FLAG_SYS_GAME_CLEAR")
+    assert len(guard) == 1 and (guard[0]["x"], guard[0]["y"], guard[0]["flag"]) == (1, 13, "0")  # postgame_mew.py
     rocket = [o for o in r24["object_events"] if o.get("local_id") == "LOCALID_ROUTE24_GRUNT"]
     assert rocket and rocket[0]["flag"] == "FLAG_TEMP_11", rocket
     # The river only borrows Cerulean City's north pond: the map reads as more
@@ -194,8 +194,10 @@ def emulator_checks() -> None:
     assert at(g, "CeruleanCity_Frlg"), ("west edge leaks into Route 4", g.state())
     print("  ok  Cerulean cave mouth reached by surfing; guard blocks it before the Hall of Fame")
 
-    # 7. After the Hall of Fame the guard is gone; walk in and back out.
+    # 7. After the Hall of Fame and DR. FUJI (postgame_mew.py) the guard stands
+    # aside; walk in and back out.
     g.flag("FLAG_SYS_GAME_CLEAR", True)
+    g.flag("FLAG_POX_PG_BEAT_DR_FUJI", True)
     g.warp("CeruleanCity_Frlg", 1, 14)
     g.frame(60)
     step(K.KEY_UP, 2)

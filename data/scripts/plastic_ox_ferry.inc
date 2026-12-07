@@ -119,6 +119,7 @@ PoxFerry_PushEnd::
 	return
 PoxFerry_Sail0::
 	msgbox PoxFerry_Text_Sail0, MSGBOX_DEFAULT
+PoxFerry_Sail0Board::
 	call PoxFerry_BoardAtPier
 	warp MAP_BATTLE_FRONTIER_OUTSIDE_WEST, 19, 67
 	waitstate
@@ -126,6 +127,7 @@ PoxFerry_Sail0::
 	end
 PoxFerry_Sail1::
 	msgbox PoxFerry_Text_Sail1, MSGBOX_DEFAULT
+PoxFerry_Sail1Board::
 	call PoxFerry_BoardAtPier
 	warp MAP_BIRTH_ISLAND_HARBOR, 8, 4
 	waitstate
@@ -133,6 +135,7 @@ PoxFerry_Sail1::
 	end
 PoxFerry_Sail2::
 	msgbox PoxFerry_Text_Sail2, MSGBOX_DEFAULT
+PoxFerry_Sail2Board::
 	call PoxFerry_BoardAtPier
 	warp MAP_ONE_ISLAND_HARBOR, 8, 5
 	waitstate
@@ -140,6 +143,7 @@ PoxFerry_Sail2::
 	end
 PoxFerry_Sail3::
 	msgbox PoxFerry_Text_Sail3, MSGBOX_DEFAULT
+PoxFerry_Sail3Board::
 	call PoxFerry_BoardAtPier
 	warp MAP_FIVE_ISLAND_HARBOR, 8, 5
 	waitstate
@@ -147,13 +151,20 @@ PoxFerry_Sail3::
 	end
 PoxFerry_Sail4::
 	msgbox PoxFerry_Text_Sail4, MSGBOX_DEFAULT
+PoxFerry_Sail4Board::
 	call PoxFerry_BoardAtPier
 	warp MAP_NAVEL_ROCK_HARBOR, 8, 4
 	waitstate
 	release
 	end
 PoxFerry_Sail5::
+	goto_if_set FLAG_POX_PG_BEAT_DR_FUJI, PoxFerry_Sail5Later
 	msgbox PoxFerry_Text_Sail5, MSGBOX_DEFAULT
+	goto PoxFerry_Sail5Board
+PoxFerry_Sail5Later::
+	msgbox PoxFerry_Text_Sail5Later, MSGBOX_DEFAULT
+	goto PoxFerry_Sail5Board
+PoxFerry_Sail5Board::
 	call PoxFerry_BoardAtPier
 	warp MAP_FARAWAY_ISLAND_ENTRANCE, 13, 38
 	waitstate
@@ -314,5 +325,8 @@ PoxFerry_Text_Option5::
 	.string "FARAWAY ISLAND$"
 
 PoxFerry_Text_Sail5::
+	.string "CAPTAIN: What's this? An old sea\nchart?\pWell, I'll be! An elderly\ngentleman had me take him to these\lvery same coordinates not long\lago.\pIt's a remote island, far beyond\nour usual routes. He asked me to\lbring along anyone carrying this\lmap.$"
+
+PoxFerry_Text_Sail5Later::
 	.string "CAPTAIN: That map's older than my\nboat. Hold it where I can see it\land I'll steer by it.$"
 

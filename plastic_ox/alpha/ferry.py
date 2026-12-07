@@ -63,9 +63,13 @@ DESTINATIONS = [
      'MAP_FIVE_ISLAND_HARBOR', 8, 5, 'ITEM_BLUE_ORB', 'FLAG_POX_PG_FIVE_ISLAND_AUTH'),
     ('NAVEL ROCK', "A MYSTIC TICKET, and ECRUTEAK's seal on it. NAVEL ROCK, then. She's a long pull south.",
      'MAP_NAVEL_ROCK_HARBOR', 8, 4, 'ITEM_MYSTIC_TICKET', None),
-    ('FARAWAY ISLAND', "That map's older than my boat. Hold it where I can see it and I'll steer by it.",
+    ('FARAWAY ISLAND', "What's this? An old sea chart?|Well, I'll be! An elderly gentleman had me take him to these very same coordinates not long ago.|It's a remote island, far beyond our usual routes. He asked me to bring along anyone carrying this map.",
      'MAP_FARAWAY_ISLAND_ENTRANCE', 13, 38, 'ITEM_OLD_SEA_MAP', None),
 ]
+# Destination map -> (flag, line): once the flag is set the captain says this
+# line instead of the row's own (postgame_mew.py: DR. FUJI is home again).
+LATER = {'MAP_FARAWAY_ISLAND_ENTRANCE': ('FLAG_POX_PG_BEAT_DR_FUJI',
+                                         "That map's older than my boat. Hold it where I can see it and I'll steer by it.")}
 STAY = 99   # menu id of STAY ASHORE; B gives MULTI_B_PRESSED, which also stays
 
 # The south road is x 13..15 at y 24. SNORLAX lies in the middle; an object
@@ -159,8 +163,18 @@ def captain():
 	return
 '''
     for i, (_, _, dest, x, y, _, _) in enumerate(DESTINATIONS):
-        body += f'''{P}Sail{i}::
+        body += f'{P}Sail{i}::\n'
+        if dest in LATER:
+            body += f'''	goto_if_set {LATER[dest][0]}, {P}Sail{i}Later
 	msgbox {P}Text_Sail{i}, MSGBOX_DEFAULT
+	goto {P}Sail{i}Board
+{P}Sail{i}Later::
+	msgbox {P}Text_Sail{i}Later, MSGBOX_DEFAULT
+	goto {P}Sail{i}Board
+'''
+        else:
+            body += f'\tmsgbox {P}Text_Sail{i}, MSGBOX_DEFAULT\n'
+        body += f'''{P}Sail{i}Board::
 	call {P}BoardAtPier
 	warp {dest}, {x}, {y}
 	waitstate
@@ -289,6 +303,8 @@ def scripts():
     out += ''.join(text(k, v) + '\n' for k, v in LINES.items())
     for i, (label, line, *_) in enumerate(DESTINATIONS):
         out += text(f'Option{i}', label) + '\n' + text(f'Sail{i}', 'CAPTAIN: ' + line) + '\n'
+        if DESTINATIONS[i][2] in LATER:
+            out += text(f'Sail{i}Later', 'CAPTAIN: ' + LATER[DESTINATIONS[i][2]][1]) + '\n'
     return out
 
 

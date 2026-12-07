@@ -1,5 +1,5 @@
 CinnabarIsland_Frlg_MapScripts::
-	map_script MAP_SCRIPT_ON_TRANSITION, PoxRegion_Arrival_CinnabarIsland_Frlg
+	map_script MAP_SCRIPT_ON_TRANSITION, PoxPgMew_CinnabarOnTransition
 	.byte 0
 
 CinnabarIsland_EventScript_IslandSign::

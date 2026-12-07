@@ -5,6 +5,7 @@ CeruleanCity_Frlg_MapScripts::
 CeruleanCity_OnTransition::
 	setworldmapflag FLAG_WORLD_MAP_CERULEAN_CITY
 	call_if_unset FLAG_GOT_SS_TICKET, CeruleanCity_EventScript_BlockExits
+	call_if_set FLAG_POX_PG_BEAT_DR_FUJI, PoxPgMew_CaveGuardAside
 	end
 
 CeruleanCity_EventScript_BlockExits::
@@ -255,13 +256,11 @@ CeruleanCity_EventScript_Youngster::
 	end
 
 @ Plastic Ox: the post-game Cerulean Cave (the Mt. Silver interior) opens
-@ here, at its FRLG mouth; this guard hides on FLAG_SYS_GAME_CLEAR.
+@ here, at its FRLG mouth. The guard blocks it until DR. FUJI is beaten on
+@ Faraway Island, then steps aside. The script is postgame_mew.py's; its
+@ name stays out of this comment because audit_npc_dialogue.py reads tokens.
 CeruleanCity_EventScript_CeruleanCaveGuard::
-	lock
-	faceplayer
-	msgbox CeruleanCity_Text_CaveClosedUntilHallOfFame, MSGBOX_NPC
-	release
-	end
+	goto PoxPgMew_CaveGuard
 
 CeruleanCity_Text_CaveClosedUntilHallOfFame:
 	.string "The POKéMON LEAGUE keeps this cave\nclosed. The POKéMON inside are\ltoo strong for most TRAINERS.\pCome back once your name is in\nthe HALL OF FAME.$"

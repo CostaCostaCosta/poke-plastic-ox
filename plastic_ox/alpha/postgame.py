@@ -61,9 +61,9 @@ EXT_FLAGS = [
     ('FLAG_POX_PG_GOT_RAINBOW_WING', 218, "MORTY gave the RAINBOW WING."),
     ('FLAG_POX_PG_GOT_SILVER_WING', 219, "MORTY gave the SILVER WING."),
     ('FLAG_POX_PG_GOT_MYSTIC_TICKET', 220, "MORTY gave the MYSTIC TICKET (with the first wing)."),
-    ('FLAG_POX_PG_MEW_QUEST', 221, "MR. FUJI asked for the Mansion records."),
-    ('FLAG_POX_PG_GOT_MEW_RECORDS', 222, "Mansion research records picked up."),
-    ('FLAG_POX_PG_GOT_OLD_SEA_MAP', 223, "MR. FUJI gave the OLD SEA MAP."),
+    ('FLAG_POX_PG_MEW_QUEST', 221, "Retired (first Mew questline: MR. FUJI asked for the Mansion records). Do not reuse."),
+    ('FLAG_POX_PG_GOT_MEW_RECORDS', 222, "Retired (first Mew questline: Mansion records picked up). Do not reuse."),
+    ('FLAG_POX_PG_GOT_OLD_SEA_MAP', 223, "BLAINE handed over the OLD SEA MAP outside the Pokemon Mansion; MR. FUJI leaves Lavender."),
     ('FLAG_POX_PG_SPARE_DEOXYS_0', 224, "Spare for the deoxys questline; rename when used."),
     ('FLAG_POX_PG_SPARE_DEOXYS_1', 225, "Spare for the deoxys questline; rename when used."),
     ('FLAG_POX_PG_SPARE_DEOXYS_2', 226, "Spare for the deoxys questline; rename when used."),
@@ -79,8 +79,8 @@ EXT_FLAGS = [
     ('FLAG_POX_PG_NAVEL_DESCENT_OPENED', 236, "Navel Rock Down01: the SILVER WING stilled the wind (one-time line shown)."),
     ('FLAG_POX_PG_SPARE_LUGIA_1', 237, "Spare for the lugia questline; rename when used."),
     ('FLAG_POX_PG_SPARE_LUGIA_2', 238, "Spare for the lugia questline; rename when used."),
-    ('FLAG_POX_PG_SPARE_MEW_0', 239, "Spare for the mew questline; rename when used."),
-    ('FLAG_POX_PG_SPARE_MEW_1', 240, "Spare for the mew questline; rename when used."),
+    ('FLAG_POX_PG_BEAT_DR_FUJI', 239, "DR. FUJI beaten on Faraway Island (TRAINER_PLASTIC_OX_DR_FUJI's trainer flag): opens MEW and Cerulean Cave."),
+    ('FLAG_POX_PG_FUJI_MET', 240, "DR. FUJI told his story on Faraway Island; a rematch after a loss skips it."),
     ('FLAG_POX_PG_SPARE_MEW_2', 241, "Spare for the mew questline; rename when used."),
 ]
 

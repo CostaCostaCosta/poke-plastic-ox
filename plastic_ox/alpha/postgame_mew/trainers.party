@@ -1,0 +1,74 @@
+=== TRAINER_PLASTIC_OX_DR_FUJI ===
+Name: DR. FUJI
+Class: Pkmn Trainer 1
+Pic: Gentleman
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Basic Trainer / Smart Switching / PP Stall Prevention
+
+Groudon @ Leftovers
+Level: 70
+Ability: Drought
+IVs: 31 HP / 31 Atk / 30 Def / 31 SpA / 30 SpD / 31 Spe
+EVs: 252 HP / 4 Def / 252 SpD
+Impish Nature
+- Earthquake
+- Hidden Power
+- Rest
+- Bulk Up
+
+Lugia @ Leftovers
+Level: 70
+Ability: Pressure
+IVs: 31 HP / 0 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 52 Def / 204 Spe
+Bold Nature
+- Toxic
+- Reflect
+- Recover
+- Whirlwind
+
+Ho-Oh @ Leftovers
+Level: 70
+Ability: Pressure
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 124 Def / 132 SpD
+Sassy Nature
+- Sacred Fire
+- Toxic
+- Recover
+- Shadow Ball
+
+Blissey (F) @ Leftovers
+Level: 70
+Ability: Natural Cure
+IVs: 31 HP / 0 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 Def / 112 SpD / 144 Spe
+Calm Nature
+- Toxic
+- Light Screen
+- Soft-Boiled
+- Aromatherapy
+
+Forretress @ Leftovers
+Level: 70
+Ability: Sturdy
+IVs: 31 HP / 30 Atk / 31 Def / 30 SpA / 31 SpD / 30 Spe
+EVs: 252 HP / 4 Def / 252 SpD
+Impish Nature
+- Hidden Power
+- Explosion
+- Rapid Spin
+- Spikes
+
+Latias (F) @ Soul Dew
+Level: 72
+Ability: Levitate
+IVs: 31 HP / 0 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 116 SpD / 140 Spe
+Timid Nature
+- Dragon Claw
+- Roar
+- Recover
+- Calm Mind

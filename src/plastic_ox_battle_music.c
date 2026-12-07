@@ -56,6 +56,7 @@ u16 GetLegendaryBattleMusic(u16 species)
 // The legendary each Sage guards. Set explicitly per trainer, never read from
 // the party, so a Sage's music doesn't depend on its lead or last Pokémon.
 // RED is Mewtwo's Sage: the final battle plays Mewtwo's theme from the start.
+// DR. FUJI is Mew's guardian on Faraway Island and plays Mew's theme.
 u16 GetTrainerLegendarySpecies(u16 trainerId)
 {
     switch (trainerId)
@@ -72,6 +73,7 @@ u16 GetTrainerLegendarySpecies(u16 trainerId)
     case TRAINER_PLASTIC_OX_CELEBI_SAGE:    return SPECIES_CELEBI;
     case TRAINER_PLASTIC_OX_JIRACHI_SAGE:   return SPECIES_JIRACHI;
     case TRAINER_PLASTIC_OX_RED:            return SPECIES_MEWTWO;
+    case TRAINER_PLASTIC_OX_DR_FUJI:        return SPECIES_MEW;
     default:                                return SPECIES_NONE;
     }
 }
