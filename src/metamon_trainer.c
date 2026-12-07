@@ -18,9 +18,9 @@
 
 /* The policy controls every ordinary single-battle trainer in the game.
  * The game is Gen 3 only (species, moves, items, abilities), so the export's
- * vocab windows (species 386, moves 354, items 799, abilities 76) always hold.
- * Any extra battle-type bits (doubles, link, frontier, recorded, safari,
- * partner) keep the standard AI. */
+ * vocab windows (species 386, moves 354, items 799, abilities 76) always hold
+ * once formes are mapped through MmSpecies. Any extra battle-type bits
+ * (doubles, link, frontier, recorded, safari, partner) keep the standard AI. */
 struct MmPublicMon {
     u16 species, item, ability, moves[4], lastMove;
     u16 first, lastActive, lastMoveTurn, switches, hpTurn;
@@ -78,6 +78,17 @@ static void GlobalNum(MmObservation *o, u32 index, float value)
     if (index < 32) o->global_num[index] = value;
     else if (value) o->global_flags[(index-32)/32] |= 1u << ((index-32)%32);
 }
+/* Training tokenizes every Gen 3 forme as its base National Dex species
+ * (deoxysattack/castformsunny/unown -> 386/351/201). The expansion gives
+ * formes their own ids above 386, so translate them the same way.
+ * Returns 0 for anything outside the model's species window. */
+static u32 MmSpecies(u32 species)
+{
+    u32 dex;
+    if (!species || species >= NUM_SPECIES) return 0;
+    dex = SpeciesToNationalPokedexNum(species);
+    return dex <= 386 ? dex : 0;
+}
 static u32 Side(u32 battler) { return IsOnPlayerSide(battler) ? 1 : 0; }
 static u32 Status(u32 flags)
 {
@@ -126,7 +137,7 @@ void MetamonPublicSwitch(u32 battler)
     u32 i, side, key;
     if (!sMetamon || battler >= 2) return;
     side = Side(battler); key = gBattlerPartyIndexes[battler];
-    if (key >= 6 || gBattleMons[battler].species > 386) return;
+    if (key >= 6 || !MmSpecies(gBattleMons[battler].species)) return;
     if (!side) i = key;
     else {
         for (i = 6; i < 6+sMetamon->revealed; ++i)
@@ -150,7 +161,7 @@ void MetamonPublicSwitch(u32 battler)
         sMetamon->mons[j].active = FALSE;
     }
     m->seen = m->active = TRUE; m->key = key;
-    m->species = gBattleMons[battler].species;
+    m->species = MmSpecies(gBattleMons[battler].species);
     m->level = gBattleMons[battler].level;
     m->types[0] = sSpeciesInfo[m->species].types[0];
     m->types[1] = sSpeciesInfo[m->species].types[1];
@@ -259,8 +270,8 @@ static void EncodeMon(u32 slot, struct MmPublicMon *m, u32 nativeIndex, u32 batt
     u32 active = own && nativeIndex == gBattlerPartyIndexes[battler];
     static const u8 stats[] = {MON_DATA_ATK, MON_DATA_SPATK, MON_DATA_DEF, MON_DATA_SPDEF, MON_DATA_SPEED, MON_DATA_MAX_HP};
     if (own) {
-        m->species = GetMonData(own, MON_DATA_SPECIES);
-        if (!m->species || m->species > 386) return;
+        m->species = MmSpecies(GetMonData(own, MON_DATA_SPECIES));
+        if (!m->species) return;
         m->level = GetMonData(own, MON_DATA_LEVEL);
         m->item = active ? gBattleMons[battler].item : GetMonData(own, MON_DATA_HELD_ITEM);
         m->item = m->item ? m->item+1 : 0;
@@ -432,7 +443,7 @@ static bool32 BeginDecision(u32 battler, bool32 forced)
     }
     for (u32 i = 1; i < n; ++i)
         for (u32 j = i+1; j < n; ++j)
-            if (sSpeciesInfo[GetMonData(&party[order[j]], MON_DATA_SPECIES)].rank < sSpeciesInfo[GetMonData(&party[order[i]], MON_DATA_SPECIES)].rank) {
+            if (sSpeciesInfo[MmSpecies(GetMonData(&party[order[j]], MON_DATA_SPECIES))].rank < sSpeciesInfo[MmSpecies(GetMonData(&party[order[i]], MON_DATA_SPECIES))].rank) {
                 u8 tmp = order[i]; order[i] = order[j]; order[j] = tmp;
             }
     for (u32 i = 1; i < n; ++i) {
