@@ -181,9 +181,9 @@ MEWTWO**. Catching MEW is never required.
 
 ### DR. FUJI (superboss)
 
-`TRAINER_PLASTIC_OX_DR_FUJI` = 1004, name `DR. FUJI`, class `{PKMN} TRAINER`, pic `Gentleman`
-(there is no MR. FUJI trainer front pic in the project; the overworld sprite is
-`OBJ_EVENT_GFX_MR_FUJI`), AI `Basic Trainer / Smart Switching / PP Stall Prevention` under the
+`TRAINER_PLASTIC_OX_DR_FUJI` = 1004, name `DR. FUJI`, class `{PKMN} TRAINER`, pic `Mr Fuji Frlg`
+(`graphics/trainers/front_pics/mr_fuji_frlg.png`: FireRed/LeafGreen's 64x64 Fame Checker portrait of
+MR. FUJI, from pret/pokefirered `graphics/fame_checker/mr_fuji.png`), AI `Basic Trainer / Smart Switching / PP Stall Prevention` under the
 metamon trainer AI like every other trainer battle. Battle music: MEW's theme (`MUS_VS_MEW`)
 through `GetTrainerLegendarySpecies`, the way RED plays MEWTWO's. Singles, ADV Ubers:
 
