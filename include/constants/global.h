@@ -107,7 +107,10 @@ enum Language
 #define UNION_ROOM_KB_ROW_COUNT 10
 #define SAVED_TRENDS_COUNT 5
 #define PYRAMID_BAG_ITEMS_COUNT 10
-#define ROAMER_COUNT 1 // Number of maximum concurrent active roamers
+#define ROAMER_COUNT 2 // Number of maximum concurrent active roamers
+// Plastic Ox: roamer slots stored in SaveBlock1 (the vanilla layout). Slots
+// past this live in SaveBlock3's appended poxRoamers block; see GetRoamer().
+#define ROAMER_COUNT_SB1 1
 
 // Bag constants
 #define BAG_ITEMS_COUNT 30

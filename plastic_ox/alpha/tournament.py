@@ -65,7 +65,7 @@ def install(read, put):
         npc('RAIKOU_SAGE', 'SAGE_HNS', 31, 6, 'PoxTournament_Raikou', 'FLAG_POX_BEAT_RAIKOU_SAGE'),
         npc('RAIKOU', 'RAIKOU', 31, 7, 'PoxTournament_Raikou', 'FLAG_POX_CAUGHT_RAIKOU')])
     actors('RustboroCity_DevonCorp_3F', [
-        npc('STONE', 'OLD_MAN', 8, 3, 'PoxTournament_Stone')])
+        npc('STONE', 'OLD_MAN', 8, 3, 'PoxEon_Stone')])  # plastic_ox_eon.inc; falls through to PoxTournament_Stone
 
     # Old saves with an open vanilla door must still own the tournament key.
     path = 'data/maps/NewMauville_Entrance/scripts.inc'

@@ -139,6 +139,20 @@
         "plastic_ox/town_map/fly_map_preview.png"
       ],
       "drift_check": "python3 plastic_ox/town_map/build_fly_map.py --check (run by pox-check-static)"
+    },
+    {
+      "name": "roamer-locations",
+      "command": "python3 plastic_ox/tools/gen_roamer_locations.py",
+      "sources": [
+        "plastic_ox/tools/gen_roamer_locations.py",
+        "data/maps/*/map.json (connections, warps, map types)",
+        "src/data/wild_encounters.json",
+        "plastic_ox/tools/audit_cleanup_artifacts.py (reachable maps)"
+      ],
+      "outputs": [
+        "src/data/pox_roamer_locations.h (roaming legendaries' location sets)"
+      ],
+      "drift_check": "python3 plastic_ox/tools/gen_roamer_locations.py --check (in pox-check-static)"
     }
   ]
 }

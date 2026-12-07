@@ -8,6 +8,8 @@ PoxPostgame_Respawn::
 	clearflag FLAG_POX_PG_GONE_HO_OH
 	clearflag FLAG_POX_PG_GONE_LUGIA
 	clearflag FLAG_POX_PG_GONE_MEW
+	@ LATIAS / LATIOS knocked out as roamers roam again (plastic_ox_eon.inc).
+	special PoxEon_ReleaseRoamers
 	return
 
 @ Ecruteak: MORTY stands by the sage office from the Hall of Fame until both

@@ -966,6 +966,17 @@ bool8 StandardWildEncounter(u16 curMetatileBehavior, u16 prevMetatileBehavior)
                 BattleSetup_StartWildBattle();
                 return TRUE;
             }
+            // Plastic Ox: roamers first, so routes with weighted tables can host them too.
+            if (gWildMonHeaders[headerId].encounterTypes[timeOfDay].landMonsInfo->weights != NULL
+             && TryStartRoamerEncounter())
+            {
+                roamer = GetRoamer(gEncounteredRoamerIndex);
+                if (!IsWildLevelAllowedByRepel(roamer->level))
+                    return FALSE;
+
+                BattleSetup_StartRoamerBattle();
+                return TRUE;
+            }
             if (gWildMonHeaders[headerId].encounterTypes[timeOfDay].landMonsInfo->weights != NULL)
             {
                 if (!TryGenerateWildMon(gWildMonHeaders[headerId].encounterTypes[timeOfDay].landMonsInfo, WILD_AREA_LAND, WILD_CHECK_REPEL | WILD_CHECK_KEEN_EYE))
@@ -976,7 +987,7 @@ bool8 StandardWildEncounter(u16 curMetatileBehavior, u16 prevMetatileBehavior)
 
             if (TryStartRoamerEncounter())
             {
-                roamer = &gSaveBlock1Ptr->roamer[gEncounteredRoamerIndex];
+                roamer = GetRoamer(gEncounteredRoamerIndex);
                 if (!IsWildLevelAllowedByRepel(roamer->level))
                     return FALSE;
 
@@ -1027,7 +1038,7 @@ bool8 StandardWildEncounter(u16 curMetatileBehavior, u16 prevMetatileBehavior)
 
             if (TryStartRoamerEncounter())
             {
-                roamer = &gSaveBlock1Ptr->roamer[gEncounteredRoamerIndex];
+                roamer = GetRoamer(gEncounteredRoamerIndex);
                 if (!IsWildLevelAllowedByRepel(roamer->level))
                     return FALSE;
 
@@ -1162,16 +1173,17 @@ bool8 SweetScentWildEncounter(void)
                 BattleSetup_StartWildBattle();
                 return TRUE;
             }
+            // Plastic Ox: roamers before weighted tables too.
+            if (TryStartRoamerEncounter())
+            {
+                BattleSetup_StartRoamerBattle();
+                return TRUE;
+            }
+
             if (gWildMonHeaders[headerId].encounterTypes[timeOfDay].landMonsInfo->weights != NULL)
             {
                 TryGenerateWildMon(gWildMonHeaders[headerId].encounterTypes[timeOfDay].landMonsInfo, WILD_AREA_LAND, 0);
                 BattleSetup_StartWildBattle();
-                return TRUE;
-            }
-
-            if (TryStartRoamerEncounter())
-            {
-                BattleSetup_StartRoamerBattle();
                 return TRUE;
             }
 

@@ -426,6 +426,17 @@
 #define FLAG_POX_HIDE_DRAGONS_DEN_PP_MAX (POX_EXT_FLAGS_START + 20)
 #define FLAG_POX_HIDE_DRAGONS_DEN_MAX_POTION (POX_EXT_FLAGS_START + 21)
 #define FLAG_POX_HIDE_DRAGONS_DEN_DRAGON_FANG (POX_EXT_FLAGS_START + 22)
+// Post-game Eon duo (data/scripts/plastic_ox_eon.inc, src/roamer.c).
+// RAYQUAZA caught or knocked out on the shrine plaza (fleeing or losing doesn't count).
+#define FLAG_POX_RAYQUAZA_RESOLVED (POX_EXT_FLAGS_START + 53)
+// Blackthorn den door: CLAIR and the elder saw LATIAS and LATIOS off; both
+// were added as roamers (roaming state itself is the engine's roamer slots).
+#define FLAG_POX_EON_DUO_RELEASED (POX_EXT_FLAGS_START + 54)
+// Roamer battle ended in a catch (src/battle_main.c). A caught one never respawns.
+#define FLAG_POX_CAUGHT_LATIAS (POX_EXT_FLAGS_START + 55)
+#define FLAG_POX_CAUGHT_LATIOS (POX_EXT_FLAGS_START + 56)
+// Devon 3F: MR. STONE handed over the SOUL DEW.
+#define FLAG_POX_GOT_SOUL_DEW (POX_EXT_FLAGS_START + 57)
 // End Dragon's Den flags.
 
 // Dark Cave North Side (Blackthorn half): item balls and hidden items.

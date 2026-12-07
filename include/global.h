@@ -253,6 +253,25 @@ struct NPCFollower
 #include "constants/items.h"
 #define ITEM_FLAGS_COUNT ((ITEMS_COUNT / 8) + ((ITEMS_COUNT % 8) ? 1 : 0))
 
+struct Roamer
+{
+    /*0x00*/ u32 ivs;
+    /*0x04*/ u32 personality;
+    /*0x08*/ enum Species species;
+    /*0x0A*/ u16 hp;
+    /*0x0C*/ u8 level;
+    /*0x0D*/ u8 statusA;
+    /*0x0E*/ u8 cool;
+    /*0x0F*/ u8 beauty;
+    /*0x10*/ u8 cute;
+    /*0x11*/ u8 smart;
+    /*0x12*/ u8 tough;
+    /*0x13*/ bool8 active;
+    /*0x14*/ u8 statusB; // Stores frostbite
+    /*0x15*/ bool8 shiny;
+    /*0x16*/ u8 filler[0x6];
+};
+
 struct SaveBlock3
 {
 #if OW_USE_FAKE_RTC
@@ -278,6 +297,9 @@ struct SaveBlock3
     u8 poxEventFlags[ROUND_BITS_TO_BYTES(POX_EVENT_FLAGS_COUNT)];
     u32 poxExtFlagsMagic;
     u8 poxExtFlags[ROUND_BITS_TO_BYTES(POX_EXT_FLAGS_COUNT)];
+    // Appended: roamer slots ROAMER_COUNT_SB1.. (src/roamer.c GetRoamer).
+    u32 poxRoamersMagic;
+    struct Roamer poxRoamers[ROAMER_COUNT - ROAMER_COUNT_SB1];
 #endif
 }; /* max size 1624 bytes */
 
@@ -697,24 +719,6 @@ struct Pokeblock
     u8 feel;
 };
 
-struct Roamer
-{
-    /*0x00*/ u32 ivs;
-    /*0x04*/ u32 personality;
-    /*0x08*/ enum Species species;
-    /*0x0A*/ u16 hp;
-    /*0x0C*/ u8 level;
-    /*0x0D*/ u8 statusA;
-    /*0x0E*/ u8 cool;
-    /*0x0F*/ u8 beauty;
-    /*0x10*/ u8 cute;
-    /*0x11*/ u8 smart;
-    /*0x12*/ u8 tough;
-    /*0x13*/ bool8 active;
-    /*0x14*/ u8 statusB; // Stores frostbite
-    /*0x15*/ bool8 shiny;
-    /*0x16*/ u8 filler[0x6];
-};
 
 struct RamScriptData
 {
@@ -1184,7 +1188,7 @@ struct SaveBlock1
                u8 padding[4];
     /*0x31B3*/ struct ExternalEventData externalEventData;
     /*0x31C7*/ struct ExternalEventFlags externalEventFlags;
-    /*0x31DC*/ struct Roamer roamer[ROAMER_COUNT];
+    /*0x31DC*/ struct Roamer roamer[ROAMER_COUNT_SB1]; // more in SaveBlock3 poxRoamers; use GetRoamer()
 #if FREE_ENIGMA_BERRY == FALSE
     /*0x31F8*/ struct EnigmaBerry enigmaBerry;
 #endif //FREE_ENIGMA_BERRY

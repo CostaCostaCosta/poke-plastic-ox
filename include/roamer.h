@@ -1,6 +1,7 @@
 #ifndef GUARD_ROAMER_H
 #define GUARD_ROAMER_H
 
+struct Roamer *GetRoamer(u32 index);
 void DeactivateAllRoamers(void);
 void InitRoamer(void);
 void UpdateLocationHistoryForRoamer(void);
@@ -15,6 +16,9 @@ void GetRoamerLocation(u32 roamerIndex, u8 *mapGroup, u8 *mapNum);
 bool8 TryAddRoamer(enum Species species, u8 level);
 void MoveAllRoamersToOtherLocationSets(void);
 void MoveAllRoamers(void);
+
+void PoxEon_ReleaseRoamers(void);
+void PoxEon_OnRoamerCaught(enum Species species);
 
 extern u8 gEncounteredRoamerIndex;
 

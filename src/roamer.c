@@ -4,10 +4,10 @@
 #include "pokemon.h"
 #include "random.h"
 #include "roamer.h"
+#include "constants/plastic_ox_flags.h"
 
-// Despite having a variable to track it, the roamer is
-// hard-coded to only ever be in map group 0
-#define ROAMER_MAP_GROUP 0
+#define LOC_GROUP(id) ((id) >> 8)
+#define LOC_NUM(id) ((id) & 0xFF)
 
 enum
 {
@@ -15,51 +15,36 @@ enum
     MAP_NUM, // map number
 };
 
-#define ROAMER(index) (&gSaveBlock1Ptr->roamer[index])
+#define ROAMER(index) (GetRoamer(index))
+
+// Plastic Ox: slot 0 keeps its vanilla SaveBlock1 home. The other slots are
+// appended to SaveBlock3 (poxRoamers) so raising ROAMER_COUNT does not shift
+// any saved SaveBlock1 field; an old save without the block reads it as
+// zeroed (inactive) the first time it is touched.
+#define POX_ROAMERS_MAGIC 0x504F5852 // "POXR"
+
+struct Roamer *GetRoamer(u32 index)
+{
+    if (index < ROAMER_COUNT_SB1)
+        return &gSaveBlock1Ptr->roamer[index];
+    if (gSaveBlock3Ptr->poxRoamersMagic != POX_ROAMERS_MAGIC)
+    {
+        memset(gSaveBlock3Ptr->poxRoamers, 0, sizeof(gSaveBlock3Ptr->poxRoamers));
+        gSaveBlock3Ptr->poxRoamersMagic = POX_ROAMERS_MAGIC;
+    }
+    return &gSaveBlock3Ptr->poxRoamers[index - ROAMER_COUNT_SB1];
+}
 EWRAM_DATA static u8 sLocationHistory[ROAMER_COUNT][3][2] = {0};
 EWRAM_DATA static u8 sRoamerLocation[ROAMER_COUNT][2] = {0};
 EWRAM_DATA u8 gEncounteredRoamerIndex = 0;
 
-#define ___ MAP_NUM(MAP_UNDEFINED) // For empty spots in the location table
-
-// Note: There are two potential softlocks that can occur with this table if its maps are
-//       changed in particular ways. They can be avoided by ensuring the following:
-//       - There must be at least 2 location sets that start with a different map,
-//         i.e. every location set cannot start with the same map. This is because of
-//         the while loop in RoamerMoveToOtherLocationSet.
-//       - Each location set must have at least 3 unique maps. This is because of
-//         the while loop in RoamerMove. In this loop the first map in the set is
-//         ignored, and an additional map is ignored if the roamer was there recently.
-//       - Additionally, while not a softlock, it's worth noting that if for any
-//         map in the location table there is not a location set that starts with
-//         that map then the roamer will be significantly less likely to move away
-//         from that map when it lands there.
-static const u8 sRoamerLocations[][6] =
-{
-    { MAP_NUM(MAP_ROUTE110), MAP_NUM(MAP_ROUTE111), MAP_NUM(MAP_ROUTE117), MAP_NUM(MAP_ROUTE118), MAP_NUM(MAP_ROUTE134), ___ },
-    { MAP_NUM(MAP_ROUTE111), MAP_NUM(MAP_ROUTE110), MAP_NUM(MAP_ROUTE117), MAP_NUM(MAP_ROUTE118), ___, ___ },
-    { MAP_NUM(MAP_ROUTE117), MAP_NUM(MAP_ROUTE111), MAP_NUM(MAP_ROUTE110), MAP_NUM(MAP_ROUTE118), ___, ___ },
-    { MAP_NUM(MAP_ROUTE118), MAP_NUM(MAP_ROUTE117), MAP_NUM(MAP_ROUTE110), MAP_NUM(MAP_ROUTE111), MAP_NUM(MAP_ROUTE119), MAP_NUM(MAP_ROUTE123) },
-    { MAP_NUM(MAP_ROUTE119), MAP_NUM(MAP_ROUTE118), MAP_NUM(MAP_ROUTE120), ___, ___, ___ },
-    { MAP_NUM(MAP_ROUTE120), MAP_NUM(MAP_ROUTE119), MAP_NUM(MAP_ROUTE121), ___, ___, ___ },
-    { MAP_NUM(MAP_ROUTE121), MAP_NUM(MAP_ROUTE120), MAP_NUM(MAP_ROUTE122), MAP_NUM(MAP_ROUTE123), ___, ___ },
-    { MAP_NUM(MAP_ROUTE122), MAP_NUM(MAP_ROUTE121), MAP_NUM(MAP_ROUTE123), ___, ___, ___ },
-    { MAP_NUM(MAP_ROUTE123), MAP_NUM(MAP_ROUTE122), MAP_NUM(MAP_ROUTE118), ___, ___, ___ },
-    { MAP_NUM(MAP_ROUTE124), MAP_NUM(MAP_ROUTE121), MAP_NUM(MAP_ROUTE125), MAP_NUM(MAP_ROUTE126), ___, ___ },
-    { MAP_NUM(MAP_ROUTE125), MAP_NUM(MAP_ROUTE124), MAP_NUM(MAP_ROUTE127), ___, ___, ___ },
-    { MAP_NUM(MAP_ROUTE126), MAP_NUM(MAP_ROUTE124), MAP_NUM(MAP_ROUTE127), ___, ___, ___ },
-    { MAP_NUM(MAP_ROUTE127), MAP_NUM(MAP_ROUTE125), MAP_NUM(MAP_ROUTE126), MAP_NUM(MAP_ROUTE128), ___, ___ },
-    { MAP_NUM(MAP_ROUTE128), MAP_NUM(MAP_ROUTE127), MAP_NUM(MAP_ROUTE129), ___, ___, ___ },
-    { MAP_NUM(MAP_ROUTE129), MAP_NUM(MAP_ROUTE128), MAP_NUM(MAP_ROUTE130), ___, ___, ___ },
-    { MAP_NUM(MAP_ROUTE130), MAP_NUM(MAP_ROUTE129), MAP_NUM(MAP_ROUTE131), ___, ___, ___ },
-    { MAP_NUM(MAP_ROUTE131), MAP_NUM(MAP_ROUTE130), MAP_NUM(MAP_ROUTE132), ___, ___, ___ },
-    { MAP_NUM(MAP_ROUTE132), MAP_NUM(MAP_ROUTE131), MAP_NUM(MAP_ROUTE133), ___, ___, ___ },
-    { MAP_NUM(MAP_ROUTE133), MAP_NUM(MAP_ROUTE132), MAP_NUM(MAP_ROUTE134), ___, ___, ___ },
-    { MAP_NUM(MAP_ROUTE134), MAP_NUM(MAP_ROUTE133), MAP_NUM(MAP_ROUTE110), ___, ___, ___ },
-    { ___, ___, ___, ___, ___, ___ },
-};
-
-#undef ___
+// Plastic Ox: the location sets are built from the region's real routes,
+// which span several map groups, so each entry is a full map id
+// (MAP_GROUP << 8 | MAP_NUM). See plastic_ox/tools/gen_roamer_locations.py.
+// Engine requirements (softlocks otherwise), checked by that generator:
+//   - at least 2 location sets start with a different map;
+//   - every location set has at least 3 unique maps.
+#include "data/pox_roamer_locations.h"
 #define NUM_LOCATION_SETS (ARRAY_COUNT(sRoamerLocations) - 1)
 #define NUM_LOCATIONS_PER_SET (ARRAY_COUNT(sRoamerLocations[0]))
 
@@ -121,8 +106,11 @@ static void CreateInitialRoamerMon(u8 index, enum Species species, u8 level)
     ROAMER(index)->tough = GetMonData(&gParties[B_TRAINER_OPPONENT_A][0], MON_DATA_TOUGH);
     ROAMER(index)->shiny = GetMonData(&gParties[B_TRAINER_OPPONENT_A][0], MON_DATA_IS_SHINY);
     ROAMER(index)->active = TRUE;
-    sRoamerLocation[index][MAP_GRP] = ROAMER_MAP_GROUP;
-    sRoamerLocation[index][MAP_NUM] = sRoamerLocations[Random() % NUM_LOCATION_SETS][0];
+    {
+        u16 loc = sRoamerLocations[Random() % NUM_LOCATION_SETS][0];
+        sRoamerLocation[index][MAP_GRP] = LOC_GROUP(loc);
+        sRoamerLocation[index][MAP_NUM] = LOC_NUM(loc);
+    }
 }
 
 static u8 GetFirstInactiveRoamerIndex(void)
@@ -180,25 +168,20 @@ void UpdateLocationHistoryForRoamer(void)
 
 void RoamerMoveToOtherLocationSet(u32 roamerIndex)
 {
-    u8 mapNum = 0;
+    u16 cur, loc;
 
     if (!ROAMER(roamerIndex)->active)
         return;
 
-    sRoamerLocation[roamerIndex][MAP_GRP] = ROAMER_MAP_GROUP;
-
     // Choose a location set that starts with a map
     // different from the roamer's current map
+    cur = (sRoamerLocation[roamerIndex][MAP_GRP] << 8) | sRoamerLocation[roamerIndex][MAP_NUM];
     do
     {
-        mapNum = sRoamerLocations[Random() % NUM_LOCATION_SETS][0];
-        if (sRoamerLocation[roamerIndex][MAP_NUM] != mapNum)
-        {
-            sRoamerLocation[roamerIndex][MAP_NUM] = mapNum;
-            return;
-        }
-    } while (sRoamerLocation[roamerIndex][MAP_NUM] == mapNum);
-    sRoamerLocation[roamerIndex][MAP_NUM] = mapNum;
+        loc = sRoamerLocations[Random() % NUM_LOCATION_SETS][0];
+    } while (loc == cur);
+    sRoamerLocation[roamerIndex][MAP_GRP] = LOC_GROUP(loc);
+    sRoamerLocation[roamerIndex][MAP_NUM] = LOC_NUM(loc);
 }
 
 void RoamerMove(u32 roamerIndex)
@@ -214,21 +197,23 @@ void RoamerMove(u32 roamerIndex)
         if (!ROAMER(roamerIndex)->active)
             return;
 
+        u16 cur = (sRoamerLocation[roamerIndex][MAP_GRP] << 8) | sRoamerLocation[roamerIndex][MAP_NUM];
+        u16 old = (sLocationHistory[roamerIndex][2][MAP_GRP] << 8) | sLocationHistory[roamerIndex][2][MAP_NUM];
+
         while (locSet < NUM_LOCATION_SETS)
         {
             // Find the location set that starts with the roamer's current map
-            if (sRoamerLocation[roamerIndex][MAP_NUM] == sRoamerLocations[locSet][0])
+            if (cur == sRoamerLocations[locSet][0])
             {
-                u8 mapNum;
+                u16 loc;
                 // Choose a new map (excluding the first) within this set
                 // Also exclude a map if the roamer was there 2 moves ago
                 do
                 {
-                    mapNum = sRoamerLocations[locSet][(Random() % (NUM_LOCATIONS_PER_SET - 1)) + 1];
-                } while ((sLocationHistory[roamerIndex][2][MAP_GRP] == ROAMER_MAP_GROUP
-                        && sLocationHistory[roamerIndex][2][MAP_NUM] == mapNum)
-                        || mapNum == MAP_NUM(MAP_UNDEFINED));
-                sRoamerLocation[roamerIndex][MAP_NUM] = mapNum;
+                    loc = sRoamerLocations[locSet][(Random() % (NUM_LOCATIONS_PER_SET - 1)) + 1];
+                } while (loc == old || loc == MAP_UNDEFINED);
+                sRoamerLocation[roamerIndex][MAP_GRP] = LOC_GROUP(loc);
+                sRoamerLocation[roamerIndex][MAP_NUM] = LOC_NUM(loc);
                 return;
             }
             locSet++;
@@ -296,4 +281,44 @@ void GetRoamerLocation(u32 roamerIndex, u8 *mapGroup, u8 *mapNum)
 {
     *mapGroup = sRoamerLocation[roamerIndex][MAP_GRP];
     *mapNum = sRoamerLocation[roamerIndex][MAP_NUM];
+}
+
+// Plastic Ox: the Eon duo (data/scripts/plastic_ox_eon.inc).
+#define POX_EON_LEVEL 60
+
+static bool32 IsSpeciesRoaming(enum Species species)
+{
+    u32 i;
+
+    for (i = 0; i < ROAMER_COUNT; i++)
+    {
+        if (ROAMER(i)->active && ROAMER(i)->species == species)
+            return TRUE;
+    }
+    return FALSE;
+}
+
+static void PoxEon_TryRelease(enum Species species, u16 caughtFlag)
+{
+    if (!FlagGet(caughtFlag) && !IsSpeciesRoaming(species))
+        TryAddRoamer(species, POX_EON_LEVEL);
+}
+
+// Dragon's Den cutscene: both start roaming. Hall of Fame: one that was
+// knocked out (inactive, never caught) roams again. Never adds a duplicate.
+void PoxEon_ReleaseRoamers(void)
+{
+    if (!FlagGet(FLAG_POX_EON_DUO_RELEASED))
+        return;
+    PoxEon_TryRelease(SPECIES_LATIAS, FLAG_POX_CAUGHT_LATIAS);
+    PoxEon_TryRelease(SPECIES_LATIOS, FLAG_POX_CAUGHT_LATIOS);
+}
+
+// Called when a roamer battle ends in a catch.
+void PoxEon_OnRoamerCaught(enum Species species)
+{
+    if (species == SPECIES_LATIAS)
+        FlagSet(FLAG_POX_CAUGHT_LATIAS);
+    else if (species == SPECIES_LATIOS)
+        FlagSet(FLAG_POX_CAUGHT_LATIOS);
 }
