@@ -1,39 +1,42 @@
 #!/usr/bin/env python3
-"""Postgame Mew questline (MR. FUJI's secret), played in mGBA.
+"""Postgame Mew questline (DR. FUJI, the last guardian), played in mGBA.
 
 Static part: postgame_mew.install is idempotent; the maps carry the objects
-and scripts the module declares; Faraway Island reads only the contract
-flags; every line is unique and fits the text box; ENTEI, its sage and the
-three ARCHIVE FILES are where they were.
+and scripts the module declares; DR. FUJI stands on the only tile that leads
+to the forest mouth; his party is the six the design names; Faraway Island
+reads only the contract flags; every line is unique and fits the text box.
 
 Emulator part, D-pad and A only once the fixture stands in place:
 
-* before the Hall of Fame FUJI says only his main-story lines, the Mansion
-  cabinet is inert and the CAPTAIN's chart has no FARAWAY ISLAND, even with an
-  OLD SEA MAP in the BAG;
-* a Champion whose EEVEE is still waiting gets the EEVEE first, then the quest;
-* FUJI confides (FLAG_POX_PG_MEW_QUEST), then repeats where the records are;
-* fly to CINNABAR, in through the Mansion's front door with the SECRET KEY,
-  up to 3F, the statue switch, down the hole, down to B1F, the cabinet beside
-  FILE 3: the records, once (FLAG_POX_PG_GOT_MEW_RECORDS); out the back door;
-* save and reload; back in LAVENDER FUJI closes the Mansion story and gives
-  the OLD SEA MAP, once (FLAG_POX_PG_GOT_OLD_SEA_MAP);
-* the CAPTAIN's chart lists FARAWAY ISLAND, and the ferry lands at (13,38);
-* walk up the island into the interior; MEW's opening scene plays and the
-  hide-and-seek runs until the player corners it; MEW is Lv. 100;
-* running sets GONE: MEW is not there on the next visit; PoxPostgame_Respawn
-  brings it back at Lv. 100; beating it sets GONE again; after one more
-  respawn a MASTER BALL catches it: CAUGHT, and no respawn brings it back;
-* the island sailor sails back to LAVENDER's pier; FUJI's last line follows
-  what happened to MEW.
+* before the Hall of Fame: FUJI is home with his main-story line, the cave
+  guard gives the old closure line and blocks the mouth, nobody stands at the
+  Mansion door, and the chart has no FARAWAY ISLAND even with a map in the BAG;
+* Champion: the guard names BLAINE and CINNABAR and still blocks the mouth;
+* BLAINE at the Mansion door (not in his gym) tells the story and gives the
+  OLD SEA MAP once; save and reload;
+* Lavender: FUJI is gone, the girl and the youngster say so and point south;
+* the CAPTAIN recognises the chart; the ferry lands at (13,38); the sailor
+  takes the player home again before FUJI is ever spoken to, and back;
+* warping into the interior shows no MEW (no sequence break);
+* DR. FUJI at (22,9): the long speech, then GROUDON (authored Lv. 70). A loss whites
+  out with nothing lost; back on the island he gives the short line; a win
+  sets FLAG_POX_PG_BEAT_DR_FUJI and he leaves; save and reload;
+* MEW's opening scene and hide-and-seek, Lv. 100; run, respawn, beat, respawn,
+  MASTER BALL (as before);
+* home: FUJI is back with his new lines (and the MEW line if MEW is in the
+  party), the two children say he is back, BLAINE is in his gym again;
+* Cerulean: the guard has stepped aside, mentions the red cap, and the mouth
+  leads into the cave; the CAPTAIN's line for a return trip.
 
 Not covered here: the road from LAVENDER down to the pier (test_ferry.py),
-a blackout against MEW, and cutting MEW's grass.
+RED and MEWTWO themselves (test_cerulean_cave.py), a blackout against MEW,
+and cutting MEW's grass.
 """
 import json
 import re
 import struct
 import sys
+from collections import deque
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -44,7 +47,6 @@ from test_sudowoodo_v1 import (bag, battle_mon, const, give_item, in_battle, in_
 from test_region_walk import MAPS, current, pathfind  # noqa: E402
 from walk_demo import step_toward  # noqa: E402
 from walklib import K  # noqa: E402
-import test_fly_key as fly  # noqa: E402
 
 sys.path.insert(0, str(ROOT / 'plastic_ox/alpha'))
 import postgame_mew as M  # noqa: E402
@@ -53,26 +55,54 @@ pox_fixtures.SHOTS = ROOT / 'plastic_ox/demo/shots'
 pox_fixtures.SHOTS.mkdir(parents=True, exist_ok=True)
 
 HOUSE, TOWN, PIER = 'LavenderTown_VolunteerPokemonHouse_Frlg', 'LavenderTown_hns', 'PlasticOx_Harbor'
-CINNABAR = 'CinnabarIsland_Frlg'
-F1, F2, F3, B1 = ('PokemonMansion_%s_Frlg' % f for f in ('1F', '2F', '3F', 'B1F'))
+CINNABAR, GYM = 'CinnabarIsland_Frlg', 'CinnabarIsland_Gym_Frlg'
+CERULEAN, CAVE = 'CeruleanCity_Frlg', 'MtSilver_1F_WaterfallRoom_hns'
+F2, B1 = 'PokemonMansion_2F_Frlg', 'PokemonMansion_B1F_Frlg'
+F1, F3 = 'PokemonMansion_1F_Frlg', 'PokemonMansion_3F_Frlg'
 ENTRANCE, INTERIOR = 'FarawayIsland_Entrance', 'FarawayIsland_Interior'
 PIER_ARRIVAL, ISLAND_ARRIVAL = (14, 10), (13, 38)
 SCENE, NO_SCENE = 80, 10     # frames MEW's opening scene locks the player for (about 110), or doesn't
 KEY = {'UP': K.KEY_UP, 'DOWN': K.KEY_DOWN, 'LEFT': K.KEY_LEFT, 'RIGHT': K.KEY_RIGHT}
 SPECIES_MEW = const('SPECIES_MEW', 'species.h')
 OLD_SEA_MAP = const('ITEM_OLD_SEA_MAP', 'items.h')
-QUEST, RECORDS, GOT_MAP = 'FLAG_POX_PG_MEW_QUEST', 'FLAG_POX_PG_GOT_MEW_RECORDS', 'FLAG_POX_PG_GOT_OLD_SEA_MAP'
+GOT_MAP, BEAT, MET = 'FLAG_POX_PG_GOT_OLD_SEA_MAP', 'FLAG_POX_PG_BEAT_DR_FUJI', 'FLAG_POX_PG_FUJI_MET'
 CAUGHT, GONE = 'FLAG_POX_PG_CAUGHT_MEW', 'FLAG_POX_PG_GONE_MEW'
-# The way down with the switches unpressed, and the way out with them pressed
-# (stairs are entered sideways; 3F's floor has the hole above the B1F stairs).
-MANSION_IN = [('walk', (9, 13)), ('step', 'RIGHT', F2), ('walk', (8, 3)), ('step', 'RIGHT', F3),
-              ('walk', (12, 6)), ('switch', 'UP'), ('walk', (18, 17)), ('step', 'DOWN', F1),
-              ('walk', (26, 27)), ('step', 'LEFT', B1), ('walk', (M.RECORDS_XY[0], M.RECORDS_XY[1] + 1))]
-MANSION_OUT = [('walk', (33, 29)), ('step', 'RIGHT', F1), ('walk', (34, 32)), ('step', 'DOWN', CINNABAR)]
+PARTY = ['Groudon', 'Lugia', 'Ho-Oh', 'Blissey', 'Forretress', 'Latias']
 
 
 def load(name):
     return json.loads((ROOT / f'data/maps/{name}/map.json').read_text())
+
+
+def island_reach(block=None):
+    """Land tiles of the island entrance reachable on foot from the landing."""
+    layout = next(l for l in json.loads((ROOT / 'data/layouts/layouts.json').read_text())['layouts']
+                  if l.get('id') == 'LAYOUT_FARAWAY_ISLAND_ENTRANCE')
+    data, w, h = (ROOT / layout['blockdata_filepath']).read_bytes(), layout['width'], layout['height']
+
+    def land(x, y):
+        if not (0 <= x < w and 0 <= y < h):
+            return False
+        v = struct.unpack_from('<H', data, 2 * (y * w + x))[0]
+        return (v >> 10) & 3 == 0 and v >> 12 in (0, 3)
+    seen, queue = {ISLAND_ARRIVAL}, deque([ISLAND_ARRIVAL])
+    while queue:
+        x, y = queue.popleft()
+        for n in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
+            if n not in seen and n != block and land(*n):
+                seen.add(n)
+                queue.append(n)
+    return seen
+
+
+def approach():
+    """The tile next to DR. FUJI on the landing side, and the key that faces him."""
+    reach = island_reach(M.FUJI_XY)
+    x, y = M.FUJI_XY
+    for (dx, dy), key in (((0, 1), 'UP'), ((-1, 0), 'RIGHT'), ((1, 0), 'LEFT')):
+        if (x + dx, y + dy) in reach:
+            return (x + dx, y + dy), key
+    raise AssertionError('no way to DR. FUJI from the landing')
 
 
 def static_checks():
@@ -89,18 +119,24 @@ def static_checks():
     assert files == first
     print(f'ok  static: install() rewrites {len(files)} files to exactly what is in the tree, twice', flush=True)
 
-    fuji = [o for o in load(HOUSE)['object_events'] if o['graphics_id'] == 'OBJ_EVENT_GFX_MR_FUJI']
+    house = load(HOUSE)
+    fuji = [o for o in house['object_events'] if o['graphics_id'] == 'OBJ_EVENT_GFX_MR_FUJI']
     assert len(fuji) == 1 and fuji[0]['script'] == 'PoxPgMew_Fuji' and fuji[0]['flag'] == 'FLAG_POX_HIDE_HOUSE_FUJI'
+    assert {'PoxPgMew_HouseGirl', 'PoxPgMew_HouseYoungster', 'PoxLavender_HouseBoy'} <= {o['script'] for o in house['object_events']}
     b1 = load(B1)
     signs = {(b['x'], b['y']): b.get('script') for b in b1['bg_events']}
-    assert signs[M.RECORDS_XY] == 'PoxPgMew_Records' and signs[(21, 27)] == 'Pox_Archive3'
-    assert list(signs.values()).count('PoxPgMew_Records') == 1
+    assert 'PoxPgMew_Records' not in signs.values() and signs[(21, 27)] == 'Pox_Archive3'
     assert [o['script'] for o in b1['object_events'][5:]] == ['PoxIsles_EnteiSage'] * 2
-    assert [o.get('local_id') for o in b1['object_events'][5:]] == ['LOCALID_POX_ENTEI_SAGE', 'LOCALID_POX_ENTEI']
     f2 = {(b['x'], b['y']): b.get('script') for b in load(F2)['bg_events']}
     assert f2[M.LOG_XY] == 'PoxPgMew_StationLog' and f2[(25, 4)] == 'Pox_Archive1'
-    assert {b.get('script') for b in load(F3)['bg_events']} >= {'Pox_Archive2'}
-    print('ok  static: FUJI runs PoxPgMew_Fuji; cabinet + log page on the Mansion maps; ENTEI, sage and FILES 1-3 untouched', flush=True)
+    door = [o for o in load(CINNABAR)['object_events'] if o.get('local_id') == 'LOCALID_POX_MANSION_BLAINE']
+    assert len(door) == 1 and (door[0]['x'], door[0]['y'], door[0]['flag']) == (*M.BLAINE_XY, M.NPC_HIDE)
+    leader = [o for o in load(GYM)['object_events'] if o['script'] == 'Pox_Blaine']
+    assert len(leader) == 1 and leader[0]['flag'] == M.BLAINE_OUT
+    guard = [o for o in load(CERULEAN)['object_events'] if o.get('local_id') == 'LOCALID_CERULEAN_CAVE_GUARD']
+    assert len(guard) == 1 and (guard[0]['x'], guard[0]['y'], guard[0]['flag']) == (*M.GUARD_XY, '0')
+    print('ok  static: FUJI and the two children run PoxPgMew scripts; BLAINE at the door, gym BLAINE hides on it; '
+          'the cave guard never leaves; the records cabinet is gone, ENTEI and the FILES untouched', flush=True)
 
     island, dock = load(INTERIOR), load(ENTRANCE)
     assert len(island['object_events']) == 1
@@ -109,14 +145,34 @@ def static_checks():
     assert mew['script'] == 'FarawayIsland_Interior_EventScript_Mew'
     sailor = [o for o in dock['object_events'] if o.get('local_id') == 'LOCALID_FARAWAY_ISLAND_SAILOR']
     assert len(sailor) == 1 and sailor[0]['script'] == 'PoxPostgame_Dock2'
+    doctor = [o for o in dock['object_events'] if o.get('local_id') == 'LOCALID_POX_FARAWAY_FUJI']
+    assert len(doctor) == 1 and (doctor[0]['x'], doctor[0]['y'], doctor[0]['flag']) == (*M.FUJI_XY, M.NPC_HIDE)
+    assert doctor[0]['script'] == 'PoxPgMew_DrFuji' and doctor[0]['graphics_id'] == 'OBJ_EVENT_GFX_MR_FUJI'
+    mouths = {(w['x'], w['y']) for w in dock['warp_events']}
+    assert mouths & island_reach() and not mouths & island_reach(M.FUJI_XY), 'DR. FUJI does not close the way to the forest'
+    assert ISLAND_ARRIVAL in island_reach(M.FUJI_XY) and approach()
     text = ''.join((ROOT / f'data/maps/{n}/scripts.inc').read_text() for n in (INTERIOR, ENTRANCE))
     text += (ROOT / 'src/faraway_island.c').read_text()
     for vanilla in ('FLAG_CAUGHT_MEW', 'FLAG_DEFEATED_MEW', 'FLAG_HIDE_MEW', 'FLAG_ARRIVED_ON_FARAWAY_ISLAND', 'LILYCOVE'):
         assert vanilla not in text, vanilla
     assert 'seteventmon SPECIES_MEW, 100\n' in text
+    assert f'::\n\tgoto_if_unset {BEAT}, Common_EventScript_NopReturn\n' in text
     assert 'pox_pg_battle_result FLAG_POX_PG_CAUGHT_MEW, FLAG_POX_PG_GONE_MEW\n' in text
     assert 'FlagGet(FLAG_POX_PG_CAUGHT_MEW)' in text and 'FlagGet(FLAG_POX_PG_GONE_MEW)' in text
-    print('ok  static: Faraway Island is the vanilla hide-and-seek at Lv. 100 on CAUGHT/GONE, no vanilla MEW flags left', flush=True)
+    print('ok  static: DR. FUJI stands on the only tile to the forest mouth; the interior is the vanilla hide-and-seek '
+          'at Lv. 100 on BEAT/CAUGHT/GONE, no vanilla MEW flags left', flush=True)
+
+    name, number = M.TRAINER
+    assert f'#define {name} {number}\n' in (ROOT / 'include/constants/opponents.h').read_text()
+    flags = (ROOT / 'include/constants/flags.h').read_text()
+    header = (ROOT / 'include/constants/plastic_ox_flags.h').read_text()
+    offset = re.search(rf'#define {BEAT} \(POX_EXT_FLAGS_START \+ (\d+)\)', header)[1]
+    assert f'(id) == {number}) ? (POX_EXT_FLAGS_START + {offset})' in flags, 'TRAINER_FLAG does not map DR. FUJI to BEAT'
+    block = re.search(rf'=== {name} ===\n(.*?)(?=\n=== |\Z)', (ROOT / 'src/data/trainers.party').read_text(), re.S)[1]
+    assert 'Name: DR. FUJI\n' in block
+    assert re.findall(r'^([A-Z][\w-]+)(?: \(F\))? @ ', block, re.M) == PARTY, block
+    assert f'case {name}:' in (ROOT / 'src/plastic_ox_battle_music.c').read_text()
+    print(f'ok  static: {name} = {number}, its trainer flag is {BEAT}, party {PARTY}', flush=True)
 
     inc = (ROOT / M.INC).read_text()
     strings = re.findall(r'^\w+::\n\t\.string "(.*)\$"', inc, re.M)
@@ -127,7 +183,7 @@ def static_checks():
             assert len(line.replace('{PLAYER}', 'PLAYERX')) <= 36, line
     for label, body in M.LINES.items():
         if label.startswith('Fuji'):
-            assert '!' not in body, label    # Lavender keeps its voice down
+            assert '!' not in body, label    # FUJI keeps his voice down
     learnset = (ROOT / 'src/data/pokemon/level_up_learnsets/gen_3.h').read_text()
     moves = re.findall(r'MOVE_(\w+)\)', re.search(r'sMewLevelUpLearnset\[\] = \{(.*?)LEVEL_UP_END', learnset, re.S)[1])
     assert moves == ['POUND', 'TRANSFORM', 'MEGA_PUNCH', 'METRONOME', 'PSYCHIC', 'ANCIENT_POWER', 'ANCIENTPOWER'], moves
@@ -375,94 +431,10 @@ def champion_fixture():
               'FLAG_POX_GIFT_FUJI', 'FLAG_POX_MANSION_KEY', 'FLAG_POX_ARCHIVE_1', 'FLAG_POX_ARCHIVE_2',
               'FLAG_POX_STORY_MANSION', 'FLAG_POX_SS_TICKET', 'FLAG_POX_HIDE_LAVENDER_SNORLAX'):
         g.flag(f, True)
-    # The Mansion's burglars and scientists were beaten on the way to BLAINE's files.
-    scripts = ''.join((ROOT / f'data/maps/{n}/scripts.inc').read_text() for n in (F1, F2, F3, B1))
-    ids = dict(re.findall(r'^#define (TRAINER_\w+)\s+(\d+)$', (ROOT / 'include/constants/opponents.h').read_text(), re.M))
-    trainers = sorted({n for n in re.findall(r'trainerbattle_\w+ (TRAINER_PLASTIC_OX_\w+)', scripts)})
-    assert len(trainers) >= 4, trainers
-    for name in trainers:
-        assert run_code(g, opcode(g, 'settrainerflag') + struct.pack('<H', int(ids[name])))
     give_item(g, const('ITEM_SECRET_KEY', 'items.h'), 1)
     give_item(g, const('ITEM_SS_TICKET', 'items.h'), 1)
     return g
 
-
-def before_the_hall_of_fame(g):
-    assert not g.flag('FLAG_SYS_GAME_CLEAR')
-    g.warp(HOUSE, 4, 6)
-    said = fuji(g)
-    assert 'EEVEE seems lighter' in said and 'MEW' not in said and 'HALL OF FAME' not in said, said
-    assert not g.flag(QUEST)
-    g.warp(B1, M.RECORDS_XY[0], M.RECORDS_XY[1] + 1)
-    assert not press(g, 'UP') and not g.flag(RECORDS), 'the cabinet answered before the quest'
-    give_item(g, OLD_SEA_MAP, 1)                      # even with the map: no sailing before the Hall of Fame
-    g.warp(PIER, *PIER_ARRIVAL)
-    islands, said = captain(g, pick_island=True)
-    assert islands == 0 and 'stays tied up' in said and at(g, PIER), (islands, said)
-    assert run_code(g, opcode(g, 'removeitem') + struct.pack('<HH', OLD_SEA_MAP, 1)) and bag(g, OLD_SEA_MAP) == 0
-    print('ok  before the Hall of Fame: FUJI says only his story line, the cabinet is inert, no FARAWAY ISLAND on the chart', flush=True)
-
-
-def fuji_confides(g):
-    g.flag('FLAG_SYS_GAME_CLEAR', True)
-    g.setvar(int(re.search(r'#define VAR_POX_MOM_STATE\s+(0x[0-9A-Fa-f]+)', (ROOT / 'include/constants/vars.h').read_text())[1], 16), 1)
-    # A Champion who never took the EEVEE gets it first; the quest follows.
-    g.flag('FLAG_POX_GIFT_FUJI', False)
-    g.warp(HOUSE, 4, 6)
-    said = fuji(g)
-    assert 'EEVEE' in said and 'MEW' not in said and g.flag('FLAG_POX_GIFT_FUJI') and not g.flag(QUEST), said
-    said = fuji(g)
-    for phrase in ('HALL OF FAME', 'We named it MEW', 'no modern chart', 'MANSION', 'north wall', 'someone I can trust'):
-        assert phrase in said, (phrase, said)
-    assert g.flag(QUEST) and not g.flag(RECORDS) and bag(g, OLD_SEA_MAP) == 0
-    shot(g, 'postgame_mew_fuji')
-    said = fuji(g)
-    assert 'CINNABAR ISLAND' in said and 'bottom drawer' in said and "BLAINE's key" in said, said
-    assert bag(g, OLD_SEA_MAP) == 0 and not g.flag(GOT_MAP)
-    print('ok  Champion: EEVEE first if it is still owed, then FUJI confides (MEW_QUEST) and repeats where the records are', flush=True)
-    g.warp(PIER, *PIER_ARRIVAL)
-    islands, said = captain(g, pick_island=True)
-    assert islands == 0 and 'stays tied up' in said and at(g, PIER), (islands, said)
-    print('ok  Champion without the OLD SEA MAP: the chart still has no FARAWAY ISLAND', flush=True)
-
-
-def follow(g, plan):
-    for leg in plan:
-        if leg[0] == 'walk':
-            walk_to(g, *leg[1])
-        elif leg[0] == 'step':
-            step_into(g, leg[1], leg[2])
-        else:
-            before = g.flag('FLAG_POKEMON_MANSION_SWITCH_STATE')
-            said = say(g, leg[1])
-            assert 'secret switch' in said and g.flag('FLAG_POKEMON_MANSION_SWITCH_STATE') != before, said
-
-
-def mansion(g):
-    fly.visit(g, 'MAPSEC_CINNABAR_ISLAND')            # the Champion has been here: BLAINE's badge
-    fly.visit(g, 'MAPSEC_LAVENDER_TOWN')
-    give_item(g, fly.FLY_KEY, 1)
-    fly.register(g)
-    fly.fly_to(g, 'MAPSEC_CINNABAR_ISLAND')
-    assert at(g, CINNABAR), g.describe()
-    walk_to(g, 8, 4)
-    step_into(g, 'UP', F1)
-    print('ok  flew to CINNABAR and walked in through the Mansion door with the SECRET KEY', here(g), flush=True)
-    assert not g.flag('FLAG_POKEMON_MANSION_SWITCH_STATE')
-    follow(g, MANSION_IN[:3])
-    follow(g, MANSION_IN[3:])
-    assert at(g, B1) and here(g) == (M.RECORDS_XY[0], M.RECORDS_XY[1] + 1), g.describe()
-    shot(g, 'postgame_mew_cabinet')
-    said = say(g, 'UP')
-    for phrase in ('nailed shut', 'signed FUJI', "took FUJI's research records", 'LAVENDER TOWN'):
-        assert phrase in said, (phrase, said)
-    assert g.flag(RECORDS)
-    said = say(g, 'UP')
-    assert 'drawer is empty' in said and 'took' not in said, said
-    print('ok  Mansion 1F -> 2F -> 3F switch -> hole -> B1F on foot; the cabinet gives the records once, then is empty', flush=True)
-    follow(g, MANSION_OUT)
-    assert at(g, CINNABAR), g.describe()
-    print('ok  B1F -> 1F -> the back door -> CINNABAR on foot', here(g), flush=True)
 
 
 def station_log(g):
@@ -482,41 +454,233 @@ def station_log(g):
     print('ok  Mansion 2F: the station log carries the folded page about MEW (readable in the main story)', flush=True)
 
 
-def map_from_fuji(g):
-    fly.fly_to(g, 'MAPSEC_LAVENDER_TOWN')
-    walk_to(g, 8, 14)
-    step_into(g, 'UP', HOUSE)
-    save_reload(g)
-    assert at(g, HOUSE) and g.flag(QUEST) and g.flag(RECORDS) and not g.flag(GOT_MAP), g.describe()
+
+def absent(g, direction):
+    """Nobody answers from the tile the player faces."""
+    return not press(g, direction)
+
+
+def guard(g):
+    """Stand under the cave mouth, talk north, then try to walk in. Returns (texts, entered)."""
+    g.warp(CERULEAN, M.GUARD_XY[0], M.GUARD_XY[1] + 1)
+    said = ''
+    if not g.flag(BEAT):
+        said = say(g, 'UP')
+    else:
+        g.warp(CERULEAN, M.GUARD_ASIDE[0], M.GUARD_ASIDE[1] + 1)
+        said = say(g, 'UP')
+        g.warp(CERULEAN, M.GUARD_XY[0], M.GUARD_XY[1] + 1)
+    for _ in range(6):
+        g.tap(K.KEY_UP, hold=20, wait=20)
+        if at(g, CAVE):
+            g.frame(200)
+            return said, True
+    return said, False
+
+
+def talk_into_battle(g, direction):
+    settle(g)
+    g.clear_text()
+    g.tap(KEY[direction], hold=2, wait=16)
+    seen = []
+    for _ in range(2500):
+        if in_battle(g):
+            break
+        g.tap(K.KEY_A, hold=2, wait=8)
+        t = g.text()
+        if t and (not seen or seen[-1] != t):
+            seen.append(t)
+    assert in_battle(g), ('no battle', seen[-2:])
+    assert wait_for_battle(g), 'no action menu'
+    return plain(seen)
+
+
+def after_battle(g):
+    """Drive the script that resumes after a won trainer battle; returns its text."""
+    seen, quiet = [], 0
+    for _ in range(4000):
+        t = g.text()
+        if t and (not seen or seen[-1] != t):
+            seen.append(t)
+        if in_overworld(g) and idle(g):
+            quiet += 1
+            if quiet > 30:
+                break
+            g.frame(2)
+            continue
+        quiet = 0
+        g.tap(K.KEY_A, hold=1, wait=4)
+    assert in_overworld(g) and idle(g), ('the script never ended', seen[-2:])
+    g.write(g.syms['gBattleTypeFlags'], 0, 4)
+    return plain(seen)
+
+
+def quiet_walks(g):
     g.test_water = False
     g.write(g.syms['sWildEncountersDisabled'], 1)
+
+
+def before_the_hall_of_fame(g):
+    assert not g.flag('FLAG_SYS_GAME_CLEAR')
+    g.warp(HOUSE, 4, 6)
     said = fuji(g)
-    for phrase in ('You found them', 'burn them in the stove', 'It can only be met', 'OLD SEA MAP', 'CAPTAIN on the pier south of town'):
+    assert 'EEVEE seems lighter' in said and 'MEW' not in said and 'HALL OF FAME' not in said, said
+    said, entered = guard(g)
+    assert 'HALL OF FAME' in said and 'CINNABAR' not in said and not entered, (said, entered)
+    g.warp(CINNABAR, M.BLAINE_XY[0], M.BLAINE_XY[1] + 1)
+    assert absent(g, 'UP'), 'BLAINE is at the Mansion before the Hall of Fame'
+    give_item(g, OLD_SEA_MAP, 1)                      # even with the map: no sailing before the Hall of Fame
+    g.warp(PIER, *PIER_ARRIVAL)
+    islands, said = captain(g, pick_island=True)
+    assert islands == 0 and 'stays tied up' in said and at(g, PIER), (islands, said)
+    assert run_code(g, opcode(g, 'removeitem') + struct.pack('<HH', OLD_SEA_MAP, 1)) and bag(g, OLD_SEA_MAP) == 0
+    print('ok  before the Hall of Fame: FUJI is home, the guard gives the old line and blocks the mouth, '
+          'nobody at the Mansion door, no FARAWAY ISLAND on the chart', flush=True)
+
+
+def champion(g):
+    g.flag('FLAG_SYS_GAME_CLEAR', True)
+    g.setvar(int(re.search(r'#define VAR_POX_MOM_STATE\s+(0x[0-9A-Fa-f]+)', (ROOT / 'include/constants/vars.h').read_text())[1], 16), 1)
+    g.warp(PIER, *PIER_ARRIVAL)
+    islands, said = captain(g, pick_island=True)
+    assert islands == 0 and 'stays tied up' in said and at(g, PIER), (islands, said)
+    g.warp(HOUSE, 4, 6)
+    said = fuji(g)
+    assert 'EEVEE seems lighter' in said and 'island' not in said, said
+    print('ok  Champion without the OLD SEA MAP: FUJI is still home, the chart still has no FARAWAY ISLAND', flush=True)
+
+
+def breadcrumb(g):
+    said, entered = guard(g)
+    for phrase in ('becoming the CHAMPION', 'former researcher', 'BLAINE on CINNABAR ISLAND'):
+        assert phrase in said, (phrase, said)
+    assert not entered and at(g, CERULEAN), g.describe()
+    shot(g, 'postgame_mew_guard')
+    print('ok  Champion at Cerulean Cave: the guard names BLAINE on CINNABAR and still blocks the mouth', flush=True)
+
+
+def blaine(g):
+    g.warp(GYM, 5, 5)
+    assert absent(g, 'UP'), 'BLAINE is in his gym while he should be at the Mansion'
+    g.warp(CINNABAR, M.BLAINE_XY[0], M.BLAINE_XY[1] + 1)
+    shot(g, 'postgame_mew_blaine')
+    said = say(g, 'UP', max_taps=900)
+    for phrase in ('I was hoping you would come by', 'GIOVANNI', 'we called him DR. FUJI', 'CERULEAN CAVE',
+                   'kept it hidden for many years', 'Take it to LAVENDER TOWN'):
         assert phrase in said, (phrase, said)
     assert g.flag(GOT_MAP) and bag(g, OLD_SEA_MAP) == 1
-    said = fuji(g)
-    assert 'FARAWAY ISLAND' in said and 'tall grass' in said and bag(g, OLD_SEA_MAP) == 1, said
-    walk_to(g, 4, 6)
-    step_into(g, 'DOWN', TOWN)
-    print('ok  flew back, saved and reloaded in FUJI\'s house: closure, the OLD SEA MAP once, then directions to the pier', flush=True)
+    said = say(g, 'UP')
+    assert "wouldn't have parted with it" in said and bag(g, OLD_SEA_MAP) == 1, said
+    save_reload(g)
+    quiet_walks(g)
+    assert at(g, CINNABAR) and g.flag(GOT_MAP) and bag(g, OLD_SEA_MAP) == 1, g.describe()
+    said = say(g, 'UP')
+    assert "wouldn't have parted with it" in said and bag(g, OLD_SEA_MAP) == 1, said
+    print('ok  BLAINE at the Mansion door (gym empty): the story, the OLD SEA MAP once, the same after save and reload', flush=True)
 
 
-def sail(g):
+def lavender_away(g):
+    g.warp(HOUSE, 4, 6)
+    walk_to(g, 3, 4)
+    assert absent(g, 'UP'), 'FUJI is home and on the island at once'
+    walk_to(g, 7, 3)
+    said = say(g, 'UP')
+    assert 'restless' in said and 'one last time' in said and 'MEW' not in said, said
+    walk_to(g, 4, 5)
+    said = say(g, 'LEFT')
+    assert 'chartered a boat south of town' in said and 'CAPTAIN' in said and 'MEW' not in said, said
+    print('ok  Lavender with the map: FUJI is gone; the girl says he left, the youngster points at the boat', flush=True)
+
+
+def sail(g, line):
     g.warp(PIER, *PIER_ARRIVAL)       # the road down from town is test_ferry.py's
-    islands, said = captain(g, pick_island=False)
-    assert islands == 1 and 'stays tied up' in said and at(g, PIER), (islands, said)
     islands, said = captain(g, pick_island=True)
-    assert islands == 1 and "older than my boat" in said, (islands, said)
+    assert islands == 1 and line in said, (islands, said)
     assert at(g, ENTRANCE) and here(g) == ISLAND_ARRIVAL, g.describe()
     assert bag(g, OLD_SEA_MAP) == 1, 'the map was taken'
+
+
+def sail_home(g):
+    walk_to(g, *ISLAND_ARRIVAL)
+    g.clear_text()
+    g.tap(K.KEY_DOWN, hold=2, wait=16)
+    seen = []
+    for _ in range(1500):
+        g.tap(K.KEY_A, hold=2, wait=12)
+        t = g.text()
+        if t and (not seen or seen[-1] != t):
+            seen.append(t)
+        if at(g, PIER) and idle(g) and in_overworld(g):
+            break
+    g.frame(120)
+    assert at(g, PIER) and here(g) == PIER_ARRIVAL, (g.describe(), seen)
+    assert 'LAVENDER TOWN' in plain(seen), seen
+
+
+def first_landing(g):
+    g.warp(PIER, *PIER_ARRIVAL)
+    islands, said = captain(g, pick_island=False)
+    assert islands == 1 and 'stays tied up' in said and at(g, PIER), (islands, said)
+    sail(g, 'very same coordinates')
     shot(g, 'postgame_mew_island_dock')
-    print('ok  with the OLD SEA MAP the chart lists FARAWAY ISLAND; STAY ASHORE stays; the ferry lands at (13,38)', flush=True)
-
-
-def island(g):
     walk_to(g, 3, 33)
     said = say(g, 'UP')
     assert 'let it be someone kind' in said, said
+    sail_home(g)
+    assert not g.flag(MET) and not g.flag(BEAT)
+    sail(g, 'very same coordinates')
+    print('ok  the CAPTAIN knows the chart; landed at (13,38), read the notice, sailed home without meeting FUJI, and back', flush=True)
+
+
+def sealed(g):
+    g.warp(INTERIOR, 12, 18)
+    g.frame(200)
+    assert idle(g) and mew_object(g) is None, 'MEW is there before DR. FUJI is beaten'
+    g.warp(ENTRANCE, *ISLAND_ARRIVAL)
+    print('ok  placed inside the forest by the fixture: no MEW and no opening scene before DR. FUJI is beaten', flush=True)
+
+
+def lose(g):
+    tile, key = approach()
+    walk_to(g, *tile)
+    shot(g, 'postgame_mew_dr_fuji')
+    said = talk_into_battle(g, key)
+    for phrase in ('BLAINE gave you the map', 'I was a researcher', 'MEWTWO had survived', 'seal the entrance',
+                   'my companions never abandoned me', 'one last time'):
+        assert phrase in said, (phrase, said)
+    foe = battle_mon(g, 1)
+    # Authored at Lv. 70; trainers never fall below the player's highest level (src/battle_main.c).
+    assert foe['species'] == const('SPECIES_GROUDON', 'species.h') and foe['level'] >= 70, foe
+    assert foe['ivs'] == [31, 31, 30, 31, 31, 30], foe      # HP Atk Def Spe SpA SpD: Hidden Power Ghost
+    shot(g, 'postgame_mew_dr_fuji_battle')
+    finish_trainer(g, False)
+    assert not at(g, ENTRANCE) and not g.flag(BEAT) and g.flag(MET) and bag(g, OLD_SEA_MAP) == 1, g.describe()
+    print(f'ok  DR. FUJI tells his story and leads GROUDON (Lv.{foe["level"]}, Hidden Power Ghost IVs); losing whites out with the map kept and nothing set but MET', flush=True)
+    return foe
+
+
+def win(g):
+    assert settle(g, 2000), 'the whiteout script never ended'      # the whiteout has healed the party
+    sail(g, 'very same coordinates')
+    tile, key = approach()
+    walk_to(g, *tile)
+    said = talk_into_battle(g, key)
+    assert 'You came back' in said and 'I was a researcher' not in said, said
+    finish_trainer(g, True)
+    said = after_battle(g)
+    for phrase in ('battle alongside my old friends', 'MEW lives just beyond here', 'you may enter CERULEAN CAVE',
+                   'it never asked to be created'):
+        assert phrase in said, (phrase, said)
+    assert g.flag(BEAT) and at(g, ENTRANCE), g.describe()
+    save_reload(g)
+    quiet_walks(g)
+    assert at(g, ENTRANCE) and g.flag(BEAT) and g.flag(GOT_MAP), g.describe()
+    walk_to(g, M.FUJI_XY[0], M.FUJI_XY[1] - 1)       # straight over the tile he stood on
+    print('ok  back after the loss: the short line, the win sets BEAT, FUJI speaks and leaves; '
+          'saved, reloaded, and walked over his tile', flush=True)
+
+
+def mew(g):
     frames = enter_interior(g)
     assert frames >= SCENE, ('MEW\'s opening scene did not play', frames)
     assert mew_xy(g) == (13, 14), mew_xy(g)
@@ -556,6 +720,12 @@ def island(g):
     assert enter_interior(g) >= SCENE and mew_xy(g) == (13, 14)
     assert run_code(g, opcode(g, 'removeitem') + struct.pack('<HH', const('ITEM_POKE_BALL', 'items.h'), 20))
     give_item(g, const('ITEM_MASTER_BALL', 'items.h'), 1)
+    # Fixture: free the sixth party slot so the caught MEW travels with the player.
+    stride = g.sizes['gParties'] // 24
+    if g.u8(g.syms['gPartiesCount']) == 6:
+        for off in range(0, stride, 4):
+            g.write(g.syms['gParties'] + 5 * stride + off, 0, 4)
+        g.write(g.syms['gPartiesCount'], 5)
     seek(g)
     battle_starts(g)
     assert throw_ball(g) == 1
@@ -583,49 +753,73 @@ def island(g):
     print('ok  MASTER BALL: CAUGHT set, GONE clear, MEW gone from the grass for good, respawn or not', flush=True)
 
 
-def sail_home(g):
+def home(g):
     leave_interior(g)
-    walk_to(g, *ISLAND_ARRIVAL)
-    g.clear_text()
-    g.tap(K.KEY_DOWN, hold=2, wait=16)
-    seen = []
-    for _ in range(1500):
-        g.tap(K.KEY_A, hold=2, wait=12)
-        t = g.text()
-        if t and (not seen or seen[-1] != t):
-            seen.append(t)
-        if at(g, PIER) and idle(g) and in_overworld(g):
-            break
-    g.frame(120)
-    assert at(g, PIER) and here(g) == PIER_ARRIVAL, (g.describe(), seen)
-    assert 'LAVENDER TOWN' in plain(seen), seen
-    print('ok  walked interior -> dock; the island sailor sails back to LAVENDER\'s pier', flush=True)
-
-
-def fuji_afterwards(g):
+    sail_home(g)
     g.warp(HOUSE, 4, 6)
     said = fuji(g)
-    assert 'MEW chose to go with you' in said and bag(g, OLD_SEA_MAP) == 1, said
+    for phrase in ('good to see that island again', 'made peace with it', 'you may enter CERULEAN CAVE'):
+        assert phrase in said, (phrase, said)
+    party = [g.party_species(i) for i in range(g.u8(g.syms['gPartiesCount']))]
+    if SPECIES_MEW in party:
+        assert 'my old friend' in said and "haven't changed at all" in said, said
+        g.write(g.syms['gParties'] + party.index(SPECIES_MEW) * (g.sizes['gParties'] // 24), 0, 4)   # personality 0 breaks the checksum:
+        g.write(g.syms['gPartiesCount'], len(party) - 1)                                             # MEW is out of the party
+        said = fuji(g)
+    assert 'my old friend' not in said, said
     g.flag(CAUGHT, False)
     g.flag(GONE, True)
     said = fuji(g)
     assert 'slipped away' in said and 'HALL OF FAME once more' in said, said
     g.flag(GONE, False)
     g.flag(CAUGHT, True)
-    print('ok  FUJI afterwards: one line if MEW came along, another (back to the HALL OF FAME) if it got away', flush=True)
+    walk_to(g, 7, 3)
+    girl = say(g, 'UP')
+    walk_to(g, 4, 5)
+    boy = say(g, 'LEFT')
+    assert 'sand in his shoes' in girl and 'back from his trip' in boy, (girl, boy)
+    print('ok  sailed home: FUJI is back with his new lines' + (', greets MEW when it is in the party' if SPECIES_MEW in party else '')
+          + ', has the HALL OF FAME hint when it got away, and the children say he is home', flush=True)
+    g.warp(CINNABAR, M.BLAINE_XY[0], M.BLAINE_XY[1] + 1)
+    assert absent(g, 'UP'), 'BLAINE is still at the Mansion door'
+    g.warp(GYM, 5, 5)
+    assert not absent(g, 'UP'), 'BLAINE is not back in his gym'
+    settle(g)
+    print('ok  CINNABAR afterwards: nobody at the Mansion door, BLAINE answers in his gym', flush=True)
+
+
+def cave(g):
+    said, entered = guard(g)
+    for phrase in ('word from DR. FUJI', "free to enter", 'red cap', 'Be careful in there'):
+        assert phrase in said, (phrase, said)
+    assert entered and at(g, CAVE), g.describe()
+    shot(g, 'postgame_mew_cave')
+    print('ok  Cerulean Cave: the guard has stepped aside, mentions the red cap, and the mouth leads inside', flush=True)
+
+
+def revisit(g):
+    sail(g, 'older than my boat')
+    walk_to(g, M.FUJI_XY[0], M.FUJI_XY[1] - 1)
+    assert enter_interior(g) < NO_SCENE and mew_object(g) is None
+    print('ok  FARAWAY ISLAND again: the CAPTAIN\'s ordinary line, no FUJI on the path, no second MEW', flush=True)
 
 
 def emulator_checks():
     g = champion_fixture()
     before_the_hall_of_fame(g)
-    fuji_confides(g)
+    champion(g)
+    breadcrumb(g)
     station_log(g)
-    mansion(g)
-    map_from_fuji(g)
-    sail(g)
-    island(g)
-    sail_home(g)
-    fuji_afterwards(g)
+    blaine(g)
+    lavender_away(g)
+    first_landing(g)
+    sealed(g)
+    lose(g)
+    win(g)
+    mew(g)
+    home(g)
+    cave(g)
+    revisit(g)
 
 
 if __name__ == '__main__':

@@ -132,8 +132,9 @@ def static_checks():
     assert sig == {'SPECIES_JOLTEON': 'Volt Absorb', 'SPECIES_FLAREON': 'Flash Fire', 'SPECIES_VAPOREON': 'Water Absorb',
                    'SPECIES_ESPEON': 'Synchronize', 'SPECIES_UMBREON': 'Synchronize'}, sig
     assert len(strategies) == 5
-    assert re.search(r'^#define TRAINERS_COUNT_EMERALD 1004$', opponents, re.M)
-    assert re.search(r'^#define MAX_TRAINERS_COUNT_EMERALD 1004$', opponents, re.M)
+    # 1004 when the Kimono Girls were the last ids; later trainers (DR. FUJI, 1004) only raise it.
+    assert int(re.search(r'^#define TRAINERS_COUNT_EMERALD (\d+)$', opponents, re.M)[1]) >= 1004
+    assert int(re.search(r'^#define MAX_TRAINERS_COUNT_EMERALD (\d+)$', opponents, re.M)[1]) >= 1004
     print('ok  static: five Lv. 100 sixes (ids 999-1003), own Eeveelution only, no legendaries, ADV-legal moves', flush=True)
 
     inc = (ROOT / 'data/scripts/plastic_ox_postgame_hooh.inc').read_text()

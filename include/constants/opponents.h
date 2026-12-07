@@ -1010,14 +1010,15 @@
 #define TRAINER_PLASTIC_OX_KIMONO_PG_VAPOREON 1001
 #define TRAINER_PLASTIC_OX_KIMONO_PG_ESPEON 1002
 #define TRAINER_PLASTIC_OX_KIMONO_PG_UMBREON 1003
+#define TRAINER_PLASTIC_OX_DR_FUJI 1004
 // End Plastic Ox story trainers.
 
 // Plastic Ox trainer victories above ID 856 use the reserved general flags in
 // constants/flags.h, preserving the original system-flag and save-block layout.
 // Keep new IDs below the end of that reserved range.
 
-#define TRAINERS_COUNT_EMERALD 1004
-#define MAX_TRAINERS_COUNT_EMERALD 1004
+#define TRAINERS_COUNT_EMERALD 1005
+#define MAX_TRAINERS_COUNT_EMERALD 1005
 
 #if IS_FRLG
 #define TRAINERS_COUNT                      TRAINERS_COUNT_FRLG

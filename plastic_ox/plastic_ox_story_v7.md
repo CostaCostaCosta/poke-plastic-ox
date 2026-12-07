@@ -827,7 +827,7 @@ After the Hall of Fame the captain at Lavender's pier sails to five islands besi
 | Kyogre | The Weather Institute tracks an unnatural storm to the BLUE ORB on a Seafoam ledge and authorises the sailing | Five Island, the sea road, Marine Cave |
 | Ho-Oh | Entei, Raikou and Suicune caught; five Kimono Girls beaten one by one; Morty gives the RAINBOW WING | Navel Rock, summit |
 | Lugia | Articuno, Zapdos and Moltres caught; Morty gives the SILVER WING | Navel Rock, depths |
-| Mew | MR. FUJI confides and asks for his last records from the Pokémon Mansion, then gives the OLD SEA MAP | Faraway Island |
+| Mew | BLAINE, waiting outside the Pokémon Mansion, tells how he and FUJI made MEWTWO and passes on FUJI's OLD SEA MAP; FUJI has sailed ahead and, as DR. FUJI, battles the Champion on the island before letting them through | Faraway Island |
 
 All six are met at Lv. 100 as ordinary wild legendaries: no sage and no guaranteed capture. One that is beaten or runs is gone until the player next enters the Hall of Fame; one that is caught never returns. The six quests do not depend on each other.
 

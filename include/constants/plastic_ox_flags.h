@@ -572,11 +572,11 @@
 #define FLAG_POX_PG_GOT_SILVER_WING (POX_EXT_FLAGS_START + 219)
 // MORTY gave the MYSTIC TICKET (with the first wing).
 #define FLAG_POX_PG_GOT_MYSTIC_TICKET (POX_EXT_FLAGS_START + 220)
-// MR. FUJI asked for the Mansion records.
+// Retired (first Mew questline: MR. FUJI asked for the Mansion records). Do not reuse.
 #define FLAG_POX_PG_MEW_QUEST (POX_EXT_FLAGS_START + 221)
-// Mansion research records picked up.
+// Retired (first Mew questline: Mansion records picked up). Do not reuse.
 #define FLAG_POX_PG_GOT_MEW_RECORDS (POX_EXT_FLAGS_START + 222)
-// MR. FUJI gave the OLD SEA MAP.
+// BLAINE handed over the OLD SEA MAP outside the Pokemon Mansion; MR. FUJI leaves Lavender.
 #define FLAG_POX_PG_GOT_OLD_SEA_MAP (POX_EXT_FLAGS_START + 223)
 // Spare for the deoxys questline; rename when used.
 #define FLAG_POX_PG_SPARE_DEOXYS_0 (POX_EXT_FLAGS_START + 224)
@@ -608,10 +608,10 @@
 #define FLAG_POX_PG_SPARE_LUGIA_1 (POX_EXT_FLAGS_START + 237)
 // Spare for the lugia questline; rename when used.
 #define FLAG_POX_PG_SPARE_LUGIA_2 (POX_EXT_FLAGS_START + 238)
-// Spare for the mew questline; rename when used.
-#define FLAG_POX_PG_SPARE_MEW_0 (POX_EXT_FLAGS_START + 239)
-// Spare for the mew questline; rename when used.
-#define FLAG_POX_PG_SPARE_MEW_1 (POX_EXT_FLAGS_START + 240)
+// DR. FUJI beaten on Faraway Island (TRAINER_PLASTIC_OX_DR_FUJI's trainer flag): opens MEW and Cerulean Cave.
+#define FLAG_POX_PG_BEAT_DR_FUJI (POX_EXT_FLAGS_START + 239)
+// DR. FUJI told his story on Faraway Island; a rematch after a loss skips it.
+#define FLAG_POX_PG_FUJI_MET (POX_EXT_FLAGS_START + 240)
 // Spare for the mew questline; rename when used.
 #define FLAG_POX_PG_SPARE_MEW_2 (POX_EXT_FLAGS_START + 241)
 // End postgame legendary flags.

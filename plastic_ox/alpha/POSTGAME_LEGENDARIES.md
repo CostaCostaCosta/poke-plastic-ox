@@ -12,7 +12,7 @@ The story bible still wins on tone; this adds the island content the bible's
 | Kyogre | Weather Institute storm, BLUE ORB in Seafoam | BLUE ORB | Five Island | Marine Cave via the Lost Cave entrance |
 | Ho-Oh | Beasts caught, five Kimono Girls, Morty | RAINBOW WING + MYSTIC TICKET | Navel Rock | `NavelRock_Top` |
 | Lugia | Birds caught, Morty | SILVER WING + MYSTIC TICKET | Navel Rock | `NavelRock_Bottom` |
-| Mew | Mr. Fuji, Mansion records | OLD SEA MAP | Faraway Island | `FarawayIsland_Interior` |
+| Mew | Blaine at the Mansion door, then Dr. Fuji (trainer battle) on the island | OLD SEA MAP | Faraway Island | `FarawayIsland_Interior` |
 
 ## Rules every questline follows
 
@@ -62,7 +62,7 @@ The story bible still wins on tone; this adds the island content the bible's
 | `weather_institute.py` (both orb authorisations), Seafoam, Five Island, Lost Cave entrance, Marine Cave | Kyogre |
 | Dance Theater, Kimono trainers (ids 999-1003), `NavelRock_Up1..4`, `NavelRock_Top` | Ho-Oh |
 | `NavelRock_Exterior/Entrance/B1F/Fork/Down01..11/Bottom` | Lugia |
-| Fuji (Lavender), Pokémon Mansion, Faraway Island | Mew |
+| Blaine (Cinnabar), Fuji (Lavender, Faraway Island), Cerulean Cave guard | Mew |
 
 ## Morty and the wings
 
@@ -157,27 +157,71 @@ have been SWIFT, AEROBLAST, ANCIENT POWER, FUTURE SIGHT.
 - The gate reads the BAG, so a save that somehow holds the SILVER WING without MORTY's flag
   still gets down. Key items cannot be tossed or stored, so the reverse cannot happen.
 
-## Mew: Mr. Fuji's Secret
+## Mew: Dr. Fuji, the Last Guardian
 
 Source: `plastic_ox/alpha/postgame_mew.py` (scripts in `data/scripts/plastic_ox_postgame_mew.inc`,
-prefix `PoxPgMew_`), `src/faraway_island.c`. Harness: `plastic_ox/demo/test_postgame_mew.py`.
+prefix `PoxPgMew_`; party in `plastic_ox/alpha/postgame_mew/trainers.party`), `src/faraway_island.c`.
+Harness: `plastic_ox/demo/test_postgame_mew.py`. This replaces the first version of the quest
+(FUJI confides, Mansion records, map from FUJI), which shipped on 2026-12-06.
+
+The line is also the gate on Cerulean Cave: **DR. FUJI beaten → Cerulean Cave open → RED beaten →
+MEWTWO**. Catching MEW is never required.
 
 | Step | Where | State | What happens |
 |---|---|---|---|
-| 0. Foreshadowing | Pokémon Mansion 2F, station log `(6,31)` | always (main story) | After the typed log, one folded page in FUJI's hand: an eyelash from an uncharted island, MEW "would not be stored", the house tried to build one, "the second one … left by the roof". MEWTWO is not named; the summit encounter stays unexplained. |
-| 1. FUJI confides | FUJI's house, Lavender `(3,3)`, `PoxPgMew_Fuji` | `FLAG_SYS_GAME_CLEAR` and `FLAG_POX_GIFT_FUJI` | Remorse, the island nobody charts, and a request: bring his last records from the Mansion basement (north-wall cabinet in the FILE 3 room). Sets `FLAG_POX_PG_MEW_QUEST`. Talking again repeats the directions. Before the Hall of Fame, or while the EEVEE is still owed, the object runs lavender.py's `PoxLavender_HouseFuji` unchanged. |
-| 2. The records | Pokémon Mansion B1F, cabinet `(18,23)`, `PoxPgMew_Records` | `FLAG_POX_PG_MEW_QUEST` | Silent before the quest. Then the nailed drawer gives FUJI's notebooks once: `FLAG_POX_PG_GOT_MEW_RECORDS` (a flag, no item) and "MR. FUJI is waiting … in LAVENDER TOWN". Empty afterwards. |
-| 3. The map | FUJI's house | `FLAG_POX_PG_GOT_MEW_RECORDS` | Closure for the Mansion story (he burns the notes), then `ITEM_OLD_SEA_MAP` and `FLAG_POX_PG_GOT_OLD_SEA_MAP`; he points at the CAPTAIN on the pier. A full KEY ITEMS pocket leaves the flag unset, so he offers it again. |
-| 4. The ferry | `PlasticOx_Harbor` | Hall of Fame + map in the BAG | `ferry.py` lists FARAWAY ISLAND; arrival `MAP_FARAWAY_ISLAND_ENTRANCE` (13,38). `PoxPostgame_Dock2` sails back. |
-| 5. MEW | `FarawayIsland_Interior` | neither CAUGHT nor GONE | Emerald's hide-and-seek, unchanged: the opening scene, MEW fleeing through the grass, `seteventmon SPECIES_MEW, 100`, `BattleSetup_StartLegendaryBattle`, then `pox_pg_battle_result`. |
-| 6. Afterwards | FUJI's house | map given | One line each: MEW not met yet (pier, tall grass), GONE (stand in the HALL OF FAME again), CAUGHT. |
+| 0. Foreshadowing | Pokémon Mansion 2F, station log `(6,31)` | always (main story) | After the typed log, one folded page in FUJI's hand: an eyelash from an uncharted island, MEW "would not be stored", the house tried to build one, "the second one … left by the roof". |
+| 1. Breadcrumb (optional) | Cerulean Cave mouth, `CeruleanCity_Frlg` `(1,13)`, `PoxPgMew_CaveGuard` | Hall of Fame, DR. FUJI not beaten | The guard no longer leaves at the Hall of Fame. He congratulates the Champion, says a former researcher had the cave restricted and points at BLAINE on CINNABAR. Before the Hall of Fame he keeps his old line. |
+| 2. BLAINE and the map | `CinnabarIsland_Frlg` `(9,4)`, beside the Mansion door, `PoxPgMew_Blaine` | Hall of Fame + `FLAG_BADGE05_GET`, DR. FUJI not beaten | BLAINE stands outside the Mansion (and is away from his gym for exactly that long). He and FUJI studied MEW here on GIOVANNI's money and made MEWTWO; FUJI asked him to pass on the OLD SEA MAP. `ITEM_OLD_SEA_MAP`, `FLAG_POX_PG_GOT_OLD_SEA_MAP`, once; a full pocket leaves the flag unset. Afterwards he sends the player to LAVENDER. |
+| 3. FUJI is gone | FUJI's house, Lavender | map given, DR. FUJI not beaten | `PoxPgMew_HouseOnTransition` hides FUJI. The girl says he left restless for "one last" visit; the youngster says he chartered a boat south of town. Neither names MEW, the island or a battle. |
+| 4. The ferry | `PlasticOx_Harbor` | Hall of Fame + map in the BAG | `ferry.py` lists FARAWAY ISLAND; the CAPTAIN recognises the chart ("an elderly gentleman … these very same coordinates"). Arrival `MAP_FARAWAY_ISLAND_ENTRANCE` (13,38). `PoxPostgame_Dock2` sails back at any time. The map is never taken. Once DR. FUJI is beaten the CAPTAIN uses his ordinary line. |
+| 5. DR. FUJI | `FarawayIsland_Entrance` `(22,9)`, `PoxPgMew_DrFuji` | DR. FUJI not beaten | He stands on the one tile that leads to the forest mouth `(22,7)`. First talk: his history, MEWTWO in Cerulean Cave, his request to the League, his old companions (`FLAG_POX_PG_FUJI_MET`); then `trainerbattle_no_intro TRAINER_PLASTIC_OX_DR_FUJI`. A loss whites out and changes nothing; on the next visit he gives one short line and battles again. A win sets `FLAG_POX_PG_BEAT_DR_FUJI`, he gives his closing speech and leaves (fade, `removeobject`). |
+| 6. MEW | `FarawayIsland_Interior` | DR. FUJI beaten, neither CAUGHT nor GONE | Emerald's hide-and-seek, unchanged: the opening scene, MEW fleeing through the grass, `seteventmon SPECIES_MEW, 100`, `BattleSetup_StartLegendaryBattle`, then `pox_pg_battle_result`. Before DR. FUJI is beaten MEW's object stays hidden even if the player were placed inside. |
+| 7. Cerulean Cave | `CeruleanCity_Frlg` | DR. FUJI beaten | `CeruleanCity_OnTransition` moves the guard to `(2,13)`. He has word from DR. FUJI, mentions a young man in a red cap, and the mouth `(1,12)` is open. RED and MEWTWO (`MtSilver_SummitDay_hns`) are unchanged. |
+| 8. Home | FUJI's house | DR. FUJI beaten | FUJI is back (`PoxPgMew_Fuji`): the island, peace, the League informed. With MEW in the party he greets it; if MEW got away he adds the Hall of Fame hint. The girl and the youngster say he is home. BLAINE is back in his gym with his usual lines. |
 
-Flags: `FLAG_POX_PG_MEW_QUEST`, `FLAG_POX_PG_GOT_MEW_RECORDS`, `FLAG_POX_PG_GOT_OLD_SEA_MAP`,
-`FLAG_POX_PG_CAUGHT_MEW`, `FLAG_POX_PG_GONE_MEW`. `FLAG_POX_PG_SPARE_MEW_0..2` are unused.
-`FLAG_TEMP_1` is MEW's hide flag on the interior map (set on transition, cleared when MEW is
-available; also set by `removeobject` and when MEW's grass is cut).
+### DR. FUJI (superboss)
 
-Outcomes on Faraway Island:
+`TRAINER_PLASTIC_OX_DR_FUJI` = 1004, name `DR. FUJI`, class `{PKMN} TRAINER`, pic `Gentleman`
+(there is no MR. FUJI trainer front pic in the project; the overworld sprite is
+`OBJ_EVENT_GFX_MR_FUJI`), AI `Basic Trainer / Smart Switching / PP Stall Prevention` under the
+metamon trainer AI like every other trainer battle. Battle music: MEW's theme (`MUS_VS_MEW`)
+through `GetTrainerLegendarySpecies`, the way RED plays MEWTWO's. Singles, ADV Ubers:
+
+| Pokémon | Item | Nature / EVs | Moves |
+|---|---|---|---|
+| Groudon (Lv. 70) | Leftovers | Impish, 252 HP / 4 Def / 252 SpD | Earthquake, Hidden Power (Ghost), Rest, Bulk Up |
+| Lugia (Lv. 70) | Leftovers | Bold, 252 HP / 52 Def / 204 Spe, 0 Atk IV | Toxic, Reflect, Recover, Whirlwind |
+| Ho-Oh (Lv. 70) | Leftovers | Sassy, 252 HP / 124 Def / 132 SpD | Sacred Fire, Toxic, Recover, Shadow Ball |
+| Blissey (Lv. 70) | Leftovers | Calm, 252 Def / 112 SpD / 144 Spe, 0 Atk IV | Toxic, Light Screen, Soft-Boiled, Aromatherapy |
+| Forretress (Lv. 70) | Leftovers | Impish, 252 HP / 4 Def / 252 SpD | Hidden Power (Fire), Explosion, Rapid Spin, Spikes |
+| Latias (Lv. 72) | Soul Dew | Timid, 252 HP / 116 SpD / 140 Spe, 0 Atk IV | Dragon Claw, Roar, Recover, Calm Mind |
+
+Levels follow RED (70, ace 72); as with every trainer, the engine raises them to the player's
+highest level when that is higher (`src/battle_main.c`). Hidden Power types come from the IVs
+(Groudon 30 Def / 30 SpD, Forretress 30 Atk / 30 SpA / 30 Spe).
+
+### Flags
+
+- `FLAG_POX_PG_GOT_OLD_SEA_MAP`: BLAINE handed the map over. FUJI is away from Lavender from
+  here until he is beaten.
+- `FLAG_POX_PG_BEAT_DR_FUJI` (`POX_EXT_FLAGS_START + 239`): the trainer flag of ID 1004
+  (`TRAINER_FLAG` in `include/constants/flags.h`), so the battle sets it. It alone opens MEW and
+  Cerulean Cave, brings FUJI home and sends BLAINE back to his gym.
+- `FLAG_POX_PG_FUJI_MET` (+240): the long speech has been heard; only shortens a rematch.
+- `FLAG_POX_PG_CAUGHT_MEW`, `FLAG_POX_PG_GONE_MEW`: the contract flags, unchanged.
+- `FLAG_POX_PG_MEW_QUEST` (+221) and `FLAG_POX_PG_GOT_MEW_RECORDS` (+222) are retired: old saves
+  may carry them, nothing reads them, do not reuse the ids. `FLAG_POX_PG_SPARE_MEW_2` is unused.
+- Temp flags, set on map transition: `FLAG_TEMP_1` hides MEW (interior), `FLAG_TEMP_2` hides the
+  Mansion BLAINE (Cinnabar) and the island FUJI (entrance), `FLAG_TEMP_3` hides the gym BLAINE.
+
+FUJI is never in two places: the house object hides from the map until the win, and the island
+object hides from the win on.
+
+Saves from the first version: a save that already holds the map (from FUJI) finds FUJI on the
+island; one that already caught MEW still has to beat him for Cerulean Cave; one that was
+mid-quest gets the map from BLAINE.
+
+Outcomes with MEW on Faraway Island:
 
 - caught: `FLAG_POX_PG_CAUGHT_MEW`, MEW removed, never returns;
 - beaten, the player ran, or MEW left the battle itself: `FLAG_POX_PG_GONE_MEW`, "The MEW flew
@@ -193,24 +237,23 @@ Vanilla `FLAG_CAUGHT_MEW`, `FLAG_DEFEATED_MEW`, `FLAG_HIDE_MEW` and
 the hide-and-seek.
 
 Maps and provenance: `FarawayIsland_Entrance` and `FarawayIsland_Interior` are Emerald's own
-maps and layouts (no encounter tables). The entrance sign now reads as the notice FUJI left.
-`PokemonMansion_2F_Frlg` / `PokemonMansion_B1F_Frlg` and
-`LavenderTown_VolunteerPokemonHouse_Frlg` are the FRLG maps already in use; they gain one
-bg event (the cabinet) and two repointed scripts.
+maps and layouts (no encounter tables); the entrance gains one object (FUJI) and its sign reads
+as the notice FUJI left. No map is new.
 
 Encounter: MEW Lv. 100 from `seteventmon` (fateful-encounter bit set, so it obeys). The engine's
 Lv. 100 moveset from the RSE learnset is MEGA PUNCH, METRONOME, PSYCHIC, ANCIENTPOWER (read from
 RAM by the harness): all Gen 3-legal, so no explicit moves are set.
 
-Getting back into the Mansion: the SECRET KEY is a key item and still opens the front door at
-Cinnabar `(8,3)` (FLY or SURF there). With the switches unpressed the way down is 1F stairs,
-2F stairs `(9,3)`, the 3F statue, the hole at `(18..20,18)`, then the B1F stairs; with them
-pressed it is the 2F statue first. The 1F back door leads out.
+Limitations and deviations:
 
-Limitations: the records are a flag, not an item, so nothing shows in the BAG between the
-Mansion and Lavender (FUJI and the cabinet both say where things stand). The quest waits for
-`FLAG_POX_GIFT_FUJI`: a Champion who never took the EEVEE gets that conversation first. The
-harness does not cover a blackout against MEW or the cut-grass case.
+- BLAINE waits at the Mansion only for a Champion who holds his badge; without it he stays in
+  his gym and the quest cannot start.
+- While FUJI stands on `(22,9)` the cloud-weather trigger on that tile cannot fire; the two
+  triggers further down the path still do.
+- FUJI leaves the island as soon as he is beaten (fade), so he is already home when the player
+  gets back; there is no walk-off animation.
+- The gym BLAINE has no line of his own about the quest afterwards.
+- The harness does not cover a blackout against MEW or the cut-grass case.
 
 ## Ho-Oh: The Legend of the Burned Tower
 

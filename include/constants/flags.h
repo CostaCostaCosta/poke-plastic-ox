@@ -1360,12 +1360,14 @@
 // 0x4A0 run ends exactly at ID 952 and the Sage range is not for Gym staff.
 // The Weather Institute's Devon trial (957) uses the next appended POX flag.
 // RED on the Cerulean Cave summit (958) uses FLAG_POX_TRAINER_RED.
+// DR. FUJI on Faraway Island (1004) uses FLAG_POX_PG_BEAT_DR_FUJI.
 // IDs 975+ (Kanto trainers moved off FRLG ids, then the Blackthorn Gym staff at
 // 987-991, the Saffron Dojo students at 992-993 and the Route 34 sisters at
 // 994-995) use POX_KANTO_TRAINER_FLAGS.
 #define TRAINER_FLAG(id) \
     ((!IS_FRLG && (id) >= POX_KANTO_TRAINER_ID_START && (id) < POX_KANTO_TRAINER_ID_START + POX_KANTO_TRAINER_FLAGS_COUNT) \
         ? (POX_KANTO_TRAINER_FLAGS_START + (id) - POX_KANTO_TRAINER_ID_START) : \
+     (!IS_FRLG && (id) == 1004) ? (POX_EXT_FLAGS_START + 239) : \
      (!IS_FRLG && (id) == 958) ? (POX_EVENT_FLAGS_START + 52) : \
      (!IS_FRLG && (id) == 957) ? (POX_EVENT_FLAGS_START + 40) : \
      (!IS_FRLG && (id) >= 953 && (id) <= 956) ? (POX_EVENT_FLAGS_START + 36 + (id) - 953) : \

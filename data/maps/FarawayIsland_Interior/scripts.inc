@@ -32,8 +32,9 @@ FarawayIsland_Interior_EventScript_TryRemoveMew::
 	removeobject VAR_LAST_TALKED
 	return
 
-@ MEW is here iff it is neither caught nor gone (postgame contract). FLAG_TEMP_1
-@ hides it for this visit; PoxPostgame_Respawn clears GONE at the Hall of Fame.
+@ MEW is here iff DR. FUJI is beaten and it is neither caught nor gone
+@ (postgame contract). FLAG_TEMP_1 hides it for this visit; PoxPostgame_Respawn
+@ clears GONE at the Hall of Fame.
 FarawayIsland_Interior_OnTransition:
 	setvar VAR_FARAWAY_ISLAND_STEP_COUNTER, 0
 	setvar VAR_TEMP_1, 1
@@ -42,6 +43,7 @@ FarawayIsland_Interior_OnTransition:
 	end
 
 FarawayIsland_Interior_EventScript_TryShowMew::
+	goto_if_unset FLAG_POX_PG_BEAT_DR_FUJI, Common_EventScript_NopReturn
 	goto_if_set FLAG_POX_PG_GONE_MEW, Common_EventScript_NopReturn
 	clearflag FLAG_TEMP_1
 	setvar VAR_TEMP_1, 0

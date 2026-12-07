@@ -7,7 +7,7 @@ stage: "1 — Rustboro and Sea Cottage"
 depth: full
 wiki: route24-hns
 maps: [Route24_hns]
-flags: [FLAG_POX_ROUTE24_NUGGET, FLAG_POX_HIDDEN_ROUTE24_18, FLAG_SYS_GAME_CLEAR]
+flags: [FLAG_POX_ROUTE24_NUGGET, FLAG_POX_HIDDEN_ROUTE24_18, FLAG_SYS_GAME_CLEAR, FLAG_POX_PG_BEAT_DR_FUJI]
 trainers: [TRAINER_PLASTIC_OX_ROUTE24_ROCKET, TRAINER_PLASTIC_OX_ROUTE24]
 items: [ITEM_NUGGET, ITEM_PECHA_BERRY]
 status: drafted
@@ -35,7 +35,7 @@ The short northern road out of Rustboro, running up to Route 25 and the Sea Cott
 | Nugget ball | `(26,20)` `Common_EventScript_FindItem` | `FLAG_POX_ROUTE24_NUGGET` | gives `ITEM_NUGGET` | keep; the only "reward" on the branch and it should feel like finding money in a coat |
 | Hidden item | `(24,20)` `FLAG_POX_HIDDEN_ROUTE24_18` | flag unset | `ITEM_PECHA_BERRY` two tiles from the Nugget | move it north of the bridge; two collectibles on one screen flattens both |
 | Trainer script | `data/scripts/plastic_ox_route_trainers.inc` `PoxRouteTrainer_Route24` | never called | complete battle script for `TRAINER_PLASTIC_OX_ROUTE24`, attached to no object | attach it to the recast `(18,8)` trainer or delete it |
-| Cerulean Cave guard | `(8,11)` `Route24_EventScript_CaveGuard` | hidden by `FLAG_SYS_GAME_CLEAR` | League officer in the knoll's cave mouth; says the cave is closed until the Hall of Fame | keep; post-game only, see `mtsilver-1f-waterfallroom-hns.md` |
+| Cerulean Cave guard | `CeruleanCity_Frlg` `(1,13)` | always present; moves aside on `FLAG_POX_PG_BEAT_DR_FUJI` | League officer in the cave mouth (`CeruleanCity_Frlg` `(1,13)`, `CeruleanCity_EventScript_CeruleanCaveGuard` → `PoxPgMew_CaveGuard`). Before the Hall of Fame: closed until then. Champion: restricted at a former researcher's request, ask BLAINE on CINNABAR. Once `FLAG_POX_PG_BEAT_DR_FUJI` is set he stands aside at `(2,13)`, has word from DR. FUJI and mentions a young man in a red cap | keep; see `mtsilver-1f-waterfallroom-hns.md` and `plastic_ox/alpha/POSTGAME_LEGENDARIES.md` (Mew) |
 | Cerulean Cave door | `(8,10)` warp 0 | open after the guard leaves | to `MtSilver_1F_WaterfallRoom_hns` | keep |
 | Encounter table | whole map | three identical `land_mons` slots | Pichu…Elekid at Lv.8–11 repeated three times | collapse to one table; the repetition looks like a copy error and hides any intended slot split |
 

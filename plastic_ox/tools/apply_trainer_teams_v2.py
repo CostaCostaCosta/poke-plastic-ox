@@ -460,6 +460,7 @@ KEEP_AS_IS = {
     # the requested design (Mewtwo, Kyogre, Latios, Deoxys-A); it sits outside
     # every story checkpoint on purpose and is checked by test_cerulean_cave.py.
     "TRAINER_PLASTIC_OX_RED": "authored ADV Ubers final boss; Cerulean Cave summit",
+    "TRAINER_PLASTIC_OX_DR_FUJI": "authored ADV Ubers postgame superboss; Faraway Island (alpha/postgame_mew/trainers.party)",
 }
 # Battle Frontier opponents: the block is a placeholder; src/plastic_ox_frontier.c
 # builds each party from plastic_ox/frontier/ at battle time (alpha/frontier.py).
