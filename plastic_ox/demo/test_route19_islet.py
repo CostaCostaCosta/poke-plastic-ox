@@ -2,7 +2,8 @@
 """Route 19's islet grass: surf there from Mossdeep before the Mind Badge and
 the Space Center, and meet only MILTANK or TAUROS in it.
 
-Grass: data/layouts/Route19_hns/map.bin (x 12..16, y 51..54). Table:
+Grass: data/layouts/Route19_hns/map.bin (x 10..15, y 52..56, ringed by
+beach). Table:
 south_isles.py SEA_LAND.
 
 Run:  plastic_ox/bin/pox-mgba-python plastic_ox/demo/test_route19_islet.py
@@ -12,8 +13,9 @@ import re
 import test_mossdeep_north_road as N
 import test_region_walk as W
 
-GRASS = {(x, 51) for x in range(12, 17)} | {(x, 52) for x in range(12, 17)} \
-    | {(x, y) for x in range(13, 17) for y in (53, 54)}
+GRASS = {(12, 52), (13, 52), (10, 53), (11, 53), (12, 53), (13, 53), (14, 53),
+         (10, 54), (11, 54), (12, 54), (13, 54), (14, 54), (15, 54),
+         (11, 55), (12, 55), (13, 55), (14, 55), (15, 55), (12, 56), (13, 56)}
 
 
 def species_ids(*names):
