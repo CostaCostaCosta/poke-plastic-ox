@@ -229,6 +229,13 @@
       "elevation": 3,
       "dest_map": "MAP_GATE_SAFFRON_CITY_ROUTE5_HNS",
       "dest_warp_id": "1"
+    },
+    {
+      "x": 17,
+      "y": 14,
+      "elevation": 0,
+      "dest_map": "MAP_SAFFRON_CITY_TRAIN_STATION_HNS",
+      "dest_warp_id": "0"
     }
   ],
   "coord_events": [],

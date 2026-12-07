@@ -181,6 +181,7 @@ const struct FieldMoveInfo gFieldMoveInfo[FIELD_MOVES_COUNT] =
         .isUnlockedFunc = IsFieldMoveUnlocked_Waterfall,
         .moveID = MOVE_WATERFALL,
         .partyMsgID = PARTY_MSG_CANT_USE_HERE,
+        .keyItem = ITEM_WATERFALL_KEY,
     },
 
     [FIELD_MOVE_TELEPORT] =

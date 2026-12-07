@@ -15877,6 +15877,38 @@ const struct ItemInfo gItemsInfo[] =
         .iconPalette = gItemIconPalette_SwiftFeather,
     },
 
+    [ITEM_WATERFALL_KEY] =
+    {
+        .name = ITEM_NAME("Waterfall Key"),
+        .price = 0,
+        .description = COMPOUND_STRING(
+            "A spray-wet key that\n"
+            "permits WATERFALL\n"
+            "outside battle."),
+        .importance = 1,
+        .pocket = POCKET_KEY_ITEMS,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .iconPic = gItemIcon_SecretKey,
+        .iconPalette = gItemIconPalette_SecretKey,
+    },
+
+    [ITEM_RAIL_PASS] =
+    {
+        .name = ITEM_NAME("Rail Pass"),
+        .price = 0,
+        .description = COMPOUND_STRING(
+            "A lifetime pass for\n"
+            "the MAGNET TRAIN,\n"
+            "SAFFRON-GOLDENROD."),
+        .importance = 1,
+        .pocket = POCKET_KEY_ITEMS,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .iconPic = gItemIcon_RainbowPass,
+        .iconPalette = gItemIconPalette_RainbowPass,
+    },
+
     [ITEM_TRAINING_KIT] =
     {
         .name = ITEM_NAME("Training Kit"),

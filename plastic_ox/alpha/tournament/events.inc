@@ -2,6 +2,7 @@
 PoxTournament_Host::
 	lockall
 	faceplayer
+	call PoxTournament_OwedWaterfallKey
 
 	goto_if_unset FLAG_POX_TOURNAMENT_REWARD_PU, PoxTournament_HostPU
 
@@ -19,6 +20,17 @@ PoxTournament_Host::
 
 	msgbox PoxTournament_Text_Done, MSGBOX_DEFAULT
 	goto PoxTournament_End
+
+@ The UUBL prize used to be the STEEL tablet. A save that won round five
+@ before the change gets the WATERFALL KEY from the host instead.
+PoxTournament_OwedWaterfallKey::
+	goto_if_unset FLAG_POX_TOURNAMENT_REWARD_2, PoxTournament_OwedNothing
+	checkitem ITEM_WATERFALL_KEY
+	goto_if_eq VAR_RESULT, TRUE, PoxTournament_OwedNothing
+	msgbox PoxTournament_Text_OwedWaterfallKey, MSGBOX_DEFAULT
+	giveitem ITEM_WATERFALL_KEY
+PoxTournament_OwedNothing::
+	return
 
 PoxTournament_HostPU::
 	goto_if_defeated TRAINER_PLASTIC_OX_TOURNAMENT_PU, PoxTournament_RewardPU
@@ -181,7 +193,7 @@ PoxTournament_Check2::
 	trainerbattle_single TRAINER_PLASTIC_OX_TOURNAMENT_2, PoxTournament_Text_Intro2, PoxTournament_Text_Defeat2, PoxTournament_Reward2
 	goto PoxTournament_Reward2
 PoxTournament_Reward2::
-	giveitem ITEM_ANCIENT_STEEL_TABLET
+	giveitem ITEM_WATERFALL_KEY
 	goto_if_eq VAR_RESULT, FALSE, PoxTournament_End
 	setflag FLAG_POX_TOURNAMENT_REWARD_2
 	msgbox PoxTournament_Text_Reward2, MSGBOX_DEFAULT
@@ -205,8 +217,11 @@ PoxTournament_Check3::
 	trainerbattle_single TRAINER_PLASTIC_OX_TOURNAMENT_3, PoxTournament_Text_Intro3, PoxTournament_Text_Defeat3, PoxTournament_Reward3
 	goto PoxTournament_Reward3
 PoxTournament_Reward3::
-	giveitem ITEM_NEW_MAUVILLE_KEY
+	checkitem ITEM_ANCIENT_STEEL_TABLET
+	goto_if_eq VAR_RESULT, TRUE, PoxTournament_Reward3Held
+	giveitem ITEM_ANCIENT_STEEL_TABLET
 	goto_if_eq VAR_RESULT, FALSE, PoxTournament_End
+PoxTournament_Reward3Held::
 	setflag FLAG_POX_TOURNAMENT_REWARD_3
 	msgbox PoxTournament_Text_Reward3, MSGBOX_DEFAULT
 	goto PoxTournament_End
@@ -365,15 +380,17 @@ PoxTournament_Text_Next2::
 	.string "MR. POKéMON: Four fine victories!\p"
 	.string "CEDRIC is our UUBL challenger.\n"
 	.string "He will face you after BLAINE.\p"
-	.string "His prize is an ancient tablet\n"
-	.string "covered in BRAILLE.$"
+	.string "His prize is the WATERFALL KEY.\n"
+	.string "A river guide traded it to me for\l"
+	.string "a jar of very old honey.$"
 
 PoxTournament_Text_Next3::
 	.string "MR. POKéMON: Five wins already!\p"
 	.string "Beat TATE and LIZA at MOSSDEEP,\n"
 	.string "then try REX and his OU team.\p"
-	.string "Win the key to NEW MAUVILLE.\n"
-	.string "A sage awaits beyond its generator.$"
+	.string "His prize is an ancient tablet\n"
+	.string "cast in STEEL. Something old is\l"
+	.string "sealed behind it.$"
 
 PoxTournament_Text_Ask1::
 	.string "IRIS: Ready for round four?\n"
@@ -411,7 +428,7 @@ PoxTournament_Text_Defeat2::
 	.string "An excellent answer to my tactics!$"
 
 PoxTournament_Text_Defeat3::
-	.string "You earned that key!$"
+	.string "That tablet is yours, fair and square!$"
 
 PoxTournament_Text_Defeat4::
 	.string "The finest entry in my records!$"
@@ -446,19 +463,23 @@ PoxTournament_Text_Reward1::
 	.string "Return after BLAINE for round five.$"
 
 PoxTournament_Text_Reward2::
-	.string "Take this ancient STEEL tablet.\n"
-	.string "Its seal waits in a chamber at\p"
-	.string "the RUINS OF ALPH, off ROUTE 36.\p"
-	.string "REGIROCK belongs to the UUBL stage.\n"
-	.string "The other seals await your OU BADGE.\p"
+	.string "MR. POKéMON: The WATERFALL KEY!\p"
+	.string "Carry it, and any partner that\n"
+	.string "knows WATERFALL can climb a fall\l"
+	.string "outside battle, BADGE or no BADGE.\p"
 	.string "Return after TATE and LIZA\n"
 	.string "for the sixth round.$"
 
+PoxTournament_Text_OwedWaterfallKey::
+	.string "MR. POKéMON: Ah, before I forget!\n"
+	.string "I've changed the UUBL prize since\l"
+	.string "you won it. You should have the\l"
+	.string "new one as well.$"
+
 PoxTournament_Text_Reward3::
-	.string "Use the NEW MAUVILLE KEY at the\n"
-	.string "locked door off ROUTE 110.\p"
-	.string "Quiet the generator, then meet\n"
-	.string "the sage caring for RAIKOU.\p"
+	.string "MR. POKéMON: The STEEL tablet!\n"
+	.string "Its seal waits in a chamber at\l"
+	.string "the RUINS OF ALPH, off ROUTE 36.\p"
 	.string "Become CHAMPION, then return\n"
 	.string "for my own challenge!$"
 
@@ -484,17 +505,16 @@ PoxTournament_Text_Done::
 	.string "seen that RED ORB yet? He will\l"
 	.string "know who ought to read it next.$"
 
+@ The STATIONMASTER's key opens the plant. The sage explains who is keeping the
+@ lights on, then battles; beating them lets the red switch wake the generator
+@ (plastic_ox/alpha/magnet_train/events.inc).
 PoxTournament_Raikou::
 	lockall
 	goto_if_unset FLAG_BADGE06_GET, PoxTournament_LegendLocked
 	checkitem ITEM_NEW_MAUVILLE_KEY
 	goto_if_eq VAR_RESULT, FALSE, PoxTournament_LegendLocked
-	goto_if_ne VAR_NEW_MAUVILLE_STATE, 2, PoxTournament_PowerOn
 	goto PoxTournament_RaikouBattle
-PoxTournament_PowerOn::
-	msgbox PoxTournament_Text_Power, MSGBOX_DEFAULT
-	goto PoxTournament_End
-pox_legendary_sage PoxTournament_RaikouBattle, TRAINER_PLASTIC_OX_RAIKOU_SAGE, SPECIES_RAIKOU, 55, FLAG_POX_CAUGHT_RAIKOU, LOCALID_POX_RAIKOU_SAGE, LOCALID_POX_RAIKOU, PoxTournament_Text_Raikou, PoxTournament_Text_SageDefeat
+pox_legendary_sage PoxTournament_RaikouBattle, TRAINER_PLASTIC_OX_RAIKOU_SAGE, SPECIES_RAIKOU, 55, FLAG_POX_CAUGHT_RAIKOU, LOCALID_POX_RAIKOU_SAGE, LOCALID_POX_RAIKOU, PoxTournament_Text_Raikou, PoxTournament_Text_RaikouSageDefeat
 PoxTournament_LegendLocked::
 	msgbox PoxTournament_Text_Seal, MSGBOX_DEFAULT
 	goto PoxTournament_End
@@ -547,17 +567,25 @@ PoxTournament_StoneCaught::
 	msgbox PoxTournament_Text_StoneCaught, MSGBOX_DEFAULT
 	goto PoxTournament_End
 
-PoxTournament_Text_Power::
-	.string "The generator is upsetting RAIKOU.\n"
-	.string "Please find its red stop switch.$"
-
 PoxTournament_Text_Raikou::
-	.string "MORTY sent me to help RAIKOU.\p"
-	.string "Something else left when the\n"
-	.string "hum stopped. It flew north, to\l"
-	.string "where the city towers stand.\p"
-	.string "Show us the care and skill\n"
-	.string "you give your partners!$"
+	.string "SAGE: You came about the trains.\n"
+	.string "Look at that generator. Cold for\l"
+	.string "years, and still every city in\l"
+	.string "the region keeps its lights.\p"
+	.string "That is them. When the tower woke\n"
+	.string "them, RAIKOU and ZAPDOS came here,\l"
+	.string "and the old wires drink their\l"
+	.string "charge.\p"
+	.string "They carry the region's power on\n"
+	.string "their backs. Lamps forgive a wild\l"
+	.string "current. A magnet train does not.\p"
+	.string "MORTY sent me to keep watch. RAIKOU\n"
+	.string "has carried enough. Show it a\l"
+	.string "trainer worth trusting!$"
+
+PoxTournament_Text_RaikouSageDefeat::
+	.string "SAGE: Go on, then. Step on the red\n"
+	.string "switch. Let the machine carry it.$"
 
 PoxTournament_Text_Regi::
 	.string "These inscriptions led me here.\p"

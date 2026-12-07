@@ -497,7 +497,7 @@ The site is optional and opens after the Pokémon Mansion. Until then a single r
 Each chamber's back wall opens only for the player carrying its tablet:
 
 - **ANCIENT ROCK TABLET** and **ANCIENT ICE TABLET**: the player takes one of the two at Mt. Moon, and earns the other with a clean run on Route 110's Cycling Road.
-- **ANCIENT STEEL TABLET**: the UUBL-round (fifth) prize of the Goldenrod Underground tournament.
+- **ANCIENT STEEL TABLET**: the OU-round (sixth) prize of the Goldenrod Underground tournament. The UUBL round (fifth) gives the **WATERFALL KEY**, which lets a partner that knows Waterfall climb falls outside battle without the eighth badge.
 
 Regirock is in the north chamber, on the main site. Registeel (south-west) and Regice (south-east) are across the pond and need Surf. Behind the wall, the sage and the Regi follow the standard sage + legendary mechanic: beat the sage and the Regi can be caught on the first try. The sages will not battle before the fifth badge for Regirock and Regice, or the sixth for Registeel. Afterwards each sage goes home to the Ecruteak sage office and counts toward the five the Tin Tower keeper waits for.
 
@@ -564,25 +564,29 @@ Completing the Mossdeep event sets the global progression flag that **opens Saff
 
 ## Raikou — New Mauville (optional)
 
-**Raikou has made New Mauville its home.**
+**The region's lights are running on two legends.**
 
-When the beasts scattered from the Burned Tower, Raikou went looking for thunder and found the abandoned power plant beneath Route 110. The old generator still runs, hot and unattended, and the storm it throws off is close enough to what Raikou left behind that it stayed. A sage followed it there, as Morty ordered, and has kept watch at the generator's foot ever since.
+When the beasts scattered from the Burned Tower, Raikou and Zapdos went looking for thunder and found the abandoned power plant beneath Route 110. Its generator went cold years ago, but the wires that leave it still reach every city. The two legends settled beside the dead machine, and their charge has been running through those wires ever since. A sage followed Raikou there, as Morty ordered, and keeps watch.
 
-The site is optional and opens after Gym 6. The NEW MAUVILLE KEY is the OU-round (sixth) prize of the Goldenrod Underground tournament, and the door off Route 110 holds until the player has both the key and the sixth badge.
+So the cities have power, and the Magnet Train does not. Lamps forgive a wild current; a train riding a magnet needs the plant's steady feed. Saffron's new train station is the first place the player hears about it: the STATIONMASTER says Saffron has lights but the rails are dead, that the line has always drawn from New Mauville, and hands over the old maintenance key, the NEW MAUVILLE KEY. The station sits behind Saffron's north door, which opens with the city (the Space Center flag). The door off Route 110 still holds until the player has both the key and the sixth badge.
 
-Inside, the sage asks the player to quiet the generator first. The runaway machine keeps Raikou agitated, and nobody can earn its trust over that noise. Once the red stop switch is pressed, the sage and Raikou follow the standard sage + legendary mechanic: beat the sage and Raikou can be caught on the first try. Afterwards the sage goes home to the Ecruteak sage office.
+Inside, the generator is cold, with Raikou and Zapdos beside it. The sage tells the player what is keeping the lights on and that Raikou has carried enough, then battles: the standard sage + legendary mechanic, so beating the sage lets Raikou be caught on the first try. The red switch stays stuck until the sage is beaten. Pressing it then wakes the generator. Raikou lies down beside the humming machine, and Zapdos, with nothing left to carry, bursts up the cooling shaft and flies north. Afterwards the sage goes home to the Ecruteak sage office.
 
-The scene stays small. Raikou is not a clue, the generator is not evidence of the convergence, and nobody explains why a Johto legend chose a Hoenn ruin. The place felt like home, and that is enough.
+The scene stays small. Raikou is not a clue, the generator is not evidence of the convergence, and nobody explains why a Johto legend chose a Hoenn ruin beyond the wires it found there.
 
 ## Zapdos — Goldenrod Radio Tower (optional)
 
-**Zapdos followed the storm, and the storm went out.**
+**Zapdos went looking for the tallest wire in the region.**
 
-Zapdos had been sheltering, unseen, in the weather New Mauville's runaway generator threw off. When the player quiets the generator for Raikou, that storm ends and Zapdos goes looking for the next loudest sky. It finds the Goldenrod Radio Tower's aerial and settles in the closed east studio on the top floor, humming along with the transmitter. A sage followed it, as Morty ordered. The Raikou sage notices only that something else left when the hum stopped and flew north toward the city towers.
+The moment New Mauville's generator wakes, Zapdos lands on the Goldenrod Radio Tower's mast in a flash of lightning and settles in the east studio on the top floor, with its sage behind it. Every time it moves, the city flickers: the radio is static, lightning keeps striking the tower plaza, and the staff shelter inside.
 
-The site opens when the generator is off and the OU region is open (the Space Center flag). Before that the tower is ordinary. Once the generator is off but before OU, the tower engineer complains about static on every band, every night, and says the director has closed the east studio. After OU, Zapdos and its sage are in the studio and follow the standard sage + legendary mechanic: beat the sage and Zapdos can be caught on the first try. Afterwards the sage goes home to the Ecruteak sage office and counts toward the Tin Tower keeper's five.
+The Goldenrod police close the plaza that holds the Radio Tower and the train station. Four officers stand across its only opening, the plaza residents stay indoors, and nobody crosses on foot. The officers' line is the city's answer; they are worried, not hostile, and one of them grumbles that the station is inside the line too and the trains are dead anyway.
 
-With the static gone, the engineer gives the player the **CLEAR BELL**. It was dug out of the transmitter footing years ago, rang on its own the night Zapdos arrived, and is "old Ecruteak work." Nobody at the tower knows what it is for.
+Back in Saffron the rails are humming. The STATIONMASTER gives the player a **RAIL PASS** for life and passes on Goldenrod's news: the platform there opens inside the police line. The Magnet Train runs both ways from either station's gate. In Goldenrod the player steps off inside the cordon. Inside the Radio Tower the 4F stair guards step aside for the trainer the director has been asking for (from then on the top floor stays open), and on 5F the player battles Zapdos's sage and then meets Zapdos itself: the standard sage + legendary mechanic. Afterwards the sage goes home to the Ecruteak sage office and counts toward the Tin Tower keeper's five.
+
+Beating the sage ends the cordon. The officers go home and the plaza fills again; Goldenrod, the station and the tower all have something to say about the day. If Zapdos was knocked out instead of caught, it waits in the studio again, with no cordon.
+
+Once Zapdos is caught the engineer gives the player the **CLEAR BELL**. It was dug out of the transmitter footing years ago, rang on its own the night Zapdos landed, and is "old Ecruteak work." Nobody at the tower knows what it is for.
 
 ## Suicune — the Clear Bell (optional)
 
@@ -592,7 +596,7 @@ After the player earns the third Badge, Morty leaves his Gym and waits under the
 
 Once the player holds the CLEAR BELL, Morty is no longer below: he stands outside the Burned Tower door in Ecruteak, a visible sign that something has changed. He recognises the tower's own bell, tells the player to come down to the cellar, and walks in. Under the tower he rings it. The ground shakes, and Suicune comes back to the place it last saw the player. Morty battles with his own OU team ending in Suicune; beating him lets any ball catch Suicune on the first try. Afterwards Morty returns to his Gym. He does not join the sage office.
 
-The chain is optional and ordered: the tournament's NEW MAUVILLE KEY → Raikou's generator → Zapdos at the Radio Tower → the CLEAR BELL → Suicune. The bell is the only explanation. Nobody says why Suicune answers it, and Morty does not explain the convergence. He says only that it came back for the player.
+The chain is optional and ordered: the Saffron STATIONMASTER's NEW MAUVILLE KEY → Raikou's sage and the generator → Zapdos at the Radio Tower, reached by the Magnet Train → the CLEAR BELL → Suicune. The bell is the only explanation. Nobody says why Suicune answers it, and Morty does not explain the convergence. He says only that it came back for the player.
 
 ## Celebi — Ilex Forest (optional)
 

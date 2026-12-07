@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Clear Bell chain: ZAPDOS at the Goldenrod Radio Tower once New Mauville's
-generator is off (and OU is open), the engineer's CLEAR BELL, and MORTY under
+generator runs again (test_magnet_train.py covers the way there), the
+engineer's CLEAR BELL, and MORTY under
 the Burned Tower ringing it for SUICUNE.
 
     plastic_ox/bin/pox-mgba-python plastic_ox/demo/test_clear_bell.py
@@ -40,9 +41,8 @@ def text_of(r):
     return ' '.join(r['text']).replace('\n', ' ')
 
 
-def radio(g, generator_off, ou, caught=False, beaten=False):
-    g.setvar(var_id('VAR_NEW_MAUVILLE_STATE'), 2 if generator_off else 0)
-    g.flag('FLAG_POX_STORY_SPACE_CENTER', ou)
+def radio(g, generator_on, caught=False, beaten=False):
+    g.setvar(var_id('VAR_NEW_MAUVILLE_STATE'), 3 if generator_on else 2)
     g.flag('FLAG_POX_CAUGHT_ZAPDOS', caught)
     g.flag('FLAG_POX_BEAT_ZAPDOS_SAGE', caught or beaten)
     g.warp(RADIO, 29, 13)
@@ -52,20 +52,16 @@ def radio(g, generator_off, ou, caught=False, beaten=False):
 
 def test_radio_tower_states():
     g = game()
-    ids = radio(g, False, True)
+    ids = radio(g, False)
     assert ENGINEER in ids and not ({ZAPDOS, ZAPDOS_SAGE} & ids), ids
     r = talk(g, K.KEY_RIGHT)
-    assert 'Clean signal' in text_of(r), r
-    ids = radio(g, True, False)
-    assert not ({ZAPDOS, ZAPDOS_SAGE} & ids), ids
-    r = talk(g, K.KEY_RIGHT)
-    assert 'Static' in text_of(r) and not r['battle'], r
-    print('PASS: Radio Tower 5F is quiet with the generator on, static (no ZAPDOS) before OU', flush=True)
+    assert 'Clean signal' in text_of(r) and not r['battle'], r
+    print('PASS: Radio Tower 5F is quiet (no ZAPDOS) while the New Mauville generator is cold', flush=True)
 
 
 def test_zapdos_sage_battle():
     g = game()
-    ids = radio(g, True, True)
+    ids = radio(g, True)
     assert {ZAPDOS, ZAPDOS_SAGE} <= ids, ids
     r = talk(g, K.KEY_RIGHT)
     assert 'robes' in text_of(r), r
@@ -73,17 +69,17 @@ def test_zapdos_sage_battle():
     g.frame(120)
     shot(g, 'zapdos')
     r = talk(g, K.KEY_UP)
-    assert 'HOENN' in text_of(r) and r['battle'] and wait_for_battle(g), r
+    assert 'NEW' in text_of(r) and r['battle'] and wait_for_battle(g), r
     lead = battle_mon(g, 1)
-    assert lead['species'] == const('SPECIES_JOLTEON', 'species.h'), lead
-    print('PASS: generator off + OU shows ZAPDOS and its sage; the sage battle opens with Jolteon', flush=True)
+    assert lead['species'] == const('SPECIES_MILOTIC', 'species.h'), lead   # clear_bell/trainers.party lead
+    print('PASS: generator running shows ZAPDOS and its sage; the sage battle opens with Milotic', flush=True)
 
 
 def test_zapdos_caught_bell_and_home():
     g = game()
-    ids = radio(g, True, True, beaten=True)
+    ids = radio(g, True, beaten=True)
     assert ZAPDOS in ids and ZAPDOS_SAGE not in ids, ids      # beaten sage went home
-    ids = radio(g, True, True, caught=True)
+    ids = radio(g, True, caught=True)
     assert not ({ZAPDOS, ZAPDOS_SAGE} & ids), ids
     r = talk(g, K.KEY_RIGHT)
     assert 'footing' in text_of(r), r
@@ -163,9 +159,9 @@ def test_bell_calls_suicune():
     assert 'Shall I ring' in text and r['battle'] and wait_for_battle(g), r
     assert g.flag('FLAG_POX_RANG_CLEAR_BELL'), 'bell flag not set'
     lead = battle_mon(g, 1)
-    assert lead['species'] == const('SPECIES_GENGAR', 'species.h'), lead
+    assert lead['species'] == const('SPECIES_SALAMENCE', 'species.h'), lead   # clear_bell/trainers.party lead
     shot(g, 'morty_battle')
-    print('PASS: MORTY rings the CLEAR BELL, SUICUNE returns, MORTY battles as its sage (Gengar lead)', flush=True)
+    print('PASS: MORTY rings the CLEAR BELL, SUICUNE returns, MORTY battles as its sage (Salamence lead)', flush=True)
 
 
 def test_rang_and_caught_states():

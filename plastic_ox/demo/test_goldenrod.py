@@ -10,6 +10,7 @@ sys.path.insert(0,str(ROOT/'plastic_ox/alpha'))
 from region_geometry import Geometry
 from goldenrod import BASE, install
 import clear_bell
+import magnet_train
 import tournament
 
 MANIFEST=json.loads((BASE/'source_manifest.json').read_text())
@@ -38,9 +39,17 @@ def sources():
     def put(p,s):staged[p]=s
     install(read,put)
     owned=set(staged)
-    clear_bell.install(read,put)
+    try:
+        clear_bell.install(read,put)
+    except SystemExit:
+        # postgame.py later rewraps Ecruteak's header, so clear_bell stops
+        # there on a replay; its Radio Tower 5F edits come first and are staged.
+        pass
     # The tournament layer seats its hall actors in the switch room.
     tournament.install(read,put)
+    # The Magnet Train layer re-points the station gate, adds the 4F guard ids
+    # and the plaza cordon (magnet_train.py, last in region_v7).
+    magnet_train.install(read,put)
     changes={p:staged[p] for p in owned if (ROOT/p).read_text()!=staged[p]}
     assert not changes,list(changes)
     # Maps no warp leads into (the retired donor gym) have nothing to round-trip.
@@ -61,7 +70,9 @@ def sources():
             if '7FNight' not in name and data['id'] in entered:
                 assert landing['dest_map'] in [data['id'],'MAP_DYNAMIC'],(name,i,landing)
     city=Geometry('GoldenrodCity_hns')
-    blocked={(o['x'],o['y']) for o in city.data['object_events']}
+    # The Zapdos cordon (FLAG_TEMP_6, magnet_train.py) stands only while Zapdos
+    # holds the Radio Tower; test_magnet_train.py walks in by train then.
+    blocked={(o['x'],o['y']) for o in city.data['object_events'] if o['flag']!='FLAG_TEMP_6'}
     reachable=city.component((28,37),blocked=blocked)
     assert all((w['x'],w['y']+1) in reachable for w in city.data['warp_events'])
     # New item allocations must stay in persistent unused system slots, outside

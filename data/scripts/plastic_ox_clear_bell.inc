@@ -1,14 +1,15 @@
 @ The Clear Bell chain. Installed by plastic_ox/alpha/clear_bell.py.
-@ New Mauville's generator goes quiet -> ZAPDOS moves to the Radio Tower ->
+@ New Mauville's generator wakes -> ZAPDOS moves to the Radio Tower ->
 @ the engineer gives the CLEAR BELL -> MORTY rings it under the Burned Tower
 @ and SUICUNE comes back to the place it last saw the player.
 
 @ ---- Goldenrod Radio Tower 5F ----
 
+@ ZAPDOS arrives once the generator runs (magnet_train.py); a knocked-out
+@ ZAPDOS waits here again after its sage has gone home.
 PoxRadioTower_OnTransition::
 	call_if_set FLAG_POX_CAUGHT_ZAPDOS, PoxRadioTower_HideZapdos
-	call_if_unset FLAG_POX_STORY_SPACE_CENTER, PoxRadioTower_HideZapdos
-	call_if_ne VAR_NEW_MAUVILLE_STATE, 2, PoxRadioTower_HideZapdos
+	call_if_ne VAR_NEW_MAUVILLE_STATE, 3, PoxRadioTower_HideZapdos
 	call_if_set FLAG_POX_BEAT_ZAPDOS_SAGE, PoxRadioTower_HideSage
 	end
 @ Temp flag 1 hides ZAPDOS, temp flag 2 its sage (gone home once beaten).
@@ -24,8 +25,8 @@ PoxRadioTower_Engineer::
 	lock
 	faceplayer
 	goto_if_set FLAG_POX_CAUGHT_ZAPDOS, PoxRadioTower_EngineerBell
-	goto_if_ne VAR_NEW_MAUVILLE_STATE, 2, PoxRadioTower_EngineerQuiet
-	goto_if_unset FLAG_POX_STORY_SPACE_CENTER, PoxRadioTower_EngineerStatic
+	goto_if_ne VAR_NEW_MAUVILLE_STATE, 3, PoxRadioTower_EngineerQuiet
+	goto_if_set FLAG_POX_BEAT_ZAPDOS_SAGE, PoxRadioTower_EngineerStatic
 	msgbox PoxRadioTower_Text_EngineerGuest, MSGBOX_DEFAULT
 	goto PoxRadioTower_EngineerEnd
 PoxRadioTower_EngineerQuiet::
@@ -48,11 +49,13 @@ PoxRadioTower_EngineerEnd::
 	end
 
 PoxRadioTower_Text_ZapdosSage::
-	.string "SAGE: When the storm under HOENN\n"
-	.string "went out, this one went looking\l"
-	.string "for the next loudest sky.\p"
-	.string "It found the aerial. It sits up\n"
-	.string "here and hums along with it.\p"
+	.string "SAGE: I followed it from NEW\n"
+	.string "MAUVILLE. When the generator woke,\l"
+	.string "ZAPDOS had nothing left to carry.\p"
+	.string "So it came looking for the tallest\n"
+	.string "wire in the region, and sat down\l"
+	.string "under it. Every flash out there is\l"
+	.string "ZAPDOS asking what it's for now.\p"
 	.string "MORTY said to stay until it feels\n"
 	.string "safe. Show me it can rest with you.$"
 
@@ -62,29 +65,31 @@ PoxRadioTower_Text_ZapdosSageDefeat::
 	.string "ZAPDOS saw that too.$"
 
 PoxRadioTower_Text_EngineerQuiet::
-	.string "I keep the transmitter honest.\n"
-	.string "Clean signal, every band, every\l"
-	.string "night. Boring is the goal.$"
+	.string "ENGINEER: I keep the transmitter\n"
+	.string "honest. Clean signal, every band,\l"
+	.string "every night. Boring is the goal.$"
 
 PoxRadioTower_Text_EngineerStatic::
-	.string "Static on every band since that\n"
-	.string "old generator down south went\l"
-	.string "dark. Same hour, every night.\p"
-	.string "The director shut the east studio\n"
-	.string "until the inspectors sign off.$"
+	.string "ENGINEER: The bird's calmer now,\n"
+	.string "but it's still sitting under my\l"
+	.string "mast, and my meters still twitch.\p"
+	.string "If you can give it a reason to\n"
+	.string "leave, I'd be grateful.$"
 
 PoxRadioTower_Text_EngineerGuest::
-	.string "Something came in off the aerial\n"
-	.string "and settled in the east studio.\p"
-	.string "There's a fellow in robes with it.\n"
-	.string "He says to let it be. I'm letting.$"
+	.string "ENGINEER: It came in off the mast\n"
+	.string "in a flash and settled in the\l"
+	.string "east studio. ZAPDOS, the sage says.\p"
+	.string "There's someone in robes with it,\n"
+	.string "telling us to let it be. Every\l"
+	.string "time it moves, the city flickers.$"
 
 PoxRadioTower_Text_EngineerFound::
 	.string "The static's gone. Thank you.\p"
 	.string "When we bolted the transmitter\n"
 	.string "down, we dug this out of the\l"
-	.string "footing. It rang on its own last\l"
-	.string "night. First time in years.\p"
+	.string "footing. It rang on its own the\l"
+	.string "night ZAPDOS landed.\p"
 	.string "It isn't ours. Take it to someone\n"
 	.string "who knows what it's for.$"
 
