@@ -625,6 +625,7 @@ gSongTable::
 	song mus_hg_vs_ho_oh, MUSIC_PLAYER_BGM, 0
 	song mus_hg_vs_lugia, MUSIC_PLAYER_BGM, 0
 	song mus_hg_vs_kyogre_groudon, MUSIC_PLAYER_BGM, 0
+	song mus_hg_vs_gym_leader, MUSIC_PLAYER_BGM, 0
 
 	.align 2
 dummy_song_header:

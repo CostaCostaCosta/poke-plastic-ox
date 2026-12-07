@@ -9489,3 +9489,16 @@ DirectSoundWaveData_hg_jinglebell::
 	.align 2
 DirectSoundWaveData_hg_hoohclap::
 	.incbin "sound/direct_sound_samples/hg_hoohclap.bin"
+
+@ Plastic Ox: hg_gym. Source: pokehns-expansion (HGSS samples)
+	.align 2
+DirectSoundWaveData_dp_cabassa_16::
+	.incbin "sound/direct_sound_samples/dp_cabassa_16.bin"
+
+	.align 2
+DirectSoundWaveData_dp_whistle_c5_16::
+	.incbin "sound/direct_sound_samples/dp_whistle_c5_16.bin"
+
+	.align 2
+DirectSoundWaveData_hg_choirc5::
+	.incbin "sound/direct_sound_samples/hg_choirc5.bin"

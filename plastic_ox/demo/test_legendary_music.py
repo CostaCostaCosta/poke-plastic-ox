@@ -301,7 +301,7 @@ def main():
     assert looped == LEGEND_SONGS, LEGEND_SONGS - looped
 
     # Controls: Gym Leader, an ordinary trainer with legendaries, a plain wild battle.
-    for tid, want in (('TRAINER_PLASTIC_OX_CLAIR', 'MUS_VS_GYM_LEADER'),):
+    for tid, want in (('TRAINER_PLASTIC_OX_ROXANNE', 'MUS_VS_GYM_LEADER'),):
         trainer(g, tid)
         assert_theme(g, want, tid)
         _, after, _ = drive(g, True, want)

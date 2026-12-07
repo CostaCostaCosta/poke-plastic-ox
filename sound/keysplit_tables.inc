@@ -245,3 +245,38 @@ keysplit hg_legend_33
 	split 0, 56
 	split 1, 65
 	split 2, 128
+
+@ Plastic Ox: hg_gym (pokehns-expansion HGSS)
+keysplit hg_gym_1
+	split 0, 44
+	split 1, 56
+	split 2, 68
+	split 3, 80
+	split 4, 128
+
+keysplit hg_gym_2
+	split 0, 66
+	split 1, 75
+	split 2, 128
+
+keysplit hg_gym_3
+	split 0, 48
+	split 1, 61
+	split 2, 73
+	split 3, 128
+
+keysplit hg_gym_4
+	split 0, 44
+	split 1, 128
+
+keysplit hg_gym_5
+	split 0, 66
+	split 1, 75
+	split 2, 84
+	split 3, 128
+
+keysplit hg_gym_6
+	split 0, 68
+	split 1, 77
+	split 2, 83
+	split 3, 128
