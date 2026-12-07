@@ -169,7 +169,8 @@ def static_checks():
     offset = re.search(rf'#define {BEAT} \(POX_EXT_FLAGS_START \+ (\d+)\)', header)[1]
     assert f'(id) == {number}) ? (POX_EXT_FLAGS_START + {offset})' in flags, 'TRAINER_FLAG does not map DR. FUJI to BEAT'
     block = re.search(rf'=== {name} ===\n(.*?)(?=\n=== |\Z)', (ROOT / 'src/data/trainers.party').read_text(), re.S)[1]
-    assert 'Name: DR. FUJI\n' in block
+    assert 'Name: DR. FUJI\n' in block and 'Pic: Mr Fuji Frlg\n' in block
+    assert (ROOT / 'graphics/trainers/front_pics/mr_fuji_frlg.png').exists()
     assert re.findall(r'^([A-Z][\w-]+)(?: \(F\))? @ ', block, re.M) == PARTY, block
     assert f'case {name}:' in (ROOT / 'src/plastic_ox_battle_music.c').read_text()
     print(f'ok  static: {name} = {number}, its trainer flag is {BEAT}, party {PARTY}', flush=True)

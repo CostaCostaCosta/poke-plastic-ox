@@ -145,6 +145,9 @@ const u32 gTrainerFrontPic_Jessie[] = INCGFX_U32("graphics/trainers/front_pics/j
 const u16 gTrainerPalette_Jessie[] = INCGFX_U16("graphics/trainers/palettes/jessie.pal", ".gbapal");
 const u32 gTrainerFrontPic_James[] = INCGFX_U32("graphics/trainers/front_pics/james.png", ".4bpp.smol");
 const u16 gTrainerPalette_James[] = INCGFX_U16("graphics/trainers/palettes/james.pal", ".gbapal");
+// FireRed/LeafGreen's Fame Checker portrait of MR. FUJI (pret/pokefirered graphics/fame_checker/mr_fuji.png).
+const u32 gTrainerFrontPic_MrFujiFrlg[] = INCGFX_U32("graphics/trainers/front_pics/mr_fuji_frlg.png", ".4bpp.smol");
+const u16 gTrainerPalette_MrFujiFrlg[] = INCGFX_U16("graphics/trainers/front_pics/mr_fuji_frlg.png", ".gbapal");
 const u32 gTrainerFrontPic_LeaderMortyHns[] = INCGFX_U32("graphics/trainers/front_pics/leader_morty_hns.png", ".4bpp.smol");
 const u16 gTrainerPalette_LeaderMortyHns[] = INCGFX_U16("graphics/trainers/palettes/leader_morty_hns.pal", ".gbapal");
 const u32 gTrainerFrontPic_LeaderClairHns[] = INCGFX_U32("graphics/trainers/front_pics/leader_clair_hns.png", ".4bpp.smol");
@@ -1284,5 +1287,9 @@ const struct TrainerPicInfo gTrainerPicInfo[TRAINER_PIC_COUNT] =
     [TRAINER_PIC_JAMES] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_James, gTrainerPalette_James),
+    },
+    [TRAINER_PIC_MR_FUJI_FRLG] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_MrFujiFrlg, gTrainerPalette_MrFujiFrlg),
     },
 };

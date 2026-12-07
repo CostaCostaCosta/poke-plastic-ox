@@ -18,5 +18,8 @@ story bible postgame table (Mew row).
 Verification: `make pox-build`, `make pox-check-static`,
 `make pox-check-emu TESTS="test_postgame_mew test_cerulean_cave test_route24_cerulean test_ferry test_lavender test_cinnabar_blaine test_south_isles"`.
 
-Follow-ups: a MR. FUJI trainer front pic (the battle uses `Gentleman`); a line for the gym BLAINE
+Later the same day: the battle pic is FRLG's Fame Checker portrait of MR. FUJI
+(`TRAINER_PIC_MR_FUJI_FRLG`) instead of `Gentleman`.
+
+Follow-ups: a line for the gym BLAINE
 after the quest; a blackout against MEW and the cut-grass case are still not in the harness.

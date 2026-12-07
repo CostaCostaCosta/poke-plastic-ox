@@ -186,6 +186,7 @@ enum __attribute__((packed)) TrainerPicID
     TRAINER_PIC_JAMES,
     TRAINER_PIC_COOLTRAINER_F_BLONDE, // Plastic Ox: Victory Road
     TRAINER_PIC_CHAMPION_BILL, // Plastic Ox: League
+    TRAINER_PIC_MR_FUJI_FRLG, // Plastic Ox: DR. FUJI on Faraway Island (FRLG Fame Checker portrait)
     TRAINER_PIC_COUNT,
 };
 
