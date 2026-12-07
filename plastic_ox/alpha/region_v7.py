@@ -1027,3 +1027,5 @@ def apply_region(read, put):
     install_ferry(read, put)
     from postgame import install as install_postgame
     install_postgame(read, put)
+    from magnet_train import install as install_magnet_train
+    install_magnet_train(read, put)

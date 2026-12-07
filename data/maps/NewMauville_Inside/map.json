@@ -146,6 +146,20 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "PoxTournament_Raikou",
       "flag": "FLAG_POX_CAUGHT_RAIKOU"
+    },
+    {
+      "local_id": "LOCALID_POX_MAUVILLE_ZAPDOS",
+      "graphics_id": "OBJ_EVENT_GFX_ZAPDOS",
+      "x": 35,
+      "y": 6,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PoxTrain_MauvilleZapdos",
+      "flag": "FLAG_TEMP_3"
     }
   ],
   "warp_events": [
@@ -245,8 +259,8 @@
       "y": 6,
       "elevation": 3,
       "var": "VAR_NEW_MAUVILLE_STATE",
-      "var_value": "1",
-      "script": "NewMauville_Inside_EventScript_RedButton"
+      "var_value": "2",
+      "script": "PoxTrain_RedSwitch"
     }
   ],
   "bg_events": [
@@ -256,7 +270,7 @@
       "y": 4,
       "elevation": 3,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "NewMauville_Inside_EventScript_Generator"
+      "script": "PoxTrain_Generator"
     },
     {
       "type": "sign",
@@ -264,7 +278,7 @@
       "y": 3,
       "elevation": 3,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "NewMauville_Inside_EventScript_Generator"
+      "script": "PoxTrain_Generator"
     },
     {
       "type": "sign",
@@ -272,7 +286,7 @@
       "y": 2,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "NewMauville_Inside_EventScript_Generator"
+      "script": "PoxTrain_Generator"
     },
     {
       "type": "sign",
@@ -280,7 +294,7 @@
       "y": 4,
       "elevation": 3,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "NewMauville_Inside_EventScript_Generator"
+      "script": "PoxTrain_Generator"
     },
     {
       "type": "sign",
@@ -288,7 +302,7 @@
       "y": 4,
       "elevation": 3,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "NewMauville_Inside_EventScript_Generator"
+      "script": "PoxTrain_Generator"
     },
     {
       "type": "sign",
@@ -296,7 +310,7 @@
       "y": 4,
       "elevation": 3,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "NewMauville_Inside_EventScript_Generator"
+      "script": "PoxTrain_Generator"
     },
     {
       "type": "sign",
@@ -304,7 +318,7 @@
       "y": 3,
       "elevation": 3,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "NewMauville_Inside_EventScript_Generator"
+      "script": "PoxTrain_Generator"
     },
     {
       "type": "sign",
@@ -312,7 +326,7 @@
       "y": 2,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "NewMauville_Inside_EventScript_Generator"
+      "script": "PoxTrain_Generator"
     }
   ]
 }

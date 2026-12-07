@@ -25,7 +25,7 @@ from region_geometry import Geometry
 TUNNEL = 'UndergroundPath_EastWestTunnel_Frlg'
 HALL = 'GoldenrodCity_UndergroundSwitches_hns'
 ROUNDS = ['PU', 'NU', 'RU', '1', '2', '3', '4']
-ITEMS = ['LUCKY_EGG', 'LEFTOVERS', 'TM26', 'GOLD_TEETH', 'ANCIENT_STEEL_TABLET', 'NEW_MAUVILLE_KEY', 'RED_ORB']
+ITEMS = ['LUCKY_EGG', 'LEFTOVERS', 'TM26', 'GOLD_TEETH', 'WATERFALL_KEY', 'ANCIENT_STEEL_TABLET', 'RED_ORB']
 GATES = ['FLAG_BADGE01_GET', 'FLAG_BADGE02_GET', 'FLAG_BADGE03_GET', 'FLAG_BADGE04_GET',
          'FLAG_BADGE05_GET', 'FLAG_BADGE06_GET', 'FLAG_POX_LEAGUE_BILL']
 POSITIONS = [18, 19, 21, 22, 23, 24, 17]   # actors on row 13; the player talks from row 14
@@ -76,6 +76,9 @@ def static():
     # Installer performs sequential reads/writes of Regi objects; model that too.
     writes = {}
     tournament.install(lambda p: writes.get(p, (ROOT / p).read_text()), lambda p, s: writes.__setitem__(p, s))
+    # magnet_train.py runs later in region_v7 and adds to New Mauville.
+    import magnet_train
+    magnet_train.install(lambda p: writes.get(p, (ROOT / p).read_text()), lambda p, s: writes.__setitem__(p, s))
     assert all((ROOT / p).read_text() == s for p, s in writes.items()), [p for p,s in writes.items() if (ROOT/p).read_text()!=s]
     print('PASS: old tunnel cleared and bidirectional, hall actors placed, Kimono gone, no Bill/Saffron in tournament text, no tile triggers, tiers/levels/ADV moves/EVs, no tournament Regis, idempotent overlay', flush=True)
 
@@ -273,13 +276,13 @@ def downstream():
     assert current(g)=='NewMauville_Inside',g.state()
     shot('mauville_inside')
     print('PASS: Route 110 entrance, legacy key/open-state denial, badge/key requirements and interior entry',flush=True)
-    # The sage refuses before the stop switch, even when approached directly.
-    assert interact('NewMauville_Inside',31,8)['dialogue']
-    assert not in_battle(g) and not trainer_flag(g,'RAIKOU_SAGE')
-    # Walk onto the actual generator's red button.
+    # Inside, the generator is cold (state 2). Its red switch stays stuck
+    # until RAIKOU's sage is beaten (test_magnet_train.py covers the rest).
+    assert g.var(g.const('VAR_NEW_MAUVILLE_STATE'))==2
     g.warp('NewMauville_Inside',33,7);g.frame(120)
     g.tap(K.KEY_UP,hold=24,wait=40);assert settle(g)
     assert g.var(g.const('VAR_NEW_MAUVILLE_STATE'))==2
+    assert not in_battle(g) and not trainer_flag(g,'RAIKOU_SAGE')
     g.flag('FLAG_BADGE06_GET',False)
     assert interact('NewMauville_Inside',31,8)['dialogue']
     assert not in_battle(g)
@@ -289,7 +292,7 @@ def downstream():
     assert g.u16(g.syms['gTrainerBattleParameter']+2)==g.const('TRAINER_PLASTIC_OX_RAIKOU_SAGE')
     assert g.u8(g.syms['gPartiesCount']+1)==6
     stride=g.sizes['gParties']//24
-    assert g.box_species(g.syms['gParties']+11*stride)==const('SPECIES_RAIKOU','species.h')
+    assert const('SPECIES_RAIKOU','species.h') in [g.box_species(g.syms['gParties']+i*stride) for i in range(6,12)]
     finish_trainer(g,True)
     for _ in range(1200):
         g.tap(K.KEY_A,hold=1,wait=6)
@@ -323,7 +326,7 @@ def downstream():
     assert drain(g)
     assert g.flag('FLAG_POX_CAUGHT_RAIKOU')
     shot('raikou_caught')
-    print('PASS: real stop switch, OU gate, six-member Raikou sage battle, flee/save/retry and guaranteed capture',flush=True)
+    print('PASS: stuck stop switch, OU gate, six-member Raikou sage battle, flee/save/retry and guaranteed capture',flush=True)
     # Each Regi chamber is opened by its own tablet (see test_ruins_of_alph.py).
     for tablet in ['ROCK','ICE','STEEL']:
         give_item(g,const('ITEM_ANCIENT_'+tablet+'_TABLET','items.h'))

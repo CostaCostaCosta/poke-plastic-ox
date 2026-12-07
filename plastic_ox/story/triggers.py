@@ -76,7 +76,7 @@ REGISTRY: dict[str, tuple[str, str]] = {
     "Route110_SeasideCyclingRoadSouthEntrance_EventScript_ClearCyclingRoad": ("Mechanic", "Leaving the Cycling Road clears its state."),
     "NewMauville_Inside_EventScript_BlueButton": ("Puzzle", "New Mauville floor switch: raises the blue barriers and lowers the green ones."),
     "NewMauville_Inside_EventScript_GreenButton": ("Puzzle", "New Mauville floor switch: raises the green barriers and lowers the blue ones."),
-    "NewMauville_Inside_EventScript_RedButton": ("Mechanic", "New Mauville red switch: stops the generator (VAR_NEW_MAUVILLE_STATE 2), which lets the Raikou sage battle start."),
+    "PoxTrain_RedSwitch": ("Story gate", "New Mauville red switch: stuck until the Raikou sage is beaten, then wakes the cold generator (VAR_NEW_MAUVILLE_STATE 3) and ZAPDOS flies to the Goldenrod Radio Tower (magnet_train.py)."),
 }
 
 _LABEL = re.compile(r"^([A-Za-z_][A-Za-z0-9_]*)::?\s*$", re.M)

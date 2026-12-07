@@ -4,9 +4,9 @@ under the Burned Tower.
 Owns, on top of the maps other modules generate:
 
 * GoldenrodCity_RadioTower_5F_hns: ZAPDOS and its sage in the east studio,
-  shown once the New Mauville generator is off (VAR_NEW_MAUVILLE_STATE == 2)
-  and the OU region is open (FLAG_POX_STORY_SPACE_CENTER); a tower engineer
-  who hands over the CLEAR BELL once ZAPDOS is caught;
+  shown once the New Mauville generator runs again (VAR_NEW_MAUVILLE_STATE
+  == 3, magnet_train.py) until ZAPDOS is caught; a tower engineer who hands
+  over the CLEAR BELL once ZAPDOS is caught;
 * PlasticOx_BurnedTowerB1F: MORTY waiting where SUICUNE looked back (after
   badge 3) and SUICUNE, who answers the bell; MORTY is SUICUNE's sage;
 * EcruteakCity_hns: MORTY at the Burned Tower door once the player holds the
