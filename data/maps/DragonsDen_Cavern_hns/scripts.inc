@@ -127,7 +127,9 @@ PoxDragonsDen_RayquazaArrives::
 	end
 
 @ An ordinary wild battle: no guaranteed capture. Only a catch removes it;
-@ fainting it, fleeing or losing leaves RAYQUAZA on the plaza.
+@ fainting it, fleeing or losing leaves RAYQUAZA on the plaza. A catch or a
+@ knockout sets FLAG_POX_RAYQUAZA_RESOLVED, which arms the Eon duo scene at
+@ the Blackthorn den door (plastic_ox_eon.inc).
 PoxDragonsDen_Rayquaza::
 	lockall
 	fadeoutbgm 1
@@ -158,6 +160,7 @@ PoxDragonsDen_Rayquaza::
 	end
 
 PoxDragonsDen_RayquazaFainted:
+	setflag FLAG_POX_RAYQUAZA_RESOLVED
 	applymovement LOCALID_DRAGONS_DEN_RAYQUAZA, PoxDragonsDen_Movement_RayquazaCoil
 	waitmovement 0
 	msgbox PoxDragonsDen_Text_RayquazaUnbowed, MSGBOX_DEFAULT
@@ -166,6 +169,7 @@ PoxDragonsDen_RayquazaFainted:
 
 PoxDragonsDen_RayquazaCaught:
 	setflag FLAG_POX_CAUGHT_RAYQUAZA
+	setflag FLAG_POX_RAYQUAZA_RESOLVED
 	fadescreenswapbuffers FADE_TO_BLACK
 	removeobject LOCALID_DRAGONS_DEN_RAYQUAZA
 	call PoxDragonsDen_FreeBody

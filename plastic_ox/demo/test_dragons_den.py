@@ -300,6 +300,7 @@ def emulator_checks() -> None:
     assert g.u8(g.syms["gBattleOutcome"]) == 4, g.u8(g.syms["gBattleOutcome"])  # B_OUTCOME_RAN
     back_on_the_map()
     assert at(g, CAVERN) and not g.flag("FLAG_POX_CAUGHT_RAYQUAZA")
+    assert not g.flag("FLAG_POX_RAYQUAZA_RESOLVED"), "fleeing must not arm the Eon duo scene"
     print(f"  ok  RAYQUAZA Lv.70 against a Lv.{top} party, ordinary legendary battle; fleeing keeps it on the plaza")
 
     # 5. Return visit: no second scene, RAYQUAZA waiting; Lv.80 party -> Lv.80; catch it.
@@ -329,6 +330,7 @@ def emulator_checks() -> None:
             break
         g.tap(K.KEY_B, hold=1, wait=6)
     assert g.flag("FLAG_POX_CAUGHT_RAYQUAZA"), ("not caught", g.u8(g.syms["gBattleOutcome"]))
+    assert g.flag("FLAG_POX_RAYQUAZA_RESOLVED"), "a catch arms the Eon duo scene"
     back_on_the_map()
     storage = g.u32(g.syms["gPokemonStoragePtr"])
     box = [g.box_species(storage + 4 + slot * 80) for slot in range(30) if g.u8(storage + 4 + slot * 80 + 19) & 7 == 2]

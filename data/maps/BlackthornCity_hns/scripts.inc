@@ -1,6 +1,13 @@
 BlackthornCity_hns_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, PoxRegion_Arrival_BlackthornCity_hns
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, BlackthornCity_OnFrame
 	.byte 0
+
+@ PoxRegion_Arrival_BlackthornCity_hns calls PoxEon_BlackthornOnTransition
+@ (plastic_ox_eon.inc), which arms the Eon duo scene at the Den door.
+BlackthornCity_OnFrame:
+	map_script_2 VAR_TEMP_2, 1, PoxEon_BlackthornScene
+	.2byte 0
 
 BlackthornCity_EventScript_Npc3::
 	lock

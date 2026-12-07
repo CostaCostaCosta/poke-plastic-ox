@@ -911,6 +911,9 @@ def apply_region(read, put):
             # Arriving from the Ecruteak east gate on (18,138): face up the
             # route, away from the south-edge gate triggers.
             header=header.replace('\t.byte 0','\tmap_script MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE, Route119_OnWarp\n\t.byte 0')
+        if name=='BlackthornCity_hns':
+            # Post-game Eon duo scene at the Dragon's Den door (plastic_ox_eon.inc).
+            header=header.replace('\t.byte 0','\tmap_script MAP_SCRIPT_ON_FRAME_TABLE, BlackthornCity_OnFrame\n\t.byte 0')
         if name=='CinnabarIsland_Frlg':
             old=header+'\n\nCinnabarIsland_EventScript_IslandSign::\n\tmsgbox CinnabarIsland_Text_IslandSign, MSGBOX_SIGN\n\tend\nCinnabarIsland_Text_IslandSign::\n\t.string "CINNABAR ISLAND\\nThe Fiery Town of Burning Desire$"\n\nCinnabarIsland_EventScript_PokemonLabSign::\n\tmsgbox CinnabarIsland_Text_PokemonLabSign, MSGBOX_SIGN\n\tend\nCinnabarIsland_Text_PokemonLabSign::\n\t.string "POKéMON LAB$"\n\nCinnabarIsland_EventScript_GymSign::\n\tmsgbox CinnabarIsland_Text_GymSign, MSGBOX_SIGN\n\tend\nCinnabarIsland_Text_GymSign::\n\t.string "CINNABAR ISLAND POKéMON GYM$"\n'
         elif old:
@@ -932,6 +935,8 @@ def apply_region(read, put):
         if name=='BlackthornCity_hns':
             # After the Hall of Fame the Den elder steps aside from the door.
             body+='\tcall_if_set FLAG_SYS_GAME_CLEAR, BlackthornCity_EventScript_DenElderStepAside\n'
+            # Hides the Eon scene actors; arms the scene at the Den door.
+            body+='\tcall PoxEon_BlackthornOnTransition\n'
         if name.startswith('PlasticOx_Route20'):
             body+='\tcall_if_unset FLAG_STOPPED_SEAFOAM_B3F_CURRENT, Route20_EventScript_ResetSeafoamBouldersForB3F\n\tcall_if_unset FLAG_STOPPED_SEAFOAM_B4F_CURRENT, Route20_EventScript_ResetSeafoamBouldersForB4F\n'
         body+=callback+'_End::\n\tend'

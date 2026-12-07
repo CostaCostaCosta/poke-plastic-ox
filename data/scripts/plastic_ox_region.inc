@@ -667,6 +667,7 @@ PoxRegion_Arrival_BattleFrontier_OutsideWest_End::
 
 PoxRegion_Arrival_BlackthornCity_hns::
 	call_if_set FLAG_SYS_GAME_CLEAR, BlackthornCity_EventScript_DenElderStepAside
+	call PoxEon_BlackthornOnTransition
 PoxRegion_Arrival_BlackthornCity_hns_End::
 	end
 

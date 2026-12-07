@@ -2040,6 +2040,7 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 	.include "data/scripts/plastic_ox_postgame_hooh.inc"
 	.include "data/scripts/plastic_ox_postgame_lugia.inc"
 	.include "data/scripts/plastic_ox_postgame_mew.inc"
+	.include "data/scripts/plastic_ox_eon.inc"
 
 	.include "data/maps/SaffronCity_TrainStation_hns/scripts.inc"
 

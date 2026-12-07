@@ -8,7 +8,7 @@ RustboroCity_DevonCorp_1F_OnFrame:
 
 RustboroCity_DevonCorp_1F_EventScript_FirstGreeting::
 	lockall
-	msgbox RustboroCity_DevonCorp_1F_Text_MrStoneGreeting, MSGBOX_DEFAULT
+	msgbox RustboroCity_DevonCorp_1F_Text_FirstGreeting, MSGBOX_DEFAULT
 	setvar VAR_DEVON_CORP_1F_GREETING, 1
 	releaseall
 	end
@@ -34,13 +34,6 @@ RustboroCity_DevonCorp_1F_EventScript_TrainingKit::
 	release
 	end
 
-RustboroCity_DevonCorp_1F_EventScript_MrStone::
-	lock
-	faceplayer
-	msgbox RustboroCity_DevonCorp_1F_Text_MrStoneFollowup, MSGBOX_DEFAULT
-	release
-	end
-
 RustboroCity_DevonCorp_1F_EventScript_RocksMetalDisplay::
 	msgbox RustboroCity_DevonCorp_1F_Text_RocksMetalDisplay, MSGBOX_SIGN
 	end
@@ -55,16 +48,14 @@ RustboroCity_DevonCorp_1F_Text_WelcomeToDevonCorp:
 	.string "We're proud producers of items and\n"
 	.string "medicine that enhance your life.$"
 
-RustboroCity_DevonCorp_1F_Text_MrStoneGreeting:
-	.string "MR. STONE: Welcome to DEVON, {PLAYER}!\p"
-	.string "I'm MR. STONE, the president.\n"
-	.string "It's a pleasure to meet you.\p"
-	.string "Our researchers are upstairs. Take\n"
-	.string "a look around while you're here.$"
-
-RustboroCity_DevonCorp_1F_Text_MrStoneFollowup:
-	.string "MR. STONE: I hope you enjoy your\n"
-	.string "visit to DEVON CORPORATION.$"
+@ MR. STONE works from his office on 3F (PoxEon_Stone); he is not on this floor.
+RustboroCity_DevonCorp_1F_Text_FirstGreeting:
+	.string "Welcome to DEVON, {PLAYER}!\p"
+	.string "Our researchers are upstairs.\n"
+	.string "Our PRESIDENT, MR. STONE, keeps\l"
+	.string "his office on the third floor.\p"
+	.string "Take a look around while\n"
+	.string "you're here.$"
 
 RustboroCity_DevonCorp_1F_Text_ThoseShoesAreOurProduct:
 	.string "Hey, those RUNNING SHOES!\n"

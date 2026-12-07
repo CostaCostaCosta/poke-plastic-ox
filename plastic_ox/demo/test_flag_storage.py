@@ -14,7 +14,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from test_story import StoryGame  # noqa: E402
 from test_training_kit import run_code  # noqa: E402
 from test_qol import opcode  # noqa: E402
-from walklib import pox_virtual_flag_addr, POX_EXT_FLAGS_BYTES  # noqa: E402
+from walklib import pox_virtual_flag_addr, POX_EXT_FLAGS_BYTES, POX_SB3_TAIL_BYTES  # noqa: E402
 
 EXT_MAGIC = 0x504F5846
 
@@ -23,7 +23,7 @@ def main():
     g = StoryGame()
     sb3 = g.u32(g.syms['gSaveBlock3Ptr'])
     size = g.sizes['gSaveblock3']
-    ext = sb3 + size - POX_EXT_FLAGS_BYTES
+    ext = sb3 + size - POX_SB3_TAIL_BYTES - POX_EXT_FLAGS_BYTES  # roamer slots follow it
     magic = ext - 4
     old_block = (magic - 16, magic)
 

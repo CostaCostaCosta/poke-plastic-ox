@@ -337,8 +337,14 @@ def boot_to_bedroom(g):
 POX_EXT_FLAGS_BYTES = 128
 
 
+# Bytes appended to struct SaveBlock3 after poxExtFlags: poxRoamersMagic (4)
+# + poxRoamers[ROAMER_COUNT - ROAMER_COUNT_SB1] (one 0x1C-byte struct Roamer).
+# test_eon_duo.py checks this against the ROM.
+POX_SB3_TAIL_BYTES = 4 + 0x1C
+
+
 def pox_virtual_flag_addr(sb3_ptr, sb3_size, flag):
-    end = sb3_ptr + sb3_size
+    end = sb3_ptr + sb3_size - POX_SB3_TAIL_BYTES
     if 0xB80 <= flag < 0xB80 + POX_EXT_FLAGS_BYTES * 8:
         return end - POX_EXT_FLAGS_BYTES + (flag - 0xB80) // 8
     if 0xB00 <= flag < 0xB80:

@@ -5786,6 +5786,8 @@ static void ReturnFromBattleToOverworld(void)
             gBattleOutcome == B_OUTCOME_DREW)
 #endif
             SetRoamerInactive(gEncounteredRoamerIndex);
+        if (gBattleOutcome == B_OUTCOME_CAUGHT)
+            PoxEon_OnRoamerCaught(GetRoamer(gEncounteredRoamerIndex)->species);
     }
 
     m4aSongNumStop(SE_LOW_HEALTH);

@@ -135,7 +135,9 @@ def scripts():
 
 @ Called from the Hall of Fame: legendaries that were beaten or ran come back.
 {P}Respawn::
-''' + ''.join(f'\tclearflag FLAG_POX_PG_GONE_{m}\n' for m in MONS) + f'''	return
+''' + ''.join(f'\tclearflag FLAG_POX_PG_GONE_{m}\n' for m in MONS) + f'''	@ LATIAS / LATIOS knocked out as roamers roam again (plastic_ox_eon.inc).
+	special PoxEon_ReleaseRoamers
+	return
 
 @ Ecruteak: MORTY stands by the sage office from the Hall of Fame until both
 @ wings are handed over. {HIDE} hides him otherwise. From badge 3 until SUICUNE
