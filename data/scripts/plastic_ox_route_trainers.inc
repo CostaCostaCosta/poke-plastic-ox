@@ -1,6 +1,6 @@
 PoxRouteTrainer_Route101::
-	trainerbattle_single TRAINER_PLASTIC_OX_ROUTE101, PoxRouteTrainer_Text_Challenge, PoxRouteTrainer_Text_Defeat
-	msgbox PoxRouteTrainer_Text_After, MSGBOX_AUTOCLOSE
+	trainerbattle_single TRAINER_PLASTIC_OX_ROUTE101, PoxRouteTrainer_Route101_Text_Challenge, PoxRouteTrainer_Route101_Text_Defeat
+	msgbox Route101_Text_StrongTrainersAhead, MSGBOX_AUTOCLOSE
 	end
 
 PoxRouteTrainer_Route103::
@@ -120,3 +120,50 @@ PoxRouteTrainer_Route29Ella_Text_Defeat::
 PoxRouteTrainer_Route29Ella_Text_After::
 	.string "HOOTHOOT keeps watch while the\n"
 	.string "rest of us explore.$"
+
+PoxRouteTrainer_Route101_Text_Challenge::
+	.string "Is that your first POKéMON?\nMine too! Let's find out whose\pis stronger!$"
+PoxRouteTrainer_Route101_Text_Defeat::
+	.string "Wow, you two make a good team!$"
+
+@ Route tier pass (2026-12-07): roadside NPCs that now battle when talked to.
+@ plastic_ox/alpha/route_trainers.py points their map objects here.
+PoxRouteTrainer_Route34Larry::
+	trainerbattle_single TRAINER_LARRY, PoxRouteTrainer_Route34Larry_Text_Challenge, PoxRouteTrainer_Route34Larry_Text_Defeat
+	msgbox Route34_EventScript_Npc3_Text, MSGBOX_AUTOCLOSE
+	end
+
+PoxRouteTrainer_Route34Carol::
+	trainerbattle_single TRAINER_CAROL, PoxRouteTrainer_Route34Carol_Text_Challenge, PoxRouteTrainer_Route34Carol_Text_Defeat
+	msgbox Route34_EventScript_Npc11_Text, MSGBOX_AUTOCLOSE
+	end
+
+PoxRouteTrainer_Route35Drew::
+	trainerbattle_single TRAINER_DREW, PoxRouteTrainer_Route35Drew_Text_Challenge, PoxRouteTrainer_Route35Drew_Text_Defeat
+	msgbox Route35_EventScript_Npc4_Text, MSGBOX_AUTOCLOSE
+	end
+
+PoxRouteTrainer_Route35Joey::
+	trainerbattle_single TRAINER_JOEY, PoxRouteTrainer_Route35Joey_Text_Challenge, PoxRouteTrainer_Route35Joey_Text_Defeat
+	msgbox Route35_EventScript_Npc12_Text, MSGBOX_AUTOCLOSE
+	end
+
+PoxRouteTrainer_Route34Larry_Text_Challenge::
+	.string "I pitched my tent where the wild\nNIDOKING roam. Think you can\phandle what lives out here?$"
+PoxRouteTrainer_Route34Larry_Text_Defeat::
+	.string "Guess I'll go back to\nguarding the tent.$"
+
+PoxRouteTrainer_Route34Carol_Text_Challenge::
+	.string "I fished my whole team out of\nthis river. Want to meet them?$"
+PoxRouteTrainer_Route34Carol_Text_Defeat::
+	.string "They got away from me,\njust like the big ones do.$"
+
+PoxRouteTrainer_Route35Drew_Text_Challenge::
+	.string "Campers have to be tough!\nMy POKéMON grew up in this grass.$"
+PoxRouteTrainer_Route35Drew_Text_Defeat::
+	.string "Tough, but not tough enough.$"
+
+PoxRouteTrainer_Route35Joey_Text_Challenge::
+	.string "Hey, you! I've been training by\nthe pond all day. Battle me!$"
+PoxRouteTrainer_Route35Joey_Text_Defeat::
+	.string "Aw, and I thought I was\ngetting good!$"

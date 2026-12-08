@@ -1361,6 +1361,9 @@ blackthorn.install(read, put)
 # Last: it reads the rod tables the modules above have written.
 import fishing
 fishing.install(read, put)
+# Route trainer pacing: hides surplus trainers, arms a few roadside NPCs.
+import route_trainers
+route_trainers.install(read, put)
 
 
 def keep_stable_trainer_layout():
