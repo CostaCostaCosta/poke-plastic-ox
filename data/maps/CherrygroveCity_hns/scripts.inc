@@ -32,6 +32,8 @@ CherrygroveCity_EventScript_FishermanAlreadyGaveRod::
 CherrygroveCity_EventScript_Boy::
 	lock
 	faceplayer
+	call PoxPgLugia_QuestOpen
+	goto_if_eq VAR_RESULT, TRUE, PoxPgLugia_Neighbor
 	msgbox CherrygroveCity_Text_Boy, MSGBOX_NPC
 	release
 	end

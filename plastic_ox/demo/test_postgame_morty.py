@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""MORTY's postgame wing hub (plastic_ox/alpha/postgame.py), played in mGBA.
+"""MORTY's postgame RAINBOW WING hub (plastic_ox/alpha/postgame.py), played in mGBA.
 
     plastic_ox/bin/pox-mgba-python plastic_ox/demo/test_postgame_morty.py [name ...]
 
@@ -10,13 +10,16 @@ PoxPostgame_GymOnTransition, PoxPostgame_GymMorty and PoxPostgame_Respawn:
   gives his badge battle through PoxPostgame_GymMorty -> Pox_Morty;
 * after it MORTY stands beside the sage office door (sprite, facing,
   faceplayer), the street passes him on both sides and the door still opens;
-* the whole dialogue/state matrix, driven by Pokedex caught bits: neither
-  trio, beasts only, birds only, both in one talk, either wing first, the
-  MYSTIC TICKET exactly once, every status line, the final line, save/reload
-  half-way, trios caught before the Hall of Fame;
-* with both wings he leaves the street on the next map load and is back in
-  his gym with the epilogue line; the gym MORTY is away while the street one
-  is out;
+* the whole dialogue/state matrix, driven by Pokedex caught bits: no beasts,
+  beasts only, the MYSTIC TICKET exactly once (with or after the guide's
+  SILVER WING), every status line, the final line, trios caught before the
+  Hall of Fame;
+* the SILVER WING is not his: ARTICUNO, ZAPDOS and MOLTRES caught change
+  nothing he says or gives (the Cherrygrove guide hands it over,
+  test_postgame_guide.py);
+* with the RAINBOW WING given he leaves the street on the next map load and
+  is back in his gym with the epilogue line; the gym MORTY is away while the
+  street one is out;
 * the real Hall of Fame script (PoxLeague_Hall) clears the six GONE flags and
   keeps CAUGHT;
 * one_morty(): from badge 3 until SUICUNE is caught the street MORTY waits;
@@ -56,21 +59,18 @@ SILVER, RAINBOW, TICKET = (const('ITEM_' + n, 'items.h') for n in ('SILVER_WING'
 GOT = ('FLAG_POX_PG_GOT_SILVER_WING', 'FLAG_POX_PG_GOT_RAINBOW_WING', 'FLAG_POX_PG_GOT_MYSTIC_TICKET')
 # One phrase per line of postgame.LINES, enough to tell them all apart.
 SAYS = {
-    'intro': 'Two great birds once kept this city',
+    'intro': 'HO-OH once watched this city',
     'kimono': "The RAINBOW WING isn't mine alone to give",
-    'silver': 'This is the SILVER WING',
-    'silver_after': 'It should let you down to where LUGIA rests',
     'rainbow': 'This is the RAINBOW WING',
     'rainbow_after': 'Carry it to the summit of NAVEL ROCK',
     'ticket': "for anyone holding a MYSTIC TICKET",
-    'neither': 'Either order',
-    'kimono_and_birds': 'The SILVER WING is a separate matter',
-    'kimono_only': 'That leaves HO-OH. The KIMONO GIRLS are waiting',
-    'beasts_only': 'That leaves HO-OH. Catch ENTEI',
-    'birds_only': 'That leaves LUGIA',
-    'final': 'Both wings, and both in the right hands',
-    'gym_done': 'The wings were the last thing the sages were holding',
+    'kimono_only': 'The KIMONO GIRLS are waiting',
+    'beasts_only': 'The RAINBOW WING wants ENTEI',
+    'final': 'The RAINBOW WING, and in the right hands',
+    'gym_done': 'The wing was the last thing the sages were holding',
 }
+# Nothing MORTY says may touch the other quest.
+NOT_HIS = ('LUGIA', 'SILVER WING', 'ARTICUNO', 'ZAPDOS', 'MOLTRES')
 
 
 def shot(g, name):
@@ -131,7 +131,9 @@ def talk(g, name=None):
     assert at(g, CITY), g.describe()
     walk_to(g, MORTY_XY[0], MORTY_XY[1] + 1)
     assert STREET_MORTY in visible(g), 'MORTY is not on the street'
-    return lines(say(g, K.KEY_UP, name))
+    texts = say(g, K.KEY_UP, name)
+    assert not [w for w in NOT_HIS if any(w in plain(t) for t in texts)], texts
+    return lines(texts)
 
 
 def catch(g, species):
@@ -293,13 +295,13 @@ def neither():
     g = new()
     city(g)
     assert talk(g) == ['intro'] and g.flag('FLAG_POX_PG_MORTY_MET')
-    assert talk(g) == ['neither']
-    assert talk(g) == ['neither']
+    assert talk(g) == ['beasts_only']
     assert got(g) == (False,) * 3 and items(g) == (0, 0, 0) and not g.flag('FLAG_POX_PG_KIMONO_CHALLENGE')
-    # Two of three is not a trio.
-    catch(g, BIRDS[:2] + BEASTS[1:])
-    assert talk(g) == ['neither'] and items(g) == (0, 0, 0)
-    print('ok  neither trio: intro once, then "Either order"; two of three birds/beasts change nothing', flush=True)
+    # Two of three beasts is not a trio, and all three birds are not his business.
+    catch(g, BIRDS + BEASTS[1:])
+    assert talk(g) == ['beasts_only'] and items(g) == (0, 0, 0) and got(g) == (False,) * 3
+    print('ok  no beasts: intro once, then "The RAINBOW WING wants ENTEI..."; two of three beasts change nothing, and '
+          'ARTICUNO, ZAPDOS and MOLTRES caught earn no SILVER WING and no ticket from MORTY', flush=True)
 
 
 def beasts_first():
@@ -308,32 +310,26 @@ def beasts_first():
     city(g)
     assert talk(g, 'kimono') == ['intro', 'kimono']
     assert g.flag('FLAG_POX_PG_KIMONO_CHALLENGE') and got(g) == (False,) * 3 and items(g) == (0, 0, 0)
-    assert talk(g) == ['kimono_and_birds']
+    assert talk(g) == ['kimono_only']
     for n, flag in enumerate(KIMONO[:4]):             # four of five is not enough
         g.flag(flag, True)
-    assert talk(g) == ['kimono_and_birds'] and items(g) == (0, 0, 0)
-    print('ok  beasts only: KIMONO_CHALLENGE set, no wing and no ticket; status names the DANCE THEATER and the birds; '
+    assert talk(g) == ['kimono_only'] and items(g) == (0, 0, 0)
+    print('ok  beasts only: KIMONO_CHALLENGE set, no wing and no ticket; status names the DANCE THEATER; '
           'four Kimono wins are not enough', flush=True)
     g.flag(KIMONO[4], True)
-    assert talk(g, 'rainbow') == ['rainbow', 'rainbow_after', 'ticket']
+    assert talk(g, 'rainbow') == ['rainbow', 'rainbow_after', 'ticket', 'final']
     assert got(g) == (False, True, True) and items(g) == (0, 1, 1), (got(g), items(g))
-    assert talk(g) == ['birds_only'] and items(g) == (0, 1, 1)
-    save_reload(g)
-    g.test_water = False
-    assert STREET_MORTY in visible(g) and talk(g) == ['birds_only'] and items(g) == (0, 1, 1)
-    assert STREET_MORTY in reload_city(g)
-    assert GYM_MORTY not in gym(g)
-    city(g)
-    print('ok  five Kimono wins: RAINBOW WING first, with the MYSTIC TICKET; status "That leaves LUGIA"; '
-          'holds across save/reload; he stays on the street and out of the gym', flush=True)
-    catch(g, BIRDS)
-    assert talk(g, 'final') == ['silver', 'silver_after', 'final']
-    assert got(g) == (True, True, True) and items(g) == (1, 1, 1), (got(g), items(g))
-    assert talk(g) == ['final'] and items(g) == (1, 1, 1)       # still there until the map reloads
-    finale(g)
+    assert talk(g) == ['final'] and items(g) == (0, 1, 1)       # still there until the map reloads
+    print('ok  five Kimono wins: RAINBOW WING with the MYSTIC TICKET and the final line in one talk; the SILVER '
+          'WING is not needed for him to finish', flush=True)
+    finale(g, (0, 1, 1))
+    catch(g, BIRDS)                                   # the birds afterwards: still nothing from MORTY
+    assert STREET_MORTY not in city(g) and GYM_MORTY in gym(g)
+    assert lines(say(g, K.KEY_UP)) == ['gym_done'] and items(g) == (0, 1, 1) and not g.flag(GOT[0])
+    print('ok  the birds caught afterwards: MORTY stays in his gym and gives nothing', flush=True)
 
 
-def finale(g):
+def finale(g, want):
     ids = reload_city(g)
     assert STREET_MORTY not in ids, ids
     walk_to(g, *MORTY_XY)
@@ -341,25 +337,33 @@ def finale(g):
     assert GYM_MORTY in gym(g), visible(g)
     texts = say(g, K.KEY_UP, 'gym_epilogue')
     assert lines(texts) == ['gym_done'] and not in_battle(g), texts
+    assert not [w for w in NOT_HIS if any(w in plain(t) for t in texts)], texts
     assert obj(g, GYM_MORTY)['facing'] == 1
     assert STREET_MORTY not in city(g)
-    assert items(g) == (1, 1, 1)
-    print('ok  both wings: final line, MORTY gone from the street on the next map load (door walked), back in the gym '
-          'with his epilogue line; one of each item', flush=True)
+    assert items(g) == want
+    print('ok  RAINBOW WING given: final line, MORTY gone from the street on the next map load (door walked), back in '
+          'the gym with his epilogue line; nothing given twice', flush=True)
 
 
-def birds_first():
+def silver_first():
+    """The guide's SILVER WING (and its MYSTIC TICKET) came first: MORTY's side is untouched by it."""
     g = new()
     catch(g, BIRDS)
     city(g)
-    assert talk(g, 'silver') == ['intro', 'silver', 'silver_after', 'ticket']
-    assert got(g) == (True, False, True) and items(g) == (1, 0, 1), (got(g), items(g))
+    assert talk(g) == ['intro'] and talk(g) == ['beasts_only']
+    assert got(g) == (False,) * 3 and items(g) == (0, 0, 0)
+    give_item(g, SILVER, 1)                           # what PoxPgLugia_Guide leaves behind
+    give_item(g, TICKET, 1)
+    g.flag(GOT[0], True)
+    g.flag(GOT[2], True)
+    assert STREET_MORTY in city(g) and GYM_MORTY not in gym(g)
+    city(g)
     assert talk(g) == ['beasts_only'] and items(g) == (1, 0, 1)
     save_reload(g)                                    # mid-way: saved standing in front of him
     g.test_water = False
     assert STREET_MORTY in visible(g) and talk(g) == ['beasts_only'] and items(g) == (1, 0, 1)
-    print('ok  birds only: SILVER WING + MYSTIC TICKET in one talk; status "That leaves HO-OH. Catch ENTEI..."; '
-          'save/reload keeps him there and gives nothing twice', flush=True)
+    print('ok  SILVER WING already held (from the guide): MORTY is still out for the RAINBOW WING and says only '
+          '"The RAINBOW WING wants ENTEI..."; holds across save/reload', flush=True)
     catch(g, BEASTS)
     assert talk(g) == ['kimono'] and g.flag('FLAG_POX_PG_KIMONO_CHALLENGE')
     assert talk(g) == ['kimono_only']
@@ -367,13 +371,13 @@ def birds_first():
         g.flag(flag, True)
     assert talk(g) == ['rainbow', 'rainbow_after', 'final']
     assert got(g) == (True, True, True) and items(g) == (1, 1, 1), (got(g), items(g))
-    print('ok  then the beasts: Kimono challenge, status "The KIMONO GIRLS are waiting", RAINBOW WING second with no '
-          'second ticket, final line in the same talk', flush=True)
-    finale(g)
+    print('ok  then the beasts: Kimono challenge, RAINBOW WING second with no second ticket, final line in the '
+          'same talk', flush=True)
+    finale(g, (1, 1, 1))
 
 
 def both_at_once():
-    # Both trios caught before the Hall of Fame: the first talk moves both quests.
+    # Both trios caught before the Hall of Fame: the first talk opens the Kimono challenge only.
     g = new(clear=False)
     catch(g, BIRDS + BEASTS)
     assert STREET_MORTY not in city(g)
@@ -382,21 +386,22 @@ def both_at_once():
     for f in BADGES:
         g.flag(f, True)
     assert STREET_MORTY in city(g)
-    assert talk(g) == ['intro', 'silver', 'silver_after', 'ticket', 'kimono']
-    assert got(g) == (True, False, True) and items(g) == (1, 0, 1) and g.flag('FLAG_POX_PG_KIMONO_CHALLENGE')
+    assert talk(g) == ['intro', 'kimono']
+    assert got(g) == (False,) * 3 and items(g) == (0, 0, 0) and g.flag('FLAG_POX_PG_KIMONO_CHALLENGE')
     assert talk(g) == ['kimono_only']
-    print('ok  both trios caught before the Hall of Fame: the first talk gives the SILVER WING and the ticket and '
-          'opens the Kimono challenge', flush=True)
-    # A save that already holds everything: one talk hands over both wings.
+    print('ok  both trios caught before the Hall of Fame: the first talk opens the Kimono challenge and hands '
+          'over nothing', flush=True)
+    # A save that already holds everything: one talk hands over the RAINBOW WING.
     g = new()
     catch(g, BIRDS + BEASTS)
     g.flag('FLAG_POX_PG_KIMONO_CHALLENGE', True)
     for flag in KIMONO:
         g.flag(flag, True)
     city(g)
-    assert talk(g) == ['intro', 'silver', 'silver_after', 'ticket', 'rainbow', 'rainbow_after', 'final']
-    assert got(g) == (True, True, True) and items(g) == (1, 1, 1), (got(g), items(g))
-    print('ok  a save that already meets everything: both wings and one ticket in a single talk, then the final line', flush=True)
+    assert talk(g) == ['intro', 'rainbow', 'rainbow_after', 'ticket', 'final']
+    assert got(g) == (False, True, True) and items(g) == (0, 1, 1), (got(g), items(g))
+    print('ok  a save that already meets everything: the RAINBOW WING and one ticket in a single talk, then the '
+          'final line; no SILVER WING', flush=True)
 
 
 def respawn():
@@ -439,11 +444,11 @@ def one_morty():
     for f in BADGES:
         g.flag(f, True)
     g.flag('FLAG_POX_STORY_BURNED_TOWER', True)
-    catch(g, BIRDS)                                   # the SILVER WING would be due: it still waits
+    catch(g, BEASTS[:2])
     assert mortys(g) == (False, False, True), mortys(g)
     shot(g, 'one_morty_tower')
     print('ok  badge 3, SUICUNE not caught, no CLEAR BELL: only the MORTY under the Burned Tower; '
-          'the street MORTY waits even with the birds caught', flush=True)
+          'the street MORTY waits', flush=True)
 
     give_item(g, const('ITEM_CLEAR_BELL', 'items.h'))
     assert mortys(g) == (True, False, False), mortys(g)
@@ -460,14 +465,15 @@ def one_morty():
     city(g)
     assert GYM_MORTY not in gym(g)
     city(g)
-    assert talk(g) == ['intro', 'silver', 'silver_after', 'ticket']
-    print('ok  SUICUNE caught: the street MORTY is out (the only MORTY; gym empty) and hands over the SILVER WING', flush=True)
+    catch(g, BEASTS)
+    assert talk(g) == ['intro', 'kimono']
+    print('ok  SUICUNE caught: the street MORTY is out (the only MORTY; gym empty) and opens the Kimono challenge', flush=True)
 
 
 SCENARIOS = dict(before_hall=before_hall, presence=presence, neither=neither, beasts_first=beasts_first,
-                 birds_first=birds_first, both_at_once=both_at_once, respawn=respawn, one_morty=one_morty)
+                 silver_first=silver_first, both_at_once=both_at_once, respawn=respawn, one_morty=one_morty)
 
 if __name__ == '__main__':
     for name in sys.argv[1:] or SCENARIOS:
         SCENARIOS[name]()
-    print('PASS: postgame MORTY hub', flush=True)
+    print('PASS: postgame MORTY hub (RAINBOW WING only)', flush=True)

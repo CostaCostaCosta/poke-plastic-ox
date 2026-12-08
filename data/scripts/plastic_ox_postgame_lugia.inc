@@ -110,6 +110,103 @@ PoxPgLugia_Left::
 	release
 	end
 
+@ The SILVER WING quest: the old guide in Cherrygrove. Needs the Hall of Fame
+@ and ARTICUNO, ZAPDOS and MOLTRES registered as caught (Pokedex, not party).
+
+@ VAR_RESULT is TRUE while the guide has the SILVER WING to hand over. The
+@ optional pointers (OAK, the pier CAPTAIN, the boy in Cherrygrove) read it.
+PoxPgLugia_QuestOpen::
+	setvar VAR_RESULT, FALSE
+	goto_if_unset FLAG_SYS_GAME_CLEAR, PoxPgLugia_Return
+	goto_if_set FLAG_POX_PG_GOT_SILVER_WING, PoxPgLugia_Return
+	getcaughtmon SPECIES_ARTICUNO
+	goto_if_eq VAR_RESULT, FALSE, PoxPgLugia_QuestShut
+	getcaughtmon SPECIES_ZAPDOS
+	goto_if_eq VAR_RESULT, FALSE, PoxPgLugia_QuestShut
+	getcaughtmon SPECIES_MOLTRES
+	goto_if_eq VAR_RESULT, FALSE, PoxPgLugia_QuestShut
+	return
+PoxPgLugia_QuestShut::
+	setvar VAR_RESULT, FALSE
+PoxPgLugia_Return::
+	return
+
+@ Entered from the guide's story beat (build_story.py, lockall held) once the
+@ running shoes are given. (No script names in these comments:
+@ audit_npc_dialogue.py follows every label it reads, comments included.)
+PoxPgLugia_Guide::
+	faceplayer
+	goto_if_set FLAG_POX_PG_CAUGHT_LUGIA, PoxPgLugia_GuideDone
+	goto_if_set FLAG_POX_PG_GOT_SILVER_WING, PoxPgLugia_GuideAfter
+	goto_if_unset FLAG_SYS_GAME_CLEAR, PoxPgLugia_GuideEarly
+	getcaughtmon SPECIES_ARTICUNO
+	goto_if_eq VAR_RESULT, FALSE, PoxPgLugia_GuideStory
+	getcaughtmon SPECIES_ZAPDOS
+	goto_if_eq VAR_RESULT, FALSE, PoxPgLugia_GuideStory
+	getcaughtmon SPECIES_MOLTRES
+	goto_if_eq VAR_RESULT, FALSE, PoxPgLugia_GuideStory
+	msgbox PoxPgLugia_Text_GuideOffer, MSGBOX_DEFAULT
+	giveitem ITEM_SILVER_WING
+	goto_if_eq VAR_RESULT, FALSE, PoxPgLugia_GuideBagFull
+	setflag FLAG_POX_PG_GOT_SILVER_WING
+	msgbox PoxPgLugia_Text_GuideSendOff, MSGBOX_DEFAULT
+	call PoxPgLugia_GuideTicket
+	releaseall
+	end
+PoxPgLugia_GuideEarly::
+	msgbox PoxPgLugia_Text_GuideEarly, MSGBOX_DEFAULT
+	releaseall
+	end
+PoxPgLugia_GuideStory::
+	msgbox PoxPgLugia_Text_GuideStory, MSGBOX_DEFAULT
+	releaseall
+	end
+PoxPgLugia_GuideBagFull::
+	msgbox PoxPgLugia_Text_GuideBagFull, MSGBOX_DEFAULT
+	releaseall
+	end
+@ A ticket that did not fit the first time is offered again here.
+PoxPgLugia_GuideAfter::
+	call PoxPgLugia_GuideTicket
+	msgbox PoxPgLugia_Text_GuideAfter, MSGBOX_DEFAULT
+	releaseall
+	end
+PoxPgLugia_GuideDone::
+	msgbox PoxPgLugia_Text_GuideDone, MSGBOX_DEFAULT
+	releaseall
+	end
+@ The MYSTIC TICKET comes with whichever wing is first (MORTY's RAINBOW WING
+@ sets the same flag).
+PoxPgLugia_GuideTicket::
+	goto_if_set FLAG_POX_PG_GOT_MYSTIC_TICKET, PoxPgLugia_Return
+	msgbox PoxPgLugia_Text_GuideTicket, MSGBOX_DEFAULT
+	giveitem ITEM_MYSTIC_TICKET
+	goto_if_eq VAR_RESULT, FALSE, PoxPgLugia_Return
+	setflag FLAG_POX_PG_GOT_MYSTIC_TICKET
+	return
+
+@ The boy near the guide, while the wing is waiting.
+PoxPgLugia_Neighbor::
+	msgbox PoxPgLugia_Text_Neighbor, MSGBOX_DEFAULT
+	release
+	end
+
+@ PROF. OAK after the Hall of Fame (called from frontier.py's postgame OAK):
+@ the birds until the SILVER WING is handed over, then nothing.
+PoxPgLugia_OakHint::
+	goto_if_set FLAG_POX_PG_GOT_SILVER_WING, PoxPgLugia_Return
+	getcaughtmon SPECIES_ARTICUNO
+	goto_if_eq VAR_RESULT, FALSE, PoxPgLugia_OakBirds
+	getcaughtmon SPECIES_ZAPDOS
+	goto_if_eq VAR_RESULT, FALSE, PoxPgLugia_OakBirds
+	getcaughtmon SPECIES_MOLTRES
+	goto_if_eq VAR_RESULT, FALSE, PoxPgLugia_OakBirds
+	msgbox PoxPgLugia_Text_OakSailor, MSGBOX_DEFAULT
+	return
+PoxPgLugia_OakBirds::
+	msgbox PoxPgLugia_Text_OakBirds, MSGBOX_DEFAULT
+	return
+
 PoxPgLugia_Text_GateShut::
 	.string "A hard, cold wind pours up the\nladder shaft and pushes {PLAYER}\lback from the edge.\pWords are cut into the rock above\nit: ONLY THE BEARER OF THE SILVER\lWING GOES DOWN.$"
 
@@ -117,7 +214,40 @@ PoxPgLugia_Text_GateOpen::
 	.string "The wind up the ladder shaft drops\naway to nothing.\pThe SILVER WING in the BAG has\ngone cold to the touch.$"
 
 PoxPgLugia_Text_Inscription::
-	.string "An inscription, worn smooth by\nsalt:\pTHE SILVER ONE LEFT ITS TOWER IN\nECRUTEAK FOR THE SEA.\pICE, STORM AND FLAME ANSWER WHEN\nIT CALLS.\pITS FEATHER STAYED WITH THE CITY'S\nSAGES. BEAR IT DOWN, OR GO BACK\lUP.$"
+	.string "An inscription, worn smooth by\nsalt:\pTHE SILVER ONE LEFT ITS TOWER IN\nECRUTEAK FOR THE SEA.\pICE, STORM AND FLAME ANSWER WHEN\nIT CALLS.\pONE FEATHER IT LET FALL ON THE\nWATER. BEAR IT DOWN, OR GO BACK\lUP.$"
+
+PoxPgLugia_Text_GuideEarly::
+	.string "GUIDE: Those shoes have plenty of\nroad left in them.\pCome back when you've seen more of\nthe world than I have. Then I'll\lhave a sea story worth your time.$"
+
+PoxPgLugia_Text_GuideStory::
+	.string "GUIDE: Many years ago, my ship was\ncaught in a terrible storm.\pJust when I thought all was lost,\nan enormous white POKéMON emerged\lfrom beneath the waves.\pI've spent my life wondering what\nit was.\pSome say it shares a connection\nwith the three legendary birds of\lKANTO.$"
+
+PoxPgLugia_Text_GuideOffer::
+	.string "GUIDE: What's this?\pYou've encountered ARTICUNO,\nZAPDOS, and MOLTRES?\pAll three of them!\pThen perhaps you're the TRAINER\nI've been waiting for.\pLong ago, I sailed into the waters\nsurrounding a place called NAVEL\lROCK.\pA terrible storm nearly swallowed\nmy ship.\pBut from beneath the waves emerged\nan enormous white POKéMON.\pI had never seen anything like it.\pWhen the storm subsided, I found\nthis feather aboard my ship.\pI've kept it with me ever since.$"
+
+PoxPgLugia_Text_GuideSendOff::
+	.string "I believe that POKéMON still\nresides somewhere beneath NAVEL\lROCK.\pPerhaps a TRAINER who has earned\nthe trust of the three legendary\lbirds will be able to find it.\pSpeak with the ferry captain in\nLAVENDER TOWN.\pAnd if you do encounter that\nmagnificent POKéMON, give it my\lthanks.$"
+
+PoxPgLugia_Text_GuideTicket::
+	.string "Ah, and take my old MYSTIC TICKET.\nNo captain sails for NAVEL ROCK\lwithout seeing one.$"
+
+PoxPgLugia_Text_GuideBagFull::
+	.string "GUIDE: Your BAG has no room for\nit! Clear some space and come\lback.$"
+
+PoxPgLugia_Text_GuideAfter::
+	.string "GUIDE: NAVEL ROCK lies a long way\nsouth of the pier at LAVENDER\lTOWN. The captain there knows the\lheading.\pKeep that feather close. I'd wager\nit remembers the way down better\lthan I do.$"
+
+PoxPgLugia_Text_GuideDone::
+	.string "GUIDE: So you've finally met that\nPOKéMON...\pLUGIA, you say?\pAfter all these years, I finally\nknow its name.\pThank you, TRAINER.\pYou've brought an old sailor's\ngreatest adventure to a wonderful\lconclusion.$"
+
+PoxPgLugia_Text_Neighbor::
+	.string "The old man over there has been\ntalking about his days at sea\lagain.\pHe seems particularly interested\nin the legendary bird POKéMON of\lKANTO.\pMaybe you should speak with him!$"
+
+PoxPgLugia_Text_OakBirds::
+	.string "OAK: ARTICUNO, ZAPDOS, and\nMOLTRES...\pThese three legendary POKéMON are\nsaid to share a connection with\lanother powerful POKéMON that\llives deep beneath the sea.$"
+
+PoxPgLugia_Text_OakSailor::
+	.string "OAK: You've caught all three\nlegendary birds of KANTO!\pRemarkable!\pThat reminds me of an old sailor I\nonce spoke with in CHERRYGROVE\lCITY.\pHe claimed to have encountered an\nenormous POKéMON beneath the\lwaves.\pAt the time, I couldn't explain\nhis story. But perhaps there was\lmore to it than I realized.\pYou should pay him a visit.$"
 
 PoxPgLugia_Text_Left::
 	.string "LUGIA dove into the black water\nand did not surface.\pThe SILVER WING is still cold. The\ndeep keeps its own calendar, and\lLUGIA will keep to it.$"

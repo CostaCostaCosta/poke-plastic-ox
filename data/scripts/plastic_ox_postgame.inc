@@ -12,8 +12,8 @@ PoxPostgame_Respawn::
 	special PoxEon_ReleaseRoamers
 	return
 
-@ Ecruteak: MORTY stands by the sage office from the Hall of Fame until both
-@ wings are handed over. FLAG_TEMP_6 hides him otherwise. From badge 3 until SUICUNE
+@ Ecruteak: MORTY stands by the sage office from the Hall of Fame until the
+@ RAINBOW WING is handed over. FLAG_TEMP_6 hides him otherwise. From badge 3 until SUICUNE
 @ is caught MORTY is busy with the Clear Bell (under the Burned Tower, or at
 @ its door while the player holds the bell), so the street MORTY waits too:
 @ only one MORTY at a time.
@@ -24,7 +24,6 @@ PoxPostgame_EcruteakOnTransition::
 	goto_if_unset FLAG_POX_CAUGHT_SUICUNE, PoxPostgame_EcruteakArrive
 PoxPostgame_EcruteakWings::
 	goto_if_unset FLAG_POX_PG_GOT_RAINBOW_WING, PoxPostgame_EcruteakShowMorty
-	goto_if_unset FLAG_POX_PG_GOT_SILVER_WING, PoxPostgame_EcruteakShowMorty
 	goto PoxPostgame_EcruteakArrive
 PoxPostgame_EcruteakShowMorty::
 	clearflag FLAG_TEMP_6
@@ -35,7 +34,6 @@ PoxPostgame_EcruteakArrive::
 PoxPostgame_GymOnTransition::
 	goto_if_unset FLAG_SYS_GAME_CLEAR, PoxPostgame_GymEnd
 	goto_if_unset FLAG_POX_PG_GOT_RAINBOW_WING, PoxPostgame_GymHideMorty
-	goto_if_unset FLAG_POX_PG_GOT_SILVER_WING, PoxPostgame_GymHideMorty
 PoxPostgame_GymEnd::
 	end
 PoxPostgame_GymHideMorty::
@@ -45,23 +43,20 @@ PoxPostgame_GymHideMorty::
 PoxPostgame_GymMorty::
 	goto_if_unset FLAG_SYS_GAME_CLEAR, Pox_Morty
 	goto_if_unset FLAG_POX_PG_GOT_RAINBOW_WING, Pox_Morty
-	goto_if_unset FLAG_POX_PG_GOT_SILVER_WING, Pox_Morty
 	msgbox PoxPostgame_Text_MortyGymDone, MSGBOX_NPC
 	end
 
-@ VAR_0x8008 counts what this conversation moved forward. Each wing is checked
-@ on its own, so both can be handed over in one visit and neither waits on
-@ the other.
+@ VAR_0x8008 counts what this conversation moved forward. MORTY only keeps
+@ HO-OH's RAINBOW WING; LUGIA's SILVER WING is the Cherrygrove guide's
+@ (plastic_ox_postgame_lugia.inc) and is never read here.
 PoxPostgame_Morty::
 	lock
 	faceplayer
 	setvar VAR_0x8008, 0
 	call_if_unset FLAG_POX_PG_MORTY_MET, PoxPostgame_MortyIntro
-	call PoxPostgame_MortyLugia
 	call PoxPostgame_MortyHoOh
 	goto_if_eq VAR_0x8008, 0, PoxPostgame_MortyStatus
 	goto_if_unset FLAG_POX_PG_GOT_RAINBOW_WING, PoxPostgame_MortyRelease
-	goto_if_unset FLAG_POX_PG_GOT_SILVER_WING, PoxPostgame_MortyRelease
 	msgbox PoxPostgame_Text_MortyFinal, MSGBOX_DEFAULT
 PoxPostgame_MortyRelease::
 	release
@@ -72,22 +67,6 @@ PoxPostgame_MortyIntro::
 	setflag FLAG_POX_PG_MORTY_MET
 	setvar VAR_0x8008, 1
 	return
-
-PoxPostgame_MortyLugia::
-	goto_if_set FLAG_POX_PG_GOT_SILVER_WING, PoxPostgame_Return
-	getcaughtmon SPECIES_ARTICUNO
-	goto_if_eq VAR_RESULT, FALSE, PoxPostgame_Return
-	getcaughtmon SPECIES_ZAPDOS
-	goto_if_eq VAR_RESULT, FALSE, PoxPostgame_Return
-	getcaughtmon SPECIES_MOLTRES
-	goto_if_eq VAR_RESULT, FALSE, PoxPostgame_Return
-	msgbox PoxPostgame_Text_MortySilver, MSGBOX_DEFAULT
-	giveitem ITEM_SILVER_WING
-	goto_if_eq VAR_RESULT, FALSE, PoxPostgame_Return
-	setflag FLAG_POX_PG_GOT_SILVER_WING
-	setvar VAR_0x8008, 1
-	msgbox PoxPostgame_Text_MortySilverAfter, MSGBOX_DEFAULT
-	goto PoxPostgame_MortyTicket
 
 PoxPostgame_MortyHoOh::
 	goto_if_set FLAG_POX_PG_GOT_RAINBOW_WING, PoxPostgame_Return
@@ -116,7 +95,8 @@ PoxPostgame_MortyKimonoDone::
 	msgbox PoxPostgame_Text_MortyRainbowAfter, MSGBOX_DEFAULT
 	goto PoxPostgame_MortyTicket
 
-@ The MYSTIC TICKET rides along with whichever wing comes first.
+@ The MYSTIC TICKET rides along with whichever wing comes first; the guide's
+@ SILVER WING hands it over under the same flag.
 PoxPostgame_MortyTicket::
 	goto_if_set FLAG_POX_PG_GOT_MYSTIC_TICKET, PoxPostgame_Return
 	msgbox PoxPostgame_Text_MortyTicket, MSGBOX_DEFAULT
@@ -127,22 +107,7 @@ PoxPostgame_Return::
 	return
 
 PoxPostgame_MortyStatus::
-	goto_if_set FLAG_POX_PG_GOT_RAINBOW_WING, PoxPostgame_MortyStatusBirds
-	goto_if_set FLAG_POX_PG_GOT_SILVER_WING, PoxPostgame_MortyStatusHoOh
-	goto_if_set FLAG_POX_PG_KIMONO_CHALLENGE, PoxPostgame_MortyStatusKimonoAndBirds
-	msgbox PoxPostgame_Text_MortyNeither, MSGBOX_DEFAULT
-	release
-	end
-PoxPostgame_MortyStatusKimonoAndBirds::
-	msgbox PoxPostgame_Text_MortyKimonoAndBirds, MSGBOX_DEFAULT
-	release
-	end
-PoxPostgame_MortyStatusBirds::
-	goto_if_set FLAG_POX_PG_GOT_SILVER_WING, PoxPostgame_MortyStatusFinal
-	msgbox PoxPostgame_Text_MortyBirdsOnly, MSGBOX_DEFAULT
-	release
-	end
-PoxPostgame_MortyStatusHoOh::
+	goto_if_set FLAG_POX_PG_GOT_RAINBOW_WING, PoxPostgame_MortyStatusFinal
 	goto_if_set FLAG_POX_PG_KIMONO_CHALLENGE, PoxPostgame_MortyStatusKimono
 	msgbox PoxPostgame_Text_MortyBeastsOnly, MSGBOX_DEFAULT
 	release
@@ -237,16 +202,10 @@ PoxPostgame_DockStay::
 	end
 
 PoxPostgame_Text_MortyIntro::
-	.string "MORTY: You came back as CHAMPION.\nI thought the street felt\ldifferent.\pI'm out here because the sages'\nrecords don't agree with what I\lsaw under the tower, and I read\lbetter in daylight.\pTwo great birds once kept this\ncity. HO-OH watched from the TIN\lTOWER. LUGIA roosted where the\lBURNED TOWER stands, before the\lfire.\pWhen the tower burned, HO-OH gave\nthree lives back, ENTEI, RAIKOU\land SUICUNE, and left. LUGIA went\ldown into the sea. The records say\lARTICUNO, ZAPDOS and MOLTRES still\lanswer to it.\pEach left a feather with the\nsages. A RAINBOW WING for whoever\learns the three beasts' trust. A\lSILVER WING for whoever settles\lthe three birds.\pCatch all three of either and come\nand find me. I'd like to hand\lthese to someone who won't frame\lthem.$"
+	.string "MORTY: You came back as CHAMPION.\nI thought the street felt\ldifferent.\pI'm out here because the sages'\nrecords don't agree with what I\lsaw under the tower, and I read\lbetter in daylight.\pHO-OH once watched this city from\nthe TIN TOWER. When the other\ltower burned, it gave three lives\lback, ENTEI, RAIKOU and SUICUNE,\land left.\pIt left a feather with the sages.\nA RAINBOW WING, for whoever earns\lthe three beasts' trust.\pCatch all three and come and find\nme. I'd like to hand it to someone\lwho won't frame it.$"
 
 PoxPostgame_Text_MortyKimono::
 	.string "MORTY: ENTEI, RAIKOU and SUICUNE,\nall three with you. HO-OH made\lthem, so it will have noticed.\pThe RAINBOW WING isn't mine alone\nto give. The KIMONO GIRLS at the\lDANCE THEATER kept HO-OH's rites\llong before the sages kept\lrecords.\pFive of them battle. Beat all five\nand the wing is yours. They won't\lgo easy on a CHAMPION.$"
-
-PoxPostgame_Text_MortySilver::
-	.string "MORTY: ARTICUNO, ZAPDOS and\nMOLTRES, and the weather hasn't\lcome apart. LUGIA would call that\lsettled.\pThis is the SILVER WING. It has\nsat in a drawer in there for\llonger than the GYM has stood.$"
-
-PoxPostgame_Text_MortySilverAfter::
-	.string "It should let you down to where\nLUGIA rests, in the deep caves of\lNAVEL ROCK.$"
 
 PoxPostgame_Text_MortyRainbow::
 	.string "MORTY: All five. NAOKO sent word\nbefore you reached the door.\pThis is the RAINBOW WING. I have\nwanted to see HO-OH my whole life.\lI think it's right that you go\linstead.$"
@@ -257,26 +216,17 @@ PoxPostgame_Text_MortyRainbowAfter::
 PoxPostgame_Text_MortyTicket::
 	.string "And you'll want this. The captain\nat LAVENDER's pier sails to NAVEL\lROCK for anyone holding a MYSTIC\lTICKET.$"
 
-PoxPostgame_Text_MortyNeither::
-	.string "MORTY: The RAINBOW WING wants\nENTEI, RAIKOU and SUICUNE caught.\lThe SILVER WING wants ARTICUNO,\lZAPDOS and MOLTRES.\pEither order. They never waited on\neach other, and neither should\lyou.$"
-
-PoxPostgame_Text_MortyKimonoAndBirds::
-	.string "MORTY: The KIMONO GIRLS are\nwaiting at the DANCE THEATER. All\lfive, then back to me.\pThe SILVER WING is a separate\nmatter: ARTICUNO, ZAPDOS and\lMOLTRES, whenever you like.$"
-
 PoxPostgame_Text_MortyKimonoOnly::
-	.string "MORTY: That leaves HO-OH. The\nKIMONO GIRLS are waiting at the\lDANCE THEATER. All five, then back\lto me.$"
+	.string "MORTY: The KIMONO GIRLS are\nwaiting at the DANCE THEATER. All\lfive, then back to me.$"
 
 PoxPostgame_Text_MortyBeastsOnly::
-	.string "MORTY: That leaves HO-OH. Catch\nENTEI, RAIKOU and SUICUNE and\lwe'll talk about the RAINBOW WING.$"
-
-PoxPostgame_Text_MortyBirdsOnly::
-	.string "MORTY: That leaves LUGIA. Catch\nARTICUNO, ZAPDOS and MOLTRES and\lthe SILVER WING is yours.$"
+	.string "MORTY: The RAINBOW WING wants\nENTEI, RAIKOU and SUICUNE caught.\lAll three, then we'll talk.$"
 
 PoxPostgame_Text_MortyFinal::
-	.string "MORTY: Both wings, and both in the\nright hands.\pNAVEL ROCK is a ferry ride from\nLAVENDER. HO-OH keeps the summit\land LUGIA the deep.\pI'm going back to my GYM. It's\ndark enough in there to think.$"
+	.string "MORTY: The RAINBOW WING, and in\nthe right hands.\pNAVEL ROCK is a ferry ride from\nLAVENDER. HO-OH keeps the summit.\pI'm going back to my GYM. It's\ndark enough in there to think.$"
 
 PoxPostgame_Text_MortyGymDone::
-	.string "MORTY: The wings were the last\nthing the sages were holding for\lanyone.\pIf you meet HO-OH on NAVEL ROCK,\ndon't tell me what it looked like.\lI'd like to keep guessing.$"
+	.string "MORTY: The wing was the last thing\nthe sages were holding for anyone.\pIf you meet HO-OH on NAVEL ROCK,\ndon't tell me what it looked like.\lI'd like to keep guessing.$"
 
 PoxPostgame_Text_DockBoard::
 	.string "Mind your step, then. We cast off\nas soon as you're aboard.$"

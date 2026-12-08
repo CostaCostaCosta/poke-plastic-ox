@@ -259,6 +259,7 @@ PoxFrontier_Oak::
 	setflag FLAG_POX_SS_TICKET
 	setflag FLAG_POX_FRONTIER_MOM_TOLD
 	msgbox PoxFrontier_Text_OakDirections, MSGBOX_DEFAULT
+	call PoxPgLugia_OakHint
 	release
 	end
 PoxFrontier_OakBagFull::
@@ -267,6 +268,7 @@ PoxFrontier_OakBagFull::
 	end
 PoxFrontier_OakAfter::
 	msgbox PoxFrontier_Text_OakAfter, MSGBOX_DEFAULT
+	call PoxPgLugia_OakHint
 	setvar VAR_0x8004, 0
 	call PoxProf_Talk
 	release
