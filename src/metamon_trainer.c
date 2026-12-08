@@ -528,9 +528,23 @@ static bool32 Decide(u32 battler, bool32 forced)
     return FALSE;
 }
 
+/* The engine skips the move request when the battler must Struggle or is
+ * encored (battle_main.c B_ACTION_USE_MOVE). The move decision then stays
+ * cached at state 2; commit it as taken so the next request decides afresh
+ * instead of reusing a stale move action. */
+static void SettleSkippedMove(void)
+{
+    if (sMetamon->state != 2 || sMetamon->action >= 4) return;
+    fatal_assertf(MmCommit(&sMetamon->job));
+    ++gMetamonCommits;
+    ++gMetamonMoves;
+    sMetamon->state = 0; sMetamon->called = 0;
+}
+
 bool32 MetamonChooseAction(u32 battler)
 {
     if (!MetamonControls(battler)) return FALSE;
+    SettleSkippedMove();
     if (!Decide(battler, FALSE)) return TRUE;
     if (sMetamon->action >= 4) {
         u32 party = sMetamon->switchMap[sMetamon->action-4];
@@ -574,6 +588,7 @@ bool32 MetamonChoosePokemon(u32 battler)
         BtlController_Complete(battler);
         return TRUE;
     }
+    SettleSkippedMove();
     if (!Decide(battler, TRUE)) return TRUE;
     fatal_assertf(sMetamon->action >= 4);
     party = sMetamon->switchMap[sMetamon->action-4];

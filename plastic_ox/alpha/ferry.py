@@ -204,10 +204,7 @@ def scripts():
 	msgbox {P}Text_SnorlaxWoke, MSGBOX_DEFAULT
 	closemessage
 	setwildbattle SPECIES_SNORLAX, {SNORLAX_LEVEL}
-	waitse
 	playmoncry SPECIES_SNORLAX, CRY_MODE_ENCOUNTER
-	delay 40
-	waitmoncry
 	setflag {SNORLAX_FLAG}
 	dowildbattle
 	removeobject {SNORLAX[0]}
