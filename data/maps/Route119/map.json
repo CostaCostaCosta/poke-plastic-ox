@@ -71,7 +71,7 @@
       "trainer_type": "TRAINER_TYPE_NORMAL",
       "trainer_sight_or_berry_tree_id": "1",
       "script": "Route119_EventScript_Greg",
-      "flag": "0"
+      "flag": "FLAG_POX_HIDE_UNUSED_ACTOR"
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_MANIAC",
@@ -97,7 +97,7 @@
       "trainer_type": "TRAINER_TYPE_NORMAL",
       "trainer_sight_or_berry_tree_id": "1",
       "script": "Route119_EventScript_Donald",
-      "flag": "0"
+      "flag": "FLAG_POX_HIDE_UNUSED_ACTOR"
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_CAMPER",
@@ -149,7 +149,7 @@
       "trainer_type": "TRAINER_TYPE_NORMAL",
       "trainer_sight_or_berry_tree_id": "1",
       "script": "Route119_EventScript_Doug",
-      "flag": "0"
+      "flag": "FLAG_POX_HIDE_UNUSED_ACTOR"
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_BUG_CATCHER",
@@ -162,7 +162,7 @@
       "trainer_type": "TRAINER_TYPE_NORMAL",
       "trainer_sight_or_berry_tree_id": "1",
       "script": "Route119_EventScript_Kent",
-      "flag": "0"
+      "flag": "FLAG_POX_HIDE_UNUSED_ACTOR"
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_NINJA_BOY",
@@ -175,7 +175,7 @@
       "trainer_type": "TRAINER_TYPE_NORMAL",
       "trainer_sight_or_berry_tree_id": "1",
       "script": "Route119_EventScript_Yasu",
-      "flag": "0"
+      "flag": "FLAG_POX_HIDE_UNUSED_ACTOR"
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_NINJA_BOY",
@@ -188,7 +188,7 @@
       "trainer_type": "TRAINER_TYPE_NORMAL",
       "trainer_sight_or_berry_tree_id": "3",
       "script": "Route119_EventScript_Takashi",
-      "flag": "0"
+      "flag": "FLAG_POX_HIDE_UNUSED_ACTOR"
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_MAN_5",
@@ -214,7 +214,7 @@
       "trainer_type": "TRAINER_TYPE_NORMAL",
       "trainer_sight_or_berry_tree_id": "5",
       "script": "Route119_EventScript_Phil",
-      "flag": "0"
+      "flag": "FLAG_POX_HIDE_UNUSED_ACTOR"
     },
     {
       "local_id": "LOCALID_ROUTE119_RIVAL",
@@ -502,7 +502,7 @@
       "trainer_type": "TRAINER_TYPE_NORMAL",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "Route119_EventScript_Chris",
-      "flag": "0"
+      "flag": "FLAG_POX_HIDE_UNUSED_ACTOR"
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_WOMAN_2",
@@ -515,7 +515,7 @@
       "trainer_type": "TRAINER_TYPE_NORMAL",
       "trainer_sight_or_berry_tree_id": "5",
       "script": "Route119_EventScript_Rachel",
-      "flag": "0"
+      "flag": "FLAG_POX_HIDE_UNUSED_ACTOR"
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_MAN_5",
@@ -528,7 +528,7 @@
       "trainer_type": "TRAINER_TYPE_NORMAL",
       "trainer_sight_or_berry_tree_id": "3",
       "script": "Route119_EventScript_Dayton",
-      "flag": "0"
+      "flag": "FLAG_POX_HIDE_UNUSED_ACTOR"
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_MAN_5",
@@ -541,7 +541,7 @@
       "trainer_type": "TRAINER_TYPE_NORMAL",
       "trainer_sight_or_berry_tree_id": "4",
       "script": "Route119_EventScript_Fabian",
-      "flag": "0"
+      "flag": "FLAG_POX_HIDE_UNUSED_ACTOR"
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",

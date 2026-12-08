@@ -390,6 +390,56 @@ PoxIsles_TrainerBarry::
 	msgbox Route20_Text_BarryPostBattle, MSGBOX_AUTOCLOSE
 	end
 
+PoxIsles_TrainerJanice::
+	trainerbattle_single TRAINER_JANICE, Route8_Text_JuliaIntro, Route8_Text_JuliaDefeat
+	msgbox Route8_Text_JuliaPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+PoxIsles_TrainerSarah::
+	trainerbattle_single TRAINER_SARAH, Route8_Text_MeganIntro, Route8_Text_MeganDefeat
+	msgbox Route8_Text_MeganPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+PoxIsles_TrainerWyatt::
+	trainerbattle_single TRAINER_WYATT, Route8_Text_GlennIntro, Route8_Text_GlennDefeat
+	msgbox Route8_Text_GlennPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+PoxIsles_TrainerDalton1::
+	trainerbattle_single TRAINER_DALTON_1, Route8_Text_RicardoIntro, Route8_Text_RicardoDefeat
+	msgbox Route8_Text_RicardoPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+PoxIsles_TrainerWalter1::
+	trainerbattle_single TRAINER_WALTER_1, Route8_Text_RichIntro, Route8_Text_RichDefeat
+	msgbox Route8_Text_RichPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+PoxIsles_TrainerRichard::
+	trainerbattle_single TRAINER_RICHARD, Route19_Text_RichardIntro, Route19_Text_RichardDefeat
+	msgbox Route19_Text_RichardPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+PoxIsles_TrainerMatthew::
+	trainerbattle_single TRAINER_MATTHEW, Route19_Text_MatthewIntro, Route19_Text_MatthewDefeat
+	msgbox Route19_Text_MatthewPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+PoxIsles_TrainerDavid::
+	trainerbattle_single TRAINER_DAVID, Route19_Text_DavidIntro, Route19_Text_DavidDefeat
+	msgbox Route19_Text_DavidPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+PoxIsles_TrainerTony1::
+	trainerbattle_single TRAINER_TONY_1, Route19_Text_TonyIntro, Route19_Text_TonyDefeat
+	msgbox Route19_Text_TonyPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+PoxIsles_TrainerDouglas::
+	trainerbattle_single TRAINER_DOUGLAS, Route19_Text_DouglasIntro, Route19_Text_DouglasDefeat
+	msgbox Route19_Text_DouglasPostBattle, MSGBOX_AUTOCLOSE
+	end
+
 PoxIsles_Text_MansionGuide::
 	.string "That's the old research house.\nNobody has lived in it since the\lfire.\pBLAINE keeps it locked and keeps\nthe key on him. He'll lock a\lhouse. He won't lock a GYM.$"
 

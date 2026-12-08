@@ -39,6 +39,9 @@ def load_tiers() -> dict[str, str]:
 # Wild species per area
 # --------------------------------------------------------------------------
 FIELDS = ("land_mons", "water_mons", "rock_smash_mons", "fishing_mons", "hidden_mons")
+# Native Emerald tables the region still uses unchanged: Route 119 (Ecruteak to
+# Fortree, before Winona: RU) and Route 110 (Fortree to Lavender, after Winona: UU).
+NATIVE_TABLES = frozenset({"gRoute119", "gRoute110"})
 
 
 def load_wild() -> dict[str, set[str]]:
@@ -46,7 +49,7 @@ def load_wild() -> dict[str, set[str]]:
     data = json.loads((ROOT / "src/data/wild_encounters.json").read_text())
     out: dict[str, set[str]] = {}
     for e in data["wild_encounter_groups"][0]["encounters"]:
-        if not e["base_label"].startswith("gPox"):
+        if not (e["base_label"].startswith("gPox") or e["base_label"] in NATIVE_TABLES):
             continue
         bag = out.setdefault(e["base_label"], set())
         for field in FIELDS:
@@ -124,8 +127,8 @@ CHECKPOINTS = [
     ("burnedtower", "NU",   30, ["gPoxNUEcruteakCityHns", "gPoxNUBurnedTower1F",
                                 "gPoxNUBurnedTowerB1F"], []),
     ("gym3",        "NU",   30, [], []),          # Morty, Dance Theater
-    ("fortree",     "RU",   36, [], []),          # Route 119, Weather Institute, Fortree
-    ("cinnabar",    "UU",   42, ["gPoxUUPokemonTower#", "gPoxUURoute#", "gPoxRoute44Hns:land_mons",
+    ("fortree",     "RU",   36, ["gRoute119"], []),  # Route 119, Weather Institute, Fortree
+    ("cinnabar",    "UU",   42, ["gRoute110", "gPoxUUPokemonTower#", "gPoxUURoute#", "gPoxRoute44Hns:land_mons",
                                 "gPoxUURuinsOfAlph#"], []),  # Lavender tower, Routes 8/7/21, Cinnabar, Ruins of Alph dig
     ("mossdeep",    "UUBL", 50, ["gPoxUUBLPokemonMansion#", "gPoxUUBLSeafoamIslands#"], []),  # Mansion, Seafoam, Mossdeep gym
     ("saffron",     "OU",   55, ["gPoxOURoute34Hns", "gPoxOURoute115",

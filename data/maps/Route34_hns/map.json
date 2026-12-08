@@ -56,7 +56,7 @@
       "movement_range_y": 6,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "6",
-      "script": "Route34_EventScript_Npc3",
+      "script": "PoxRouteTrainer_Route34Larry",
       "flag": "0"
     },
     {
@@ -136,7 +136,7 @@
       "movement_range_y": 6,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "6",
-      "script": "Route34_EventScript_Npc11",
+      "script": "PoxRouteTrainer_Route34Carol",
       "flag": "0"
     },
     {

@@ -905,6 +905,24 @@ SEA_TRAINERS = {
         ('TRAINER_DARRIN', 'Route20_Text_Darrin'),
         ('TRAINER_BARRY', 'Route20_Text_Barry'),
     ]),
+    # Land and sea Kanto routes whose FRLG trainer ids do not exist in this
+    # build (region_v7 made them talk-only). The route tier pass gives a few of
+    # them unused Emerald ids so Route 8 (UU, after Winona) and Route 19 (UUBL,
+    # after Mossdeep) are not trainer-free.
+    'Route8_Frlg': ('Route8_Frlg', 0, [
+        ('TRAINER_JANICE', 'Route8_Text_Julia'),
+        ('TRAINER_SARAH', 'Route8_Text_Megan'),
+        ('TRAINER_WYATT', 'Route8_Text_Glenn'),
+        ('TRAINER_DALTON_1', 'Route8_Text_Ricardo'),
+        ('TRAINER_WALTER_1', 'Route8_Text_Rich'),
+    ]),
+    'Route19_Frlg': ('Route19_Frlg', 0, [
+        ('TRAINER_RICHARD', 'Route19_Text_Richard'),
+        ('TRAINER_MATTHEW', 'Route19_Text_Matthew'),
+        ('TRAINER_DAVID', 'Route19_Text_David'),
+        ('TRAINER_TONY_1', 'Route19_Text_Tony'),
+        ('TRAINER_DOUGLAS', 'Route19_Text_Douglas'),
+    ]),
 }
 
 
