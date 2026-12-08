@@ -15,6 +15,22 @@ FireRed hack **Pokémon Team Rocket Jessie & James** by **MrNightology**. It not
 graphic credits and reuse terms were not verified. Neither source repository has a licence file.
 Check the terms with the original artists before a public release.
 
+## Ethan and Kris player outfits
+
+| Files | Source |
+| --- | --- |
+| `graphics/object_events/pics/people/ethan/*.png`, `kris/*.png`, `graphics/object_events/palettes/ethan.pal`, `kris.pal` | [pokehns-expansion](https://github.com/PokemonHnS-Development/pokehns-expansion) `graphics/object_events/pics/people/gold/*_hns.png`, `kris/*_hns.png` and `palettes/{gold,kris}_hns.pal` (checkout `44f50eedef`), re-saved as 4-bit indexed PNGs with the same indices. `acro_bike.png` is cropped to its nine riding frames: the donor's trick frames were blank (Gold) or left-over May art (Kris). The donor's watering and underwater sheets were Brendan/May art and were not imported. |
+| `graphics/trainers/front_pics/{ethan,kris}.png`, `graphics/trainers/back_pics/{ethan,kris}.png`, `graphics/trainers/palettes/{ethan,kris}.pal`, `{ethan,kris}_back.pal` | Same repository: `graphics/trainers/front_pics/{gold,kris}_hns.png`, `back_pics/{gold,kris}_hns.png` and their palettes. |
+
+pokehns-expansion has no licence file and its `CREDITS.md` does not name the artist of
+these sprites. Check the terms with the Heart & Soul team before a public release.
+
+The outfit system itself is original code. Its structure follows
+[mudskipper13's outfit system](https://github.com/mudskipper13/pokeemerald/tree/feature/outfits-system-rhh)
+and its recolouring follows the layered-palette idea in
+[Emerald Rogue](https://github.com/Pokabbie/pokeemerald-rogue) by Pokabbie; no code or
+art was copied from either. Details: `docs/customization.md`.
+
 ## HGSS legendary battle music
 
 | Files | Source |

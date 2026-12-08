@@ -663,3 +663,21 @@ const u16 gObjectEventPal_James[] = INCGFX_U16("graphics/object_events/palettes/
 const u16 gObjectEventPal_ClairHns[] = INCGFX_U16("graphics/object_events/palettes/clair_hns.pal", ".gbapal");
 
 // end Plastic Ox HnS object graphics
+
+// Plastic Ox outfit system: Ethan and Kris (pokehns-expansion Gold/Kris, see plastic_ox/CREDITS.md)
+const u32 gObjectEventPic_EthanNormalRunning[] = INCBIN_U32("graphics/object_events/pics/people/ethan/walking.4bpp", "graphics/object_events/pics/people/ethan/running.4bpp");
+const u16 gObjectEventPal_Ethan[] = INCGFX_U16("graphics/object_events/palettes/ethan.pal", ".gbapal");
+const u32 gObjectEventPic_EthanFieldMove[] = INCGFX_U32("graphics/object_events/pics/people/ethan/field_move.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u32 gObjectEventPic_EthanSurfing[] = INCGFX_U32("graphics/object_events/pics/people/ethan/surfing.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u32 gObjectEventPic_EthanMachBike[] = INCGFX_U32("graphics/object_events/pics/people/ethan/mach_bike.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u32 gObjectEventPic_EthanAcroBike[] = INCGFX_U32("graphics/object_events/pics/people/ethan/acro_bike.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u32 gObjectEventPic_EthanFishing[] = INCGFX_U32("graphics/object_events/pics/people/ethan/fishing.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u32 gObjectEventPic_EthanDecorating[] = INCGFX_U32("graphics/object_events/pics/people/ethan/decorating.png", ".4bpp");
+const u32 gObjectEventPic_KrisNormalRunning[] = INCBIN_U32("graphics/object_events/pics/people/kris/walking.4bpp", "graphics/object_events/pics/people/kris/running.4bpp");
+const u16 gObjectEventPal_Kris[] = INCGFX_U16("graphics/object_events/palettes/kris.pal", ".gbapal");
+const u32 gObjectEventPic_KrisFieldMove[] = INCGFX_U32("graphics/object_events/pics/people/kris/field_move.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u32 gObjectEventPic_KrisSurfing[] = INCGFX_U32("graphics/object_events/pics/people/kris/surfing.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u32 gObjectEventPic_KrisMachBike[] = INCGFX_U32("graphics/object_events/pics/people/kris/mach_bike.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u32 gObjectEventPic_KrisAcroBike[] = INCGFX_U32("graphics/object_events/pics/people/kris/acro_bike.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u32 gObjectEventPic_KrisFishing[] = INCGFX_U32("graphics/object_events/pics/people/kris/fishing.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u32 gObjectEventPic_KrisDecorating[] = INCGFX_U32("graphics/object_events/pics/people/kris/decorating.png", ".4bpp");

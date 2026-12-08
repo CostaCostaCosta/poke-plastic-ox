@@ -187,6 +187,9 @@ enum __attribute__((packed)) TrainerPicID
     TRAINER_PIC_COOLTRAINER_F_BLONDE, // Plastic Ox: Victory Road
     TRAINER_PIC_CHAMPION_BILL, // Plastic Ox: League
     TRAINER_PIC_MR_FUJI_FRLG, // Plastic Ox: DR. FUJI on Faraway Island (FRLG Fame Checker portrait)
+    TRAINER_PIC_ETHAN, // Plastic Ox outfit system
+    TRAINER_PIC_KRIS,
+    TRAINER_PIC_PLAYER_OUTFIT, // virtual: resolves to the equipped outfit, recoloured (include/data.h)
     TRAINER_PIC_COUNT,
 };
 

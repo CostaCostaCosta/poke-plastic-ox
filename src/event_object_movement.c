@@ -10,6 +10,7 @@
 #include "decompress.h"
 #include "event_data.h"
 #include "event_object_movement.h"
+#include "plastic_ox_outfit.h"
 #include "event_scripts.h"
 #include "faraway_island.h"
 #include "field_camera.h"
@@ -505,6 +506,7 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPal_Npc3Reflection,        OBJ_EVENT_PAL_TAG_NPC_3_REFLECTION},
     {gObjectEventPal_Npc4Reflection,        OBJ_EVENT_PAL_TAG_NPC_4_REFLECTION},
     {gObjectEventPal_Brendan,               OBJ_EVENT_PAL_TAG_BRENDAN},
+    {gObjectEventPal_Brendan,               OBJ_EVENT_PAL_TAG_PLAYER_OUTFIT}, // data replaced at load time, see GetObjectEventSpritePalette
     {gObjectEventPal_BrendanReflection,     OBJ_EVENT_PAL_TAG_BRENDAN_REFLECTION},
     {gObjectEventPal_BridgeReflection,      OBJ_EVENT_PAL_TAG_BRIDGE_REFLECTION},
     {gObjectEventPal_PlayerUnderwater,      OBJ_EVENT_PAL_TAG_PLAYER_UNDERWATER},
@@ -597,6 +599,19 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
         // If it's looking for a tag that isn't in this table, the game locks in an infinite loop.
 #endif
 };
+
+// Plastic Ox: every player-outfit sprite shares OBJ_EVENT_PAL_TAG_PLAYER_OUTFIT, and its
+// colours come from the equipped outfit and the player's colour choices, not from ROM.
+static EWRAM_DATA struct SpritePalette sPlayerOutfitSpritePalette = {0};
+
+static const struct SpritePalette *GetObjectEventSpritePalette(u32 index)
+{
+    if (sObjectEventSpritePalettes[index].tag != OBJ_EVENT_PAL_TAG_PLAYER_OUTFIT)
+        return &sObjectEventSpritePalettes[index];
+    sPlayerOutfitSpritePalette.data = PoxOutfit_GetOverworldPalette();
+    sPlayerOutfitSpritePalette.tag = OBJ_EVENT_PAL_TAG_PLAYER_OUTFIT;
+    return &sPlayerOutfitSpritePalette;
+}
 
 static const u16 sReflectionPaletteTags_Brendan[] = {
     OBJ_EVENT_PAL_TAG_BRENDAN_REFLECTION,
@@ -2299,7 +2314,7 @@ static void RefreshFollowerGraphics(struct ObjectEvent *objEvent)
     }
     else if (i != 0xFF)
     {
-        UpdateSpritePalette(&sObjectEventSpritePalettes[i], sprite);
+        UpdateSpritePalette(GetObjectEventSpritePalette(i), sprite);
         if (gWeatherPtr->currWeather != WEATHER_FOG_HORIZONTAL) // don't want to weather blend in fog
             UpdateSpritePaletteWithWeather(sprite->oam.paletteNum, FALSE);
     }
@@ -2792,13 +2807,13 @@ void UpdateLightSprite(struct Sprite *sprite)
         {
             sprite->invisible = FALSE;
             if (GetSpritePaletteTagByPaletteNum(sprite->oam.paletteNum) == OBJ_EVENT_PAL_TAG_LIGHT_2)
-                LoadSpritePaletteInSlot(&sObjectEventSpritePalettes[FindObjectEventPaletteIndexByTag(OBJ_EVENT_PAL_TAG_LIGHT)], sprite->oam.paletteNum);
+                LoadSpritePaletteInSlot(GetObjectEventSpritePalette(FindObjectEventPaletteIndexByTag(OBJ_EVENT_PAL_TAG_LIGHT)), sprite->oam.paletteNum);
         }
         else if ((sprite->invisible = gTimeUpdateCounter & 1))
         {
             sprite->invisible = FALSE;
             if (GetSpritePaletteTagByPaletteNum(sprite->oam.paletteNum) == OBJ_EVENT_PAL_TAG_LIGHT_2)
-                LoadSpritePaletteInSlot(&sObjectEventSpritePalettes[FindObjectEventPaletteIndexByTag(OBJ_EVENT_PAL_TAG_LIGHT)], sprite->oam.paletteNum);
+                LoadSpritePaletteInSlot(GetObjectEventSpritePalette(FindObjectEventPaletteIndexByTag(OBJ_EVENT_PAL_TAG_LIGHT)), sprite->oam.paletteNum);
         }
     } else {
         sprite->invisible = FALSE;
@@ -3132,7 +3147,7 @@ u8 UpdateSpritePaletteByTemplate(const struct SpriteTemplate *template, struct S
     u8 i = FindObjectEventPaletteIndexByTag(template->paletteTag);
     if (i == 0xFF)
         return i;
-    return UpdateSpritePalette(&sObjectEventSpritePalettes[i], sprite);
+    return UpdateSpritePalette(GetObjectEventSpritePalette(i), sprite);
 }
 
 // Set graphics *by info*
@@ -3141,7 +3156,7 @@ static void ObjectEventSetGraphics(struct ObjectEvent *objectEvent, const struct
     struct Sprite *sprite = &gSprites[objectEvent->spriteId];
     u32 i = FindObjectEventPaletteIndexByTag(graphicsInfo->paletteTag);
     if (i != 0xFF)
-        UpdateSpritePalette(&sObjectEventSpritePalettes[i], sprite);
+        UpdateSpritePalette(GetObjectEventSpritePalette(i), sprite);
 
     // If frame size changes, we need to reallocate tiles.
     if (OW_LARGE_OW_SUPPORT && !OW_GFX_COMPRESS && graphicsInfo->images->size != sprite->images->size)
@@ -3209,7 +3224,7 @@ static void SetBerryTreeGraphicsById(struct ObjectEvent *objectEvent, u8 berryId
     const u16 graphicsId = gBerryTreeObjectEventGraphicsIdTable[berryStage];
     const struct ObjectEventGraphicsInfo *graphicsInfo = GetObjectEventGraphicsInfo(graphicsId);
     struct Sprite *sprite = &gSprites[objectEvent->spriteId];
-    UpdateSpritePalette(&sObjectEventSpritePalettes[gBerries[berryId].berryTreePaletteSlotTable[berryStage] - 2], sprite);
+    UpdateSpritePalette(GetObjectEventSpritePalette(gBerries[berryId].berryTreePaletteSlotTable[berryStage] - 2), sprite);
     sprite->oam.shape = graphicsInfo->oam->shape;
     sprite->oam.size = graphicsInfo->oam->size;
     sprite->images = gBerries[berryId].berryTreePicTable;
@@ -3351,30 +3366,20 @@ u8 LoadObjectEventPalette(u16 paletteTag)
     u16 i = FindObjectEventPaletteIndexByTag(paletteTag);
     if (i == 0xFF)
         return i;
-    return LoadSpritePaletteIfTagExists(&sObjectEventSpritePalettes[i]);
+    return LoadSpritePaletteIfTagExists(GetObjectEventSpritePalette(i));
 }
 
 u8 LoadObjectEventPaletteCopy(u16 originalTag, u16 copyTag)
 {
     u32 i = FindObjectEventPaletteIndexByTag(originalTag);
-    const struct SpritePalette palette = {sObjectEventSpritePalettes[i].data, copyTag};
+    const struct SpritePalette palette = {GetObjectEventSpritePalette(i)->data, copyTag};
     return LoadSpritePalette(&palette);
 }
 
 u8 LoadPlayerObjectEventPalette(enum Gender gender)
 {
-    u16 paletteTag;
-    switch (gender)
-    {
-    default:
-    case MALE:
-        paletteTag = OBJ_EVENT_PAL_TAG_BRENDAN;
-        break;
-    case FEMALE:
-        paletteTag = OBJ_EVENT_PAL_TAG_MAY;
-        break;
-    }
-    return LoadObjectEventPalette(paletteTag);
+    // Plastic Ox: the player's palette follows the outfit, not the gender.
+    return LoadObjectEventPalette(OBJ_EVENT_PAL_TAG_PLAYER_OUTFIT);
 }
 
 static void UNUSED LoadObjectEventPaletteSet(u16 *paletteTags)
@@ -3402,7 +3407,7 @@ void PatchObjectPalette(u16 paletteTag, u8 paletteSlot)
     // paletteTag is assumed to exist in sObjectEventSpritePalettes
     u8 paletteIndex = FindObjectEventPaletteIndexByTag(paletteTag);
 
-    LoadPalette(sObjectEventSpritePalettes[paletteIndex].data, OBJ_PLTT_ID(paletteSlot), PLTT_SIZE_4BPP);
+    LoadPalette(GetObjectEventSpritePalette(paletteIndex)->data, OBJ_PLTT_ID(paletteSlot), PLTT_SIZE_4BPP);
 }
 
 void PatchObjectPaletteRange(const u16 *paletteTags, u8 minSlot, u8 maxSlot)
@@ -11151,7 +11156,7 @@ void SetVirtualObjectGraphics(u8 virtualObjId, u16 graphicsId)
         u16 tileNum = sprite->oam.tileNum;
         u8 i = FindObjectEventPaletteIndexByTag(graphicsInfo->paletteTag);
         if (i != 0xFF)
-            UpdateSpritePalette(&sObjectEventSpritePalettes[i], sprite);
+            UpdateSpritePalette(GetObjectEventSpritePalette(i), sprite);
 
         sprite->oam = *graphicsInfo->oam;
         sprite->oam.tileNum = tileNum;

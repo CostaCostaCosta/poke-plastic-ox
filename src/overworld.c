@@ -1,4 +1,5 @@
 #include "global.h"
+#include "plastic_ox_outfit.h"
 #include "plastic_ox_reset_loss.h"
 #include "overworld.h"
 #include "region_map.h"
@@ -92,7 +93,7 @@
 #include "constants/weather.h"
 #include "constants/vars.h"
 
-#define POX_SAVE_MIGRATION_VERSION 3
+#define POX_SAVE_MIGRATION_VERSION 4
 
 STATIC_ASSERT((B_FLAG_FOLLOWERS_DISABLED == 0 || OW_FOLLOWERS_ENABLED), FollowersFlagAssignedWithoutEnablingThem);
 
@@ -2259,6 +2260,8 @@ void CB2_ContinueSavedGame(void)
     // and the indoor harbor terminal became an outdoor pier on the same map.
     if (VarGet(VAR_POX_SAVE_MIGRATION_VERSION) < 3)
         PoxFerry_MigrateSave();
+    // Version 4: the outfit system. Older saves keep their look and get the OUTFIT BOX.
+    PoxOutfit_OnLoadSave(VarGet(VAR_POX_SAVE_MIGRATION_VERSION) < 4);
     VarSet(VAR_POX_SAVE_MIGRATION_VERSION, POX_SAVE_MIGRATION_VERSION);
     PoxResetLoss_OnContinue();
     PoxFlyMap_MarkVisited();

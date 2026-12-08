@@ -186,7 +186,15 @@ void NewGameInitData(void)
     ResetPokedex();
     ClearFrontierRecord();
     ClearSav1();
-    ClearSav3();
+    {
+        // Plastic Ox: the look chosen in the intro lives in SaveBlock3; carry it over the wipe.
+        struct PoxCustomization outfit = gSaveBlock3Ptr->poxOutfit;
+        u32 outfitMagic = gSaveBlock3Ptr->poxOutfitMagic;
+
+        ClearSav3();
+        gSaveBlock3Ptr->poxOutfit = outfit;
+        gSaveBlock3Ptr->poxOutfitMagic = outfitMagic;
+    }
     ClearAllMail();
     gSaveBlock2Ptr->specialSaveWarpFlags = 0;
     gSaveBlock2Ptr->gcnLinkFlags = 0;
@@ -216,6 +224,7 @@ void NewGameInitData(void)
     gSaveBlock1Ptr->registeredItem = ITEM_NONE;
     ClearBag();
     AddBagItem(ITEM_WARP_BLOCK, 1);
+    AddBagItem(ITEM_OUTFIT_BOX, 1);
     SetLastHealLocationWarp(HEAL_LOCATION_PALLET_TOWN);
     NewGameInitPCItems();
     ClearPokeblocks();
@@ -262,7 +271,7 @@ void NewGameInitData(void)
     // expect the adventure-started flag (notably Oldale's west exit).
     FlagSet(FLAG_ADVENTURE_STARTED);
     FlagSet(FLAG_POX_HIDE_UNUSED_ACTOR);
-    VarSet(VAR_POX_SAVE_MIGRATION_VERSION, 3); // POX_SAVE_MIGRATION_VERSION: nothing to migrate
+    VarSet(VAR_POX_SAVE_MIGRATION_VERSION, 4); // POX_SAVE_MIGRATION_VERSION: nothing to migrate
 
     // The authored Plastic Ox story is the normal game flow. Keep only the
     // dedicated battle-demo build in its open-world fixture state. Set this

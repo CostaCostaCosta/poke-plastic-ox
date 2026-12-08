@@ -435,6 +435,27 @@ enum
     OBJ_EVENT_GFX_COOLTRAINER_M_HNS,
     OBJ_EVENT_GFX_COOLTRAINER_F_BLONDE,
 // end Plastic Ox HnS object graphics
+// Plastic Ox outfit system: extra player sprite sets (see src/data/plastic_ox_outfits.h)
+    OBJ_EVENT_GFX_ETHAN_NORMAL,
+    OBJ_EVENT_GFX_ETHAN_MACH_BIKE,
+    OBJ_EVENT_GFX_ETHAN_ACRO_BIKE,
+    OBJ_EVENT_GFX_ETHAN_SURFING,
+    OBJ_EVENT_GFX_ETHAN_FIELD_MOVE,
+    OBJ_EVENT_GFX_ETHAN_FISHING,
+    OBJ_EVENT_GFX_ETHAN_WATERING,
+    OBJ_EVENT_GFX_ETHAN_DECORATING,
+    OBJ_EVENT_GFX_KRIS_NORMAL,
+    OBJ_EVENT_GFX_KRIS_MACH_BIKE,
+    OBJ_EVENT_GFX_KRIS_ACRO_BIKE,
+    OBJ_EVENT_GFX_KRIS_SURFING,
+    OBJ_EVENT_GFX_KRIS_FIELD_MOVE,
+    OBJ_EVENT_GFX_KRIS_FISHING,
+    OBJ_EVENT_GFX_KRIS_WATERING,
+    OBJ_EVENT_GFX_KRIS_DECORATING,
+    OBJ_EVENT_GFX_RED_ACRO_BIKE,
+    OBJ_EVENT_GFX_GREEN_ACRO_BIKE,
+    OBJ_EVENT_GFX_RED_WATERING,
+    OBJ_EVENT_GFX_GREEN_WATERING,
     NUM_OBJ_EVENT_GFX,
 };
 
@@ -633,6 +654,8 @@ enum
 #define OBJ_EVENT_PAL_TAG_BALL_BEAST              0x1169
 // Gen VIII
 #define OBJ_EVENT_PAL_TAG_BALL_STRANGE            0x116A
+// Plastic Ox: every player-outfit sprite uses this tag; its colours are built at runtime (src/plastic_ox_outfit.c)
+#define OBJ_EVENT_PAL_TAG_PLAYER_OUTFIT           0x116B
 #endif //OW_FOLLOWERS_POKEBALLS
 // Used as a placeholder follower graphic
 #define OBJ_EVENT_PAL_TAG_SUBSTITUTE              0x7611

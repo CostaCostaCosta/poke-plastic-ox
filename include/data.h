@@ -360,8 +360,14 @@ static inline const u64 GetTrainerAIFlagsFromId(u16 trainerId)
     return GetTrainerStructFromId(trainerId)->aiFlags;
 }
 
+// Plastic Ox: TRAINER_PIC_PLAYER_OUTFIT stands for whatever the player is wearing.
+enum TrainerPicID PoxOutfit_GetTrainerPicId(void);
+const u16 *PoxOutfit_GetTrainerPalette(bool32 back);
+
 static inline enum TrainerPicID SanitizeTrainerPic(enum TrainerPicID trainerPicId)
 {
+    if (trainerPicId == TRAINER_PIC_PLAYER_OUTFIT)
+        return PoxOutfit_GetTrainerPicId();
     assertf(trainerPicId < TRAINER_PIC_COUNT, "trainerPicId %d out of range", trainerPicId)
     {
         return TRAINER_PIC_NONE;
@@ -396,6 +402,8 @@ static inline const u32 *GetTrainerFrontPicData(enum TrainerPicID trainerPic)
 
 static inline const u16 *GetTrainerFrontPicPalette(enum TrainerPicID trainerPic)
 {
+    if (trainerPic == TRAINER_PIC_PLAYER_OUTFIT)
+        return PoxOutfit_GetTrainerPalette(FALSE);
     return gTrainerPicInfo[SanitizeFrontTrainerPic(trainerPic)].frontPic->paletteData;
 }
 
@@ -426,6 +434,8 @@ static inline const union AnimCmd *const *GetTrainerBackPicAnims(enum TrainerPic
 
 static inline const u16 *GetTrainerBackPicPalette(enum TrainerPicID trainerPic)
 {
+    if (trainerPic == TRAINER_PIC_PLAYER_OUTFIT)
+        return PoxOutfit_GetTrainerPalette(TRUE);
     return gTrainerPicInfo[SanitizeBackTrainerPic(trainerPic)].backPic->paletteData;
 }
 

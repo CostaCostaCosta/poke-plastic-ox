@@ -609,8 +609,33 @@ const union AnimCmd *const sBackAnims_OldManPokedude[] = {
         .animation = anim,                                                                   \
     }}
 
+// Plastic Ox outfit system: Ethan and Kris (pokehns-expansion Gold/Kris)
+const u32 gTrainerFrontPic_Ethan[] = INCGFX_U32("graphics/trainers/front_pics/ethan.png", ".4bpp.smol");
+const u16 gTrainerPalette_Ethan[] = INCGFX_U16("graphics/trainers/palettes/ethan.pal", ".gbapal");
+const u8 gTrainerBackPic_Ethan[] = INCGFX_U8("graphics/trainers/back_pics/ethan.png", ".4bpp");
+const u16 gTrainerBackPicPalette_Ethan[] = INCGFX_U16("graphics/trainers/palettes/ethan_back.pal", ".gbapal");
+const u32 gTrainerFrontPic_Kris[] = INCGFX_U32("graphics/trainers/front_pics/kris.png", ".4bpp.smol");
+const u16 gTrainerPalette_Kris[] = INCGFX_U16("graphics/trainers/palettes/kris.pal", ".gbapal");
+const u8 gTrainerBackPic_Kris[] = INCGFX_U8("graphics/trainers/back_pics/kris.png", ".4bpp");
+const u16 gTrainerBackPicPalette_Kris[] = INCGFX_U16("graphics/trainers/palettes/kris_back.pal", ".gbapal");
+
 const struct TrainerPicInfo gTrainerPicInfo[TRAINER_PIC_COUNT] =
 {
+    [TRAINER_PIC_ETHAN] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_Ethan, gTrainerPalette_Ethan),
+        .backPic = TRAINER_BACK_PIC(4, gTrainerBackPic_Ethan, gTrainerBackPicPalette_Ethan, sBackAnims_Hoenn),
+    },
+    [TRAINER_PIC_KRIS] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_Kris, gTrainerPalette_Kris),
+        .backPic = TRAINER_BACK_PIC(4, gTrainerBackPic_Kris, gTrainerBackPicPalette_Kris, sBackAnims_Hoenn),
+    },
+    [TRAINER_PIC_PLAYER_OUTFIT] = // never read directly: SanitizeTrainerPic redirects it to the equipped outfit
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_Brendan, gTrainerPalette_Brendan),
+        .backPic = TRAINER_BACK_PIC(4, gTrainerBackPic_Brendan, gTrainerPalette_Brendan, sBackAnims_Hoenn),
+    },
     [TRAINER_PIC_NONE] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_None, gTrainerPalette_None),
