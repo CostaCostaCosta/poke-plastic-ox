@@ -66,23 +66,27 @@
      "level": 40,
      "moves": [
       "MOVE_SURF",
-      "MOVE_WATER_PULSE",
+      "MOVE_ICE_BEAM",
       "MOVE_HIDDEN_POWER",
-      "MOVE_TOXIC"
+      "MOVE_HYPER_BEAM"
      ],
      "ability": "Water Veil",
      "item": "Leftovers",
-     "nature": "Timid",
+     "nature": "Modest",
      "evs": {
-      "hp": 4,
       "spa": 252,
-      "spe": 252
+      "spd": 172,
+      "spe": 84
      },
-     "set_name": "learnset-derived",
-     "set_source": "derived from the ROM learnset (no tier-dex entry)",
-     "notes": [],
+     "set_name": "Wallbreaker",
+     "set_source": "gen3_movesets.json (Wailord set)",
+     "notes": [
+      "Hydro Pump -> Surf (level-up move needs Lv59)",
+      "Self Destruct -> Hyper Beam (cannot learn)",
+      "Hidden Power type Electric dropped: trainerproc has no HP-type field in the .party format"
+     ],
      "ivs": null,
-     "hp_type": null,
+     "hp_type": "Electric",
      "why_available": "wild / special acquisition",
      "tier": "NU",
      "flagged": false
@@ -158,10 +162,24 @@
     {
      "species": "SPECIES_GULPIN",
      "level": 6,
-     "simple": true,
-     "set_name": "level-up moves",
-     "set_source": "opening route",
-     "notes": [],
+     "moves": [
+      "MOVE_SLUDGE_BOMB",
+      "MOVE_HIDDEN_POWER",
+      "MOVE_SHADOW_BALL",
+      "MOVE_COUNTER"
+     ],
+     "ability": "Liquid Ooze",
+     "item": "",
+     "nature": "Hardy",
+     "evs": {},
+     "set_name": "Tank",
+     "set_source": "gen3_movesets.json (Swalot set); opening route: moves only",
+     "notes": [
+      "Hidden Power type Ground dropped: trainerproc has no HP-type field in the .party format",
+      "ability ? -> LIQUID_OOZE (not a SPECIES_GULPIN ability)"
+     ],
+     "ivs": null,
+     "hp_type": null,
      "why_available": "wild / special acquisition",
      "tier": "LC",
      "flagged": false
@@ -169,10 +187,25 @@
     {
      "species": "SPECIES_ELECTRIKE",
      "level": 6,
-     "simple": true,
-     "set_name": "level-up moves",
-     "set_source": "opening route",
-     "notes": [],
+     "moves": [
+      "MOVE_THUNDERBOLT",
+      "MOVE_IRON_TAIL",
+      "MOVE_THUNDER",
+      "MOVE_HIDDEN_POWER"
+     ],
+     "ability": "Static",
+     "item": "",
+     "nature": "Hardy",
+     "evs": {},
+     "set_name": "Special Sweeper",
+     "set_source": "gen3_movesets.json (Manectric set); opening route: moves only",
+     "notes": [
+      "Crunch -> Thunder (egg or special-case only)",
+      "Hidden Power type Ice dropped: trainerproc has no HP-type field in the .party format",
+      "ability ? -> STATIC (not a SPECIES_ELECTRIKE ability)"
+     ],
+     "ivs": null,
+     "hp_type": null,
      "why_available": "wild / special acquisition",
      "tier": "LC",
      "flagged": false
@@ -187,10 +220,23 @@
     {
      "species": "SPECIES_BARBOACH",
      "level": 6,
-     "simple": true,
-     "set_name": "level-up moves",
-     "set_source": "opening route",
-     "notes": [],
+     "moves": [
+      "MOVE_EARTHQUAKE",
+      "MOVE_ICE_BEAM",
+      "MOVE_TOXIC",
+      "MOVE_PROTECT"
+     ],
+     "ability": "Oblivious",
+     "item": "",
+     "nature": "Hardy",
+     "evs": {},
+     "set_name": "Defensive",
+     "set_source": "gen3_movesets.json (Whiscash set); opening route: moves only",
+     "notes": [
+      "ability ? -> OBLIVIOUS (not a SPECIES_BARBOACH ability)"
+     ],
+     "ivs": null,
+     "hp_type": null,
      "why_available": "wild / special acquisition",
      "tier": "LC",
      "flagged": false
@@ -198,10 +244,24 @@
     {
      "species": "SPECIES_TENTACOOL",
      "level": 6,
-     "simple": true,
-     "set_name": "level-up moves",
-     "set_source": "opening route",
-     "notes": [],
+     "moves": [
+      "MOVE_BLIZZARD",
+      "MOVE_SURF",
+      "MOVE_TOXIC",
+      "MOVE_HIDDEN_POWER"
+     ],
+     "ability": "Liquid Ooze",
+     "item": "",
+     "nature": "Hardy",
+     "evs": {},
+     "set_name": "Specially Defensive",
+     "set_source": "gen3_movesets.json (Tentacool set); opening route: moves only",
+     "notes": [
+      "Rapid Spin -> Blizzard (egg or special-case only)",
+      "Hidden Power type Grass dropped: trainerproc has no HP-type field in the .party format"
+     ],
+     "ivs": null,
+     "hp_type": null,
      "why_available": "wild / special acquisition",
      "tier": "PU",
      "flagged": false
@@ -209,10 +269,24 @@
     {
      "species": "SPECIES_CARVANHA",
      "level": 7,
-     "simple": true,
-     "set_name": "level-up moves",
-     "set_source": "opening route",
-     "notes": [],
+     "moves": [
+      "MOVE_SURF",
+      "MOVE_BITE",
+      "MOVE_HIDDEN_POWER",
+      "MOVE_ICE_BEAM"
+     ],
+     "ability": "Rough Skin",
+     "item": "",
+     "nature": "Hardy",
+     "evs": {},
+     "set_name": "Offensive",
+     "set_source": "gen3_movesets.json (Carvanha set); opening route: moves only",
+     "notes": [
+      "Hydro Pump -> Surf (egg or special-case only)",
+      "Crunch -> Bite (level-up move needs Lv22)"
+     ],
+     "ivs": null,
+     "hp_type": null,
      "why_available": "wild / special acquisition",
      "tier": "LC",
      "flagged": false
@@ -1314,10 +1388,24 @@
     {
      "species": "SPECIES_LOTAD",
      "level": 6,
-     "simple": true,
-     "set_name": "level-up moves",
-     "set_source": "opening route",
-     "notes": [],
+     "moves": [
+      "MOVE_RAIN_DANCE",
+      "MOVE_SURF",
+      "MOVE_ICE_BEAM",
+      "MOVE_SOLAR_BEAM"
+     ],
+     "ability": "Swift Swim",
+     "item": "",
+     "nature": "Hardy",
+     "evs": {},
+     "set_name": "Rain Dance Sweeper",
+     "set_source": "gen3_movesets.json (Ludicolo set); opening route: moves only",
+     "notes": [
+      "Leech Seed -> Solar Beam (egg or special-case only)",
+      "ability ? -> SWIFT_SWIM (not a SPECIES_LOTAD ability)"
+     ],
+     "ivs": null,
+     "hp_type": null,
      "why_available": "wild / special acquisition",
      "tier": "LC",
      "flagged": false
@@ -1325,10 +1413,24 @@
     {
      "species": "SPECIES_SEEDOT",
      "level": 6,
-     "simple": true,
-     "set_name": "level-up moves",
-     "set_source": "opening route",
-     "notes": [],
+     "moves": [
+      "MOVE_EXPLOSION",
+      "MOVE_SUNNY_DAY",
+      "MOVE_SOLAR_BEAM",
+      "MOVE_HIDDEN_POWER"
+     ],
+     "ability": "Chlorophyll",
+     "item": "",
+     "nature": "Hardy",
+     "evs": {},
+     "set_name": "SunnyBeam",
+     "set_source": "gen3_movesets.json (Shiftry set); opening route: moves only",
+     "notes": [
+      "Hidden Power type Fire dropped: trainerproc has no HP-type field in the .party format",
+      "ability ? -> CHLOROPHYLL (not a SPECIES_SEEDOT ability)"
+     ],
+     "ivs": null,
+     "hp_type": null,
      "why_available": "wild / special acquisition",
      "tier": "LC",
      "flagged": false
@@ -1336,10 +1438,24 @@
     {
      "species": "SPECIES_GULPIN",
      "level": 7,
-     "simple": true,
-     "set_name": "level-up moves",
-     "set_source": "opening route",
-     "notes": [],
+     "moves": [
+      "MOVE_SLUDGE_BOMB",
+      "MOVE_HIDDEN_POWER",
+      "MOVE_SHADOW_BALL",
+      "MOVE_COUNTER"
+     ],
+     "ability": "Liquid Ooze",
+     "item": "",
+     "nature": "Hardy",
+     "evs": {},
+     "set_name": "Tank",
+     "set_source": "gen3_movesets.json (Swalot set); opening route: moves only",
+     "notes": [
+      "Hidden Power type Ground dropped: trainerproc has no HP-type field in the .party format",
+      "ability ? -> LIQUID_OOZE (not a SPECIES_GULPIN ability)"
+     ],
+     "ivs": null,
+     "hp_type": null,
      "why_available": "wild / special acquisition",
      "tier": "LC",
      "flagged": false
@@ -1356,23 +1472,27 @@
      "level": 37,
      "moves": [
       "MOVE_SURF",
-      "MOVE_WATER_PULSE",
+      "MOVE_ICE_BEAM",
       "MOVE_HIDDEN_POWER",
-      "MOVE_TOXIC"
+      "MOVE_HYPER_BEAM"
      ],
      "ability": "Water Veil",
      "item": "Leftovers",
-     "nature": "Timid",
+     "nature": "Modest",
      "evs": {
-      "hp": 4,
       "spa": 252,
-      "spe": 252
+      "spd": 172,
+      "spe": 84
      },
-     "set_name": "learnset-derived",
-     "set_source": "derived from the ROM learnset (no tier-dex entry)",
-     "notes": [],
+     "set_name": "Wallbreaker",
+     "set_source": "gen3_movesets.json (Wailord set)",
+     "notes": [
+      "Hydro Pump -> Surf (level-up move needs Lv59)",
+      "Self Destruct -> Hyper Beam (cannot learn)",
+      "Hidden Power type Electric dropped: trainerproc has no HP-type field in the .party format"
+     ],
      "ivs": null,
-     "hp_type": null,
+     "hp_type": "Electric",
      "why_available": "wild / special acquisition",
      "tier": "NU",
      "flagged": false
@@ -1471,22 +1591,25 @@
      "species": "SPECIES_MIGHTYENA",
      "level": 39,
      "moves": [
-      "MOVE_THIEF",
-      "MOVE_HIDDEN_POWER",
-      "MOVE_SHADOW_BALL",
+      "MOVE_HYPER_BEAM",
+      "MOVE_ROAR",
+      "MOVE_BITE",
       "MOVE_TOXIC"
      ],
      "ability": "Intimidate",
-     "item": "Choice Band",
-     "nature": "Adamant",
+     "item": "Leftovers",
+     "nature": "Bold",
      "evs": {
-      "hp": 4,
-      "atk": 252,
-      "spe": 252
+      "hp": 252,
+      "def": 252,
+      "spd": 4
      },
-     "set_name": "learnset-derived",
-     "set_source": "derived from the ROM learnset (no tier-dex entry)",
-     "notes": [],
+     "set_name": "Cleric Phazer",
+     "set_source": "gen3_movesets.json (Mightyena set)",
+     "notes": [
+      "Heal Bell -> Hyper Beam (cannot learn)",
+      "Crunch -> Bite (level-up move needs Lv47)"
+     ],
      "ivs": null,
      "hp_type": null,
      "why_available": "wild / special acquisition",
@@ -1999,23 +2122,24 @@
      "species": "SPECIES_NIDORINO",
      "level": 20,
      "moves": [
-      "MOVE_SLUDGE_BOMB",
-      "MOVE_POISON_STING",
       "MOVE_HIDDEN_POWER",
-      "MOVE_TOXIC"
+      "MOVE_FOCUS_PUNCH",
+      "MOVE_THUNDERBOLT",
+      "MOVE_ICE_BEAM"
      ],
      "ability": "Poison Point",
      "item": "Leftovers",
-     "nature": "Adamant",
+     "nature": "Mild",
      "evs": {
-      "hp": 124,
-      "atk": 84,
-      "spa": 84,
-      "spe": 216
+      "hp": 200,
+      "atk": 56,
+      "spa": 252
      },
-     "set_name": "learnset-derived",
-     "set_source": "derived from the ROM learnset (no tier-dex entry)",
-     "notes": [],
+     "set_name": "SubPunch",
+     "set_source": "gen3_movesets.json (Nidoking set)",
+     "notes": [
+      "ability ? -> POISON_POINT (not a SPECIES_NIDORINO ability)"
+     ],
      "ivs": null,
      "hp_type": null,
      "why_available": "evolves from Nidoran M at Lv16",
@@ -2026,22 +2150,24 @@
      "species": "SPECIES_PSYDUCK",
      "level": 20,
      "moves": [
+      "MOVE_CALM_MIND",
       "MOVE_SURF",
-      "MOVE_WATER_PULSE",
-      "MOVE_HIDDEN_POWER",
-      "MOVE_TOXIC"
+      "MOVE_ICE_BEAM",
+      "MOVE_ENDURE"
      ],
      "ability": "Damp",
-     "item": "Leftovers",
-     "nature": "Timid",
+     "item": "Salac Berry",
+     "nature": "Modest",
      "evs": {
-      "hp": 4,
+      "def": 4,
       "spa": 252,
       "spe": 252
      },
-     "set_name": "learnset-derived",
-     "set_source": "derived from the ROM learnset (no tier-dex entry)",
-     "notes": [],
+     "set_name": "Calm Mind",
+     "set_source": "gen3_movesets.json (Golduck set)",
+     "notes": [
+      "ability ? -> DAMP (not a SPECIES_PSYDUCK ability)"
+     ],
      "ivs": null,
      "hp_type": null,
      "why_available": "wild / special acquisition",
@@ -2053,23 +2179,26 @@
      "level": 20,
      "moves": [
       "MOVE_SURF",
-      "MOVE_WATER_PULSE",
-      "MOVE_HIDDEN_POWER",
-      "MOVE_TOXIC"
+      "MOVE_HYPNOSIS",
+      "MOVE_ICE_BEAM",
+      "MOVE_HIDDEN_POWER"
      ],
      "ability": "Water Absorb",
      "item": "Leftovers",
-     "nature": "Timid",
+     "nature": "Bold",
      "evs": {
-      "hp": 4,
-      "spa": 252,
-      "spe": 252
+      "hp": 252,
+      "spa": 156,
+      "spe": 100
      },
-     "set_name": "learnset-derived",
-     "set_source": "derived from the ROM learnset (no tier-dex entry)",
-     "notes": [],
+     "set_name": "Special Attacker + Hypnosis",
+     "set_source": "gen3_movesets.json (Politoed set)",
+     "notes": [
+      "Hidden Power type Grass dropped: trainerproc has no HP-type field in the .party format",
+      "ability ? -> WATER_ABSORB (not a SPECIES_POLIWHIRL ability)"
+     ],
      "ivs": null,
-     "hp_type": null,
+     "hp_type": "Grass",
      "why_available": "wild / special acquisition",
      "tier": "PU",
      "flagged": false
@@ -2133,7 +2262,7 @@
      ],
      "ivs": null,
      "hp_type": "Ground",
-     "why_available": "evolves from Gulpin at Lv20",
+     "why_available": "wild / special acquisition",
      "tier": "PU",
      "flagged": false
     }
@@ -2147,10 +2276,24 @@
     {
      "species": "SPECIES_SEEDOT",
      "level": 9,
-     "simple": true,
-     "set_name": "level-up moves",
-     "set_source": "opening route",
-     "notes": [],
+     "moves": [
+      "MOVE_EXPLOSION",
+      "MOVE_SUNNY_DAY",
+      "MOVE_SOLAR_BEAM",
+      "MOVE_HIDDEN_POWER"
+     ],
+     "ability": "Chlorophyll",
+     "item": "",
+     "nature": "Hardy",
+     "evs": {},
+     "set_name": "SunnyBeam",
+     "set_source": "gen3_movesets.json (Shiftry set); opening route: moves only",
+     "notes": [
+      "Hidden Power type Fire dropped: trainerproc has no HP-type field in the .party format",
+      "ability ? -> CHLOROPHYLL (not a SPECIES_SEEDOT ability)"
+     ],
+     "ivs": null,
+     "hp_type": null,
      "why_available": "wild / special acquisition",
      "tier": "LC",
      "flagged": false
@@ -2158,12 +2301,117 @@
     {
      "species": "SPECIES_LOTAD",
      "level": 9,
-     "simple": true,
-     "set_name": "level-up moves",
-     "set_source": "opening route",
-     "notes": [],
+     "moves": [
+      "MOVE_RAIN_DANCE",
+      "MOVE_SURF",
+      "MOVE_ICE_BEAM",
+      "MOVE_SOLAR_BEAM"
+     ],
+     "ability": "Swift Swim",
+     "item": "",
+     "nature": "Hardy",
+     "evs": {},
+     "set_name": "Rain Dance Sweeper",
+     "set_source": "gen3_movesets.json (Ludicolo set); opening route: moves only",
+     "notes": [
+      "Leech Seed -> Solar Beam (egg or special-case only)",
+      "ability ? -> SWIFT_SWIM (not a SPECIES_LOTAD ability)"
+     ],
+     "ivs": null,
+     "hp_type": null,
      "why_available": "wild / special acquisition",
      "tier": "LC",
+     "flagged": false
+    }
+   ]
+  },
+  "TRAINER_HECTOR": {
+   "checkpoint": "saffron",
+   "cap": 55,
+   "tier": "OU",
+   "monsters": [
+    {
+     "species": "SPECIES_SEVIPER",
+     "level": 52,
+     "moves": [
+      "MOVE_SLUDGE_BOMB",
+      "MOVE_EARTHQUAKE",
+      "MOVE_HIDDEN_POWER",
+      "MOVE_IRON_TAIL"
+     ],
+     "ability": "Shed Skin",
+     "item": "Choice Band",
+     "nature": "Adamant",
+     "evs": {
+      "hp": 4,
+      "atk": 252,
+      "spe": 252
+     },
+     "set_name": "Choice Band",
+     "set_source": "gen3_movesets.json",
+     "notes": [
+      "Hidden Power type Ghost dropped: trainerproc has no HP-type field in the .party format"
+     ],
+     "ivs": null,
+     "hp_type": "Ghost",
+     "why_available": "wild / special acquisition",
+     "tier": "PU",
+     "flagged": false
+    },
+    {
+     "species": "SPECIES_SPINDA",
+     "level": 51,
+     "moves": [
+      "MOVE_HYPNOSIS",
+      "MOVE_THUNDER_PUNCH",
+      "MOVE_CALM_MIND",
+      "MOVE_FOCUS_PUNCH"
+     ],
+     "ability": "Own Tempo",
+     "item": "Salac Berry",
+     "nature": "Timid",
+     "evs": {
+      "hp": 252,
+      "spa": 4,
+      "spe": 252
+     },
+     "set_name": "Calm Mind + Baton Pass",
+     "set_source": "gen3_movesets.json",
+     "notes": [
+      "Baton Pass -> Focus Punch (egg or special-case only)"
+     ],
+     "ivs": null,
+     "hp_type": null,
+     "why_available": "wild / special acquisition",
+     "tier": "PU",
+     "flagged": false
+    },
+    {
+     "species": "SPECIES_KECLEON",
+     "level": 52,
+     "moves": [
+      "MOVE_RETURN",
+      "MOVE_SHADOW_BALL",
+      "MOVE_FOCUS_PUNCH",
+      "MOVE_SOLAR_BEAM"
+     ],
+     "ability": "Color Change",
+     "item": "Choice Band",
+     "nature": "Adamant",
+     "evs": {
+      "hp": 252,
+      "atk": 252,
+      "spd": 4
+     },
+     "set_name": "Choice Band",
+     "set_source": "gen3_movesets.json",
+     "notes": [
+      "Trick -> Solar Beam (egg or special-case only)"
+     ],
+     "ivs": null,
+     "hp_type": null,
+     "why_available": "wild / special acquisition",
+     "tier": "NU",
      "flagged": false
     }
    ]
@@ -2240,25 +2488,28 @@
      "species": "SPECIES_GLOOM",
      "level": 31,
      "moves": [
-      "MOVE_GIGA_DRAIN",
-      "MOVE_SLUDGE_BOMB",
-      "MOVE_HIDDEN_POWER",
-      "MOVE_TOXIC"
+      "MOVE_SUNNY_DAY",
+      "MOVE_SLEEP_POWDER",
+      "MOVE_SOLAR_BEAM",
+      "MOVE_HIDDEN_POWER"
      ],
      "ability": "Chlorophyll",
      "item": "Leftovers",
-     "nature": "Timid",
+     "nature": "Modest",
      "evs": {
       "hp": 4,
       "spa": 252,
       "spe": 252
      },
-     "set_name": "learnset-derived",
-     "set_source": "derived from the ROM learnset (no tier-dex entry)",
-     "notes": [],
+     "set_name": "Sunny Day Sweeper",
+     "set_source": "gen3_movesets.json (Bellossom set)",
+     "notes": [
+      "Hidden Power type Fire dropped: trainerproc has no HP-type field in the .party format",
+      "ability ? -> CHLOROPHYLL (not a SPECIES_GLOOM ability)"
+     ],
      "ivs": null,
-     "hp_type": null,
-     "why_available": "evolves from Oddish at Lv20",
+     "hp_type": "Fire",
+     "why_available": "wild / special acquisition",
      "tier": "PU",
      "flagged": false
     },
@@ -2266,25 +2517,28 @@
      "species": "SPECIES_ZIGZAGOON",
      "level": 31,
      "moves": [
+      "MOVE_RETURN",
+      "MOVE_SHADOW_BALL",
       "MOVE_HIDDEN_POWER",
-      "MOVE_BODY_SLAM",
-      "MOVE_SURF",
-      "MOVE_TOXIC"
+      "MOVE_BLIZZARD"
      ],
      "ability": "Pickup",
-     "item": "Leftovers",
+     "item": "Choice Band",
      "nature": "Adamant",
      "evs": {
-      "hp": 124,
-      "atk": 84,
-      "spa": 84,
-      "spe": 216
+      "hp": 4,
+      "atk": 252,
+      "spe": 252
      },
-     "set_name": "learnset-derived",
-     "set_source": "derived from the ROM learnset (no tier-dex entry)",
-     "notes": [],
+     "set_name": "Choice Band",
+     "set_source": "gen3_movesets.json (Linoone set)",
+     "notes": [
+      "Trick -> Blizzard (egg or special-case only)",
+      "Hidden Power type Ground dropped: trainerproc has no HP-type field in the .party format",
+      "ability ? -> PICKUP (not a SPECIES_ZIGZAGOON ability)"
+     ],
      "ivs": null,
-     "hp_type": null,
+     "hp_type": "Ground",
      "why_available": "wild / special acquisition",
      "tier": "PU",
      "flagged": false
@@ -2388,10 +2642,23 @@
     {
      "species": "SPECIES_WINGULL",
      "level": 6,
-     "simple": true,
-     "set_name": "level-up moves",
-     "set_source": "opening route",
-     "notes": [],
+     "moves": [
+      "MOVE_SURF",
+      "MOVE_ICE_BEAM",
+      "MOVE_REST",
+      "MOVE_SLEEP_TALK"
+     ],
+     "ability": "Keen Eye",
+     "item": "",
+     "nature": "Hardy",
+     "evs": {},
+     "set_name": "Defensive",
+     "set_source": "gen3_movesets.json (Pelipper set); opening route: moves only",
+     "notes": [
+      "ability ? -> KEEN_EYE (not a SPECIES_WINGULL ability)"
+     ],
+     "ivs": null,
+     "hp_type": null,
      "why_available": "wild / special acquisition",
      "tier": "LC",
      "flagged": false
@@ -2399,10 +2666,24 @@
     {
      "species": "SPECIES_TENTACOOL",
      "level": 6,
-     "simple": true,
-     "set_name": "level-up moves",
-     "set_source": "opening route",
-     "notes": [],
+     "moves": [
+      "MOVE_BLIZZARD",
+      "MOVE_SURF",
+      "MOVE_TOXIC",
+      "MOVE_HIDDEN_POWER"
+     ],
+     "ability": "Liquid Ooze",
+     "item": "",
+     "nature": "Hardy",
+     "evs": {},
+     "set_name": "Specially Defensive",
+     "set_source": "gen3_movesets.json (Tentacool set); opening route: moves only",
+     "notes": [
+      "Rapid Spin -> Blizzard (egg or special-case only)",
+      "Hidden Power type Grass dropped: trainerproc has no HP-type field in the .party format"
+     ],
+     "ivs": null,
+     "hp_type": null,
      "why_available": "wild / special acquisition",
      "tier": "PU",
      "flagged": false
@@ -2410,10 +2691,24 @@
     {
      "species": "SPECIES_CARVANHA",
      "level": 7,
-     "simple": true,
-     "set_name": "level-up moves",
-     "set_source": "opening route",
-     "notes": [],
+     "moves": [
+      "MOVE_SURF",
+      "MOVE_BITE",
+      "MOVE_HIDDEN_POWER",
+      "MOVE_ICE_BEAM"
+     ],
+     "ability": "Rough Skin",
+     "item": "",
+     "nature": "Hardy",
+     "evs": {},
+     "set_name": "Offensive",
+     "set_source": "gen3_movesets.json (Carvanha set); opening route: moves only",
+     "notes": [
+      "Hydro Pump -> Surf (egg or special-case only)",
+      "Crunch -> Bite (level-up move needs Lv22)"
+     ],
+     "ivs": null,
+     "hp_type": null,
      "why_available": "wild / special acquisition",
      "tier": "LC",
      "flagged": false
@@ -2458,23 +2753,25 @@
      "species": "SPECIES_MINUN",
      "level": 38,
      "moves": [
-      "MOVE_THUNDERBOLT",
-      "MOVE_THUNDER_PUNCH",
-      "MOVE_HIDDEN_POWER",
-      "MOVE_TOXIC"
+      "MOVE_MEGA_KICK",
+      "MOVE_ENCORE",
+      "MOVE_THUNDER",
+      "MOVE_THUNDERBOLT"
      ],
      "ability": "Minus",
      "item": "Leftovers",
-     "nature": "Adamant",
+     "nature": "Timid",
      "evs": {
-      "hp": 124,
-      "atk": 84,
-      "spa": 84,
-      "spe": 216
+      "hp": 252,
+      "spa": 4,
+      "spe": 252
      },
-     "set_name": "learnset-derived",
-     "set_source": "derived from the ROM learnset (no tier-dex entry)",
-     "notes": [],
+     "set_name": "Support",
+     "set_source": "gen3_movesets.json (Minun set)",
+     "notes": [
+      "Wish -> Mega Kick (egg or special-case only)",
+      "Baton Pass -> Thunder (level-up move needs Lv40)"
+     ],
      "ivs": null,
      "hp_type": null,
      "why_available": "wild / special acquisition",
@@ -2491,10 +2788,24 @@
     {
      "species": "SPECIES_POLIWAG",
      "level": 9,
-     "simple": true,
-     "set_name": "level-up moves",
-     "set_source": "opening route",
-     "notes": [],
+     "moves": [
+      "MOVE_SURF",
+      "MOVE_HYPNOSIS",
+      "MOVE_ICE_BEAM",
+      "MOVE_HIDDEN_POWER"
+     ],
+     "ability": "Water Absorb",
+     "item": "",
+     "nature": "Hardy",
+     "evs": {},
+     "set_name": "Special Attacker + Hypnosis",
+     "set_source": "gen3_movesets.json (Politoed set); opening route: moves only",
+     "notes": [
+      "Hidden Power type Grass dropped: trainerproc has no HP-type field in the .party format",
+      "ability ? -> WATER_ABSORB (not a SPECIES_POLIWAG ability)"
+     ],
+     "ivs": null,
+     "hp_type": null,
      "why_available": "wild / special acquisition",
      "tier": "LC",
      "flagged": false
@@ -2502,10 +2813,23 @@
     {
      "species": "SPECIES_BARBOACH",
      "level": 9,
-     "simple": true,
-     "set_name": "level-up moves",
-     "set_source": "opening route",
-     "notes": [],
+     "moves": [
+      "MOVE_EARTHQUAKE",
+      "MOVE_HIDDEN_POWER",
+      "MOVE_ICE_BEAM",
+      "MOVE_TOXIC"
+     ],
+     "ability": "Oblivious",
+     "item": "",
+     "nature": "Hardy",
+     "evs": {},
+     "set_name": "Substitute",
+     "set_source": "gen3_movesets.json (Whiscash set); opening route: moves only",
+     "notes": [
+      "ability ? -> OBLIVIOUS (not a SPECIES_BARBOACH ability)"
+     ],
+     "ivs": null,
+     "hp_type": null,
      "why_available": "wild / special acquisition",
      "tier": "LC",
      "flagged": false
@@ -2513,10 +2837,24 @@
     {
      "species": "SPECIES_CORPHISH",
      "level": 9,
-     "simple": true,
-     "set_name": "level-up moves",
-     "set_source": "opening route",
-     "notes": [],
+     "moves": [
+      "MOVE_DOUBLE_EDGE",
+      "MOVE_HIDDEN_POWER",
+      "MOVE_BRICK_BREAK",
+      "MOVE_SURF"
+     ],
+     "ability": "Hyper Cutter",
+     "item": "",
+     "nature": "Hardy",
+     "evs": {},
+     "set_name": "Mixed Choice Band",
+     "set_source": "gen3_movesets.json (Crawdaunt set); opening route: moves only",
+     "notes": [
+      "Hidden Power type Ghost dropped: trainerproc has no HP-type field in the .party format",
+      "ability ? -> HYPER_CUTTER (not a SPECIES_CORPHISH ability)"
+     ],
+     "ivs": null,
+     "hp_type": null,
      "why_available": "wild / special acquisition",
      "tier": "LC",
      "flagged": false
@@ -2647,25 +2985,28 @@
      "species": "SPECIES_GLOOM",
      "level": 32,
      "moves": [
-      "MOVE_GIGA_DRAIN",
-      "MOVE_SLUDGE_BOMB",
-      "MOVE_HIDDEN_POWER",
-      "MOVE_TOXIC"
+      "MOVE_SUNNY_DAY",
+      "MOVE_SLEEP_POWDER",
+      "MOVE_SOLAR_BEAM",
+      "MOVE_HIDDEN_POWER"
      ],
      "ability": "Chlorophyll",
      "item": "Leftovers",
-     "nature": "Timid",
+     "nature": "Modest",
      "evs": {
       "hp": 4,
       "spa": 252,
       "spe": 252
      },
-     "set_name": "learnset-derived",
-     "set_source": "derived from the ROM learnset (no tier-dex entry)",
-     "notes": [],
+     "set_name": "Sunny Day Sweeper",
+     "set_source": "gen3_movesets.json (Bellossom set)",
+     "notes": [
+      "Hidden Power type Fire dropped: trainerproc has no HP-type field in the .party format",
+      "ability ? -> CHLOROPHYLL (not a SPECIES_GLOOM ability)"
+     ],
      "ivs": null,
-     "hp_type": null,
-     "why_available": "evolves from Oddish at Lv20",
+     "hp_type": "Fire",
+     "why_available": "wild / special acquisition",
      "tier": "PU",
      "flagged": false
     }
@@ -2701,7 +3042,7 @@
      ],
      "ivs": null,
      "hp_type": "Ice",
-     "why_available": "evolves from Electrike at Lv26",
+     "why_available": "wild / special acquisition",
      "tier": "UU",
      "flagged": false
     },
@@ -2764,23 +3105,27 @@
      "level": 40,
      "moves": [
       "MOVE_SURF",
-      "MOVE_WATER_PULSE",
+      "MOVE_ICE_BEAM",
       "MOVE_HIDDEN_POWER",
-      "MOVE_TOXIC"
+      "MOVE_HYPER_BEAM"
      ],
      "ability": "Water Veil",
      "item": "Leftovers",
-     "nature": "Timid",
+     "nature": "Modest",
      "evs": {
-      "hp": 4,
       "spa": 252,
-      "spe": 252
+      "spd": 172,
+      "spe": 84
      },
-     "set_name": "learnset-derived",
-     "set_source": "derived from the ROM learnset (no tier-dex entry)",
-     "notes": [],
+     "set_name": "Wallbreaker",
+     "set_source": "gen3_movesets.json (Wailord set)",
+     "notes": [
+      "Hydro Pump -> Surf (level-up move needs Lv59)",
+      "Self Destruct -> Hyper Beam (cannot learn)",
+      "Hidden Power type Electric dropped: trainerproc has no HP-type field in the .party format"
+     ],
      "ivs": null,
-     "hp_type": null,
+     "hp_type": "Electric",
      "why_available": "wild / special acquisition",
      "tier": "NU",
      "flagged": false
@@ -2809,7 +3154,7 @@
      ],
      "ivs": null,
      "hp_type": "Ground",
-     "why_available": "evolves from Gulpin at Lv20",
+     "why_available": "wild / special acquisition",
      "tier": "PU",
      "flagged": false
     },
@@ -2817,22 +3162,25 @@
      "species": "SPECIES_MIGHTYENA",
      "level": 40,
      "moves": [
-      "MOVE_THIEF",
-      "MOVE_HIDDEN_POWER",
-      "MOVE_SHADOW_BALL",
+      "MOVE_HYPER_BEAM",
+      "MOVE_ROAR",
+      "MOVE_BITE",
       "MOVE_TOXIC"
      ],
      "ability": "Intimidate",
-     "item": "Choice Band",
-     "nature": "Adamant",
+     "item": "Leftovers",
+     "nature": "Bold",
      "evs": {
-      "hp": 4,
-      "atk": 252,
-      "spe": 252
+      "hp": 252,
+      "def": 252,
+      "spd": 4
      },
-     "set_name": "learnset-derived",
-     "set_source": "derived from the ROM learnset (no tier-dex entry)",
-     "notes": [],
+     "set_name": "Cleric Phazer",
+     "set_source": "gen3_movesets.json (Mightyena set)",
+     "notes": [
+      "Heal Bell -> Hyper Beam (cannot learn)",
+      "Crunch -> Bite (level-up move needs Lv47)"
+     ],
      "ivs": null,
      "hp_type": null,
      "why_available": "wild / special acquisition",
@@ -2927,7 +3275,7 @@
      ],
      "ivs": null,
      "hp_type": "Ground",
-     "why_available": "evolves from Gulpin at Lv20",
+     "why_available": "wild / special acquisition",
      "tier": "PU",
      "flagged": false
     }
@@ -3097,23 +3445,25 @@
      "species": "SPECIES_NIDORINA",
      "level": 20,
      "moves": [
+      "MOVE_EARTHQUAKE",
+      "MOVE_SHADOW_BALL",
       "MOVE_SLUDGE_BOMB",
-      "MOVE_POISON_STING",
-      "MOVE_HIDDEN_POWER",
-      "MOVE_TOXIC"
+      "MOVE_BLIZZARD"
      ],
      "ability": "Poison Point",
-     "item": "Leftovers",
-     "nature": "Adamant",
+     "item": "Choice Band",
+     "nature": "Jolly",
      "evs": {
-      "hp": 124,
-      "atk": 84,
-      "spa": 84,
-      "spe": 216
+      "hp": 4,
+      "atk": 252,
+      "spe": 252
      },
-     "set_name": "learnset-derived",
-     "set_source": "derived from the ROM learnset (no tier-dex entry)",
-     "notes": [],
+     "set_name": "Choice Band",
+     "set_source": "gen3_movesets.json (Nidoqueen set)",
+     "notes": [
+      "Superpower -> Blizzard (cannot learn)",
+      "ability ? -> POISON_POINT (not a SPECIES_NIDORINA ability)"
+     ],
      "ivs": null,
      "hp_type": null,
      "why_available": "evolves from Nidoran F at Lv16",
@@ -3270,7 +3620,7 @@
      ],
      "ivs": null,
      "hp_type": "Ground",
-     "why_available": "evolves from Gulpin at Lv20",
+     "why_available": "wild / special acquisition",
      "tier": "PU",
      "flagged": false
     },
@@ -3299,7 +3649,7 @@
      ],
      "ivs": null,
      "hp_type": "Ice",
-     "why_available": "evolves from Electrike at Lv26",
+     "why_available": "wild / special acquisition",
      "tier": "UU",
      "flagged": false
     },
@@ -3926,10 +4276,25 @@
     {
      "species": "SPECIES_ELECTRIKE",
      "level": 6,
-     "simple": true,
-     "set_name": "level-up moves",
-     "set_source": "opening route",
-     "notes": [],
+     "moves": [
+      "MOVE_THUNDERBOLT",
+      "MOVE_IRON_TAIL",
+      "MOVE_THUNDER",
+      "MOVE_HIDDEN_POWER"
+     ],
+     "ability": "Static",
+     "item": "",
+     "nature": "Hardy",
+     "evs": {},
+     "set_name": "Special Sweeper",
+     "set_source": "gen3_movesets.json (Manectric set); opening route: moves only",
+     "notes": [
+      "Crunch -> Thunder (egg or special-case only)",
+      "Hidden Power type Ice dropped: trainerproc has no HP-type field in the .party format",
+      "ability ? -> STATIC (not a SPECIES_ELECTRIKE ability)"
+     ],
+     "ivs": null,
+     "hp_type": null,
      "why_available": "wild / special acquisition",
      "tier": "LC",
      "flagged": false
@@ -3937,10 +4302,25 @@
     {
      "species": "SPECIES_POOCHYENA",
      "level": 6,
-     "simple": true,
-     "set_name": "level-up moves",
-     "set_source": "opening route",
-     "notes": [],
+     "moves": [
+      "MOVE_IRON_TAIL",
+      "MOVE_ROAR",
+      "MOVE_DOUBLE_EDGE",
+      "MOVE_TOXIC"
+     ],
+     "ability": "Run Away",
+     "item": "",
+     "nature": "Hardy",
+     "evs": {},
+     "set_name": "Cleric Phazer",
+     "set_source": "gen3_movesets.json (Mightyena set); opening route: moves only",
+     "notes": [
+      "Heal Bell -> Iron Tail (cannot learn)",
+      "Crunch -> Double Edge (level-up move needs Lv41)",
+      "ability ? -> RUN_AWAY (not a SPECIES_POOCHYENA ability)"
+     ],
+     "ivs": null,
+     "hp_type": null,
      "why_available": "wild / special acquisition",
      "tier": "LC",
      "flagged": false
@@ -3948,10 +4328,23 @@
     {
      "species": "SPECIES_WHISMUR",
      "level": 7,
-     "simple": true,
-     "set_name": "level-up moves",
-     "set_source": "opening route",
-     "notes": [],
+     "moves": [
+      "MOVE_RETURN",
+      "MOVE_SHADOW_BALL",
+      "MOVE_EARTHQUAKE",
+      "MOVE_FIRE_BLAST"
+     ],
+     "ability": "Soundproof",
+     "item": "",
+     "nature": "Hardy",
+     "evs": {},
+     "set_name": "Baton Pass Recipient",
+     "set_source": "gen3_movesets.json (Loudred set); opening route: moves only",
+     "notes": [
+      "ability ? -> SOUNDPROOF (not a SPECIES_WHISMUR ability)"
+     ],
+     "ivs": null,
+     "hp_type": null,
      "why_available": "wild / special acquisition",
      "tier": "LC",
      "flagged": false
@@ -4144,10 +4537,23 @@
     {
      "species": "SPECIES_WINGULL",
      "level": 5,
-     "simple": true,
-     "set_name": "level-up moves",
-     "set_source": "opening route",
-     "notes": [],
+     "moves": [
+      "MOVE_SURF",
+      "MOVE_ICE_BEAM",
+      "MOVE_REST",
+      "MOVE_SLEEP_TALK"
+     ],
+     "ability": "Keen Eye",
+     "item": "",
+     "nature": "Hardy",
+     "evs": {},
+     "set_name": "Defensive",
+     "set_source": "gen3_movesets.json (Pelipper set); opening route: moves only",
+     "notes": [
+      "ability ? -> KEEN_EYE (not a SPECIES_WINGULL ability)"
+     ],
+     "ivs": null,
+     "hp_type": null,
      "why_available": "wild / special acquisition",
      "tier": "LC",
      "flagged": false
@@ -4155,10 +4561,25 @@
     {
      "species": "SPECIES_TORCHIC",
      "level": 6,
-     "simple": true,
-     "set_name": "level-up moves",
-     "set_source": "opening route",
-     "notes": [],
+     "moves": [
+      "MOVE_FIRE_BLAST",
+      "MOVE_HIDDEN_POWER",
+      "MOVE_OVERHEAT",
+      "MOVE_SUBSTITUTE"
+     ],
+     "ability": "Blaze",
+     "item": "",
+     "nature": "Hardy",
+     "evs": {},
+     "set_name": "Specially Biased",
+     "set_source": "gen3_movesets.json (Combusken set); opening route: moves only",
+     "notes": [
+      "Sky Uppercut -> Overheat (cannot learn)",
+      "Hidden Power type Grass dropped: trainerproc has no HP-type field in the .party format",
+      "ability ? -> BLAZE (not a SPECIES_TORCHIC ability)"
+     ],
+     "ivs": null,
+     "hp_type": null,
      "why_available": "wild / special acquisition",
      "tier": "LC",
      "flagged": false
@@ -4173,10 +4594,23 @@
     {
      "species": "SPECIES_WHISMUR",
      "level": 6,
-     "simple": true,
-     "set_name": "level-up moves",
-     "set_source": "opening route",
-     "notes": [],
+     "moves": [
+      "MOVE_RETURN",
+      "MOVE_SHADOW_BALL",
+      "MOVE_EARTHQUAKE",
+      "MOVE_FIRE_BLAST"
+     ],
+     "ability": "Soundproof",
+     "item": "",
+     "nature": "Hardy",
+     "evs": {},
+     "set_name": "Baton Pass Recipient",
+     "set_source": "gen3_movesets.json (Loudred set); opening route: moves only",
+     "notes": [
+      "ability ? -> SOUNDPROOF (not a SPECIES_WHISMUR ability)"
+     ],
+     "ivs": null,
+     "hp_type": null,
      "why_available": "wild / special acquisition",
      "tier": "LC",
      "flagged": false
@@ -4184,10 +4618,24 @@
     {
      "species": "SPECIES_SEEDOT",
      "level": 6,
-     "simple": true,
-     "set_name": "level-up moves",
-     "set_source": "opening route",
-     "notes": [],
+     "moves": [
+      "MOVE_EXPLOSION",
+      "MOVE_SUNNY_DAY",
+      "MOVE_SOLAR_BEAM",
+      "MOVE_HIDDEN_POWER"
+     ],
+     "ability": "Chlorophyll",
+     "item": "",
+     "nature": "Hardy",
+     "evs": {},
+     "set_name": "SunnyBeam",
+     "set_source": "gen3_movesets.json (Shiftry set); opening route: moves only",
+     "notes": [
+      "Hidden Power type Fire dropped: trainerproc has no HP-type field in the .party format",
+      "ability ? -> CHLOROPHYLL (not a SPECIES_SEEDOT ability)"
+     ],
+     "ivs": null,
+     "hp_type": null,
      "why_available": "wild / special acquisition",
      "tier": "LC",
      "flagged": false
@@ -4512,10 +4960,24 @@
     {
      "species": "SPECIES_TENTACOOL",
      "level": 6,
-     "simple": true,
-     "set_name": "level-up moves",
-     "set_source": "opening route",
-     "notes": [],
+     "moves": [
+      "MOVE_BLIZZARD",
+      "MOVE_SURF",
+      "MOVE_TOXIC",
+      "MOVE_HIDDEN_POWER"
+     ],
+     "ability": "Liquid Ooze",
+     "item": "",
+     "nature": "Hardy",
+     "evs": {},
+     "set_name": "Specially Defensive",
+     "set_source": "gen3_movesets.json (Tentacool set); opening route: moves only",
+     "notes": [
+      "Rapid Spin -> Blizzard (egg or special-case only)",
+      "Hidden Power type Grass dropped: trainerproc has no HP-type field in the .party format"
+     ],
+     "ivs": null,
+     "hp_type": null,
      "why_available": "wild / special acquisition",
      "tier": "PU",
      "flagged": false
@@ -4523,10 +4985,25 @@
     {
      "species": "SPECIES_GOLDEEN",
      "level": 6,
-     "simple": true,
-     "set_name": "level-up moves",
-     "set_source": "opening route",
-     "notes": [],
+     "moves": [
+      "MOVE_RAIN_DANCE",
+      "MOVE_SURF",
+      "MOVE_BLIZZARD",
+      "MOVE_HIDDEN_POWER"
+     ],
+     "ability": "Swift Swim",
+     "item": "",
+     "nature": "Hardy",
+     "evs": {},
+     "set_name": "Rain Dance Sweeper",
+     "set_source": "gen3_movesets.json (Seaking set); opening route: moves only",
+     "notes": [
+      "Megahorn -> Blizzard (level-up move needs Lv57)",
+      "Hidden Power type Grass dropped: trainerproc has no HP-type field in the .party format",
+      "ability ? -> SWIFT_SWIM (not a SPECIES_GOLDEEN ability)"
+     ],
+     "ivs": null,
+     "hp_type": null,
      "why_available": "wild / special acquisition",
      "tier": "LC",
      "flagged": false
@@ -4534,10 +5011,24 @@
     {
      "species": "SPECIES_WAILMER",
      "level": 7,
-     "simple": true,
-     "set_name": "level-up moves",
-     "set_source": "opening route",
-     "notes": [],
+     "moves": [
+      "MOVE_SURF",
+      "MOVE_EARTHQUAKE",
+      "MOVE_HIDDEN_POWER",
+      "MOVE_BLIZZARD"
+     ],
+     "ability": "Water Veil",
+     "item": "",
+     "nature": "Hardy",
+     "evs": {},
+     "set_name": "Mixed Bulky Attacker",
+     "set_source": "gen3_movesets.json; opening route: moves only",
+     "notes": [
+      "Self Destruct -> Blizzard (cannot learn)",
+      "Hidden Power type Grass dropped: trainerproc has no HP-type field in the .party format"
+     ],
+     "ivs": null,
+     "hp_type": null,
      "why_available": "wild / special acquisition",
      "tier": "LC",
      "flagged": false
@@ -6093,25 +6584,28 @@
      "species": "SPECIES_SKIPLOOM",
      "level": 21,
      "moves": [
-      "MOVE_GIGA_DRAIN",
-      "MOVE_AERIAL_ACE",
       "MOVE_HIDDEN_POWER",
-      "MOVE_TOXIC"
+      "MOVE_SWORDS_DANCE",
+      "MOVE_SOLAR_BEAM",
+      "MOVE_SLEEP_POWDER"
      ],
      "ability": "Chlorophyll",
      "item": "Leftovers",
-     "nature": "Adamant",
+     "nature": "Jolly",
      "evs": {
-      "hp": 124,
-      "atk": 84,
-      "spa": 84,
-      "spe": 216
+      "hp": 148,
+      "atk": 140,
+      "spe": 220
      },
-     "set_name": "learnset-derived",
-     "set_source": "derived from the ROM learnset (no tier-dex entry)",
-     "notes": [],
+     "set_name": "Offensive",
+     "set_source": "gen3_movesets.json (Jumpluff set)",
+     "notes": [
+      "Leech Seed -> Solar Beam (level-up move needs Lv22)",
+      "Hidden Power type Flying dropped: trainerproc has no HP-type field in the .party format",
+      "ability ? -> CHLOROPHYLL (not a SPECIES_SKIPLOOM ability)"
+     ],
      "ivs": null,
-     "hp_type": null,
+     "hp_type": "Flying",
      "why_available": "evolves from Hoppip at Lv18",
      "tier": "PU",
      "flagged": false
@@ -6182,24 +6676,28 @@
      "species": "SPECIES_VULPIX",
      "level": 22,
      "moves": [
-      "MOVE_FLAMETHROWER",
       "MOVE_FIRE_BLAST",
+      "MOVE_OVERHEAT",
       "MOVE_HIDDEN_POWER",
-      "MOVE_TOXIC"
+      "MOVE_WILL_O_WISP"
      ],
      "ability": "Flash Fire",
      "item": "Leftovers",
      "nature": "Timid",
      "evs": {
-      "hp": 4,
+      "hp": 100,
       "spa": 252,
-      "spe": 252
+      "spe": 156
      },
-     "set_name": "learnset-derived",
-     "set_source": "derived from the ROM learnset (no tier-dex entry)",
-     "notes": [],
+     "set_name": "Grudge",
+     "set_source": "gen3_movesets.json (Ninetales set)",
+     "notes": [
+      "Grudge -> Overheat (level-up move needs Lv37)",
+      "Hidden Power type Grass dropped: trainerproc has no HP-type field in the .party format",
+      "ability ? -> FLASH_FIRE (not a SPECIES_VULPIX ability)"
+     ],
      "ivs": null,
-     "hp_type": null,
+     "hp_type": "Grass",
      "why_available": "wild / special acquisition",
      "tier": "LC",
      "flagged": false
@@ -6243,23 +6741,24 @@
      "species": "SPECIES_NIDORINO",
      "level": 20,
      "moves": [
-      "MOVE_SLUDGE_BOMB",
-      "MOVE_POISON_STING",
       "MOVE_HIDDEN_POWER",
-      "MOVE_TOXIC"
+      "MOVE_FOCUS_PUNCH",
+      "MOVE_THUNDERBOLT",
+      "MOVE_ICE_BEAM"
      ],
      "ability": "Poison Point",
      "item": "Leftovers",
-     "nature": "Adamant",
+     "nature": "Mild",
      "evs": {
-      "hp": 124,
-      "atk": 84,
-      "spa": 84,
-      "spe": 216
+      "hp": 200,
+      "atk": 56,
+      "spa": 252
      },
-     "set_name": "learnset-derived",
-     "set_source": "derived from the ROM learnset (no tier-dex entry)",
-     "notes": [],
+     "set_name": "SubPunch",
+     "set_source": "gen3_movesets.json (Nidoking set)",
+     "notes": [
+      "ability ? -> POISON_POINT (not a SPECIES_NIDORINO ability)"
+     ],
      "ivs": null,
      "hp_type": null,
      "why_available": "evolves from Nidoran M at Lv16",
@@ -6270,25 +6769,27 @@
      "species": "SPECIES_PIDGEOTTO",
      "level": 20,
      "moves": [
-      "MOVE_HIDDEN_POWER",
+      "MOVE_DOUBLE_EDGE",
+      "MOVE_QUICK_ATTACK",
       "MOVE_AERIAL_ACE",
-      "MOVE_MUD_SLAP",
-      "MOVE_TOXIC"
+      "MOVE_HIDDEN_POWER"
      ],
      "ability": "Keen Eye",
-     "item": "Leftovers",
-     "nature": "Adamant",
+     "item": "Choice Band",
+     "nature": "Jolly",
      "evs": {
-      "hp": 124,
-      "atk": 84,
-      "spa": 84,
-      "spe": 216
+      "atk": 252,
+      "def": 4,
+      "spe": 252
      },
-     "set_name": "learnset-derived",
-     "set_source": "derived from the ROM learnset (no tier-dex entry)",
-     "notes": [],
+     "set_name": "All-out Attacker",
+     "set_source": "gen3_movesets.json (Pidgeot set)",
+     "notes": [
+      "Hidden Power type Ground dropped: trainerproc has no HP-type field in the .party format",
+      "ability ? -> KEEN_EYE (not a SPECIES_PIDGEOTTO ability)"
+     ],
      "ivs": null,
-     "hp_type": null,
+     "hp_type": "Ground",
      "why_available": "evolves from Pidgey at Lv18",
      "tier": "PU",
      "flagged": false
@@ -6333,22 +6834,25 @@
      "species": "SPECIES_ROSELIA",
      "level": 23,
      "moves": [
+      "MOVE_SOLAR_BEAM",
       "MOVE_GIGA_DRAIN",
-      "MOVE_SLUDGE_BOMB",
-      "MOVE_HIDDEN_POWER",
-      "MOVE_TOXIC"
+      "MOVE_STUN_SPORE",
+      "MOVE_DOUBLE_EDGE"
      ],
      "ability": "Natural Cure",
      "item": "Leftovers",
-     "nature": "Timid",
+     "nature": "Calm",
      "evs": {
-      "hp": 4,
-      "spa": 252,
-      "spe": 252
+      "hp": 252,
+      "def": 4,
+      "spd": 252
      },
-     "set_name": "learnset-derived",
-     "set_source": "derived from the ROM learnset (no tier-dex entry)",
-     "notes": [],
+     "set_name": "Defensive Spikes",
+     "set_source": "gen3_movesets.json (Roselia set)",
+     "notes": [
+      "Spikes -> Solar Beam (egg or special-case only)",
+      "Synthesis -> Double Edge (level-up move needs Lv57)"
+     ],
      "ivs": null,
      "hp_type": null,
      "why_available": "wild / special acquisition",
@@ -6359,24 +6863,28 @@
      "species": "SPECIES_GROWLITHE",
      "level": 23,
      "moves": [
-      "MOVE_FLAMETHROWER",
-      "MOVE_FIRE_BLAST",
+      "MOVE_OVERHEAT",
+      "MOVE_IRON_TAIL",
       "MOVE_HIDDEN_POWER",
       "MOVE_TOXIC"
      ],
      "ability": "Intimidate",
-     "item": "Leftovers",
-     "nature": "Timid",
+     "item": "Choice Band",
+     "nature": "Adamant",
      "evs": {
-      "hp": 4,
-      "spa": 252,
-      "spe": 252
+      "hp": 184,
+      "atk": 252,
+      "spe": 72
      },
-     "set_name": "learnset-derived",
-     "set_source": "derived from the ROM learnset (no tier-dex entry)",
-     "notes": [],
+     "set_name": "Choice Band",
+     "set_source": "gen3_movesets.json (Arcanine set)",
+     "notes": [
+      "Extreme Speed -> Overheat (cannot learn)",
+      "Hidden Power type Ghost dropped: trainerproc has no HP-type field in the .party format",
+      "ability ? -> INTIMIDATE (not a SPECIES_GROWLITHE ability)"
+     ],
      "ivs": null,
-     "hp_type": null,
+     "hp_type": "Ghost",
      "why_available": "wild / special acquisition",
      "tier": "LC",
      "flagged": false
@@ -6413,25 +6921,27 @@
      "species": "SPECIES_SKIPLOOM",
      "level": 23,
      "moves": [
-      "MOVE_GIGA_DRAIN",
-      "MOVE_AERIAL_ACE",
       "MOVE_HIDDEN_POWER",
-      "MOVE_TOXIC"
+      "MOVE_SWORDS_DANCE",
+      "MOVE_LEECH_SEED",
+      "MOVE_SLEEP_POWDER"
      ],
      "ability": "Chlorophyll",
      "item": "Leftovers",
-     "nature": "Adamant",
+     "nature": "Jolly",
      "evs": {
-      "hp": 124,
-      "atk": 84,
-      "spa": 84,
-      "spe": 216
+      "hp": 148,
+      "atk": 140,
+      "spe": 220
      },
-     "set_name": "learnset-derived",
-     "set_source": "derived from the ROM learnset (no tier-dex entry)",
-     "notes": [],
+     "set_name": "Offensive",
+     "set_source": "gen3_movesets.json (Jumpluff set)",
+     "notes": [
+      "Hidden Power type Flying dropped: trainerproc has no HP-type field in the .party format",
+      "ability ? -> CHLOROPHYLL (not a SPECIES_SKIPLOOM ability)"
+     ],
      "ivs": null,
-     "hp_type": null,
+     "hp_type": "Flying",
      "why_available": "evolves from Hoppip at Lv18",
      "tier": "PU",
      "flagged": false
@@ -6476,23 +6986,24 @@
      "species": "SPECIES_NIDORINO",
      "level": 20,
      "moves": [
-      "MOVE_SLUDGE_BOMB",
-      "MOVE_POISON_STING",
       "MOVE_HIDDEN_POWER",
-      "MOVE_TOXIC"
+      "MOVE_FOCUS_PUNCH",
+      "MOVE_THUNDERBOLT",
+      "MOVE_ICE_BEAM"
      ],
      "ability": "Poison Point",
      "item": "Leftovers",
-     "nature": "Adamant",
+     "nature": "Mild",
      "evs": {
-      "hp": 124,
-      "atk": 84,
-      "spa": 84,
-      "spe": 216
+      "hp": 200,
+      "atk": 56,
+      "spa": 252
      },
-     "set_name": "learnset-derived",
-     "set_source": "derived from the ROM learnset (no tier-dex entry)",
-     "notes": [],
+     "set_name": "SubPunch",
+     "set_source": "gen3_movesets.json (Nidoking set)",
+     "notes": [
+      "ability ? -> POISON_POINT (not a SPECIES_NIDORINO ability)"
+     ],
      "ivs": null,
      "hp_type": null,
      "why_available": "evolves from Nidoran M at Lv16",
@@ -6592,25 +7103,27 @@
      "species": "SPECIES_PIDGEOTTO",
      "level": 20,
      "moves": [
-      "MOVE_HIDDEN_POWER",
+      "MOVE_DOUBLE_EDGE",
+      "MOVE_QUICK_ATTACK",
       "MOVE_AERIAL_ACE",
-      "MOVE_MUD_SLAP",
-      "MOVE_TOXIC"
+      "MOVE_HIDDEN_POWER"
      ],
      "ability": "Keen Eye",
-     "item": "Leftovers",
-     "nature": "Adamant",
+     "item": "Choice Band",
+     "nature": "Jolly",
      "evs": {
-      "hp": 124,
-      "atk": 84,
-      "spa": 84,
-      "spe": 216
+      "atk": 252,
+      "def": 4,
+      "spe": 252
      },
-     "set_name": "learnset-derived",
-     "set_source": "derived from the ROM learnset (no tier-dex entry)",
-     "notes": [],
+     "set_name": "All-out Attacker",
+     "set_source": "gen3_movesets.json (Pidgeot set)",
+     "notes": [
+      "Hidden Power type Ground dropped: trainerproc has no HP-type field in the .party format",
+      "ability ? -> KEEN_EYE (not a SPECIES_PIDGEOTTO ability)"
+     ],
      "ivs": null,
-     "hp_type": null,
+     "hp_type": "Ground",
      "why_available": "evolves from Pidgey at Lv18",
      "tier": "PU",
      "flagged": false
@@ -7057,24 +7570,27 @@
      "species": "SPECIES_ARON",
      "level": 15,
      "moves": [
-      "MOVE_ROCK_SLIDE",
-      "MOVE_ROCK_TOMB",
       "MOVE_HIDDEN_POWER",
-      "MOVE_TOXIC"
+      "MOVE_IRON_TAIL",
+      "MOVE_EARTHQUAKE",
+      "MOVE_DOUBLE_EDGE"
      ],
      "ability": "Sturdy",
      "item": "Choice Band",
      "nature": "Adamant",
      "evs": {
-      "hp": 4,
+      "hp": 252,
       "atk": 252,
-      "spe": 252
+      "spe": 4
      },
-     "set_name": "learnset-derived",
-     "set_source": "derived from the ROM learnset (no tier-dex entry)",
-     "notes": [],
+     "set_name": "Choice Band",
+     "set_source": "gen3_movesets.json (Lairon set)",
+     "notes": [
+      "Hidden Power type Rock dropped: trainerproc has no HP-type field in the .party format",
+      "ability ? -> STURDY (not a SPECIES_ARON ability)"
+     ],
      "ivs": null,
-     "hp_type": null,
+     "hp_type": "Rock",
      "why_available": "wild / special acquisition",
      "tier": "LC",
      "flagged": false
@@ -7147,21 +7663,23 @@
      "level": 16,
      "moves": [
       "MOVE_EARTHQUAKE",
+      "MOVE_SWORDS_DANCE",
       "MOVE_ROCK_SLIDE",
-      "MOVE_HIDDEN_POWER",
-      "MOVE_TOXIC"
+      "MOVE_HIDDEN_POWER"
      ],
      "ability": "Lightning Rod",
-     "item": "Choice Band",
+     "item": "Leftovers",
      "nature": "Adamant",
      "evs": {
-      "hp": 4,
-      "atk": 252,
-      "spe": 252
+      "hp": 212,
+      "atk": 122,
+      "spe": 176
      },
-     "set_name": "learnset-derived",
-     "set_source": "derived from the ROM learnset (no tier-dex entry)",
-     "notes": [],
+     "set_name": "Substitute",
+     "set_source": "gen3_movesets.json (Rhydon set)",
+     "notes": [
+      "ability ? -> LIGHTNING_ROD (not a SPECIES_RHYHORN ability)"
+     ],
      "ivs": null,
      "hp_type": null,
      "why_available": "wild / special acquisition",
@@ -7179,24 +7697,28 @@
      "species": "SPECIES_PARAS",
      "level": 13,
      "moves": [
-      "MOVE_GIGA_DRAIN",
       "MOVE_SOLAR_BEAM",
-      "MOVE_HIDDEN_POWER",
-      "MOVE_TOXIC"
+      "MOVE_SWORDS_DANCE",
+      "MOVE_SLUDGE_BOMB",
+      "MOVE_HIDDEN_POWER"
      ],
      "ability": "Effect Spore",
      "item": "Leftovers",
-     "nature": "Timid",
+     "nature": "Adamant",
      "evs": {
-      "hp": 4,
-      "spa": 252,
-      "spe": 252
+      "hp": 252,
+      "atk": 252,
+      "spe": 4
      },
-     "set_name": "learnset-derived",
-     "set_source": "derived from the ROM learnset (no tier-dex entry)",
-     "notes": [],
+     "set_name": "Swords Dance",
+     "set_source": "gen3_movesets.json (Parasect set)",
+     "notes": [
+      "Spore -> Solar Beam (level-up move needs Lv25)",
+      "Hidden Power type Rock dropped: trainerproc has no HP-type field in the .party format",
+      "ability ? -> EFFECT_SPORE (not a SPECIES_PARAS ability)"
+     ],
      "ivs": null,
-     "hp_type": null,
+     "hp_type": "Rock",
      "why_available": "wild / special acquisition",
      "tier": "LC",
      "flagged": false
@@ -7205,22 +7727,26 @@
      "species": "SPECIES_VENONAT",
      "level": 13,
      "moves": [
-      "MOVE_SLUDGE_BOMB",
+      "MOVE_SOLAR_BEAM",
+      "MOVE_DOUBLE_EDGE",
       "MOVE_HIDDEN_POWER",
-      "MOVE_GIGA_DRAIN",
-      "MOVE_TOXIC"
+      "MOVE_SLUDGE_BOMB"
      ],
      "ability": "Compound Eyes",
      "item": "Leftovers",
-     "nature": "Timid",
+     "nature": "Jolly",
      "evs": {
-      "hp": 4,
-      "spa": 252,
+      "hp": 252,
+      "def": 4,
       "spe": 252
      },
-     "set_name": "learnset-derived",
-     "set_source": "derived from the ROM learnset (no tier-dex entry)",
-     "notes": [],
+     "set_name": "Lead Support",
+     "set_source": "gen3_movesets.json (Venomoth set)",
+     "notes": [
+      "Sleep Powder -> Solar Beam (level-up move needs Lv36)",
+      "Baton Pass -> Double Edge (egg or special-case only)",
+      "ability ? -> COMPOUND_EYES (not a SPECIES_VENONAT ability)"
+     ],
      "ivs": null,
      "hp_type": null,
      "why_available": "wild / special acquisition",
@@ -7231,25 +7757,28 @@
      "species": "SPECIES_NINCADA",
      "level": 13,
      "moves": [
-      "MOVE_LEECH_LIFE",
-      "MOVE_MUD_SLAP",
+      "MOVE_SOLAR_BEAM",
+      "MOVE_AERIAL_ACE",
       "MOVE_HIDDEN_POWER",
-      "MOVE_TOXIC"
+      "MOVE_SHADOW_BALL"
      ],
      "ability": "Compound Eyes",
-     "item": "Leftovers",
+     "item": "Choice Band",
      "nature": "Adamant",
      "evs": {
-      "hp": 124,
-      "atk": 84,
-      "spa": 84,
-      "spe": 216
+      "hp": 60,
+      "atk": 252,
+      "spe": 196
      },
-     "set_name": "learnset-derived",
-     "set_source": "derived from the ROM learnset (no tier-dex entry)",
-     "notes": [],
+     "set_name": "All-out Attacker",
+     "set_source": "gen3_movesets.json (Ninjask set)",
+     "notes": [
+      "Silver Wind -> Solar Beam (egg or special-case only)",
+      "Hidden Power type Rock dropped: trainerproc has no HP-type field in the .party format",
+      "ability ? -> COMPOUND_EYES (not a SPECIES_NINCADA ability)"
+     ],
      "ivs": null,
-     "hp_type": null,
+     "hp_type": "Rock",
      "why_available": "wild / special acquisition",
      "tier": "LC",
      "flagged": false
@@ -7265,25 +7794,28 @@
      "species": "SPECIES_NINCADA",
      "level": 14,
      "moves": [
-      "MOVE_LEECH_LIFE",
-      "MOVE_MUD_SLAP",
+      "MOVE_SOLAR_BEAM",
+      "MOVE_AERIAL_ACE",
       "MOVE_HIDDEN_POWER",
-      "MOVE_TOXIC"
+      "MOVE_SHADOW_BALL"
      ],
      "ability": "Compound Eyes",
-     "item": "Leftovers",
+     "item": "Choice Band",
      "nature": "Adamant",
      "evs": {
-      "hp": 124,
-      "atk": 84,
-      "spa": 84,
-      "spe": 216
+      "hp": 60,
+      "atk": 252,
+      "spe": 196
      },
-     "set_name": "learnset-derived",
-     "set_source": "derived from the ROM learnset (no tier-dex entry)",
-     "notes": [],
+     "set_name": "All-out Attacker",
+     "set_source": "gen3_movesets.json (Ninjask set)",
+     "notes": [
+      "Silver Wind -> Solar Beam (egg or special-case only)",
+      "Hidden Power type Rock dropped: trainerproc has no HP-type field in the .party format",
+      "ability ? -> COMPOUND_EYES (not a SPECIES_NINCADA ability)"
+     ],
      "ivs": null,
-     "hp_type": null,
+     "hp_type": "Rock",
      "why_available": "wild / special acquisition",
      "tier": "LC",
      "flagged": false
@@ -7292,24 +7824,28 @@
      "species": "SPECIES_PARAS",
      "level": 14,
      "moves": [
-      "MOVE_GIGA_DRAIN",
       "MOVE_SOLAR_BEAM",
-      "MOVE_HIDDEN_POWER",
-      "MOVE_TOXIC"
+      "MOVE_SWORDS_DANCE",
+      "MOVE_SLUDGE_BOMB",
+      "MOVE_HIDDEN_POWER"
      ],
      "ability": "Effect Spore",
      "item": "Leftovers",
-     "nature": "Timid",
+     "nature": "Adamant",
      "evs": {
-      "hp": 4,
-      "spa": 252,
-      "spe": 252
+      "hp": 252,
+      "atk": 252,
+      "spe": 4
      },
-     "set_name": "learnset-derived",
-     "set_source": "derived from the ROM learnset (no tier-dex entry)",
-     "notes": [],
+     "set_name": "Swords Dance",
+     "set_source": "gen3_movesets.json (Parasect set)",
+     "notes": [
+      "Spore -> Solar Beam (level-up move needs Lv25)",
+      "Hidden Power type Rock dropped: trainerproc has no HP-type field in the .party format",
+      "ability ? -> EFFECT_SPORE (not a SPECIES_PARAS ability)"
+     ],
      "ivs": null,
-     "hp_type": null,
+     "hp_type": "Rock",
      "why_available": "wild / special acquisition",
      "tier": "LC",
      "flagged": false
@@ -7325,24 +7861,27 @@
      "species": "SPECIES_GEODUDE",
      "level": 13,
      "moves": [
-      "MOVE_EARTHQUAKE",
       "MOVE_ROCK_SLIDE",
-      "MOVE_HIDDEN_POWER",
-      "MOVE_TOXIC"
+      "MOVE_EARTHQUAKE",
+      "MOVE_DOUBLE_EDGE",
+      "MOVE_HIDDEN_POWER"
      ],
      "ability": "Rock Head",
      "item": "Choice Band",
      "nature": "Adamant",
      "evs": {
-      "hp": 4,
+      "hp": 212,
       "atk": 252,
-      "spe": 252
+      "spe": 44
      },
-     "set_name": "learnset-derived",
-     "set_source": "derived from the ROM learnset (no tier-dex entry)",
-     "notes": [],
+     "set_name": "Choice Band",
+     "set_source": "gen3_movesets.json (Graveler set)",
+     "notes": [
+      "Hidden Power type Bug dropped: trainerproc has no HP-type field in the .party format",
+      "ability ? -> ROCK_HEAD (not a SPECIES_GEODUDE ability)"
+     ],
      "ivs": null,
-     "hp_type": null,
+     "hp_type": "Bug",
      "why_available": "wild / special acquisition",
      "tier": "LC",
      "flagged": false
@@ -7377,24 +7916,27 @@
      "species": "SPECIES_ARON",
      "level": 13,
      "moves": [
-      "MOVE_ROCK_SLIDE",
-      "MOVE_ROCK_TOMB",
       "MOVE_HIDDEN_POWER",
-      "MOVE_TOXIC"
+      "MOVE_TOXIC",
+      "MOVE_ROAR",
+      "MOVE_PROTECT"
      ],
      "ability": "Sturdy",
-     "item": "Choice Band",
-     "nature": "Adamant",
+     "item": "Leftovers",
+     "nature": "Careful",
      "evs": {
-      "hp": 4,
-      "atk": 252,
-      "spe": 252
+      "hp": 252,
+      "atk": 4,
+      "spd": 252
      },
-     "set_name": "learnset-derived",
-     "set_source": "derived from the ROM learnset (no tier-dex entry)",
-     "notes": [],
+     "set_name": "Specially Defensive",
+     "set_source": "gen3_movesets.json (Lairon set)",
+     "notes": [
+      "Hidden Power type Rock dropped: trainerproc has no HP-type field in the .party format",
+      "ability ? -> STURDY (not a SPECIES_ARON ability)"
+     ],
      "ivs": null,
-     "hp_type": null,
+     "hp_type": "Rock",
      "why_available": "wild / special acquisition",
      "tier": "LC",
      "flagged": false
@@ -7419,21 +7961,24 @@
      "species": "SPECIES_CLEFFA",
      "level": 13,
      "moves": [
-      "MOVE_HIDDEN_POWER",
-      "MOVE_FLAMETHROWER",
-      "MOVE_TOXIC",
-      "MOVE_PSYCHIC"
+      "MOVE_THUNDER_WAVE",
+      "MOVE_ENCORE",
+      "MOVE_SEISMIC_TOSS",
+      "MOVE_SOFT_BOILED"
      ],
      "ability": "Cute Charm",
      "item": "Leftovers",
-     "nature": "Bold",
+     "nature": "Calm",
      "evs": {
       "hp": 252,
-      "def": 252
+      "def": 240,
+      "spd": 16
      },
-     "set_name": "learnset-derived",
-     "set_source": "derived from the ROM learnset (no tier-dex entry)",
-     "notes": [],
+     "set_name": "Anti-Sweeper",
+     "set_source": "gen3_movesets.json (Clefable set)",
+     "notes": [
+      "ability ? -> CUTE_CHARM (not a SPECIES_CLEFFA ability)"
+     ],
      "ivs": null,
      "hp_type": null,
      "why_available": "wild / special acquisition",
@@ -7789,22 +8334,23 @@
      "level": 16,
      "moves": [
       "MOVE_SLUDGE_BOMB",
-      "MOVE_POISON_STING",
-      "MOVE_HIDDEN_POWER",
-      "MOVE_TOXIC"
+      "MOVE_EARTHQUAKE",
+      "MOVE_ROCK_SLIDE",
+      "MOVE_SLEEP_TALK"
      ],
      "ability": "Intimidate",
-     "item": "Leftovers",
-     "nature": "Adamant",
+     "item": "Choice Band",
+     "nature": "Jolly",
      "evs": {
-      "hp": 124,
-      "atk": 84,
-      "spa": 84,
-      "spe": 216
+      "atk": 252,
+      "def": 4,
+      "spe": 252
      },
-     "set_name": "learnset-derived",
-     "set_source": "derived from the ROM learnset (no tier-dex entry)",
-     "notes": [],
+     "set_name": "Choice Band",
+     "set_source": "gen3_movesets.json (Arbok set)",
+     "notes": [
+      "ability ? -> INTIMIDATE (not a SPECIES_EKANS ability)"
+     ],
      "ivs": null,
      "hp_type": null,
      "why_available": "wild / special acquisition",
@@ -7852,22 +8398,25 @@
      "species": "SPECIES_DROWZEE",
      "level": 13,
      "moves": [
-      "MOVE_PSYCHIC",
-      "MOVE_DREAM_EATER",
-      "MOVE_HIDDEN_POWER",
-      "MOVE_TOXIC"
+      "MOVE_SEISMIC_TOSS",
+      "MOVE_THUNDER_WAVE",
+      "MOVE_FOCUS_PUNCH",
+      "MOVE_REFLECT"
      ],
      "ability": "Insomnia",
      "item": "Leftovers",
-     "nature": "Timid",
+     "nature": "Bold",
      "evs": {
-      "hp": 4,
-      "spa": 252,
-      "spe": 252
+      "hp": 252,
+      "def": 192,
+      "spe": 64
      },
-     "set_name": "learnset-derived",
-     "set_source": "derived from the ROM learnset (no tier-dex entry)",
-     "notes": [],
+     "set_name": "Support",
+     "set_source": "gen3_movesets.json (Hypno set)",
+     "notes": [
+      "Wish -> Focus Punch (cannot learn)",
+      "ability ? -> INSOMNIA (not a SPECIES_DROWZEE ability)"
+     ],
      "ivs": null,
      "hp_type": null,
      "why_available": "wild / special acquisition",
@@ -7914,21 +8463,23 @@
      "level": 15,
      "moves": [
       "MOVE_EARTHQUAKE",
+      "MOVE_SWORDS_DANCE",
       "MOVE_ROCK_SLIDE",
-      "MOVE_HIDDEN_POWER",
-      "MOVE_TOXIC"
+      "MOVE_HIDDEN_POWER"
      ],
      "ability": "Lightning Rod",
-     "item": "Choice Band",
+     "item": "Leftovers",
      "nature": "Adamant",
      "evs": {
-      "hp": 4,
-      "atk": 252,
-      "spe": 252
+      "hp": 212,
+      "atk": 122,
+      "spe": 176
      },
-     "set_name": "learnset-derived",
-     "set_source": "derived from the ROM learnset (no tier-dex entry)",
-     "notes": [],
+     "set_name": "Substitute",
+     "set_source": "gen3_movesets.json (Rhydon set)",
+     "notes": [
+      "ability ? -> LIGHTNING_ROD (not a SPECIES_RHYHORN ability)"
+     ],
      "ivs": null,
      "hp_type": null,
      "why_available": "wild / special acquisition",
@@ -7939,24 +8490,27 @@
      "species": "SPECIES_ARON",
      "level": 14,
      "moves": [
-      "MOVE_ROCK_SLIDE",
-      "MOVE_ROCK_TOMB",
       "MOVE_HIDDEN_POWER",
-      "MOVE_TOXIC"
+      "MOVE_TOXIC",
+      "MOVE_ROAR",
+      "MOVE_PROTECT"
      ],
      "ability": "Sturdy",
-     "item": "Choice Band",
-     "nature": "Adamant",
+     "item": "Leftovers",
+     "nature": "Careful",
      "evs": {
-      "hp": 4,
-      "atk": 252,
-      "spe": 252
+      "hp": 252,
+      "atk": 4,
+      "spd": 252
      },
-     "set_name": "learnset-derived",
-     "set_source": "derived from the ROM learnset (no tier-dex entry)",
-     "notes": [],
+     "set_name": "Specially Defensive",
+     "set_source": "gen3_movesets.json (Lairon set)",
+     "notes": [
+      "Hidden Power type Rock dropped: trainerproc has no HP-type field in the .party format",
+      "ability ? -> STURDY (not a SPECIES_ARON ability)"
+     ],
      "ivs": null,
-     "hp_type": null,
+     "hp_type": "Rock",
      "why_available": "wild / special acquisition",
      "tier": "LC",
      "flagged": false
@@ -8028,22 +8582,25 @@
      "species": "SPECIES_DROWZEE",
      "level": 15,
      "moves": [
-      "MOVE_PSYCHIC",
-      "MOVE_DREAM_EATER",
-      "MOVE_HIDDEN_POWER",
-      "MOVE_TOXIC"
+      "MOVE_SEISMIC_TOSS",
+      "MOVE_THUNDER_WAVE",
+      "MOVE_FOCUS_PUNCH",
+      "MOVE_REFLECT"
      ],
      "ability": "Insomnia",
      "item": "Leftovers",
-     "nature": "Timid",
+     "nature": "Bold",
      "evs": {
-      "hp": 4,
-      "spa": 252,
-      "spe": 252
+      "hp": 252,
+      "def": 192,
+      "spe": 64
      },
-     "set_name": "learnset-derived",
-     "set_source": "derived from the ROM learnset (no tier-dex entry)",
-     "notes": [],
+     "set_name": "Support",
+     "set_source": "gen3_movesets.json (Hypno set)",
+     "notes": [
+      "Wish -> Focus Punch (cannot learn)",
+      "ability ? -> INSOMNIA (not a SPECIES_DROWZEE ability)"
+     ],
      "ivs": null,
      "hp_type": null,
      "why_available": "wild / special acquisition",
@@ -8327,23 +8884,24 @@
      "species": "SPECIES_SPINDA",
      "level": 17,
      "moves": [
-      "MOVE_HIDDEN_POWER",
-      "MOVE_BODY_SLAM",
-      "MOVE_ROCK_SLIDE",
-      "MOVE_TOXIC"
+      "MOVE_DOUBLE_EDGE",
+      "MOVE_SHADOW_BALL",
+      "MOVE_FOCUS_PUNCH",
+      "MOVE_MEGA_KICK"
      ],
      "ability": "Own Tempo",
-     "item": "Leftovers",
-     "nature": "Adamant",
+     "item": "Choice Band",
+     "nature": "Jolly",
      "evs": {
-      "hp": 124,
-      "atk": 84,
-      "spa": 84,
-      "spe": 216
+      "hp": 4,
+      "atk": 252,
+      "spe": 252
      },
-     "set_name": "learnset-derived",
-     "set_source": "derived from the ROM learnset (no tier-dex entry)",
-     "notes": [],
+     "set_name": "TrickBand",
+     "set_source": "gen3_movesets.json (Spinda set)",
+     "notes": [
+      "Trick -> Mega Kick (egg or special-case only)"
+     ],
      "ivs": null,
      "hp_type": null,
      "why_available": "wild / special acquisition",
@@ -8382,25 +8940,28 @@
      "species": "SPECIES_ZIGZAGOON",
      "level": 17,
      "moves": [
+      "MOVE_RETURN",
+      "MOVE_SHADOW_BALL",
       "MOVE_HIDDEN_POWER",
-      "MOVE_BODY_SLAM",
-      "MOVE_SURF",
-      "MOVE_TOXIC"
+      "MOVE_BLIZZARD"
      ],
      "ability": "Pickup",
-     "item": "Leftovers",
+     "item": "Choice Band",
      "nature": "Adamant",
      "evs": {
-      "hp": 124,
-      "atk": 84,
-      "spa": 84,
-      "spe": 216
+      "hp": 4,
+      "atk": 252,
+      "spe": 252
      },
-     "set_name": "learnset-derived",
-     "set_source": "derived from the ROM learnset (no tier-dex entry)",
-     "notes": [],
+     "set_name": "Choice Band",
+     "set_source": "gen3_movesets.json (Linoone set)",
+     "notes": [
+      "Trick -> Blizzard (egg or special-case only)",
+      "Hidden Power type Ground dropped: trainerproc has no HP-type field in the .party format",
+      "ability ? -> PICKUP (not a SPECIES_ZIGZAGOON ability)"
+     ],
      "ivs": null,
-     "hp_type": null,
+     "hp_type": "Ground",
      "why_available": "wild / special acquisition",
      "tier": "PU",
      "flagged": false
@@ -8409,25 +8970,28 @@
      "species": "SPECIES_HOPPIP",
      "level": 17,
      "moves": [
-      "MOVE_GIGA_DRAIN",
-      "MOVE_AERIAL_ACE",
       "MOVE_HIDDEN_POWER",
-      "MOVE_TOXIC"
+      "MOVE_SWORDS_DANCE",
+      "MOVE_SOLAR_BEAM",
+      "MOVE_SLEEP_POWDER"
      ],
      "ability": "Chlorophyll",
      "item": "Leftovers",
-     "nature": "Adamant",
+     "nature": "Jolly",
      "evs": {
-      "hp": 124,
-      "atk": 84,
-      "spa": 84,
-      "spe": 216
+      "hp": 148,
+      "atk": 140,
+      "spe": 220
      },
-     "set_name": "learnset-derived",
-     "set_source": "derived from the ROM learnset (no tier-dex entry)",
-     "notes": [],
+     "set_name": "Offensive",
+     "set_source": "gen3_movesets.json (Jumpluff set)",
+     "notes": [
+      "Leech Seed -> Solar Beam (level-up move needs Lv20)",
+      "Hidden Power type Flying dropped: trainerproc has no HP-type field in the .party format",
+      "ability ? -> CHLOROPHYLL (not a SPECIES_HOPPIP ability)"
+     ],
      "ivs": null,
-     "hp_type": null,
+     "hp_type": "Flying",
      "why_available": "wild / special acquisition",
      "tier": "LC",
      "flagged": false
@@ -8436,22 +9000,21 @@
      "species": "SPECIES_AIPOM",
      "level": 17,
      "moves": [
-      "MOVE_HIDDEN_POWER",
-      "MOVE_BODY_SLAM",
-      "MOVE_THUNDERBOLT",
-      "MOVE_TOXIC"
+      "MOVE_DOUBLE_EDGE",
+      "MOVE_SHADOW_BALL",
+      "MOVE_THUNDER_WAVE",
+      "MOVE_FOCUS_PUNCH"
      ],
-     "ability": "Run Away",
-     "item": "Leftovers",
+     "ability": "Pickup",
+     "item": "Choice Band",
      "nature": "Adamant",
      "evs": {
-      "hp": 124,
-      "atk": 84,
-      "spa": 84,
-      "spe": 216
+      "hp": 4,
+      "atk": 252,
+      "spe": 252
      },
-     "set_name": "learnset-derived",
-     "set_source": "derived from the ROM learnset (no tier-dex entry)",
+     "set_name": "Choice Band",
+     "set_source": "gen3_movesets.json (Aipom set)",
      "notes": [],
      "ivs": null,
      "hp_type": null,
@@ -8463,24 +9026,27 @@
      "species": "SPECIES_GEODUDE",
      "level": 17,
      "moves": [
-      "MOVE_EARTHQUAKE",
       "MOVE_ROCK_SLIDE",
-      "MOVE_HIDDEN_POWER",
-      "MOVE_TOXIC"
+      "MOVE_EARTHQUAKE",
+      "MOVE_DOUBLE_EDGE",
+      "MOVE_HIDDEN_POWER"
      ],
      "ability": "Rock Head",
      "item": "Choice Band",
      "nature": "Adamant",
      "evs": {
-      "hp": 4,
+      "hp": 212,
       "atk": 252,
-      "spe": 252
+      "spe": 44
      },
-     "set_name": "learnset-derived",
-     "set_source": "derived from the ROM learnset (no tier-dex entry)",
-     "notes": [],
+     "set_name": "Choice Band",
+     "set_source": "gen3_movesets.json (Graveler set)",
+     "notes": [
+      "Hidden Power type Bug dropped: trainerproc has no HP-type field in the .party format",
+      "ability ? -> ROCK_HEAD (not a SPECIES_GEODUDE ability)"
+     ],
      "ivs": null,
-     "hp_type": null,
+     "hp_type": "Bug",
      "why_available": "wild / special acquisition",
      "tier": "LC",
      "flagged": false
@@ -8519,10 +9085,24 @@
     {
      "species": "SPECIES_MANKEY",
      "level": 6,
-     "simple": true,
-     "set_name": "level-up moves",
-     "set_source": "opening route",
-     "notes": [],
+     "moves": [
+      "MOVE_FOCUS_PUNCH",
+      "MOVE_HIDDEN_POWER",
+      "MOVE_ROCK_SLIDE",
+      "MOVE_ENDURE"
+     ],
+     "ability": "Vital Spirit",
+     "item": "",
+     "nature": "Hardy",
+     "evs": {},
+     "set_name": "Substitute + Reversal",
+     "set_source": "gen3_movesets.json; opening route: moves only",
+     "notes": [
+      "Reversal -> Focus Punch (egg or special-case only)",
+      "Hidden Power type Ghost dropped: trainerproc has no HP-type field in the .party format"
+     ],
+     "ivs": null,
+     "hp_type": null,
      "why_available": "wild / special acquisition",
      "tier": "LC",
      "flagged": false
@@ -8530,10 +9110,23 @@
     {
      "species": "SPECIES_EKANS",
      "level": 6,
-     "simple": true,
-     "set_name": "level-up moves",
-     "set_source": "opening route",
-     "notes": [],
+     "moves": [
+      "MOVE_SLUDGE_BOMB",
+      "MOVE_EARTHQUAKE",
+      "MOVE_ROCK_SLIDE",
+      "MOVE_SLEEP_TALK"
+     ],
+     "ability": "Intimidate",
+     "item": "",
+     "nature": "Hardy",
+     "evs": {},
+     "set_name": "Choice Band",
+     "set_source": "gen3_movesets.json (Arbok set); opening route: moves only",
+     "notes": [
+      "ability ? -> INTIMIDATE (not a SPECIES_EKANS ability)"
+     ],
+     "ivs": null,
+     "hp_type": null,
      "why_available": "wild / special acquisition",
      "tier": "LC",
      "flagged": false
@@ -8541,10 +9134,25 @@
     {
      "species": "SPECIES_GROWLITHE",
      "level": 6,
-     "simple": true,
-     "set_name": "level-up moves",
-     "set_source": "opening route",
-     "notes": [],
+     "moves": [
+      "MOVE_OVERHEAT",
+      "MOVE_IRON_TAIL",
+      "MOVE_HIDDEN_POWER",
+      "MOVE_TOXIC"
+     ],
+     "ability": "Intimidate",
+     "item": "",
+     "nature": "Hardy",
+     "evs": {},
+     "set_name": "Choice Band",
+     "set_source": "gen3_movesets.json (Arcanine set); opening route: moves only",
+     "notes": [
+      "Extreme Speed -> Overheat (cannot learn)",
+      "Hidden Power type Ghost dropped: trainerproc has no HP-type field in the .party format",
+      "ability ? -> INTIMIDATE (not a SPECIES_GROWLITHE ability)"
+     ],
+     "ivs": null,
+     "hp_type": null,
      "why_available": "wild / special acquisition",
      "tier": "LC",
      "flagged": false
@@ -8552,10 +9160,26 @@
     {
      "species": "SPECIES_VULPIX",
      "level": 6,
-     "simple": true,
-     "set_name": "level-up moves",
-     "set_source": "opening route",
-     "notes": [],
+     "moves": [
+      "MOVE_FIRE_BLAST",
+      "MOVE_OVERHEAT",
+      "MOVE_HIDDEN_POWER",
+      "MOVE_IRON_TAIL"
+     ],
+     "ability": "Flash Fire",
+     "item": "",
+     "nature": "Hardy",
+     "evs": {},
+     "set_name": "Grudge",
+     "set_source": "gen3_movesets.json (Ninetales set); opening route: moves only",
+     "notes": [
+      "Grudge -> Overheat (level-up move needs Lv37)",
+      "Will O Wisp -> Iron Tail (level-up move needs Lv17)",
+      "Hidden Power type Grass dropped: trainerproc has no HP-type field in the .party format",
+      "ability ? -> FLASH_FIRE (not a SPECIES_VULPIX ability)"
+     ],
+     "ivs": null,
+     "hp_type": null,
      "why_available": "wild / special acquisition",
      "tier": "LC",
      "flagged": false
@@ -8563,10 +9187,23 @@
     {
      "species": "SPECIES_MEOWTH",
      "level": 6,
-     "simple": true,
-     "set_name": "level-up moves",
-     "set_source": "opening route",
-     "notes": [],
+     "moves": [
+      "MOVE_THUNDER",
+      "MOVE_DOUBLE_EDGE",
+      "MOVE_SHADOW_BALL",
+      "MOVE_TAUNT"
+     ],
+     "ability": "Pickup",
+     "item": "",
+     "nature": "Hardy",
+     "evs": {},
+     "set_name": "Lead",
+     "set_source": "gen3_movesets.json; opening route: moves only",
+     "notes": [
+      "Fake Out -> Thunder (level-up move needs Lv50)"
+     ],
+     "ivs": null,
+     "hp_type": null,
      "why_available": "wild / special acquisition",
      "tier": "LC",
      "flagged": false
@@ -8574,10 +9211,26 @@
     {
      "species": "SPECIES_SPEAROW",
      "level": 6,
-     "simple": true,
-     "set_name": "level-up moves",
-     "set_source": "opening route",
-     "notes": [],
+     "moves": [
+      "MOVE_DOUBLE_EDGE",
+      "MOVE_SECRET_POWER",
+      "MOVE_RETURN",
+      "MOVE_HIDDEN_POWER"
+     ],
+     "ability": "Keen Eye",
+     "item": "",
+     "nature": "Hardy",
+     "evs": {},
+     "set_name": "Choice Band",
+     "set_source": "gen3_movesets.json (Fearow set); opening route: moves only",
+     "notes": [
+      "Quick Attack -> Double Edge (egg or special-case only)",
+      "Drill Peck -> Secret Power (level-up move needs Lv37)",
+      "Hidden Power type Ground dropped: trainerproc has no HP-type field in the .party format",
+      "ability ? -> KEEN_EYE (not a SPECIES_SPEAROW ability)"
+     ],
+     "ivs": null,
+     "hp_type": null,
      "why_available": "wild / special acquisition",
      "tier": "LC",
      "flagged": false
@@ -8592,10 +9245,24 @@
     {
      "species": "SPECIES_TAILLOW",
      "level": 4,
-     "simple": true,
-     "set_name": "level-up moves",
-     "set_source": "opening route",
-     "notes": [],
+     "moves": [
+      "MOVE_AERIAL_ACE",
+      "MOVE_RETURN",
+      "MOVE_HIDDEN_POWER",
+      "MOVE_FACADE"
+     ],
+     "ability": "Guts",
+     "item": "",
+     "nature": "Hardy",
+     "evs": {},
+     "set_name": "Choice Band",
+     "set_source": "gen3_movesets.json (Swellow set); opening route: moves only",
+     "notes": [
+      "Hidden Power type Fighting dropped: trainerproc has no HP-type field in the .party format",
+      "ability ? -> GUTS (not a SPECIES_TAILLOW ability)"
+     ],
+     "ivs": null,
+     "hp_type": null,
      "why_available": "wild / special acquisition",
      "tier": "LC",
      "flagged": false
@@ -8603,10 +9270,25 @@
     {
      "species": "SPECIES_POOCHYENA",
      "level": 4,
-     "simple": true,
-     "set_name": "level-up moves",
-     "set_source": "opening route",
-     "notes": [],
+     "moves": [
+      "MOVE_IRON_TAIL",
+      "MOVE_ROAR",
+      "MOVE_DOUBLE_EDGE",
+      "MOVE_TOXIC"
+     ],
+     "ability": "Run Away",
+     "item": "",
+     "nature": "Hardy",
+     "evs": {},
+     "set_name": "Cleric Phazer",
+     "set_source": "gen3_movesets.json (Mightyena set); opening route: moves only",
+     "notes": [
+      "Heal Bell -> Iron Tail (cannot learn)",
+      "Crunch -> Double Edge (level-up move needs Lv41)",
+      "ability ? -> RUN_AWAY (not a SPECIES_POOCHYENA ability)"
+     ],
+     "ivs": null,
+     "hp_type": null,
      "why_available": "wild / special acquisition",
      "tier": "LC",
      "flagged": false
@@ -8621,10 +9303,23 @@
     {
      "species": "SPECIES_WINGULL",
      "level": 6,
-     "simple": true,
-     "set_name": "level-up moves",
-     "set_source": "opening route",
-     "notes": [],
+     "moves": [
+      "MOVE_SURF",
+      "MOVE_ICE_BEAM",
+      "MOVE_REST",
+      "MOVE_SLEEP_TALK"
+     ],
+     "ability": "Keen Eye",
+     "item": "",
+     "nature": "Hardy",
+     "evs": {},
+     "set_name": "Defensive",
+     "set_source": "gen3_movesets.json (Pelipper set); opening route: moves only",
+     "notes": [
+      "ability ? -> KEEN_EYE (not a SPECIES_WINGULL ability)"
+     ],
+     "ivs": null,
+     "hp_type": null,
      "why_available": "wild / special acquisition",
      "tier": "LC",
      "flagged": false
@@ -8632,10 +9327,23 @@
     {
      "species": "SPECIES_WHISMUR",
      "level": 6,
-     "simple": true,
-     "set_name": "level-up moves",
-     "set_source": "opening route",
-     "notes": [],
+     "moves": [
+      "MOVE_RETURN",
+      "MOVE_SHADOW_BALL",
+      "MOVE_EARTHQUAKE",
+      "MOVE_FIRE_BLAST"
+     ],
+     "ability": "Soundproof",
+     "item": "",
+     "nature": "Hardy",
+     "evs": {},
+     "set_name": "Baton Pass Recipient",
+     "set_source": "gen3_movesets.json (Loudred set); opening route: moves only",
+     "notes": [
+      "ability ? -> SOUNDPROOF (not a SPECIES_WHISMUR ability)"
+     ],
+     "ivs": null,
+     "hp_type": null,
      "why_available": "wild / special acquisition",
      "tier": "LC",
      "flagged": false
@@ -8643,10 +9351,25 @@
     {
      "species": "SPECIES_ELECTRIKE",
      "level": 6,
-     "simple": true,
-     "set_name": "level-up moves",
-     "set_source": "opening route",
-     "notes": [],
+     "moves": [
+      "MOVE_THUNDERBOLT",
+      "MOVE_IRON_TAIL",
+      "MOVE_THUNDER",
+      "MOVE_HIDDEN_POWER"
+     ],
+     "ability": "Static",
+     "item": "",
+     "nature": "Hardy",
+     "evs": {},
+     "set_name": "Special Sweeper",
+     "set_source": "gen3_movesets.json (Manectric set); opening route: moves only",
+     "notes": [
+      "Crunch -> Thunder (egg or special-case only)",
+      "Hidden Power type Ice dropped: trainerproc has no HP-type field in the .party format",
+      "ability ? -> STATIC (not a SPECIES_ELECTRIKE ability)"
+     ],
+     "ivs": null,
+     "hp_type": null,
      "why_available": "wild / special acquisition",
      "tier": "LC",
      "flagged": false
@@ -8654,10 +9377,25 @@
     {
      "species": "SPECIES_CACNEA",
      "level": 7,
-     "simple": true,
-     "set_name": "level-up moves",
-     "set_source": "opening route",
-     "notes": [],
+     "moves": [
+      "MOVE_ENDURE",
+      "MOVE_FOCUS_PUNCH",
+      "MOVE_HIDDEN_POWER",
+      "MOVE_TOXIC"
+     ],
+     "ability": "Sand Veil",
+     "item": "",
+     "nature": "Hardy",
+     "evs": {},
+     "set_name": "Destiny Bond",
+     "set_source": "gen3_movesets.json (Cacturne set); opening route: moves only",
+     "notes": [
+      "Destiny Bond -> Focus Punch (level-up move needs Lv49)",
+      "Hidden Power type Ghost dropped: trainerproc has no HP-type field in the .party format",
+      "ability ? -> SAND_VEIL (not a SPECIES_CACNEA ability)"
+     ],
+     "ivs": null,
+     "hp_type": null,
      "why_available": "wild / special acquisition",
      "tier": "LC",
      "flagged": false
@@ -8672,10 +9410,21 @@
     {
      "species": "SPECIES_ONIX",
      "level": 10,
-     "simple": true,
-     "set_name": "level-up moves",
-     "set_source": "opening route",
+     "moves": [
+      "MOVE_ROCK_SLIDE",
+      "MOVE_EARTHQUAKE",
+      "MOVE_DOUBLE_EDGE",
+      "MOVE_EXPLOSION"
+     ],
+     "ability": "Rock Head",
+     "item": "",
+     "nature": "Hardy",
+     "evs": {},
+     "set_name": "All-Out Attacker",
+     "set_source": "gen3_movesets.json; opening route: moves only",
      "notes": [],
+     "ivs": null,
+     "hp_type": null,
      "why_available": "wild / special acquisition",
      "tier": "LC",
      "flagged": false
@@ -8683,10 +9432,24 @@
     {
      "species": "SPECIES_GEODUDE",
      "level": 10,
-     "simple": true,
-     "set_name": "level-up moves",
-     "set_source": "opening route",
-     "notes": [],
+     "moves": [
+      "MOVE_ROCK_SLIDE",
+      "MOVE_EARTHQUAKE",
+      "MOVE_DOUBLE_EDGE",
+      "MOVE_HIDDEN_POWER"
+     ],
+     "ability": "Rock Head",
+     "item": "",
+     "nature": "Hardy",
+     "evs": {},
+     "set_name": "Choice Band",
+     "set_source": "gen3_movesets.json (Graveler set); opening route: moves only",
+     "notes": [
+      "Hidden Power type Bug dropped: trainerproc has no HP-type field in the .party format",
+      "ability ? -> ROCK_HEAD (not a SPECIES_GEODUDE ability)"
+     ],
+     "ivs": null,
+     "hp_type": null,
      "why_available": "wild / special acquisition",
      "tier": "LC",
      "flagged": false
@@ -8694,10 +9457,23 @@
     {
      "species": "SPECIES_RHYHORN",
      "level": 10,
-     "simple": true,
-     "set_name": "level-up moves",
-     "set_source": "opening route",
-     "notes": [],
+     "moves": [
+      "MOVE_EARTHQUAKE",
+      "MOVE_SWORDS_DANCE",
+      "MOVE_ROCK_SLIDE",
+      "MOVE_HIDDEN_POWER"
+     ],
+     "ability": "Lightning Rod",
+     "item": "",
+     "nature": "Hardy",
+     "evs": {},
+     "set_name": "Substitute",
+     "set_source": "gen3_movesets.json (Rhydon set); opening route: moves only",
+     "notes": [
+      "ability ? -> LIGHTNING_ROD (not a SPECIES_RHYHORN ability)"
+     ],
+     "ivs": null,
+     "hp_type": null,
      "why_available": "wild / special acquisition",
      "tier": "PU",
      "flagged": false
@@ -8705,10 +9481,24 @@
     {
      "species": "SPECIES_ARON",
      "level": 10,
-     "simple": true,
-     "set_name": "level-up moves",
-     "set_source": "opening route",
-     "notes": [],
+     "moves": [
+      "MOVE_HIDDEN_POWER",
+      "MOVE_IRON_TAIL",
+      "MOVE_EARTHQUAKE",
+      "MOVE_DOUBLE_EDGE"
+     ],
+     "ability": "Sturdy",
+     "item": "",
+     "nature": "Hardy",
+     "evs": {},
+     "set_name": "Choice Band",
+     "set_source": "gen3_movesets.json (Lairon set); opening route: moves only",
+     "notes": [
+      "Hidden Power type Rock dropped: trainerproc has no HP-type field in the .party format",
+      "ability ? -> STURDY (not a SPECIES_ARON ability)"
+     ],
+     "ivs": null,
+     "hp_type": null,
      "why_available": "wild / special acquisition",
      "tier": "LC",
      "flagged": false
@@ -8716,10 +9506,23 @@
     {
      "species": "SPECIES_SNORUNT",
      "level": 10,
-     "simple": true,
-     "set_name": "level-up moves",
-     "set_source": "opening route",
-     "notes": [],
+     "moves": [
+      "MOVE_BLIZZARD",
+      "MOVE_ICE_BEAM",
+      "MOVE_HIDDEN_POWER",
+      "MOVE_TOXIC"
+     ],
+     "ability": "Inner Focus",
+     "item": "",
+     "nature": "Hardy",
+     "evs": {},
+     "set_name": "Spikes",
+     "set_source": "gen3_movesets.json; opening route: moves only",
+     "notes": [
+      "Spikes -> Blizzard (egg or special-case only)"
+     ],
+     "ivs": null,
+     "hp_type": null,
      "why_available": "wild / special acquisition",
      "tier": "LC",
      "flagged": false
@@ -8727,10 +9530,25 @@
     {
      "species": "SPECIES_ZUBAT",
      "level": 10,
-     "simple": true,
-     "set_name": "level-up moves",
-     "set_source": "opening route",
-     "notes": [],
+     "moves": [
+      "MOVE_SLUDGE_BOMB",
+      "MOVE_AERIAL_ACE",
+      "MOVE_HIDDEN_POWER",
+      "MOVE_DOUBLE_EDGE"
+     ],
+     "ability": "Inner Focus",
+     "item": "",
+     "nature": "Hardy",
+     "evs": {},
+     "set_name": "Choice Band",
+     "set_source": "gen3_movesets.json (Golbat set); opening route: moves only",
+     "notes": [
+      "Quick Attack -> Double Edge (egg or special-case only)",
+      "Hidden Power type Ground dropped: trainerproc has no HP-type field in the .party format",
+      "ability ? -> INNER_FOCUS (not a SPECIES_ZUBAT ability)"
+     ],
+     "ivs": null,
+     "hp_type": null,
      "why_available": "wild / special acquisition",
      "tier": "LC",
      "flagged": false
@@ -8746,22 +9564,24 @@
      "species": "SPECIES_MAREEP",
      "level": 11,
      "moves": [
+      "MOVE_FOCUS_PUNCH",
       "MOVE_THUNDERBOLT",
-      "MOVE_THUNDER",
-      "MOVE_HIDDEN_POWER",
-      "MOVE_TOXIC"
+      "MOVE_REFLECT",
+      "MOVE_THUNDER_WAVE"
      ],
      "ability": "Static",
      "item": "Leftovers",
-     "nature": "Timid",
+     "nature": "Quiet",
      "evs": {
-      "hp": 4,
-      "spa": 252,
-      "spe": 252
+      "hp": 252,
+      "atk": 156,
+      "spa": 100
      },
-     "set_name": "learnset-derived",
-     "set_source": "derived from the ROM learnset (no tier-dex entry)",
-     "notes": [],
+     "set_name": "Focus Punch",
+     "set_source": "gen3_movesets.json (Ampharos set)",
+     "notes": [
+      "ability ? -> STATIC (not a SPECIES_MAREEP ability)"
+     ],
      "ivs": null,
      "hp_type": null,
      "why_available": "wild / special acquisition",
@@ -8772,21 +9592,25 @@
      "species": "SPECIES_TOGEPI",
      "level": 11,
      "moves": [
-      "MOVE_HIDDEN_POWER",
-      "MOVE_FLAMETHROWER",
-      "MOVE_TOXIC",
-      "MOVE_PSYCHIC"
+      "MOVE_MEGA_KICK",
+      "MOVE_COUNTER",
+      "MOVE_SOFT_BOILED",
+      "MOVE_THUNDER_WAVE"
      ],
      "ability": "Hustle",
      "item": "Leftovers",
-     "nature": "Bold",
+     "nature": "Calm",
      "evs": {
       "hp": 252,
-      "def": 252
+      "def": 160,
+      "spd": 96
      },
-     "set_name": "learnset-derived",
-     "set_source": "derived from the ROM learnset (no tier-dex entry)",
-     "notes": [],
+     "set_name": "2v2 Standard",
+     "set_source": "gen3_movesets.json (Togetic set)",
+     "notes": [
+      "Follow Me -> Mega Kick (level-up move needs Lv26)",
+      "ability ? -> HUSTLE (not a SPECIES_TOGEPI ability)"
+     ],
      "ivs": null,
      "hp_type": null,
      "why_available": "wild / special acquisition",
@@ -8950,22 +9774,23 @@
      "level": 12,
      "moves": [
       "MOVE_SLUDGE_BOMB",
-      "MOVE_POISON_STING",
-      "MOVE_HIDDEN_POWER",
-      "MOVE_TOXIC"
+      "MOVE_EARTHQUAKE",
+      "MOVE_ROCK_SLIDE",
+      "MOVE_SLEEP_TALK"
      ],
      "ability": "Intimidate",
-     "item": "Leftovers",
-     "nature": "Adamant",
+     "item": "Choice Band",
+     "nature": "Jolly",
      "evs": {
-      "hp": 124,
-      "atk": 84,
-      "spa": 84,
-      "spe": 216
+      "atk": 252,
+      "def": 4,
+      "spe": 252
      },
-     "set_name": "learnset-derived",
-     "set_source": "derived from the ROM learnset (no tier-dex entry)",
-     "notes": [],
+     "set_name": "Choice Band",
+     "set_source": "gen3_movesets.json (Arbok set)",
+     "notes": [
+      "ability ? -> INTIMIDATE (not a SPECIES_EKANS ability)"
+     ],
      "ivs": null,
      "hp_type": null,
      "why_available": "wild / special acquisition",
@@ -8976,22 +9801,25 @@
      "species": "SPECIES_DROWZEE",
      "level": 12,
      "moves": [
-      "MOVE_PSYCHIC",
-      "MOVE_DREAM_EATER",
-      "MOVE_HIDDEN_POWER",
-      "MOVE_TOXIC"
+      "MOVE_SEISMIC_TOSS",
+      "MOVE_THUNDER_WAVE",
+      "MOVE_FOCUS_PUNCH",
+      "MOVE_REFLECT"
      ],
      "ability": "Insomnia",
      "item": "Leftovers",
-     "nature": "Timid",
+     "nature": "Bold",
      "evs": {
-      "hp": 4,
-      "spa": 252,
-      "spe": 252
+      "hp": 252,
+      "def": 192,
+      "spe": 64
      },
-     "set_name": "learnset-derived",
-     "set_source": "derived from the ROM learnset (no tier-dex entry)",
-     "notes": [],
+     "set_name": "Support",
+     "set_source": "gen3_movesets.json (Hypno set)",
+     "notes": [
+      "Wish -> Focus Punch (cannot learn)",
+      "ability ? -> INSOMNIA (not a SPECIES_DROWZEE ability)"
+     ],
      "ivs": null,
      "hp_type": null,
      "why_available": "wild / special acquisition",
@@ -9035,23 +9863,25 @@
      "species": "SPECIES_SWABLU",
      "level": 12,
      "moves": [
-      "MOVE_HIDDEN_POWER",
-      "MOVE_AERIAL_ACE",
-      "MOVE_ICE_BEAM",
-      "MOVE_TOXIC"
+      "MOVE_TOXIC",
+      "MOVE_FIRE_BLAST",
+      "MOVE_SOLAR_BEAM",
+      "MOVE_REST"
      ],
      "ability": "Natural Cure",
      "item": "Leftovers",
-     "nature": "Adamant",
+     "nature": "Calm",
      "evs": {
-      "hp": 124,
-      "atk": 84,
-      "spa": 84,
-      "spe": 216
+      "hp": 248,
+      "def": 44,
+      "spd": 216
      },
-     "set_name": "learnset-derived",
-     "set_source": "derived from the ROM learnset (no tier-dex entry)",
-     "notes": [],
+     "set_name": "Staller",
+     "set_source": "gen3_movesets.json (Altaria set)",
+     "notes": [
+      "Haze -> Solar Beam (egg or special-case only)",
+      "ability ? -> NATURAL_CURE (not a SPECIES_SWABLU ability)"
+     ],
      "ivs": null,
      "hp_type": null,
      "why_available": "wild / special acquisition",
@@ -9062,22 +9892,25 @@
      "species": "SPECIES_DROWZEE",
      "level": 12,
      "moves": [
-      "MOVE_PSYCHIC",
-      "MOVE_DREAM_EATER",
-      "MOVE_HIDDEN_POWER",
-      "MOVE_TOXIC"
+      "MOVE_SEISMIC_TOSS",
+      "MOVE_THUNDER_WAVE",
+      "MOVE_FOCUS_PUNCH",
+      "MOVE_REFLECT"
      ],
      "ability": "Insomnia",
      "item": "Leftovers",
-     "nature": "Timid",
+     "nature": "Bold",
      "evs": {
-      "hp": 4,
-      "spa": 252,
-      "spe": 252
+      "hp": 252,
+      "def": 192,
+      "spe": 64
      },
-     "set_name": "learnset-derived",
-     "set_source": "derived from the ROM learnset (no tier-dex entry)",
-     "notes": [],
+     "set_name": "Support",
+     "set_source": "gen3_movesets.json (Hypno set)",
+     "notes": [
+      "Wish -> Focus Punch (cannot learn)",
+      "ability ? -> INSOMNIA (not a SPECIES_DROWZEE ability)"
+     ],
      "ivs": null,
      "hp_type": null,
      "why_available": "wild / special acquisition",
@@ -9088,24 +9921,28 @@
      "species": "SPECIES_GROWLITHE",
      "level": 12,
      "moves": [
-      "MOVE_FLAMETHROWER",
-      "MOVE_FIRE_BLAST",
+      "MOVE_OVERHEAT",
+      "MOVE_IRON_TAIL",
       "MOVE_HIDDEN_POWER",
       "MOVE_TOXIC"
      ],
      "ability": "Intimidate",
-     "item": "Leftovers",
-     "nature": "Timid",
+     "item": "Choice Band",
+     "nature": "Adamant",
      "evs": {
-      "hp": 4,
-      "spa": 252,
-      "spe": 252
+      "hp": 184,
+      "atk": 252,
+      "spe": 72
      },
-     "set_name": "learnset-derived",
-     "set_source": "derived from the ROM learnset (no tier-dex entry)",
-     "notes": [],
+     "set_name": "Choice Band",
+     "set_source": "gen3_movesets.json (Arcanine set)",
+     "notes": [
+      "Extreme Speed -> Overheat (cannot learn)",
+      "Hidden Power type Ghost dropped: trainerproc has no HP-type field in the .party format",
+      "ability ? -> INTIMIDATE (not a SPECIES_GROWLITHE ability)"
+     ],
      "ivs": null,
-     "hp_type": null,
+     "hp_type": "Ghost",
      "why_available": "wild / special acquisition",
      "tier": "LC",
      "flagged": false
@@ -9114,24 +9951,29 @@
      "species": "SPECIES_TYROGUE",
      "level": 12,
      "moves": [
-      "MOVE_ROCK_SMASH",
-      "MOVE_BRICK_BREAK",
+      "MOVE_MEGA_KICK",
+      "MOVE_EARTHQUAKE",
       "MOVE_HIDDEN_POWER",
-      "MOVE_TOXIC"
+      "MOVE_ROCK_SLIDE"
      ],
      "ability": "Guts",
-     "item": "Choice Band",
+     "item": "Leftovers",
      "nature": "Adamant",
      "evs": {
-      "hp": 4,
+      "hp": 88,
       "atk": 252,
-      "spe": 252
+      "spe": 168
      },
-     "set_name": "learnset-derived",
-     "set_source": "derived from the ROM learnset (no tier-dex entry)",
-     "notes": [],
+     "set_name": "All-out Attacker",
+     "set_source": "gen3_movesets.json (Hitmonchan set)",
+     "notes": [
+      "Sky Uppercut -> Mega Kick (cannot learn)",
+      "Mach Punch -> Earthquake (egg or special-case only)",
+      "Hidden Power type Ghost dropped: trainerproc has no HP-type field in the .party format",
+      "ability ? -> GUTS (not a SPECIES_TYROGUE ability)"
+     ],
      "ivs": null,
-     "hp_type": null,
+     "hp_type": "Ghost",
      "why_available": "wild / special acquisition",
      "tier": "LC",
      "flagged": false
@@ -9202,23 +10044,30 @@
      "species": "SPECIES_HOUNDOUR",
      "level": 12,
      "moves": [
-      "MOVE_FLAMETHROWER",
       "MOVE_FIRE_BLAST",
+      "MOVE_OVERHEAT",
       "MOVE_HIDDEN_POWER",
-      "MOVE_TOXIC"
+      "MOVE_SOLAR_BEAM"
      ],
      "ability": "Early Bird",
-     "item": "Leftovers",
-     "nature": "Timid",
+     "item": "Sitrus Berry",
+     "nature": "Modest",
      "evs": {
-      "hp": 4,
-      "spa": 252,
-      "spe": 252
+      "def": 36,
+      "spa": 200,
+      "spd": 116,
+      "spe": 156
      },
-     "set_name": "learnset-derived",
-     "set_source": "derived from the ROM learnset (no tier-dex entry)",
-     "notes": [],
-     "ivs": null,
+     "set_name": "Special Attacker",
+     "set_source": "gen3_movesets.json (Houndour set)",
+     "notes": [
+      "Crunch -> Overheat (level-up move needs Lv49)",
+      "Pursuit -> Solar Beam (egg or special-case only)"
+     ],
+     "ivs": {
+      "atk": 2,
+      "spa": 30
+     },
      "hp_type": null,
      "why_available": "wild / special acquisition",
      "tier": "PU",
@@ -9228,22 +10077,25 @@
      "species": "SPECIES_SMOOCHUM",
      "level": 11,
      "moves": [
+      "MOVE_CALM_MIND",
       "MOVE_ICE_BEAM",
-      "MOVE_PSYCHIC",
-      "MOVE_HIDDEN_POWER",
-      "MOVE_TOXIC"
+      "MOVE_MEGA_KICK",
+      "MOVE_HIDDEN_POWER"
      ],
      "ability": "Oblivious",
      "item": "Leftovers",
      "nature": "Timid",
      "evs": {
-      "hp": 4,
       "spa": 252,
+      "spd": 4,
       "spe": 252
      },
-     "set_name": "learnset-derived",
-     "set_source": "derived from the ROM learnset (no tier-dex entry)",
-     "notes": [],
+     "set_name": "Special Sweeper",
+     "set_source": "gen3_movesets.json (Jynx set)",
+     "notes": [
+      "Lovely Kiss -> Mega Kick (cannot learn)",
+      "ability ? -> OBLIVIOUS (not a SPECIES_SMOOCHUM ability)"
+     ],
      "ivs": null,
      "hp_type": null,
      "why_available": "wild / special acquisition",
@@ -9261,23 +10113,27 @@
      "species": "SPECIES_DRATINI",
      "level": 12,
      "moves": [
-      "MOVE_HIDDEN_POWER",
-      "MOVE_SURF",
-      "MOVE_TOXIC",
-      "MOVE_THUNDERBOLT"
+      "MOVE_THUNDER_WAVE",
+      "MOVE_THUNDERBOLT",
+      "MOVE_ICE_BEAM",
+      "MOVE_HIDDEN_POWER"
      ],
      "ability": "Shed Skin",
      "item": "Leftovers",
-     "nature": "Bold",
+     "nature": "Modest",
      "evs": {
-      "hp": 252,
-      "def": 252
+      "spa": 252,
+      "spd": 4,
+      "spe": 252
      },
-     "set_name": "learnset-derived",
-     "set_source": "derived from the ROM learnset (no tier-dex entry)",
-     "notes": [],
+     "set_name": "Special Attacker",
+     "set_source": "gen3_movesets.json (Dragonair set)",
+     "notes": [
+      "Hidden Power type Grass dropped: trainerproc has no HP-type field in the .party format",
+      "ability ? -> SHED_SKIN (not a SPECIES_DRATINI ability)"
+     ],
      "ivs": null,
-     "hp_type": null,
+     "hp_type": "Grass",
      "why_available": "wild / special acquisition",
      "tier": "LC",
      "flagged": false
@@ -9325,25 +10181,28 @@
      "species": "SPECIES_DODUO",
      "level": 11,
      "moves": [
-      "MOVE_HIDDEN_POWER",
-      "MOVE_AERIAL_ACE",
-      "MOVE_MUD_SLAP",
-      "MOVE_TOXIC"
+      "MOVE_DOUBLE_EDGE",
+      "MOVE_BODY_SLAM",
+      "MOVE_SECRET_POWER",
+      "MOVE_HIDDEN_POWER"
      ],
-     "ability": "Run Away",
-     "item": "Leftovers",
+     "ability": "Early Bird",
+     "item": "Choice Band",
      "nature": "Adamant",
      "evs": {
-      "hp": 124,
-      "atk": 84,
-      "spa": 84,
-      "spe": 216
+      "atk": 252,
+      "spd": 4,
+      "spe": 252
      },
-     "set_name": "learnset-derived",
-     "set_source": "derived from the ROM learnset (no tier-dex entry)",
-     "notes": [],
+     "set_name": "Choice Band",
+     "set_source": "gen3_movesets.json (Doduo set)",
+     "notes": [
+      "Quick Attack -> Body Slam (egg or special-case only)",
+      "Drill Peck -> Secret Power (level-up move needs Lv37)",
+      "Hidden Power type Ground dropped: trainerproc has no HP-type field in the .party format"
+     ],
      "ivs": null,
-     "hp_type": null,
+     "hp_type": "Ground",
      "why_available": "wild / special acquisition",
      "tier": "PU",
      "flagged": false
@@ -9413,22 +10272,25 @@
      "species": "SPECIES_SMOOCHUM",
      "level": 11,
      "moves": [
+      "MOVE_CALM_MIND",
       "MOVE_ICE_BEAM",
-      "MOVE_PSYCHIC",
-      "MOVE_HIDDEN_POWER",
-      "MOVE_TOXIC"
+      "MOVE_MEGA_KICK",
+      "MOVE_HIDDEN_POWER"
      ],
      "ability": "Oblivious",
      "item": "Leftovers",
      "nature": "Timid",
      "evs": {
-      "hp": 4,
       "spa": 252,
+      "spd": 4,
       "spe": 252
      },
-     "set_name": "learnset-derived",
-     "set_source": "derived from the ROM learnset (no tier-dex entry)",
-     "notes": [],
+     "set_name": "Special Sweeper",
+     "set_source": "gen3_movesets.json (Jynx set)",
+     "notes": [
+      "Lovely Kiss -> Mega Kick (cannot learn)",
+      "ability ? -> OBLIVIOUS (not a SPECIES_SMOOCHUM ability)"
+     ],
      "ivs": null,
      "hp_type": null,
      "why_available": "wild / special acquisition",
@@ -9439,21 +10301,25 @@
      "species": "SPECIES_IGGLYBUFF",
      "level": 12,
      "moves": [
-      "MOVE_HIDDEN_POWER",
-      "MOVE_FLAMETHROWER",
-      "MOVE_TOXIC",
-      "MOVE_PSYCHIC"
+      "MOVE_REFLECT",
+      "MOVE_BODY_SLAM",
+      "MOVE_MEGA_KICK",
+      "MOVE_THUNDER_WAVE"
      ],
      "ability": "Cute Charm",
      "item": "Leftovers",
-     "nature": "Bold",
+     "nature": "Impish",
      "evs": {
-      "hp": 252,
-      "def": 252
+      "hp": 4,
+      "def": 252,
+      "spd": 252
      },
-     "set_name": "learnset-derived",
-     "set_source": "derived from the ROM learnset (no tier-dex entry)",
-     "notes": [],
+     "set_name": "Screen Support",
+     "set_source": "gen3_movesets.json (Wigglytuff set)",
+     "notes": [
+      "Wish -> Mega Kick (egg or special-case only)",
+      "ability ? -> CUTE_CHARM (not a SPECIES_IGGLYBUFF ability)"
+     ],
      "ivs": null,
      "hp_type": null,
      "why_available": "wild / special acquisition",
@@ -9471,22 +10337,24 @@
      "species": "SPECIES_SEEL",
      "level": 11,
      "moves": [
+      "MOVE_ICE_BEAM",
       "MOVE_SURF",
-      "MOVE_WATER_PULSE",
-      "MOVE_HIDDEN_POWER",
-      "MOVE_TOXIC"
+      "MOVE_REST",
+      "MOVE_SLEEP_TALK"
      ],
      "ability": "Thick Fat",
      "item": "Leftovers",
-     "nature": "Timid",
+     "nature": "Calm",
      "evs": {
-      "hp": 4,
-      "spa": 252,
-      "spe": 252
+      "hp": 252,
+      "spd": 252,
+      "spe": 4
      },
-     "set_name": "learnset-derived",
-     "set_source": "derived from the ROM learnset (no tier-dex entry)",
-     "notes": [],
+     "set_name": "Specially Defensive",
+     "set_source": "gen3_movesets.json (Dewgong set)",
+     "notes": [
+      "ability ? -> THICK_FAT (not a SPECIES_SEEL ability)"
+     ],
      "ivs": null,
      "hp_type": null,
      "why_available": "wild / special acquisition",
@@ -9500,20 +10368,25 @@
       "MOVE_SURF",
       "MOVE_ICE_BEAM",
       "MOVE_HIDDEN_POWER",
-      "MOVE_TOXIC"
+      "MOVE_EARTHQUAKE"
      ],
      "ability": "Thick Fat",
      "item": "Leftovers",
      "nature": "Timid",
      "evs": {
-      "hp": 4,
-      "spa": 252,
-      "spe": 252
+      "spa": 236,
+      "spd": 48,
+      "spe": 224
      },
-     "set_name": "learnset-derived",
-     "set_source": "derived from the ROM learnset (no tier-dex entry)",
-     "notes": [],
-     "ivs": null,
+     "set_name": "Tank",
+     "set_source": "gen3_movesets.json (Sealeo set)",
+     "notes": [
+      "ability ? -> THICK_FAT (not a SPECIES_SPHEAL ability)"
+     ],
+     "ivs": {
+      "atk": 2,
+      "spa": 30
+     },
      "hp_type": null,
      "why_available": "wild / special acquisition",
      "tier": "LC",
@@ -9523,23 +10396,24 @@
      "species": "SPECIES_CORSOLA",
      "level": 12,
      "moves": [
+      "MOVE_EXPLOSION",
       "MOVE_SURF",
-      "MOVE_ROCK_SLIDE",
-      "MOVE_HIDDEN_POWER",
+      "MOVE_ICE_BEAM",
       "MOVE_TOXIC"
      ],
-     "ability": "Hustle",
+     "ability": "Natural Cure",
      "item": "Leftovers",
-     "nature": "Adamant",
+     "nature": "Modest",
      "evs": {
-      "hp": 124,
-      "atk": 84,
-      "spa": 84,
-      "spe": 216
+      "def": 136,
+      "spa": 252,
+      "spd": 120
      },
-     "set_name": "learnset-derived",
-     "set_source": "derived from the ROM learnset (no tier-dex entry)",
-     "notes": [],
+     "set_name": "Special Attacker",
+     "set_source": "gen3_movesets.json (Corsola set)",
+     "notes": [
+      "Recover -> Explosion (level-up move needs Lv17)"
+     ],
      "ivs": null,
      "hp_type": null,
      "why_available": "wild / special acquisition",
@@ -9560,20 +10434,25 @@
       "MOVE_SURF",
       "MOVE_ICE_BEAM",
       "MOVE_HIDDEN_POWER",
-      "MOVE_TOXIC"
+      "MOVE_EARTHQUAKE"
      ],
      "ability": "Thick Fat",
      "item": "Leftovers",
      "nature": "Timid",
      "evs": {
-      "hp": 4,
-      "spa": 252,
-      "spe": 252
+      "spa": 236,
+      "spd": 48,
+      "spe": 224
      },
-     "set_name": "learnset-derived",
-     "set_source": "derived from the ROM learnset (no tier-dex entry)",
-     "notes": [],
-     "ivs": null,
+     "set_name": "Tank",
+     "set_source": "gen3_movesets.json (Sealeo set)",
+     "notes": [
+      "ability ? -> THICK_FAT (not a SPECIES_SPHEAL ability)"
+     ],
+     "ivs": {
+      "atk": 2,
+      "spa": 30
+     },
      "hp_type": null,
      "why_available": "wild / special acquisition",
      "tier": "LC",
@@ -9583,22 +10462,24 @@
      "species": "SPECIES_SEEL",
      "level": 12,
      "moves": [
+      "MOVE_ICE_BEAM",
       "MOVE_SURF",
-      "MOVE_WATER_PULSE",
-      "MOVE_HIDDEN_POWER",
-      "MOVE_TOXIC"
+      "MOVE_REST",
+      "MOVE_SLEEP_TALK"
      ],
      "ability": "Thick Fat",
      "item": "Leftovers",
-     "nature": "Timid",
+     "nature": "Calm",
      "evs": {
-      "hp": 4,
-      "spa": 252,
-      "spe": 252
+      "hp": 252,
+      "spd": 252,
+      "spe": 4
      },
-     "set_name": "learnset-derived",
-     "set_source": "derived from the ROM learnset (no tier-dex entry)",
-     "notes": [],
+     "set_name": "Specially Defensive",
+     "set_source": "gen3_movesets.json (Dewgong set)",
+     "notes": [
+      "ability ? -> THICK_FAT (not a SPECIES_SEEL ability)"
+     ],
      "ivs": null,
      "hp_type": null,
      "why_available": "wild / special acquisition",
@@ -9615,10 +10496,24 @@
     {
      "species": "SPECIES_SENTRET",
      "level": 5,
-     "simple": true,
-     "set_name": "level-up moves",
-     "set_source": "opening route",
-     "notes": [],
+     "moves": [
+      "MOVE_ENDURE",
+      "MOVE_RETURN",
+      "MOVE_SHADOW_BALL",
+      "MOVE_FOCUS_PUNCH"
+     ],
+     "ability": "Run Away",
+     "item": "",
+     "nature": "Hardy",
+     "evs": {},
+     "set_name": "Reversal",
+     "set_source": "gen3_movesets.json (Furret set); opening route: moves only",
+     "notes": [
+      "Reversal -> Focus Punch (egg or special-case only)",
+      "ability ? -> RUN_AWAY (not a SPECIES_SENTRET ability)"
+     ],
+     "ivs": null,
+     "hp_type": null,
      "why_available": "wild / special acquisition",
      "tier": "LC",
      "flagged": false
@@ -9626,10 +10521,25 @@
     {
      "species": "SPECIES_PIDGEY",
      "level": 5,
-     "simple": true,
-     "set_name": "level-up moves",
-     "set_source": "opening route",
-     "notes": [],
+     "moves": [
+      "MOVE_DOUBLE_EDGE",
+      "MOVE_SECRET_POWER",
+      "MOVE_AERIAL_ACE",
+      "MOVE_HIDDEN_POWER"
+     ],
+     "ability": "Keen Eye",
+     "item": "",
+     "nature": "Hardy",
+     "evs": {},
+     "set_name": "All-out Attacker",
+     "set_source": "gen3_movesets.json (Pidgeot set); opening route: moves only",
+     "notes": [
+      "Quick Attack -> Secret Power (level-up move needs Lv13)",
+      "Hidden Power type Ground dropped: trainerproc has no HP-type field in the .party format",
+      "ability ? -> KEEN_EYE (not a SPECIES_PIDGEY ability)"
+     ],
+     "ivs": null,
+     "hp_type": null,
      "why_available": "wild / special acquisition",
      "tier": "LC",
      "flagged": false
@@ -9637,10 +10547,24 @@
     {
      "species": "SPECIES_NIDORAN_F",
      "level": 5,
-     "simple": true,
-     "set_name": "level-up moves",
-     "set_source": "opening route",
-     "notes": [],
+     "moves": [
+      "MOVE_EARTHQUAKE",
+      "MOVE_SHADOW_BALL",
+      "MOVE_SLUDGE_BOMB",
+      "MOVE_BLIZZARD"
+     ],
+     "ability": "Poison Point",
+     "item": "",
+     "nature": "Hardy",
+     "evs": {},
+     "set_name": "Choice Band",
+     "set_source": "gen3_movesets.json (Nidoqueen set); opening route: moves only",
+     "notes": [
+      "Superpower -> Blizzard (cannot learn)",
+      "ability ? -> POISON_POINT (not a SPECIES_NIDORAN_F ability)"
+     ],
+     "ivs": null,
+     "hp_type": null,
      "why_available": "wild / special acquisition",
      "tier": "LC",
      "flagged": false
@@ -9648,10 +10572,23 @@
     {
      "species": "SPECIES_NIDORAN_M",
      "level": 5,
-     "simple": true,
-     "set_name": "level-up moves",
-     "set_source": "opening route",
-     "notes": [],
+     "moves": [
+      "MOVE_HIDDEN_POWER",
+      "MOVE_FOCUS_PUNCH",
+      "MOVE_THUNDERBOLT",
+      "MOVE_ICE_BEAM"
+     ],
+     "ability": "Poison Point",
+     "item": "",
+     "nature": "Hardy",
+     "evs": {},
+     "set_name": "SubPunch",
+     "set_source": "gen3_movesets.json (Nidoking set); opening route: moves only",
+     "notes": [
+      "ability ? -> POISON_POINT (not a SPECIES_NIDORAN_M ability)"
+     ],
+     "ivs": null,
+     "hp_type": null,
      "why_available": "wild / special acquisition",
      "tier": "LC",
      "flagged": false
@@ -9659,10 +10596,23 @@
     {
      "species": "SPECIES_MAREEP",
      "level": 5,
-     "simple": true,
-     "set_name": "level-up moves",
-     "set_source": "opening route",
-     "notes": [],
+     "moves": [
+      "MOVE_FOCUS_PUNCH",
+      "MOVE_THUNDERBOLT",
+      "MOVE_HIDDEN_POWER",
+      "MOVE_THUNDER_WAVE"
+     ],
+     "ability": "Static",
+     "item": "",
+     "nature": "Hardy",
+     "evs": {},
+     "set_name": "SubPunch",
+     "set_source": "gen3_movesets.json (Ampharos set); opening route: moves only",
+     "notes": [
+      "ability ? -> STATIC (not a SPECIES_MAREEP ability)"
+     ],
+     "ivs": null,
+     "hp_type": null,
      "why_available": "wild / special acquisition",
      "tier": "LC",
      "flagged": false
@@ -9670,10 +10620,21 @@
     {
      "species": "SPECIES_SPINARAK",
      "level": 5,
-     "simple": true,
-     "set_name": "level-up moves",
-     "set_source": "opening route",
+     "moves": [
+      "MOVE_SLUDGE_BOMB",
+      "MOVE_POISON_STING",
+      "MOVE_HIDDEN_POWER",
+      "MOVE_TOXIC"
+     ],
+     "ability": "Swarm",
+     "item": "",
+     "nature": "Hardy",
+     "evs": {},
+     "set_name": "learnset-derived",
+     "set_source": "derived from the ROM learnset (no tier-dex entry); opening route: moves only",
      "notes": [],
+     "ivs": null,
+     "hp_type": null,
      "why_available": "wild / special acquisition",
      "tier": "LC",
      "flagged": false
@@ -9688,10 +10649,24 @@
     {
      "species": "SPECIES_HOOTHOOT",
      "level": 5,
-     "simple": true,
-     "set_name": "level-up moves",
-     "set_source": "opening route",
-     "notes": [],
+     "moves": [
+      "MOVE_RETURN",
+      "MOVE_AERIAL_ACE",
+      "MOVE_SHADOW_BALL",
+      "MOVE_HIDDEN_POWER"
+     ],
+     "ability": "Insomnia",
+     "item": "",
+     "nature": "Hardy",
+     "evs": {},
+     "set_name": "Choice Band",
+     "set_source": "gen3_movesets.json (Noctowl set); opening route: moves only",
+     "notes": [
+      "Hidden Power type Ground dropped: trainerproc has no HP-type field in the .party format",
+      "ability ? -> INSOMNIA (not a SPECIES_HOOTHOOT ability)"
+     ],
+     "ivs": null,
+     "hp_type": null,
      "why_available": "wild / special acquisition",
      "tier": "LC",
      "flagged": false
@@ -9699,10 +10674,26 @@
     {
      "species": "SPECIES_HOPPIP",
      "level": 4,
-     "simple": true,
-     "set_name": "level-up moves",
-     "set_source": "opening route",
-     "notes": [],
+     "moves": [
+      "MOVE_HIDDEN_POWER",
+      "MOVE_SWORDS_DANCE",
+      "MOVE_SOLAR_BEAM",
+      "MOVE_DOUBLE_EDGE"
+     ],
+     "ability": "Chlorophyll",
+     "item": "",
+     "nature": "Hardy",
+     "evs": {},
+     "set_name": "Offensive",
+     "set_source": "gen3_movesets.json (Jumpluff set); opening route: moves only",
+     "notes": [
+      "Leech Seed -> Solar Beam (level-up move needs Lv20)",
+      "Sleep Powder -> Double Edge (level-up move needs Lv17)",
+      "Hidden Power type Flying dropped: trainerproc has no HP-type field in the .party format",
+      "ability ? -> CHLOROPHYLL (not a SPECIES_HOPPIP ability)"
+     ],
+     "ivs": null,
+     "hp_type": null,
      "why_available": "wild / special acquisition",
      "tier": "LC",
      "flagged": false
@@ -9710,10 +10701,24 @@
     {
      "species": "SPECIES_RATTATA",
      "level": 4,
-     "simple": true,
-     "set_name": "level-up moves",
-     "set_source": "opening route",
-     "notes": [],
+     "moves": [
+      "MOVE_HIDDEN_POWER",
+      "MOVE_BLIZZARD",
+      "MOVE_RETURN",
+      "MOVE_SHADOW_BALL"
+     ],
+     "ability": "Run Away",
+     "item": "",
+     "nature": "Hardy",
+     "evs": {},
+     "set_name": "Reversal",
+     "set_source": "gen3_movesets.json (Raticate set); opening route: moves only",
+     "notes": [
+      "Reversal -> Blizzard (egg or special-case only)",
+      "ability ? -> RUN_AWAY (not a SPECIES_RATTATA ability)"
+     ],
+     "ivs": null,
+     "hp_type": null,
      "why_available": "wild / special acquisition",
      "tier": "LC",
      "flagged": false
@@ -9728,10 +10733,24 @@
     {
      "species": "SPECIES_MANKEY",
      "level": 6,
-     "simple": true,
-     "set_name": "level-up moves",
-     "set_source": "opening route",
-     "notes": [],
+     "moves": [
+      "MOVE_FOCUS_PUNCH",
+      "MOVE_HIDDEN_POWER",
+      "MOVE_ROCK_SLIDE",
+      "MOVE_ENDURE"
+     ],
+     "ability": "Vital Spirit",
+     "item": "",
+     "nature": "Hardy",
+     "evs": {},
+     "set_name": "Substitute + Reversal",
+     "set_source": "gen3_movesets.json; opening route: moves only",
+     "notes": [
+      "Reversal -> Focus Punch (egg or special-case only)",
+      "Hidden Power type Ghost dropped: trainerproc has no HP-type field in the .party format"
+     ],
+     "ivs": null,
+     "hp_type": null,
      "why_available": "wild / special acquisition",
      "tier": "LC",
      "flagged": false
@@ -9739,10 +10758,23 @@
     {
      "species": "SPECIES_EKANS",
      "level": 6,
-     "simple": true,
-     "set_name": "level-up moves",
-     "set_source": "opening route",
-     "notes": [],
+     "moves": [
+      "MOVE_SLUDGE_BOMB",
+      "MOVE_EARTHQUAKE",
+      "MOVE_ROCK_SLIDE",
+      "MOVE_SLEEP_TALK"
+     ],
+     "ability": "Intimidate",
+     "item": "",
+     "nature": "Hardy",
+     "evs": {},
+     "set_name": "Choice Band",
+     "set_source": "gen3_movesets.json (Arbok set); opening route: moves only",
+     "notes": [
+      "ability ? -> INTIMIDATE (not a SPECIES_EKANS ability)"
+     ],
+     "ivs": null,
+     "hp_type": null,
      "why_available": "wild / special acquisition",
      "tier": "LC",
      "flagged": false
@@ -9750,10 +10782,25 @@
     {
      "species": "SPECIES_GROWLITHE",
      "level": 6,
-     "simple": true,
-     "set_name": "level-up moves",
-     "set_source": "opening route",
-     "notes": [],
+     "moves": [
+      "MOVE_OVERHEAT",
+      "MOVE_IRON_TAIL",
+      "MOVE_HIDDEN_POWER",
+      "MOVE_TOXIC"
+     ],
+     "ability": "Intimidate",
+     "item": "",
+     "nature": "Hardy",
+     "evs": {},
+     "set_name": "Choice Band",
+     "set_source": "gen3_movesets.json (Arcanine set); opening route: moves only",
+     "notes": [
+      "Extreme Speed -> Overheat (cannot learn)",
+      "Hidden Power type Ghost dropped: trainerproc has no HP-type field in the .party format",
+      "ability ? -> INTIMIDATE (not a SPECIES_GROWLITHE ability)"
+     ],
+     "ivs": null,
+     "hp_type": null,
      "why_available": "wild / special acquisition",
      "tier": "LC",
      "flagged": false
@@ -9768,10 +10815,21 @@
     {
      "species": "SPECIES_SPOINK",
      "level": 10,
-     "simple": true,
-     "set_name": "level-up moves",
-     "set_source": "opening route",
+     "moves": [
+      "MOVE_THIEF",
+      "MOVE_PSYCHIC",
+      "MOVE_ICY_WIND",
+      "MOVE_TAUNT"
+     ],
+     "ability": "Thick Fat",
+     "item": "",
+     "nature": "Hardy",
+     "evs": {},
+     "set_name": "Lead",
+     "set_source": "gen3_movesets.json; opening route: moves only",
      "notes": [],
+     "ivs": null,
+     "hp_type": null,
      "why_available": "wild / special acquisition",
      "tier": "LC",
      "flagged": false
@@ -9779,10 +10837,24 @@
     {
      "species": "SPECIES_RALTS",
      "level": 10,
-     "simple": true,
-     "set_name": "level-up moves",
-     "set_source": "opening route",
-     "notes": [],
+     "moves": [
+      "MOVE_CALM_MIND",
+      "MOVE_PSYCHIC",
+      "MOVE_THUNDERBOLT",
+      "MOVE_DREAM_EATER"
+     ],
+     "ability": "Synchronize",
+     "item": "",
+     "nature": "Hardy",
+     "evs": {},
+     "set_name": "Special Sweeper",
+     "set_source": "gen3_movesets.json (Gardevoir set); opening route: moves only",
+     "notes": [
+      "Will O Wisp -> Dream Eater (egg or special-case only)",
+      "ability ? -> SYNCHRONIZE (not a SPECIES_RALTS ability)"
+     ],
+     "ivs": null,
+     "hp_type": null,
      "why_available": "wild / special acquisition",
      "tier": "LC",
      "flagged": false
@@ -9790,10 +10862,23 @@
     {
      "species": "SPECIES_VOLTORB",
      "level": 10,
-     "simple": true,
-     "set_name": "level-up moves",
-     "set_source": "opening route",
-     "notes": [],
+     "moves": [
+      "MOVE_THUNDERBOLT",
+      "MOVE_HIDDEN_POWER",
+      "MOVE_THIEF",
+      "MOVE_EXPLOSION"
+     ],
+     "ability": "Static",
+     "item": "",
+     "nature": "Hardy",
+     "evs": {},
+     "set_name": "Offensive",
+     "set_source": "gen3_movesets.json; opening route: moves only",
+     "notes": [
+      "Hidden Power type Grass dropped: trainerproc has no HP-type field in the .party format"
+     ],
+     "ivs": null,
+     "hp_type": null,
      "why_available": "wild / special acquisition",
      "tier": "PU",
      "flagged": false
@@ -9801,10 +10886,21 @@
     {
      "species": "SPECIES_MAGNEMITE",
      "level": 10,
-     "simple": true,
-     "set_name": "level-up moves",
-     "set_source": "opening route",
+     "moves": [
+      "MOVE_THUNDERBOLT",
+      "MOVE_HIDDEN_POWER",
+      "MOVE_TOXIC",
+      "MOVE_THUNDER_WAVE"
+     ],
+     "ability": "Sturdy",
+     "item": "",
+     "nature": "Hardy",
+     "evs": {},
+     "set_name": "Offensive Utility",
+     "set_source": "gen3_movesets.json; opening route: moves only",
      "notes": [],
+     "ivs": null,
+     "hp_type": null,
      "why_available": "wild / special acquisition",
      "tier": "PU",
      "flagged": false
@@ -9812,10 +10908,21 @@
     {
      "species": "SPECIES_GASTLY",
      "level": 10,
-     "simple": true,
-     "set_name": "level-up moves",
-     "set_source": "opening route",
+     "moves": [
+      "MOVE_THUNDERBOLT",
+      "MOVE_GIGA_DRAIN",
+      "MOVE_THIEF",
+      "MOVE_EXPLOSION"
+     ],
+     "ability": "Levitate",
+     "item": "",
+     "nature": "Hardy",
+     "evs": {},
+     "set_name": "Specially Defensive",
+     "set_source": "gen3_movesets.json; opening route: moves only",
      "notes": [],
+     "ivs": null,
+     "hp_type": null,
      "why_available": "wild / special acquisition",
      "tier": "PU",
      "flagged": false
@@ -9823,10 +10930,24 @@
     {
      "species": "SPECIES_TRAPINCH",
      "level": 10,
-     "simple": true,
-     "set_name": "level-up moves",
-     "set_source": "opening route",
-     "notes": [],
+     "moves": [
+      "MOVE_EARTHQUAKE",
+      "MOVE_HIDDEN_POWER",
+      "MOVE_HYPER_BEAM",
+      "MOVE_PROTECT"
+     ],
+     "ability": "Arena Trap",
+     "item": "",
+     "nature": "Hardy",
+     "evs": {},
+     "set_name": "Trapper",
+     "set_source": "gen3_movesets.json; opening route: moves only",
+     "notes": [
+      "Quick Attack -> Hyper Beam (egg or special-case only)",
+      "Hidden Power type Ghost dropped: trainerproc has no HP-type field in the .party format"
+     ],
+     "ivs": null,
+     "hp_type": null,
      "why_available": "wild / special acquisition",
      "tier": "PU",
      "flagged": false
@@ -9841,10 +10962,23 @@
     {
      "species": "SPECIES_BELLSPROUT",
      "level": 9,
-     "simple": true,
-     "set_name": "level-up moves",
-     "set_source": "opening route",
-     "notes": [],
+     "moves": [
+      "MOVE_SUNNY_DAY",
+      "MOVE_SOLAR_BEAM",
+      "MOVE_HIDDEN_POWER",
+      "MOVE_SLUDGE_BOMB"
+     ],
+     "ability": "Chlorophyll",
+     "item": "",
+     "nature": "Hardy",
+     "evs": {},
+     "set_name": "Sunny Day Sweeper",
+     "set_source": "gen3_movesets.json; opening route: moves only",
+     "notes": [
+      "Hidden Power type Fire dropped: trainerproc has no HP-type field in the .party format"
+     ],
+     "ivs": null,
+     "hp_type": null,
      "why_available": "wild / special acquisition",
      "tier": "LC",
      "flagged": false
@@ -9852,10 +10986,26 @@
     {
      "species": "SPECIES_HOPPIP",
      "level": 9,
-     "simple": true,
-     "set_name": "level-up moves",
-     "set_source": "opening route",
-     "notes": [],
+     "moves": [
+      "MOVE_HIDDEN_POWER",
+      "MOVE_SWORDS_DANCE",
+      "MOVE_SOLAR_BEAM",
+      "MOVE_DOUBLE_EDGE"
+     ],
+     "ability": "Chlorophyll",
+     "item": "",
+     "nature": "Hardy",
+     "evs": {},
+     "set_name": "Offensive",
+     "set_source": "gen3_movesets.json (Jumpluff set); opening route: moves only",
+     "notes": [
+      "Leech Seed -> Solar Beam (level-up move needs Lv20)",
+      "Sleep Powder -> Double Edge (level-up move needs Lv17)",
+      "Hidden Power type Flying dropped: trainerproc has no HP-type field in the .party format",
+      "ability ? -> CHLOROPHYLL (not a SPECIES_HOPPIP ability)"
+     ],
+     "ivs": null,
+     "hp_type": null,
      "why_available": "wild / special acquisition",
      "tier": "LC",
      "flagged": false
@@ -9863,10 +11013,24 @@
     {
      "species": "SPECIES_SKITTY",
      "level": 9,
-     "simple": true,
-     "set_name": "level-up moves",
-     "set_source": "opening route",
-     "notes": [],
+     "moves": [
+      "MOVE_SOLAR_BEAM",
+      "MOVE_TACKLE",
+      "MOVE_BLIZZARD",
+      "MOVE_ATTRACT"
+     ],
+     "ability": "Cute Charm",
+     "item": "",
+     "nature": "Hardy",
+     "evs": {},
+     "set_name": "ADORABLE DESTROYER OF WORLDS",
+     "set_source": "gen3_movesets.json (Skitty set); opening route: moves only",
+     "notes": [
+      "Double Slap -> Solar Beam (level-up move needs Lv15)",
+      "Sing -> Blizzard (level-up move needs Lv13)"
+     ],
+     "ivs": null,
+     "hp_type": null,
      "why_available": "wild / special acquisition",
      "tier": "LC",
      "flagged": false
@@ -9874,10 +11038,24 @@
     {
      "species": "SPECIES_TAILLOW",
      "level": 9,
-     "simple": true,
-     "set_name": "level-up moves",
-     "set_source": "opening route",
-     "notes": [],
+     "moves": [
+      "MOVE_AERIAL_ACE",
+      "MOVE_RETURN",
+      "MOVE_HIDDEN_POWER",
+      "MOVE_FACADE"
+     ],
+     "ability": "Guts",
+     "item": "",
+     "nature": "Hardy",
+     "evs": {},
+     "set_name": "Choice Band",
+     "set_source": "gen3_movesets.json (Swellow set); opening route: moves only",
+     "notes": [
+      "Hidden Power type Fighting dropped: trainerproc has no HP-type field in the .party format",
+      "ability ? -> GUTS (not a SPECIES_TAILLOW ability)"
+     ],
+     "ivs": null,
+     "hp_type": null,
      "why_available": "wild / special acquisition",
      "tier": "LC",
      "flagged": false
@@ -9885,10 +11063,25 @@
     {
      "species": "SPECIES_ELECTRIKE",
      "level": 9,
-     "simple": true,
-     "set_name": "level-up moves",
-     "set_source": "opening route",
-     "notes": [],
+     "moves": [
+      "MOVE_THUNDERBOLT",
+      "MOVE_IRON_TAIL",
+      "MOVE_THUNDER",
+      "MOVE_HIDDEN_POWER"
+     ],
+     "ability": "Static",
+     "item": "",
+     "nature": "Hardy",
+     "evs": {},
+     "set_name": "Special Sweeper",
+     "set_source": "gen3_movesets.json (Manectric set); opening route: moves only",
+     "notes": [
+      "Crunch -> Thunder (egg or special-case only)",
+      "Hidden Power type Ice dropped: trainerproc has no HP-type field in the .party format",
+      "ability ? -> STATIC (not a SPECIES_ELECTRIKE ability)"
+     ],
+     "ivs": null,
+     "hp_type": null,
      "why_available": "wild / special acquisition",
      "tier": "LC",
      "flagged": false
@@ -9896,10 +11089,24 @@
     {
      "species": "SPECIES_GULPIN",
      "level": 9,
-     "simple": true,
-     "set_name": "level-up moves",
-     "set_source": "opening route",
-     "notes": [],
+     "moves": [
+      "MOVE_SLUDGE_BOMB",
+      "MOVE_HIDDEN_POWER",
+      "MOVE_SHADOW_BALL",
+      "MOVE_COUNTER"
+     ],
+     "ability": "Liquid Ooze",
+     "item": "",
+     "nature": "Hardy",
+     "evs": {},
+     "set_name": "Tank",
+     "set_source": "gen3_movesets.json (Swalot set); opening route: moves only",
+     "notes": [
+      "Hidden Power type Ground dropped: trainerproc has no HP-type field in the .party format",
+      "ability ? -> LIQUID_OOZE (not a SPECIES_GULPIN ability)"
+     ],
+     "ivs": null,
+     "hp_type": null,
      "why_available": "wild / special acquisition",
      "tier": "LC",
      "flagged": false
@@ -10085,32 +11292,35 @@
    ]
   },
   "TRAINER_PLASTIC_OX_ROUTE44": {
-   "checkpoint": "route44",
-   "cap": 20,
-   "tier": "PU",
+   "checkpoint": "gym1",
+   "cap": 13,
+   "tier": "LC",
    "monsters": [
     {
      "species": "SPECIES_CORPHISH",
      "level": 13,
      "moves": [
-      "MOVE_SURF",
-      "MOVE_WATER_PULSE",
+      "MOVE_DOUBLE_EDGE",
       "MOVE_HIDDEN_POWER",
-      "MOVE_TOXIC"
+      "MOVE_BRICK_BREAK",
+      "MOVE_SURF"
      ],
      "ability": "Hyper Cutter",
-     "item": "Leftovers",
-     "nature": "Timid",
+     "item": "Choice Band",
+     "nature": "Naughty",
      "evs": {
-      "hp": 4,
-      "spa": 252,
-      "spe": 252
+      "atk": 252,
+      "spa": 132,
+      "spe": 124
      },
-     "set_name": "learnset-derived",
-     "set_source": "derived from the ROM learnset (no tier-dex entry)",
-     "notes": [],
+     "set_name": "Mixed Choice Band",
+     "set_source": "gen3_movesets.json (Crawdaunt set)",
+     "notes": [
+      "Hidden Power type Ghost dropped: trainerproc has no HP-type field in the .party format",
+      "ability ? -> HYPER_CUTTER (not a SPECIES_CORPHISH ability)"
+     ],
      "ivs": null,
-     "hp_type": null,
+     "hp_type": "Ghost",
      "why_available": "wild / special acquisition",
      "tier": "LC",
      "flagged": false
@@ -10119,23 +11329,25 @@
      "species": "SPECIES_WOOPER",
      "level": 13,
      "moves": [
-      "MOVE_SURF",
+      "MOVE_REST",
+      "MOVE_BLIZZARD",
       "MOVE_EARTHQUAKE",
-      "MOVE_HIDDEN_POWER",
-      "MOVE_TOXIC"
+      "MOVE_ICE_BEAM"
      ],
      "ability": "Damp",
      "item": "Leftovers",
-     "nature": "Adamant",
+     "nature": "Relaxed",
      "evs": {
-      "hp": 124,
-      "atk": 84,
-      "spa": 84,
-      "spe": 216
+      "hp": 252,
+      "def": 216,
+      "spd": 40
      },
-     "set_name": "learnset-derived",
-     "set_source": "derived from the ROM learnset (no tier-dex entry)",
-     "notes": [],
+     "set_name": "Curse + Rest",
+     "set_source": "gen3_movesets.json (Quagsire set)",
+     "notes": [
+      "Curse -> Blizzard (egg or special-case only)",
+      "ability ? -> DAMP (not a SPECIES_WOOPER ability)"
+     ],
      "ivs": null,
      "hp_type": null,
      "why_available": "wild / special acquisition",
@@ -10146,49 +11358,24 @@
      "species": "SPECIES_BARBOACH",
      "level": 13,
      "moves": [
-      "MOVE_SURF",
       "MOVE_EARTHQUAKE",
       "MOVE_HIDDEN_POWER",
+      "MOVE_ICE_BEAM",
       "MOVE_TOXIC"
      ],
      "ability": "Oblivious",
      "item": "Leftovers",
-     "nature": "Adamant",
+     "nature": "Naughty",
      "evs": {
-      "hp": 124,
-      "atk": 84,
-      "spa": 84,
-      "spe": 216
+      "hp": 172,
+      "atk": 160,
+      "spe": 176
      },
-     "set_name": "learnset-derived",
-     "set_source": "derived from the ROM learnset (no tier-dex entry)",
-     "notes": [],
-     "ivs": null,
-     "hp_type": null,
-     "why_available": "wild / special acquisition",
-     "tier": "LC",
-     "flagged": false
-    },
-    {
-     "species": "SPECIES_REMORAID",
-     "level": 13,
-     "moves": [
-      "MOVE_SURF",
-      "MOVE_WATER_PULSE",
-      "MOVE_HIDDEN_POWER",
-      "MOVE_TOXIC"
+     "set_name": "Substitute",
+     "set_source": "gen3_movesets.json (Whiscash set)",
+     "notes": [
+      "ability ? -> OBLIVIOUS (not a SPECIES_BARBOACH ability)"
      ],
-     "ability": "Hustle",
-     "item": "Leftovers",
-     "nature": "Timid",
-     "evs": {
-      "hp": 4,
-      "spa": 252,
-      "spe": 252
-     },
-     "set_name": "learnset-derived",
-     "set_source": "derived from the ROM learnset (no tier-dex entry)",
-     "notes": [],
      "ivs": null,
      "hp_type": null,
      "why_available": "wild / special acquisition",
@@ -10196,343 +11383,29 @@
      "flagged": false
     },
     {
-     "species": "SPECIES_CLAMPERL",
+     "species": "SPECIES_LOTAD",
      "level": 13,
      "moves": [
+      "MOVE_RAIN_DANCE",
       "MOVE_SURF",
       "MOVE_ICE_BEAM",
-      "MOVE_HIDDEN_POWER",
-      "MOVE_TOXIC"
-     ],
-     "ability": "Shell Armor",
-     "item": "Deep Sea Tooth",
-     "nature": "Modest",
-     "evs": {
-      "spa": 252,
-      "spd": 4,
-      "spe": 252
-     },
-     "set_name": "Offensive",
-     "set_source": "gen3_movesets.json",
-     "notes": [
-      "Hidden Power type Grass dropped: trainerproc has no HP-type field in the .party format"
-     ],
-     "ivs": null,
-     "hp_type": "Grass",
-     "why_available": "wild / special acquisition",
-     "tier": "PU",
-     "flagged": false
-    },
-    {
-     "species": "SPECIES_POLIWAG",
-     "level": 13,
-     "moves": [
-      "MOVE_SURF",
-      "MOVE_WATER_PULSE",
-      "MOVE_HIDDEN_POWER",
-      "MOVE_TOXIC"
-     ],
-     "ability": "Water Absorb",
-     "item": "Leftovers",
-     "nature": "Timid",
-     "evs": {
-      "hp": 4,
-      "spa": 252,
-      "spe": 252
-     },
-     "set_name": "learnset-derived",
-     "set_source": "derived from the ROM learnset (no tier-dex entry)",
-     "notes": [],
-     "ivs": null,
-     "hp_type": null,
-     "why_available": "wild / special acquisition",
-     "tier": "LC",
-     "flagged": false
-    }
-   ]
-  },
-  "TRAINER_PLASTIC_OX_ROUTE44_ALLEN": {
-   "checkpoint": "route44",
-   "cap": 20,
-   "tier": "PU",
-   "monsters": [
-    {
-     "species": "SPECIES_KINGLER",
-     "level": 13,
-     "moves": [
-      "MOVE_SWORDS_DANCE",
-      "MOVE_DOUBLE_EDGE",
-      "MOVE_HIDDEN_POWER",
-      "MOVE_HYPER_BEAM"
-     ],
-     "ability": "Hyper Cutter",
-     "item": "Leftovers",
-     "nature": "Adamant",
-     "evs": {
-      "atk": 252,
-      "def": 4,
-      "spe": 252
-     },
-     "set_name": "Swords Dance",
-     "set_source": "gen3_movesets.json",
-     "notes": [
-      "Mud Shot -> Hyper Beam (level-up move needs Lv23)",
-      "Hidden Power type Ghost dropped: trainerproc has no HP-type field in the .party format"
-     ],
-     "ivs": null,
-     "hp_type": "Ghost",
-     "why_available": "wild / special acquisition",
-     "tier": "PU",
-     "flagged": false
-    },
-    {
-     "species": "SPECIES_SEAKING",
-     "level": 13,
-     "moves": [
-      "MOVE_SURF",
-      "MOVE_WATER_PULSE",
-      "MOVE_HIDDEN_POWER",
-      "MOVE_TOXIC"
+      "MOVE_SOLAR_BEAM"
      ],
      "ability": "Swift Swim",
      "item": "Leftovers",
-     "nature": "Timid",
-     "evs": {
-      "hp": 4,
-      "spa": 252,
-      "spe": 252
-     },
-     "set_name": "learnset-derived",
-     "set_source": "derived from the ROM learnset (no tier-dex entry)",
-     "notes": [],
-     "ivs": null,
-     "hp_type": null,
-     "why_available": "wild / special acquisition",
-     "tier": "PU",
-     "flagged": false
-    },
-    {
-     "species": "SPECIES_DRAGONAIR",
-     "level": 13,
-     "moves": [
-      "MOVE_THUNDER_WAVE",
-      "MOVE_REST",
-      "MOVE_THUNDERBOLT",
-      "MOVE_ICE_BEAM"
-     ],
-     "ability": "Shed Skin",
-     "item": "Leftovers",
-     "nature": "Calm",
-     "evs": {
-      "hp": 252,
-      "spd": 160,
-      "spe": 96
-     },
-     "set_name": "Specially Defensive",
-     "set_source": "gen3_movesets.json",
-     "notes": [],
-     "ivs": {
-      "atk": 0
-     },
-     "hp_type": null,
-     "why_available": "wild / special acquisition",
-     "tier": "PU",
-     "flagged": false
-    }
-   ]
-  },
-  "TRAINER_PLASTIC_OX_ROUTE44_CYBIL": {
-   "checkpoint": "route44",
-   "cap": 20,
-   "tier": "PU",
-   "monsters": [
-    {
-     "species": "SPECIES_MACHOP",
-     "level": 13,
-     "moves": [
-      "MOVE_BULK_UP",
-      "MOVE_FOCUS_PUNCH",
-      "MOVE_HIDDEN_POWER",
-      "MOVE_ENDURE"
-     ],
-     "ability": "Guts",
-     "item": "Sitrus Berry",
-     "nature": "Adamant",
-     "evs": {
-      "hp": 36,
-      "atk": 116,
-      "def": 40,
-      "spd": 240,
-      "spe": 76
-     },
-     "set_name": "Offensive",
-     "set_source": "gen3_movesets.json",
-     "notes": [
-      "Cross Chop -> Focus Punch (level-up move needs Lv40)",
-      "Hidden Power type Ghost dropped: trainerproc has no HP-type field in the .party format"
-     ],
-     "ivs": null,
-     "hp_type": "Ghost",
-     "why_available": "wild / special acquisition",
-     "tier": "LC",
-     "flagged": false
-    },
-    {
-     "species": "SPECIES_VOLTORB",
-     "level": 13,
-     "moves": [
-      "MOVE_THUNDERBOLT",
-      "MOVE_HIDDEN_POWER",
-      "MOVE_THIEF",
-      "MOVE_EXPLOSION"
-     ],
-     "ability": "Static",
-     "item": "Sitrus Berry",
-     "nature": "Timid",
-     "evs": {
-      "hp": 116,
-      "def": 36,
-      "spa": 160,
-      "spe": 196
-     },
-     "set_name": "Offensive",
-     "set_source": "gen3_movesets.json",
-     "notes": [
-      "Hidden Power type Grass dropped: trainerproc has no HP-type field in the .party format"
-     ],
-     "ivs": null,
-     "hp_type": "Grass",
-     "why_available": "wild / special acquisition",
-     "tier": "PU",
-     "flagged": false
-    }
-   ]
-  },
-  "TRAINER_PLASTIC_OX_ROUTE44_EDGAR": {
-   "checkpoint": "route44",
-   "cap": 20,
-   "tier": "PU",
-   "monsters": [
-    {
-     "species": "SPECIES_CUBONE",
-     "level": 13,
-     "moves": [
-      "MOVE_FOCUS_PUNCH",
-      "MOVE_DOUBLE_EDGE",
-      "MOVE_HIDDEN_POWER",
-      "MOVE_PROTECT"
-     ],
-     "ability": "Rock Head",
-     "item": "Thick Club",
-     "nature": "Adamant",
-     "evs": {
-      "hp": 36,
-      "atk": 196,
-      "spd": 40,
-      "spe": 236
-     },
-     "set_name": "Offensive",
-     "set_source": "gen3_movesets.json",
-     "notes": [
-      "Bonemerang -> Focus Punch (level-up move needs Lv25)",
-      "Hidden Power type Ghost dropped: trainerproc has no HP-type field in the .party format"
-     ],
-     "ivs": null,
-     "hp_type": "Ghost",
-     "why_available": "wild / special acquisition",
-     "tier": "PU",
-     "flagged": false
-    },
-    {
-     "species": "SPECIES_RHYHORN",
-     "level": 13,
-     "moves": [
-      "MOVE_EARTHQUAKE",
-      "MOVE_ROCK_SLIDE",
-      "MOVE_HIDDEN_POWER",
-      "MOVE_TOXIC"
-     ],
-     "ability": "Lightning Rod",
-     "item": "Choice Band",
-     "nature": "Adamant",
-     "evs": {
-      "hp": 4,
-      "atk": 252,
-      "spe": 252
-     },
-     "set_name": "learnset-derived",
-     "set_source": "derived from the ROM learnset (no tier-dex entry)",
-     "notes": [],
-     "ivs": null,
-     "hp_type": null,
-     "why_available": "wild / special acquisition",
-     "tier": "PU",
-     "flagged": false
-    },
-    {
-     "species": "SPECIES_MAGNEMITE",
-     "level": 13,
-     "moves": [
-      "MOVE_THUNDERBOLT",
-      "MOVE_HIDDEN_POWER",
-      "MOVE_TOXIC",
-      "MOVE_THUNDER_WAVE"
-     ],
-     "ability": "Sturdy",
-     "item": "Sitrus Berry",
      "nature": "Modest",
      "evs": {
-      "def": 36,
-      "spa": 240,
-      "spd": 76,
-      "spe": 156
+      "hp": 152,
+      "spa": 252,
+      "spe": 104
      },
-     "set_name": "Offensive Utility",
-     "set_source": "gen3_movesets.json",
-     "notes": [],
-     "ivs": {
-      "atk": 2,
-      "spa": 30
-     },
-     "hp_type": null,
-     "why_available": "wild / special acquisition",
-     "tier": "PU",
-     "flagged": false
-    }
-   ]
-  },
-  "TRAINER_PLASTIC_OX_ROUTE44_VANCE": {
-   "checkpoint": "route44",
-   "cap": 20,
-   "tier": "PU",
-   "monsters": [
-    {
-     "species": "SPECIES_STARYU",
-     "level": 13,
-     "moves": [
-      "MOVE_SURF",
-      "MOVE_THUNDERBOLT",
-      "MOVE_ICE_BEAM",
-      "MOVE_HIDDEN_POWER"
-     ],
-     "ability": "Natural Cure",
-     "item": "Sitrus Berry",
-     "nature": "Timid",
-     "evs": {
-      "hp": 36,
-      "def": 76,
-      "spa": 120,
-      "spe": 236
-     },
-     "set_name": "Offensive Utility",
-     "set_source": "gen3_movesets.json",
+     "set_name": "Rain Dance Sweeper",
+     "set_source": "gen3_movesets.json (Ludicolo set)",
      "notes": [
-      "Hydro Pump -> Surf (level-up move needs Lv46)"
+      "Leech Seed -> Solar Beam (egg or special-case only)",
+      "ability ? -> SWIFT_SWIM (not a SPECIES_LOTAD ability)"
      ],
-     "ivs": {
-      "atk": 2,
-      "spa": 30
-     },
+     "ivs": null,
      "hp_type": null,
      "why_available": "wild / special acquisition",
      "tier": "LC",
@@ -10569,13 +11442,368 @@
      "why_available": "wild / special acquisition",
      "tier": "LC",
      "flagged": false
+    },
+    {
+     "species": "SPECIES_POLIWAG",
+     "level": 13,
+     "moves": [
+      "MOVE_SURF",
+      "MOVE_HYPNOSIS",
+      "MOVE_ICE_BEAM",
+      "MOVE_HIDDEN_POWER"
+     ],
+     "ability": "Water Absorb",
+     "item": "Leftovers",
+     "nature": "Bold",
+     "evs": {
+      "hp": 252,
+      "spa": 156,
+      "spe": 100
+     },
+     "set_name": "Special Attacker + Hypnosis",
+     "set_source": "gen3_movesets.json (Politoed set)",
+     "notes": [
+      "Hidden Power type Grass dropped: trainerproc has no HP-type field in the .party format",
+      "ability ? -> WATER_ABSORB (not a SPECIES_POLIWAG ability)"
+     ],
+     "ivs": null,
+     "hp_type": "Grass",
+     "why_available": "wild / special acquisition",
+     "tier": "LC",
+     "flagged": false
+    }
+   ]
+  },
+  "TRAINER_PLASTIC_OX_ROUTE44_ALLEN": {
+   "checkpoint": "gym1",
+   "cap": 13,
+   "tier": "LC",
+   "monsters": [
+    {
+     "species": "SPECIES_KRABBY",
+     "level": 13,
+     "moves": [
+      "MOVE_DOUBLE_EDGE",
+      "MOVE_HIDDEN_POWER",
+      "MOVE_SURF",
+      "MOVE_BLIZZARD"
+     ],
+     "ability": "Hyper Cutter",
+     "item": "Choice Band",
+     "nature": "Naughty",
+     "evs": {
+      "atk": 252,
+      "spa": 4,
+      "spe": 252
+     },
+     "set_name": "Choice Band",
+     "set_source": "gen3_movesets.json (Kingler set)",
+     "notes": [
+      "Hidden Power type Ghost dropped: trainerproc has no HP-type field in the .party format",
+      "ability ? -> HYPER_CUTTER (not a SPECIES_KRABBY ability)"
+     ],
+     "ivs": null,
+     "hp_type": "Ghost",
+     "why_available": "wild / special acquisition",
+     "tier": "LC",
+     "flagged": false
+    },
+    {
+     "species": "SPECIES_GOLDEEN",
+     "level": 13,
+     "moves": [
+      "MOVE_RAIN_DANCE",
+      "MOVE_SURF",
+      "MOVE_BLIZZARD",
+      "MOVE_HIDDEN_POWER"
+     ],
+     "ability": "Swift Swim",
+     "item": "Leftovers",
+     "nature": "Mild",
+     "evs": {
+      "atk": 184,
+      "spa": 252,
+      "spe": 72
+     },
+     "set_name": "Rain Dance Sweeper",
+     "set_source": "gen3_movesets.json (Seaking set)",
+     "notes": [
+      "Megahorn -> Blizzard (level-up move needs Lv57)",
+      "Hidden Power type Grass dropped: trainerproc has no HP-type field in the .party format",
+      "ability ? -> SWIFT_SWIM (not a SPECIES_GOLDEEN ability)"
+     ],
+     "ivs": null,
+     "hp_type": "Grass",
+     "why_available": "wild / special acquisition",
+     "tier": "LC",
+     "flagged": false
+    },
+    {
+     "species": "SPECIES_DRATINI",
+     "level": 13,
+     "moves": [
+      "MOVE_THUNDER_WAVE",
+      "MOVE_THUNDERBOLT",
+      "MOVE_ICE_BEAM",
+      "MOVE_HIDDEN_POWER"
+     ],
+     "ability": "Shed Skin",
+     "item": "Leftovers",
+     "nature": "Modest",
+     "evs": {
+      "spa": 252,
+      "spd": 4,
+      "spe": 252
+     },
+     "set_name": "Special Attacker",
+     "set_source": "gen3_movesets.json (Dragonair set)",
+     "notes": [
+      "Hidden Power type Grass dropped: trainerproc has no HP-type field in the .party format",
+      "ability ? -> SHED_SKIN (not a SPECIES_DRATINI ability)"
+     ],
+     "ivs": null,
+     "hp_type": "Grass",
+     "why_available": "wild / special acquisition",
+     "tier": "LC",
+     "flagged": false
+    }
+   ]
+  },
+  "TRAINER_PLASTIC_OX_ROUTE44_CYBIL": {
+   "checkpoint": "gym1",
+   "cap": 13,
+   "tier": "LC",
+   "monsters": [
+    {
+     "species": "SPECIES_PSYDUCK",
+     "level": 13,
+     "moves": [
+      "MOVE_CALM_MIND",
+      "MOVE_SURF",
+      "MOVE_ICE_BEAM",
+      "MOVE_ENDURE"
+     ],
+     "ability": "Damp",
+     "item": "Salac Berry",
+     "nature": "Modest",
+     "evs": {
+      "def": 4,
+      "spa": 252,
+      "spe": 252
+     },
+     "set_name": "Calm Mind",
+     "set_source": "gen3_movesets.json (Golduck set)",
+     "notes": [
+      "ability ? -> DAMP (not a SPECIES_PSYDUCK ability)"
+     ],
+     "ivs": null,
+     "hp_type": null,
+     "why_available": "wild / special acquisition",
+     "tier": "LC",
+     "flagged": false
+    },
+    {
+     "species": "SPECIES_MACHOP",
+     "level": 13,
+     "moves": [
+      "MOVE_BULK_UP",
+      "MOVE_FOCUS_PUNCH",
+      "MOVE_HIDDEN_POWER",
+      "MOVE_ENDURE"
+     ],
+     "ability": "Guts",
+     "item": "Sitrus Berry",
+     "nature": "Adamant",
+     "evs": {
+      "hp": 36,
+      "atk": 116,
+      "def": 40,
+      "spd": 240,
+      "spe": 76
+     },
+     "set_name": "Offensive",
+     "set_source": "gen3_movesets.json",
+     "notes": [
+      "Cross Chop -> Focus Punch (level-up move needs Lv40)",
+      "Hidden Power type Ghost dropped: trainerproc has no HP-type field in the .party format"
+     ],
+     "ivs": null,
+     "hp_type": "Ghost",
+     "why_available": "wild / special acquisition",
+     "tier": "LC",
+     "flagged": false
+    }
+   ]
+  },
+  "TRAINER_PLASTIC_OX_ROUTE44_EDGAR": {
+   "checkpoint": "gym1",
+   "cap": 13,
+   "tier": "LC",
+   "monsters": [
+    {
+     "species": "SPECIES_CUBONE",
+     "level": 13,
+     "moves": [
+      "MOVE_FOCUS_PUNCH",
+      "MOVE_DOUBLE_EDGE",
+      "MOVE_HIDDEN_POWER",
+      "MOVE_PROTECT"
+     ],
+     "ability": "Rock Head",
+     "item": "Thick Club",
+     "nature": "Adamant",
+     "evs": {
+      "hp": 36,
+      "atk": 196,
+      "spd": 40,
+      "spe": 236
+     },
+     "set_name": "Offensive",
+     "set_source": "gen3_movesets.json",
+     "notes": [
+      "Bonemerang -> Focus Punch (level-up move needs Lv25)",
+      "Hidden Power type Ghost dropped: trainerproc has no HP-type field in the .party format"
+     ],
+     "ivs": null,
+     "hp_type": "Ghost",
+     "why_available": "wild / special acquisition",
+     "tier": "PU",
+     "flagged": false
+    },
+    {
+     "species": "SPECIES_RHYHORN",
+     "level": 13,
+     "moves": [
+      "MOVE_EARTHQUAKE",
+      "MOVE_SWORDS_DANCE",
+      "MOVE_ROCK_SLIDE",
+      "MOVE_HIDDEN_POWER"
+     ],
+     "ability": "Lightning Rod",
+     "item": "Leftovers",
+     "nature": "Adamant",
+     "evs": {
+      "hp": 212,
+      "atk": 122,
+      "spe": 176
+     },
+     "set_name": "Substitute",
+     "set_source": "gen3_movesets.json (Rhydon set)",
+     "notes": [
+      "ability ? -> LIGHTNING_ROD (not a SPECIES_RHYHORN ability)"
+     ],
+     "ivs": null,
+     "hp_type": null,
+     "why_available": "wild / special acquisition",
+     "tier": "PU",
+     "flagged": false
+    },
+    {
+     "species": "SPECIES_MAGNEMITE",
+     "level": 12,
+     "moves": [
+      "MOVE_THUNDERBOLT",
+      "MOVE_HIDDEN_POWER",
+      "MOVE_TOXIC",
+      "MOVE_THUNDER_WAVE"
+     ],
+     "ability": "Sturdy",
+     "item": "Sitrus Berry",
+     "nature": "Modest",
+     "evs": {
+      "def": 36,
+      "spa": 240,
+      "spd": 76,
+      "spe": 156
+     },
+     "set_name": "Offensive Utility",
+     "set_source": "gen3_movesets.json",
+     "notes": [],
+     "ivs": {
+      "atk": 2,
+      "spa": 30
+     },
+     "hp_type": null,
+     "why_available": "wild / special acquisition",
+     "tier": "PU",
+     "flagged": false
+    }
+   ]
+  },
+  "TRAINER_PLASTIC_OX_ROUTE44_VANCE": {
+   "checkpoint": "gym1",
+   "cap": 13,
+   "tier": "LC",
+   "monsters": [
+    {
+     "species": "SPECIES_STARYU",
+     "level": 13,
+     "moves": [
+      "MOVE_SURF",
+      "MOVE_THUNDERBOLT",
+      "MOVE_ICE_BEAM",
+      "MOVE_HIDDEN_POWER"
+     ],
+     "ability": "Natural Cure",
+     "item": "Sitrus Berry",
+     "nature": "Timid",
+     "evs": {
+      "hp": 36,
+      "def": 76,
+      "spa": 120,
+      "spe": 236
+     },
+     "set_name": "Offensive Utility",
+     "set_source": "gen3_movesets.json",
+     "notes": [
+      "Hydro Pump -> Surf (level-up move needs Lv46)"
+     ],
+     "ivs": {
+      "atk": 2,
+      "spa": 30
+     },
+     "hp_type": null,
+     "why_available": "wild / special acquisition",
+     "tier": "LC",
+     "flagged": false
+    },
+    {
+     "species": "SPECIES_SPHEAL",
+     "level": 12,
+     "moves": [
+      "MOVE_SURF",
+      "MOVE_ICE_BEAM",
+      "MOVE_HIDDEN_POWER",
+      "MOVE_EARTHQUAKE"
+     ],
+     "ability": "Thick Fat",
+     "item": "Leftovers",
+     "nature": "Timid",
+     "evs": {
+      "spa": 236,
+      "spd": 48,
+      "spe": 224
+     },
+     "set_name": "Tank",
+     "set_source": "gen3_movesets.json (Sealeo set)",
+     "notes": [
+      "ability ? -> THICK_FAT (not a SPECIES_SPHEAL ability)"
+     ],
+     "ivs": {
+      "atk": 2,
+      "spa": 30
+     },
+     "hp_type": null,
+     "why_available": "wild / special acquisition",
+     "tier": "LC",
+     "flagged": false
     }
    ]
   },
   "TRAINER_PLASTIC_OX_ROUTE44_WILTON": {
-   "checkpoint": "route44",
-   "cap": 20,
-   "tier": "PU",
+   "checkpoint": "gym1",
+   "cap": 13,
+   "tier": "LC",
    "monsters": [
     {
      "species": "SPECIES_MAGBY",
@@ -10605,7 +11833,7 @@
     },
     {
      "species": "SPECIES_NUMEL",
-     "level": 13,
+     "level": 12,
      "moves": [
       "MOVE_EARTHQUAKE",
       "MOVE_FIRE_BLAST",
@@ -10623,7 +11851,7 @@
       "spe": 104
      },
      "set_name": "Lead",
-     "set_source": "gen3_movesets.json",
+     "set_source": "gen3_movesets.json (Numel set)",
      "notes": [],
      "ivs": null,
      "hp_type": null,
@@ -10633,7 +11861,7 @@
     },
     {
      "species": "SPECIES_CUBONE",
-     "level": 13,
+     "level": 12,
      "moves": [
       "MOVE_FOCUS_PUNCH",
       "MOVE_DOUBLE_EDGE",
@@ -10664,9 +11892,9 @@
    ]
   },
   "TRAINER_PLASTIC_OX_ROUTE44_ZACH": {
-   "checkpoint": "route44",
-   "cap": 20,
-   "tier": "PU",
+   "checkpoint": "gym1",
+   "cap": 13,
+   "tier": "LC",
    "monsters": [
     {
      "species": "SPECIES_ONIX",
@@ -10696,7 +11924,7 @@
     },
     {
      "species": "SPECIES_MACHOP",
-     "level": 13,
+     "level": 12,
      "moves": [
       "MOVE_BULK_UP",
       "MOVE_FOCUS_PUNCH",
@@ -10735,10 +11963,24 @@
     {
      "species": "SPECIES_MACHOP",
      "level": 10,
-     "simple": true,
-     "set_name": "level-up moves",
-     "set_source": "opening route",
-     "notes": [],
+     "moves": [
+      "MOVE_BULK_UP",
+      "MOVE_FOCUS_PUNCH",
+      "MOVE_HIDDEN_POWER",
+      "MOVE_ENDURE"
+     ],
+     "ability": "Guts",
+     "item": "",
+     "nature": "Hardy",
+     "evs": {},
+     "set_name": "Offensive",
+     "set_source": "gen3_movesets.json; opening route: moves only",
+     "notes": [
+      "Cross Chop -> Focus Punch (level-up move needs Lv40)",
+      "Hidden Power type Ghost dropped: trainerproc has no HP-type field in the .party format"
+     ],
+     "ivs": null,
+     "hp_type": null,
      "why_available": "wild / special acquisition",
      "tier": "LC",
      "flagged": false
@@ -10746,10 +11988,24 @@
     {
      "species": "SPECIES_GEODUDE",
      "level": 10,
-     "simple": true,
-     "set_name": "level-up moves",
-     "set_source": "opening route",
-     "notes": [],
+     "moves": [
+      "MOVE_ROCK_SLIDE",
+      "MOVE_EARTHQUAKE",
+      "MOVE_DOUBLE_EDGE",
+      "MOVE_HIDDEN_POWER"
+     ],
+     "ability": "Rock Head",
+     "item": "",
+     "nature": "Hardy",
+     "evs": {},
+     "set_name": "Choice Band",
+     "set_source": "gen3_movesets.json (Graveler set); opening route: moves only",
+     "notes": [
+      "Hidden Power type Bug dropped: trainerproc has no HP-type field in the .party format",
+      "ability ? -> ROCK_HEAD (not a SPECIES_GEODUDE ability)"
+     ],
+     "ivs": null,
+     "hp_type": null,
      "why_available": "wild / special acquisition",
      "tier": "LC",
      "flagged": false
@@ -10757,10 +12013,24 @@
     {
      "species": "SPECIES_SANDSHREW",
      "level": 10,
-     "simple": true,
-     "set_name": "level-up moves",
-     "set_source": "opening route",
-     "notes": [],
+     "moves": [
+      "MOVE_EARTHQUAKE",
+      "MOVE_ROCK_SLIDE",
+      "MOVE_HIDDEN_POWER",
+      "MOVE_SWORDS_DANCE"
+     ],
+     "ability": "Sand Veil",
+     "item": "",
+     "nature": "Hardy",
+     "evs": {},
+     "set_name": "Swords Dance",
+     "set_source": "gen3_movesets.json (Sandslash set); opening route: moves only",
+     "notes": [
+      "Hidden Power type Bug dropped: trainerproc has no HP-type field in the .party format",
+      "ability ? -> SAND_VEIL (not a SPECIES_SANDSHREW ability)"
+     ],
+     "ivs": null,
+     "hp_type": null,
      "why_available": "wild / special acquisition",
      "tier": "LC",
      "flagged": false
@@ -10768,10 +12038,24 @@
     {
      "species": "SPECIES_BAGON",
      "level": 10,
-     "simple": true,
-     "set_name": "level-up moves",
-     "set_source": "opening route",
-     "notes": [],
+     "moves": [
+      "MOVE_DOUBLE_EDGE",
+      "MOVE_BRICK_BREAK",
+      "MOVE_HIDDEN_POWER",
+      "MOVE_FIRE_BLAST"
+     ],
+     "ability": "Rock Head",
+     "item": "",
+     "nature": "Hardy",
+     "evs": {},
+     "set_name": "Dragon Dance",
+     "set_source": "gen3_movesets.json; opening route: moves only",
+     "notes": [
+      "Dragon Dance -> Fire Blast (egg or special-case only)",
+      "Hidden Power type Ghost dropped: trainerproc has no HP-type field in the .party format"
+     ],
+     "ivs": null,
+     "hp_type": null,
      "why_available": "wild / special acquisition",
      "tier": "LC",
      "flagged": false
@@ -10779,10 +12063,21 @@
     {
      "species": "SPECIES_NUMEL",
      "level": 10,
-     "simple": true,
-     "set_name": "level-up moves",
-     "set_source": "opening route",
+     "moves": [
+      "MOVE_EARTHQUAKE",
+      "MOVE_FIRE_BLAST",
+      "MOVE_TOXIC",
+      "MOVE_PROTECT"
+     ],
+     "ability": "Oblivious",
+     "item": "",
+     "nature": "Hardy",
+     "evs": {},
+     "set_name": "Lead",
+     "set_source": "gen3_movesets.json (Numel set); opening route: moves only",
      "notes": [],
+     "ivs": null,
+     "hp_type": null,
      "why_available": "wild / special acquisition",
      "tier": "LC",
      "flagged": false
@@ -10790,10 +12085,25 @@
     {
      "species": "SPECIES_PHANPY",
      "level": 10,
-     "simple": true,
-     "set_name": "level-up moves",
-     "set_source": "opening route",
-     "notes": [],
+     "moves": [
+      "MOVE_EARTHQUAKE",
+      "MOVE_HIDDEN_POWER",
+      "MOVE_REST",
+      "MOVE_IRON_TAIL"
+     ],
+     "ability": "Pickup",
+     "item": "",
+     "nature": "Hardy",
+     "evs": {},
+     "set_name": "Tank",
+     "set_source": "gen3_movesets.json (Donphan set); opening route: moves only",
+     "notes": [
+      "Rapid Spin -> Iron Tail (cannot learn)",
+      "Hidden Power type Rock dropped: trainerproc has no HP-type field in the .party format",
+      "ability ? -> PICKUP (not a SPECIES_PHANPY ability)"
+     ],
+     "ivs": null,
+     "hp_type": null,
      "why_available": "wild / special acquisition",
      "tier": "LC",
      "flagged": false
@@ -10808,10 +12118,24 @@
     {
      "species": "SPECIES_CUBONE",
      "level": 10,
-     "simple": true,
-     "set_name": "level-up moves",
-     "set_source": "opening route",
-     "notes": [],
+     "moves": [
+      "MOVE_FOCUS_PUNCH",
+      "MOVE_DOUBLE_EDGE",
+      "MOVE_HIDDEN_POWER",
+      "MOVE_PROTECT"
+     ],
+     "ability": "Rock Head",
+     "item": "",
+     "nature": "Hardy",
+     "evs": {},
+     "set_name": "Offensive",
+     "set_source": "gen3_movesets.json; opening route: moves only",
+     "notes": [
+      "Bonemerang -> Focus Punch (level-up move needs Lv25)",
+      "Hidden Power type Ghost dropped: trainerproc has no HP-type field in the .party format"
+     ],
+     "ivs": null,
+     "hp_type": null,
      "why_available": "wild / special acquisition",
      "tier": "PU",
      "flagged": false
@@ -10819,10 +12143,23 @@
     {
      "species": "SPECIES_SLUGMA",
      "level": 10,
-     "simple": true,
-     "set_name": "level-up moves",
-     "set_source": "opening route",
-     "notes": [],
+     "moves": [
+      "MOVE_FLAMETHROWER",
+      "MOVE_TOXIC",
+      "MOVE_REST",
+      "MOVE_SLEEP_TALK"
+     ],
+     "ability": "Magma Armor",
+     "item": "",
+     "nature": "Hardy",
+     "evs": {},
+     "set_name": "Specially Defensive",
+     "set_source": "gen3_movesets.json (Magcargo set); opening route: moves only",
+     "notes": [
+      "ability ? -> MAGMA_ARMOR (not a SPECIES_SLUGMA ability)"
+     ],
+     "ivs": null,
+     "hp_type": null,
      "why_available": "wild / special acquisition",
      "tier": "LC",
      "flagged": false
@@ -10830,10 +12167,23 @@
     {
      "species": "SPECIES_RHYHORN",
      "level": 10,
-     "simple": true,
-     "set_name": "level-up moves",
-     "set_source": "opening route",
-     "notes": [],
+     "moves": [
+      "MOVE_EARTHQUAKE",
+      "MOVE_SWORDS_DANCE",
+      "MOVE_ROCK_SLIDE",
+      "MOVE_HIDDEN_POWER"
+     ],
+     "ability": "Lightning Rod",
+     "item": "",
+     "nature": "Hardy",
+     "evs": {},
+     "set_name": "Substitute",
+     "set_source": "gen3_movesets.json (Rhydon set); opening route: moves only",
+     "notes": [
+      "ability ? -> LIGHTNING_ROD (not a SPECIES_RHYHORN ability)"
+     ],
+     "ivs": null,
+     "hp_type": null,
      "why_available": "wild / special acquisition",
      "tier": "PU",
      "flagged": false
@@ -10848,10 +12198,25 @@
     {
      "species": "SPECIES_PARAS",
      "level": 9,
-     "simple": true,
-     "set_name": "level-up moves",
-     "set_source": "opening route",
-     "notes": [],
+     "moves": [
+      "MOVE_SOLAR_BEAM",
+      "MOVE_SWORDS_DANCE",
+      "MOVE_SLUDGE_BOMB",
+      "MOVE_HIDDEN_POWER"
+     ],
+     "ability": "Effect Spore",
+     "item": "",
+     "nature": "Hardy",
+     "evs": {},
+     "set_name": "Swords Dance",
+     "set_source": "gen3_movesets.json (Parasect set); opening route: moves only",
+     "notes": [
+      "Spore -> Solar Beam (level-up move needs Lv25)",
+      "Hidden Power type Rock dropped: trainerproc has no HP-type field in the .party format",
+      "ability ? -> EFFECT_SPORE (not a SPECIES_PARAS ability)"
+     ],
+     "ivs": null,
+     "hp_type": null,
      "why_available": "wild / special acquisition",
      "tier": "LC",
      "flagged": false
@@ -10859,10 +12224,25 @@
     {
      "species": "SPECIES_VENONAT",
      "level": 9,
-     "simple": true,
-     "set_name": "level-up moves",
-     "set_source": "opening route",
-     "notes": [],
+     "moves": [
+      "MOVE_SOLAR_BEAM",
+      "MOVE_DOUBLE_EDGE",
+      "MOVE_HIDDEN_POWER",
+      "MOVE_SLUDGE_BOMB"
+     ],
+     "ability": "Compound Eyes",
+     "item": "",
+     "nature": "Hardy",
+     "evs": {},
+     "set_name": "Lead Support",
+     "set_source": "gen3_movesets.json (Venomoth set); opening route: moves only",
+     "notes": [
+      "Sleep Powder -> Solar Beam (level-up move needs Lv36)",
+      "Baton Pass -> Double Edge (egg or special-case only)",
+      "ability ? -> COMPOUND_EYES (not a SPECIES_VENONAT ability)"
+     ],
+     "ivs": null,
+     "hp_type": null,
      "why_available": "wild / special acquisition",
      "tier": "LC",
      "flagged": false
@@ -10870,10 +12250,25 @@
     {
      "species": "SPECIES_NINCADA",
      "level": 9,
-     "simple": true,
-     "set_name": "level-up moves",
-     "set_source": "opening route",
-     "notes": [],
+     "moves": [
+      "MOVE_SOLAR_BEAM",
+      "MOVE_AERIAL_ACE",
+      "MOVE_HIDDEN_POWER",
+      "MOVE_SHADOW_BALL"
+     ],
+     "ability": "Compound Eyes",
+     "item": "",
+     "nature": "Hardy",
+     "evs": {},
+     "set_name": "All-out Attacker",
+     "set_source": "gen3_movesets.json (Ninjask set); opening route: moves only",
+     "notes": [
+      "Silver Wind -> Solar Beam (egg or special-case only)",
+      "Hidden Power type Rock dropped: trainerproc has no HP-type field in the .party format",
+      "ability ? -> COMPOUND_EYES (not a SPECIES_NINCADA ability)"
+     ],
+     "ivs": null,
+     "hp_type": null,
      "why_available": "wild / special acquisition",
      "tier": "LC",
      "flagged": false
@@ -10881,10 +12276,21 @@
     {
      "species": "SPECIES_ODDISH",
      "level": 9,
-     "simple": true,
-     "set_name": "level-up moves",
-     "set_source": "opening route",
+     "moves": [
+      "MOVE_SUNNY_DAY",
+      "MOVE_SOLAR_BEAM",
+      "MOVE_HIDDEN_POWER",
+      "MOVE_BULLET_SEED"
+     ],
+     "ability": "Chlorophyll",
+     "item": "",
+     "nature": "Hardy",
+     "evs": {},
+     "set_name": "Sunny Day",
+     "set_source": "gen3_movesets.json; opening route: moves only",
      "notes": [],
+     "ivs": null,
+     "hp_type": null,
      "why_available": "wild / special acquisition",
      "tier": "LC",
      "flagged": false
@@ -10892,10 +12298,21 @@
     {
      "species": "SPECIES_EXEGGCUTE",
      "level": 9,
-     "simple": true,
-     "set_name": "level-up moves",
-     "set_source": "opening route",
+     "moves": [
+      "MOVE_EXPLOSION",
+      "MOVE_SUNNY_DAY",
+      "MOVE_SOLAR_BEAM",
+      "MOVE_PSYCHIC"
+     ],
+     "ability": "Chlorophyll",
+     "item": "",
+     "nature": "Hardy",
+     "evs": {},
+     "set_name": "Sunny Day Sweeper",
+     "set_source": "gen3_movesets.json; opening route: moves only",
      "notes": [],
+     "ivs": null,
+     "hp_type": null,
      "why_available": "wild / special acquisition",
      "tier": "LC",
      "flagged": false
@@ -10903,10 +12320,24 @@
     {
      "species": "SPECIES_PINECO",
      "level": 9,
-     "simple": true,
-     "set_name": "level-up moves",
-     "set_source": "opening route",
-     "notes": [],
+     "moves": [
+      "MOVE_EXPLOSION",
+      "MOVE_SELF_DESTRUCT",
+      "MOVE_TOXIC",
+      "MOVE_HIDDEN_POWER"
+     ],
+     "ability": "Sturdy",
+     "item": "",
+     "nature": "Hardy",
+     "evs": {},
+     "set_name": "Spikes",
+     "set_source": "gen3_movesets.json (Pineco set); opening route: moves only",
+     "notes": [
+      "Spikes -> Explosion (level-up move needs Lv43)",
+      "Rapid Spin -> Self Destruct (level-up move needs Lv22)"
+     ],
+     "ivs": null,
+     "hp_type": null,
      "why_available": "wild / special acquisition",
      "tier": "PU",
      "flagged": false
@@ -10921,10 +12352,21 @@
     {
      "species": "SPECIES_SPINARAK",
      "level": 8,
-     "simple": true,
-     "set_name": "level-up moves",
-     "set_source": "opening route",
+     "moves": [
+      "MOVE_SLUDGE_BOMB",
+      "MOVE_POISON_STING",
+      "MOVE_HIDDEN_POWER",
+      "MOVE_TOXIC"
+     ],
+     "ability": "Swarm",
+     "item": "",
+     "nature": "Hardy",
+     "evs": {},
+     "set_name": "learnset-derived",
+     "set_source": "derived from the ROM learnset (no tier-dex entry); opening route: moves only",
      "notes": [],
+     "ivs": null,
+     "hp_type": null,
      "why_available": "wild / special acquisition",
      "tier": "LC",
      "flagged": false
@@ -10932,10 +12374,25 @@
     {
      "species": "SPECIES_SHUPPET",
      "level": 8,
-     "simple": true,
-     "set_name": "level-up moves",
-     "set_source": "opening route",
-     "notes": [],
+     "moves": [
+      "MOVE_HIDDEN_POWER",
+      "MOVE_KNOCK_OFF",
+      "MOVE_SHADOW_BALL",
+      "MOVE_THUNDER"
+     ],
+     "ability": "Insomnia",
+     "item": "",
+     "nature": "Hardy",
+     "evs": {},
+     "set_name": "Support",
+     "set_source": "gen3_movesets.json (Banette set); opening route: moves only",
+     "notes": [
+      "Will O Wisp -> Thunder (level-up move needs Lv32)",
+      "Hidden Power type Fighting dropped: trainerproc has no HP-type field in the .party format",
+      "ability ? -> INSOMNIA (not a SPECIES_SHUPPET ability)"
+     ],
+     "ivs": null,
+     "hp_type": null,
      "why_available": "wild / special acquisition",
      "tier": "LC",
      "flagged": false
@@ -10950,10 +12407,24 @@
     {
      "species": "SPECIES_HOOTHOOT",
      "level": 9,
-     "simple": true,
-     "set_name": "level-up moves",
-     "set_source": "opening route",
-     "notes": [],
+     "moves": [
+      "MOVE_RETURN",
+      "MOVE_AERIAL_ACE",
+      "MOVE_SHADOW_BALL",
+      "MOVE_HIDDEN_POWER"
+     ],
+     "ability": "Insomnia",
+     "item": "",
+     "nature": "Hardy",
+     "evs": {},
+     "set_name": "Choice Band",
+     "set_source": "gen3_movesets.json (Noctowl set); opening route: moves only",
+     "notes": [
+      "Hidden Power type Ground dropped: trainerproc has no HP-type field in the .party format",
+      "ability ? -> INSOMNIA (not a SPECIES_HOOTHOOT ability)"
+     ],
+     "ivs": null,
+     "hp_type": null,
      "why_available": "wild / special acquisition",
      "tier": "LC",
      "flagged": false
@@ -10961,10 +12432,25 @@
     {
      "species": "SPECIES_SUNKERN",
      "level": 8,
-     "simple": true,
-     "set_name": "level-up moves",
-     "set_source": "opening route",
-     "notes": [],
+     "moves": [
+      "MOVE_SUNNY_DAY",
+      "MOVE_SOLAR_BEAM",
+      "MOVE_HIDDEN_POWER",
+      "MOVE_DOUBLE_EDGE"
+     ],
+     "ability": "Chlorophyll",
+     "item": "",
+     "nature": "Hardy",
+     "evs": {},
+     "set_name": "SunnyBeam",
+     "set_source": "gen3_movesets.json (Sunflora set); opening route: moves only",
+     "notes": [
+      "Grass Whistle -> Double Edge (egg or special-case only)",
+      "Hidden Power type Fire dropped: trainerproc has no HP-type field in the .party format",
+      "ability ? -> CHLOROPHYLL (not a SPECIES_SUNKERN ability)"
+     ],
+     "ivs": null,
+     "hp_type": null,
      "why_available": "wild / special acquisition",
      "tier": "LC",
      "flagged": false
@@ -11053,7 +12539,7 @@
      "notes": [],
      "ivs": null,
      "hp_type": null,
-     "why_available": "evolves from Koffing at Lv35",
+     "why_available": "wild / special acquisition",
      "tier": "UUBL",
      "flagged": false
     },
@@ -11109,7 +12595,7 @@
      "notes": [],
      "ivs": null,
      "hp_type": null,
-     "why_available": "evolves from Duskull at Lv37",
+     "why_available": "wild / special acquisition",
      "tier": "UUBL",
      "flagged": false
     },
@@ -11118,24 +12604,26 @@
      "level": 52,
      "moves": [
       "MOVE_PSYCHIC",
-      "MOVE_FUTURE_SIGHT",
       "MOVE_HIDDEN_POWER",
-      "MOVE_TOXIC"
+      "MOVE_FIRE_PUNCH",
+      "MOVE_TRICK"
      ],
      "ability": "Synchronize",
-     "item": "Leftovers",
+     "item": "Choice Band",
      "nature": "Timid",
      "evs": {
       "hp": 4,
       "spa": 252,
       "spe": 252
      },
-     "set_name": "learnset-derived",
-     "set_source": "derived from the ROM learnset (no tier-dex entry)",
-     "notes": [],
+     "set_name": "Special Trick",
+     "set_source": "gen3_movesets.json (Alakazam set)",
+     "notes": [
+      "ability ? -> SYNCHRONIZE (not a SPECIES_KADABRA ability)"
+     ],
      "ivs": null,
      "hp_type": null,
-     "why_available": "evolves from Abra at Lv16",
+     "why_available": "wild / special acquisition",
      "tier": "UUBL",
      "flagged": false
     }
@@ -11223,7 +12711,7 @@
      "notes": [],
      "ivs": null,
      "hp_type": null,
-     "why_available": "evolves from Slowpoke at Lv37",
+     "why_available": "wild / special acquisition",
      "tier": "UUBL",
      "flagged": false
     },
@@ -11372,7 +12860,7 @@
      ],
      "ivs": null,
      "hp_type": "Grass",
-     "why_available": "evolves from SEADRA (Dragon_Scale)",
+     "why_available": "wild / special acquisition",
      "tier": "UUBL",
      "flagged": false
     },
@@ -11380,24 +12868,28 @@
      "species": "SPECIES_ARMALDO",
      "level": 51,
      "moves": [
-      "MOVE_ROCK_SLIDE",
-      "MOVE_ROCK_TOMB",
       "MOVE_HIDDEN_POWER",
-      "MOVE_TOXIC"
+      "MOVE_HYPER_BEAM",
+      "MOVE_EARTHQUAKE",
+      "MOVE_SWORDS_DANCE"
      ],
      "ability": "Battle Armor",
-     "item": "Choice Band",
+     "item": "Leftovers",
      "nature": "Adamant",
      "evs": {
-      "hp": 4,
+      "hp": 188,
       "atk": 252,
-      "spe": 252
+      "def": 68
      },
-     "set_name": "learnset-derived",
-     "set_source": "derived from the ROM learnset (no tier-dex entry)",
-     "notes": [],
+     "set_name": "Rapid Spin",
+     "set_source": "gen3_movesets.json (Armaldo set)",
+     "notes": [
+      "Rapid Spin -> Hyper Beam (egg or special-case only)",
+      "Rock Blast -> Earthquake (level-up move needs Lv64)",
+      "Hidden Power type Bug dropped: trainerproc has no HP-type field in the .party format"
+     ],
      "ivs": null,
-     "hp_type": null,
+     "hp_type": "Bug",
      "why_available": "evolves from Anorith at Lv40",
      "tier": "UUBL",
      "flagged": false
@@ -11609,7 +13101,7 @@
      "notes": [],
      "ivs": null,
      "hp_type": null,
-     "why_available": "evolves from Ekans at Lv20",
+     "why_available": "wild / special acquisition",
      "tier": "PU",
      "flagged": false
     },
@@ -11727,7 +13219,7 @@
      "notes": [],
      "ivs": null,
      "hp_type": null,
-     "why_available": "evolves from Sandshrew at Lv22",
+     "why_available": "wild / special acquisition",
      "tier": "UU",
      "flagged": false
     },
@@ -11736,21 +13228,23 @@
      "level": 38,
      "moves": [
       "MOVE_EARTHQUAKE",
+      "MOVE_SWORDS_DANCE",
       "MOVE_ROCK_SLIDE",
-      "MOVE_HIDDEN_POWER",
-      "MOVE_TOXIC"
+      "MOVE_HIDDEN_POWER"
      ],
      "ability": "Lightning Rod",
-     "item": "Choice Band",
+     "item": "Leftovers",
      "nature": "Adamant",
      "evs": {
-      "hp": 4,
-      "atk": 252,
-      "spe": 252
+      "hp": 212,
+      "atk": 122,
+      "spe": 176
      },
-     "set_name": "learnset-derived",
-     "set_source": "derived from the ROM learnset (no tier-dex entry)",
-     "notes": [],
+     "set_name": "Substitute",
+     "set_source": "gen3_movesets.json (Rhydon set)",
+     "notes": [
+      "ability ? -> LIGHTNING_ROD (not a SPECIES_RHYHORN ability)"
+     ],
      "ivs": null,
      "hp_type": null,
      "why_available": "wild / special acquisition",
@@ -11837,7 +13331,7 @@
      ],
      "ivs": null,
      "hp_type": null,
-     "why_available": "evolves from Snubbull at Lv23",
+     "why_available": "wild / special acquisition",
      "tier": "UU",
      "flagged": false
     }
@@ -12242,10 +13736,25 @@
     {
      "species": "SPECIES_POLIWAG",
      "level": 6,
-     "simple": true,
-     "set_name": "level-up moves",
-     "set_source": "opening route",
-     "notes": [],
+     "moves": [
+      "MOVE_SURF",
+      "MOVE_BLIZZARD",
+      "MOVE_ICE_BEAM",
+      "MOVE_HIDDEN_POWER"
+     ],
+     "ability": "Water Absorb",
+     "item": "",
+     "nature": "Hardy",
+     "evs": {},
+     "set_name": "Special Attacker + Hypnosis",
+     "set_source": "gen3_movesets.json (Politoed set); opening route: moves only",
+     "notes": [
+      "Hypnosis -> Blizzard (level-up move needs Lv7)",
+      "Hidden Power type Grass dropped: trainerproc has no HP-type field in the .party format",
+      "ability ? -> WATER_ABSORB (not a SPECIES_POLIWAG ability)"
+     ],
+     "ivs": null,
+     "hp_type": null,
      "why_available": "wild / special acquisition",
      "tier": "LC",
      "flagged": false
@@ -12253,10 +13762,24 @@
     {
      "species": "SPECIES_KRABBY",
      "level": 6,
-     "simple": true,
-     "set_name": "level-up moves",
-     "set_source": "opening route",
-     "notes": [],
+     "moves": [
+      "MOVE_DOUBLE_EDGE",
+      "MOVE_HIDDEN_POWER",
+      "MOVE_SURF",
+      "MOVE_BLIZZARD"
+     ],
+     "ability": "Hyper Cutter",
+     "item": "",
+     "nature": "Hardy",
+     "evs": {},
+     "set_name": "Choice Band",
+     "set_source": "gen3_movesets.json (Kingler set); opening route: moves only",
+     "notes": [
+      "Hidden Power type Ghost dropped: trainerproc has no HP-type field in the .party format",
+      "ability ? -> HYPER_CUTTER (not a SPECIES_KRABBY ability)"
+     ],
+     "ivs": null,
+     "hp_type": null,
      "why_available": "wild / special acquisition",
      "tier": "LC",
      "flagged": false
@@ -12264,10 +13787,24 @@
     {
      "species": "SPECIES_CORPHISH",
      "level": 7,
-     "simple": true,
-     "set_name": "level-up moves",
-     "set_source": "opening route",
-     "notes": [],
+     "moves": [
+      "MOVE_DOUBLE_EDGE",
+      "MOVE_HIDDEN_POWER",
+      "MOVE_BRICK_BREAK",
+      "MOVE_SURF"
+     ],
+     "ability": "Hyper Cutter",
+     "item": "",
+     "nature": "Hardy",
+     "evs": {},
+     "set_name": "Mixed Choice Band",
+     "set_source": "gen3_movesets.json (Crawdaunt set); opening route: moves only",
+     "notes": [
+      "Hidden Power type Ghost dropped: trainerproc has no HP-type field in the .party format",
+      "ability ? -> HYPER_CUTTER (not a SPECIES_CORPHISH ability)"
+     ],
+     "ivs": null,
+     "hp_type": null,
      "why_available": "wild / special acquisition",
      "tier": "LC",
      "flagged": false
@@ -12656,25 +14193,28 @@
      "species": "SPECIES_ZIGZAGOON",
      "level": 33,
      "moves": [
+      "MOVE_RETURN",
+      "MOVE_SHADOW_BALL",
       "MOVE_HIDDEN_POWER",
-      "MOVE_BODY_SLAM",
-      "MOVE_SURF",
-      "MOVE_TOXIC"
+      "MOVE_BLIZZARD"
      ],
      "ability": "Pickup",
-     "item": "Leftovers",
+     "item": "Choice Band",
      "nature": "Adamant",
      "evs": {
-      "hp": 124,
-      "atk": 84,
-      "spa": 84,
-      "spe": 216
+      "hp": 4,
+      "atk": 252,
+      "spe": 252
      },
-     "set_name": "learnset-derived",
-     "set_source": "derived from the ROM learnset (no tier-dex entry)",
-     "notes": [],
+     "set_name": "Choice Band",
+     "set_source": "gen3_movesets.json (Linoone set)",
+     "notes": [
+      "Trick -> Blizzard (egg or special-case only)",
+      "Hidden Power type Ground dropped: trainerproc has no HP-type field in the .party format",
+      "ability ? -> PICKUP (not a SPECIES_ZIGZAGOON ability)"
+     ],
      "ivs": null,
-     "hp_type": null,
+     "hp_type": "Ground",
      "why_available": "wild / special acquisition",
      "tier": "PU",
      "flagged": false
@@ -12690,22 +14230,25 @@
      "species": "SPECIES_MIGHTYENA",
      "level": 38,
      "moves": [
-      "MOVE_THIEF",
-      "MOVE_HIDDEN_POWER",
-      "MOVE_SHADOW_BALL",
+      "MOVE_HYPER_BEAM",
+      "MOVE_ROAR",
+      "MOVE_BITE",
       "MOVE_TOXIC"
      ],
      "ability": "Intimidate",
-     "item": "Choice Band",
-     "nature": "Adamant",
+     "item": "Leftovers",
+     "nature": "Bold",
      "evs": {
-      "hp": 4,
-      "atk": 252,
-      "spe": 252
+      "hp": 252,
+      "def": 252,
+      "spd": 4
      },
-     "set_name": "learnset-derived",
-     "set_source": "derived from the ROM learnset (no tier-dex entry)",
-     "notes": [],
+     "set_name": "Cleric Phazer",
+     "set_source": "gen3_movesets.json (Mightyena set)",
+     "notes": [
+      "Heal Bell -> Hyper Beam (cannot learn)",
+      "Crunch -> Bite (level-up move needs Lv47)"
+     ],
      "ivs": null,
      "hp_type": null,
      "why_available": "wild / special acquisition",
@@ -12737,7 +14280,7 @@
      ],
      "ivs": null,
      "hp_type": "Ice",
-     "why_available": "evolves from Electrike at Lv26",
+     "why_available": "wild / special acquisition",
      "tier": "UU",
      "flagged": false
     }
@@ -13283,10 +14826,24 @@
     {
      "species": "SPECIES_SKITTY",
      "level": 10,
-     "simple": true,
-     "set_name": "level-up moves",
-     "set_source": "opening route",
-     "notes": [],
+     "moves": [
+      "MOVE_SOLAR_BEAM",
+      "MOVE_TACKLE",
+      "MOVE_BLIZZARD",
+      "MOVE_ATTRACT"
+     ],
+     "ability": "Cute Charm",
+     "item": "",
+     "nature": "Hardy",
+     "evs": {},
+     "set_name": "ADORABLE DESTROYER OF WORLDS",
+     "set_source": "gen3_movesets.json (Skitty set); opening route: moves only",
+     "notes": [
+      "Double Slap -> Solar Beam (level-up move needs Lv15)",
+      "Sing -> Blizzard (level-up move needs Lv13)"
+     ],
+     "ivs": null,
+     "hp_type": null,
      "why_available": "wild / special acquisition",
      "tier": "LC",
      "flagged": false
@@ -13294,10 +14851,24 @@
     {
      "species": "SPECIES_RALTS",
      "level": 10,
-     "simple": true,
-     "set_name": "level-up moves",
-     "set_source": "opening route",
-     "notes": [],
+     "moves": [
+      "MOVE_PSYCHIC",
+      "MOVE_DREAM_EATER",
+      "MOVE_PROTECT",
+      "MOVE_ICE_PUNCH"
+     ],
+     "ability": "Synchronize",
+     "item": "",
+     "nature": "Hardy",
+     "evs": {},
+     "set_name": "Supporter",
+     "set_source": "gen3_movesets.json (Gardevoir set); opening route: moves only",
+     "notes": [
+      "Wish -> Dream Eater (cannot learn)",
+      "ability ? -> SYNCHRONIZE (not a SPECIES_RALTS ability)"
+     ],
+     "ivs": null,
+     "hp_type": null,
      "why_available": "wild / special acquisition",
      "tier": "LC",
      "flagged": false
@@ -13305,10 +14876,21 @@
     {
      "species": "SPECIES_SPOINK",
      "level": 10,
-     "simple": true,
-     "set_name": "level-up moves",
-     "set_source": "opening route",
+     "moves": [
+      "MOVE_THIEF",
+      "MOVE_PSYCHIC",
+      "MOVE_ICY_WIND",
+      "MOVE_TAUNT"
+     ],
+     "ability": "Thick Fat",
+     "item": "",
+     "nature": "Hardy",
+     "evs": {},
+     "set_name": "Lead",
+     "set_source": "gen3_movesets.json; opening route: moves only",
      "notes": [],
+     "ivs": null,
+     "hp_type": null,
      "why_available": "wild / special acquisition",
      "tier": "LC",
      "flagged": false
@@ -13669,6 +15251,18 @@
     "Mightyena @ Sitrus Berry"
    ]
   },
+  "TRAINER_PLASTIC_OX_RIDGE_OFFENSE": {
+   "checkpoint": null,
+   "kept": "Authored endgame set; alpha/league/trainers.party",
+   "monsters": [
+    "Porygon2 @ Leftovers",
+    "Pinsir @ Leftovers",
+    "Cradily @ Leftovers",
+    "Miltank @ Leftovers",
+    "Typhlosion @ Leftovers",
+    "Lapras @ Leftovers"
+   ]
+  },
   "TRAINER_PLASTIC_OX_RIDGE_SAND": {
    "checkpoint": null,
    "kept": "Authored endgame set; alpha/league/trainers.party",
@@ -13679,18 +15273,6 @@
     "Lanturn @ Leftovers",
     "Altaria @ Leftovers",
     "Linoone @ Sitrus Berry"
-   ]
-  },
-  "TRAINER_PLASTIC_OX_BLUE": {
-   "checkpoint": null,
-   "kept": "Authored endgame set; alpha/league/trainers.party",
-   "monsters": [
-    "Zapdos @ Leftovers",
-    "Celebi @ Leftovers",
-    "Heracross @ Salac Berry",
-    "Swampert @ Leftovers",
-    "Registeel @ Leftovers",
-    "Charizard @ Leftovers"
    ]
   },
   "TRAINER_PLASTIC_OX_VICTORYROAD": {
@@ -13705,18 +15287,6 @@
     "Solrock @ Leftovers"
    ]
   },
-  "TRAINER_PLASTIC_OX_BILL": {
-   "checkpoint": null,
-   "kept": "Authored endgame set; alpha/league/trainers.party",
-   "monsters": [
-    "Raikou @ Leftovers",
-    "Starmie @ Leftovers",
-    "Dugtrio (M) @ Choice Band",
-    "Blissey (F) @ Leftovers",
-    "Suicune @ Leftovers",
-    "Snorlax (M) @ Leftovers"
-   ]
-  },
   "TRAINER_PLASTIC_OX_STEVEN": {
    "checkpoint": null,
    "kept": "Authored endgame set; alpha/league/trainers.party",
@@ -13727,53 +15297,6 @@
     "Jolteon @ Leftovers",
     "Regice @ Leftovers",
     "Metagross @ Charcoal"
-   ]
-  },
-  "TRAINER_PLASTIC_OX_RIDGE_OFFENSE": {
-   "checkpoint": null,
-   "kept": "Authored endgame set; alpha/league/trainers.party",
-   "monsters": [
-    "Porygon2 @ Leftovers",
-    "Pinsir @ Leftovers",
-    "Cradily @ Leftovers",
-    "Miltank @ Leftovers",
-    "Typhlosion @ Leftovers",
-    "Lapras @ Leftovers"
-   ]
-  },
-  "TRAINER_PLASTIC_OX_LEAGUELANCE": {
-   "checkpoint": null,
-   "kept": "Authored endgame set; alpha/league/trainers.party",
-   "monsters": [
-    "Salamence @ Leftovers",
-    "Jirachi @ Leftovers",
-    "Swampert @ Leftovers",
-    "Tyranitar @ Leftovers",
-    "Aerodactyl @ Choice Band",
-    "Snorlax @ Leftovers"
-   ]
-  },
-  "TRAINER_PLASTIC_OX_WALLACE": {
-   "checkpoint": null,
-   "kept": "Authored endgame set; alpha/league/trainers.party",
-   "monsters": [
-    "Milotic @ Leftovers",
-    "Forretress @ Leftovers",
-    "Claydol @ Leftovers",
-    "Armaldo @ Leftovers",
-    "Blissey (F) @ Leftovers",
-    "Dugtrio @ Choice Band"
-   ]
-  },
-  "TRAINER_PLASTIC_OX_RIDGE_BALANCE": {
-   "checkpoint": null,
-   "kept": "Authored endgame set; alpha/league/trainers.party",
-   "monsters": [
-    "Armaldo @ Leftovers",
-    "Dusclops @ Leftovers",
-    "Magneton @ Magnet",
-    "Houndoom @ Leftovers",
-    "Dragonite @ Leftovers"
    ]
   },
   "TRAINER_PLASTIC_OX_RIDGE_RAIN": {
@@ -13788,6 +15311,53 @@
     "Tentacruel (M) @ Leftovers"
    ]
   },
+  "TRAINER_PLASTIC_OX_RIDGE_BALANCE": {
+   "checkpoint": null,
+   "kept": "Authored endgame set; alpha/league/trainers.party",
+   "monsters": [
+    "Armaldo @ Leftovers",
+    "Dusclops @ Leftovers",
+    "Magneton @ Magnet",
+    "Houndoom @ Leftovers",
+    "Dragonite @ Leftovers"
+   ]
+  },
+  "TRAINER_PLASTIC_OX_WALLACE": {
+   "checkpoint": null,
+   "kept": "Authored endgame set; alpha/league/trainers.party",
+   "monsters": [
+    "Milotic @ Leftovers",
+    "Forretress @ Leftovers",
+    "Claydol @ Leftovers",
+    "Armaldo @ Leftovers",
+    "Blissey (F) @ Leftovers",
+    "Dugtrio @ Choice Band"
+   ]
+  },
+  "TRAINER_PLASTIC_OX_BILL": {
+   "checkpoint": null,
+   "kept": "Authored endgame set; alpha/league/trainers.party",
+   "monsters": [
+    "Raikou @ Leftovers",
+    "Starmie @ Leftovers",
+    "Dugtrio (M) @ Choice Band",
+    "Blissey (F) @ Leftovers",
+    "Suicune @ Leftovers",
+    "Snorlax (M) @ Leftovers"
+   ]
+  },
+  "TRAINER_PLASTIC_OX_LEAGUELANCE": {
+   "checkpoint": null,
+   "kept": "Authored endgame set; alpha/league/trainers.party",
+   "monsters": [
+    "Salamence @ Leftovers",
+    "Jirachi @ Leftovers",
+    "Swampert @ Leftovers",
+    "Tyranitar @ Leftovers",
+    "Aerodactyl @ Choice Band",
+    "Snorlax @ Leftovers"
+   ]
+  },
   "TRAINER_PLASTIC_OX_RIDGE_STALL": {
    "checkpoint": null,
    "kept": "Authored endgame set; alpha/league/trainers.party",
@@ -13798,6 +15368,18 @@
     "Misdreavus (M) @ Leftovers",
     "Hypno (M) @ Leftovers",
     "Golem (M) @ Leftovers"
+   ]
+  },
+  "TRAINER_PLASTIC_OX_BLUE": {
+   "checkpoint": null,
+   "kept": "Authored endgame set; alpha/league/trainers.party",
+   "monsters": [
+    "Zapdos @ Leftovers",
+    "Celebi @ Leftovers",
+    "Heracross @ Salac Berry",
+    "Swampert @ Leftovers",
+    "Registeel @ Leftovers",
+    "Charizard @ Leftovers"
    ]
   },
   "TRAINER_PLASTIC_OX_TOURNAMENT_1": {
@@ -13931,18 +15513,6 @@
     "Shiftry @ Leftovers"
    ]
   },
-  "TRAINER_PLASTIC_OX_KIMONO_PG_UMBREON": {
-   "checkpoint": null,
-   "kept": "Authored Lv. 100 ADV OU postgame set; alpha/postgame_hooh/trainers.party",
-   "monsters": [
-    "Skarmory @ Leftovers",
-    "Starmie @ Leftovers",
-    "Claydol @ Leftovers",
-    "Breloom @ Leftovers",
-    "Dugtrio @ Choice Band",
-    "Umbreon @ Leftovers"
-   ]
-  },
   "TRAINER_PLASTIC_OX_KIMONO_PG_JOLTEON": {
    "checkpoint": null,
    "kept": "Authored Lv. 100 ADV OU postgame set; alpha/postgame_hooh/trainers.party",
@@ -13965,6 +15535,18 @@
     "Gyarados @ Leftovers",
     "Milotic @ Leftovers",
     "Espeon @ Leftovers"
+   ]
+  },
+  "TRAINER_PLASTIC_OX_KIMONO_PG_UMBREON": {
+   "checkpoint": null,
+   "kept": "Authored Lv. 100 ADV OU postgame set; alpha/postgame_hooh/trainers.party",
+   "monsters": [
+    "Skarmory @ Leftovers",
+    "Starmie @ Leftovers",
+    "Claydol @ Leftovers",
+    "Breloom @ Leftovers",
+    "Dugtrio @ Choice Band",
+    "Umbreon @ Leftovers"
    ]
   },
   "TRAINER_PLASTIC_OX_KIMONO_PG_VAPOREON": {

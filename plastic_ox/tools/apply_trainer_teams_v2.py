@@ -143,26 +143,29 @@ ROSTERS: dict[str, tuple[str, list[tuple[str, int]]]] = {
         ("SPECIES_DRATINI", 12), ("SPECIES_HORSEA", 12), ("SPECIES_SPHEAL", 12),
         ("SPECIES_PSYDUCK", 11), ("SPECIES_SWABLU", 11), ("SPECIES_MAGBY", 12)]),
 
-    # ---- PU segment: Route 44, cap 20 ------------------------------------
-    "TRAINER_PLASTIC_OX_ROUTE44": ("route44", [
+    # ---- Route 44: LC trainers at LC levels (cap 13) ----------------------
+    # Route 44's grass is Surf-gated (UU, Lv 36-39), so these trainers draw on
+    # its Old/Good Rod water and the neighbouring Route 46 / Mt. Moon species,
+    # all unevolved. Checkpoint gym1 holds them to the LC pool and level cap.
+    "TRAINER_PLASTIC_OX_ROUTE44": ("gym1", [
         ("SPECIES_CORPHISH", 13), ("SPECIES_WOOPER", 13), ("SPECIES_BARBOACH", 13),
-        ("SPECIES_REMORAID", 13), ("SPECIES_CLAMPERL", 13), ("SPECIES_POLIWAG", 12)]),
-    "TRAINER_PLASTIC_OX_ROUTE44_ALLEN": ("route44", [
-        ("SPECIES_KINGLER", 13), ("SPECIES_SEAKING", 13), ("SPECIES_DRAGONAIR", 13),
+        ("SPECIES_LOTAD", 13), ("SPECIES_HORSEA", 13), ("SPECIES_POLIWAG", 12)]),
+    "TRAINER_PLASTIC_OX_ROUTE44_ALLEN": ("gym1", [
+        ("SPECIES_KRABBY", 13), ("SPECIES_GOLDEEN", 13), ("SPECIES_DRATINI", 13),
         ("SPECIES_STARYU", 13), ("SPECIES_TENTACOOL", 12), ("SPECIES_CLEFFA", 12)]),
-    "TRAINER_PLASTIC_OX_ROUTE44_CYBIL": ("route44", [
-        ("SPECIES_REMORAID", 13), ("SPECIES_CORPHISH", 13), ("SPECIES_MACHOP", 13),
+    "TRAINER_PLASTIC_OX_ROUTE44_CYBIL": ("gym1", [
+        ("SPECIES_PSYDUCK", 13), ("SPECIES_CORPHISH", 13), ("SPECIES_MACHOP", 13),
         ("SPECIES_VOLTORB", 13), ("SPECIES_ELEKID", 12), ("SPECIES_ARON", 12)]),
-    "TRAINER_PLASTIC_OX_ROUTE44_EDGAR": ("route44", [
+    "TRAINER_PLASTIC_OX_ROUTE44_EDGAR": ("gym1", [
         ("SPECIES_BARBOACH", 12), ("SPECIES_WOOPER", 12), ("SPECIES_CUBONE", 13),
         ("SPECIES_RHYHORN", 13), ("SPECIES_MAGNEMITE", 12), ("SPECIES_PINECO", 12)]),
-    "TRAINER_PLASTIC_OX_ROUTE44_VANCE": ("route44", [
-        ("SPECIES_STARYU", 13), ("SPECIES_HORSEA", 12), ("SPECIES_SEALEO", 12),
-        ("SPECIES_CLAMPERL", 13), ("SPECIES_CORPHISH", 12), ("SPECIES_PICHU", 12)]),
-    "TRAINER_PLASTIC_OX_ROUTE44_WILTON": ("route44", [
+    "TRAINER_PLASTIC_OX_ROUTE44_VANCE": ("gym1", [
+        ("SPECIES_STARYU", 13), ("SPECIES_SPHEAL", 12), ("SPECIES_SEEL", 12),
+        ("SPECIES_SHELLDER", 13), ("SPECIES_CORPHISH", 12), ("SPECIES_PICHU", 12)]),
+    "TRAINER_PLASTIC_OX_ROUTE44_WILTON": ("gym1", [
         ("SPECIES_MAGBY", 13), ("SPECIES_NUMEL", 12), ("SPECIES_CUBONE", 12),
         ("SPECIES_TRAPINCH", 13), ("SPECIES_ARON", 12), ("SPECIES_MAREEP", 13)]),
-    "TRAINER_PLASTIC_OX_ROUTE44_ZACH": ("route44", [
+    "TRAINER_PLASTIC_OX_ROUTE44_ZACH": ("gym1", [
         ("SPECIES_ONIX", 13), ("SPECIES_MACHOP", 12), ("SPECIES_GEODUDE", 12),
         ("SPECIES_SNORUNT", 13), ("SPECIES_LARVITAR", 12), ("SPECIES_MAGNEMITE", 13)]),
 
@@ -944,16 +947,26 @@ def drop_substitute(species: str, level: int, moves: list[str]) -> list[str]:
     return [pick if m == "MOVE_SUBSTITUTE" else m for m in moves if m != "MOVE_SUBSTITUTE" or pick]
 
 
-def build_mon(species: str, level: int, checkpoint: str, salt: int) -> dict:
-    """One party slot: a set plus its provenance and any substitutions."""
-    if checkpoint in OPENING_CHECKPOINTS:
-        return {"species": species, "level": level, "simple": True,
-                "set_name": "level-up moves", "set_source": "opening route",
-                "notes": []}
-    dex = P.dex_for_tier(P.tier_at(checkpoint))
-    options = P.sets_for(dex, species)
-    source = "derived"
-    set_name = "learnset-derived"
+EVOLUTIONS = P.load_evolutions()          # target -> [(source, method, level, raw)]
+NEXT_STAGES: dict[str, list[str]] = {}
+for _target, _rows in EVOLUTIONS.items():
+    for _row in _rows:
+        NEXT_STAGES.setdefault(_row[0], []).append(_target)
+ALL_TIER_DEX = P.dex_for_tier("UUBL")
+
+
+def _family_after(species: str) -> list[str]:
+    """Every later stage of the species, nearest first."""
+    out, queue = [], [species]
+    while queue:
+        for target in sorted(NEXT_STAGES.get(queue.pop(0), [])):
+            if target not in out and target != species:
+                out.append(target)
+                queue.append(target)
+    return out
+
+
+def _score_sets(species: str, level: int, options) -> list[tuple]:
     scored = []
     for name, value in sorted(options, key=lambda kv: kv[0]):   # deterministic order
         named = P.resolve_set_moves(value["moves"])
@@ -961,12 +974,45 @@ def build_mon(species: str, level: int, checkpoint: str, salt: int) -> dict:
             continue                                  # a move we cannot resolve
         candidate, notes = legalise_moves(species, level, named)
         scored.append((4 - len(notes), name, value, candidate, notes))
+    return scored
+
+
+def build_mon(species: str, level: int, checkpoint: str, salt: int) -> dict:
+    """One party slot: a set plus its provenance and any substitutions.
+
+    Every trainer runs a competitive moveset. The tier dex set is preferred;
+    when it has none, the species' set in any tier dex, then a later stage's
+    set (Poliwag runs a Politoed set) is legalised at the trainer's level.
+    Opening-route trainers get the moves only: no held item, EVs or nature.
+    """
+    opening = checkpoint in OPENING_CHECKPOINTS
+    dex = P.dex_for_tier(P.tier_at(checkpoint))
+    source = "derived"
+    set_name = "learnset-derived"
+    scored = _score_sets(species, level, P.sets_for(dex, species))
     # Keep every set that is still competitive, then rotate through them with
     # the slot index so two trainers sharing a species do not share its set.
     best = max((row[0] for row in scored), default=0)
     usable = [row for row in scored if row[0] >= max(best - 1, 3)]
     chosen = usable[salt % len(usable)] if usable else None
-    if chosen is not None and chosen[0] >= 3:
+    family_source = None
+    if chosen is None or chosen[0] < 3:
+        for donor in [species] + _family_after(species):
+            rows = [r for r in _score_sets(species, level, P.sets_for(ALL_TIER_DEX, donor))
+                    if r[0] >= 2]
+            if rows:
+                top = max(r[0] for r in rows)
+                rows = [r for r in rows if r[0] == top]
+                chosen = rows[salt % len(rows)]
+                family_source = donor
+                break
+    if family_source is not None:
+        score, set_name, value, moves, notes = chosen
+        value = dict(value)
+        if family_source != species:
+            value.pop("ability", None)
+        source = f"gen3_movesets.json ({family_source.removeprefix('SPECIES_').title()} set)"
+    elif chosen is not None and chosen[0] >= 3:
         score, set_name, value, moves, notes = chosen
         source = "gen3_movesets.json"
     else:
@@ -1012,6 +1058,11 @@ def build_mon(species: str, level: int, checkpoint: str, salt: int) -> dict:
                 keep[k] = take
                 total += take
         evs = keep
+    if opening:
+        return {"species": species, "level": level, "moves": moves, "ability": ability,
+                "item": "", "nature": "Hardy", "evs": {}, "set_name": set_name,
+                "set_source": source + "; opening route: moves only", "notes": notes,
+                "ivs": None, "hp_type": None}
     return {"species": species, "level": level, "moves": moves, "ability": ability,
             "item": value.get("item", "Leftovers"), "nature": nature, "evs": evs,
             "set_name": set_name, "set_source": source, "notes": notes,

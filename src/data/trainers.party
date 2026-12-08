@@ -636,12 +636,30 @@ AI: Check Bad Move
 
 Lotad
 Level: 6
+Ability: Swift Swim
+Hardy Nature
+- Rain Dance
+- Surf
+- Ice Beam
+- Solar Beam
 
 Seedot
 Level: 6
+Ability: Chlorophyll
+Hardy Nature
+- Explosion
+- Sunny Day
+- Solar Beam
+- Hidden Power
 
 Gulpin
 Level: 7
+Ability: Liquid Ooze
+Hardy Nature
+- Sludge Bomb
+- Hidden Power
+- Shadow Ball
+- Counter
 
 === TRAINER_ROSE_1 ===
 Name: ROSE
@@ -2532,12 +2550,30 @@ AI: Check Bad Move
 
 Skitty
 Level: 10
+Ability: Cute Charm
+Hardy Nature
+- Solar Beam
+- Tackle
+- Blizzard
+- Attract
 
 Ralts
 Level: 10
+Ability: Synchronize
+Hardy Nature
+- Psychic
+- Dream Eater
+- Protect
+- Ice Punch
 
 Spoink
 Level: 10
+Ability: Thick Fat
+Hardy Nature
+- Thief
+- Psychic
+- Icy Wind
+- Taunt
 
 === TRAINER_MOLLIE ===
 Name: MOLLIE
@@ -3867,14 +3903,14 @@ Jolly Nature
 - Rock Slide
 - Hidden Power
 
-Mightyena @ Choice Band
+Mightyena @ Leftovers
 Level: 39
 Ability: Intimidate
-EVs: 4 HP / 252 Atk / 252 Spe
-Adamant Nature
-- Thief
-- Hidden Power
-- Shadow Ball
+EVs: 252 HP / 252 Def / 4 SpD
+Bold Nature
+- Hyper Beam
+- Roar
+- Bite
 - Toxic
 
 Raticate @ Choice Band
@@ -4137,32 +4173,32 @@ AI: Check Bad Move
 Nidorino @ Leftovers
 Level: 20
 Ability: Poison Point
-EVs: 124 HP / 84 Atk / 84 SpA / 216 Spe
-Adamant Nature
-- Sludge Bomb
-- Poison Sting
+EVs: 200 HP / 56 Atk / 252 SpA
+Mild Nature
 - Hidden Power
-- Toxic
+- Focus Punch
+- Thunderbolt
+- Ice Beam
 
-Psyduck @ Leftovers
+Psyduck @ Salac Berry
 Level: 20
 Ability: Damp
-EVs: 4 HP / 252 SpA / 252 Spe
-Timid Nature
+EVs: 4 Def / 252 SpA / 252 Spe
+Modest Nature
+- Calm Mind
 - Surf
-- Water Pulse
-- Hidden Power
-- Toxic
+- Ice Beam
+- Endure
 
 Poliwhirl @ Leftovers
 Level: 20
 Ability: Water Absorb
-EVs: 4 HP / 252 SpA / 252 Spe
-Timid Nature
+EVs: 252 HP / 156 SpA / 100 Spe
+Bold Nature
 - Surf
-- Water Pulse
+- Hypnosis
+- Ice Beam
 - Hidden Power
-- Toxic
 
 === TRAINER_BEAU ===
 Name: BEAU
@@ -4464,15 +4500,15 @@ Modest Nature
 - Solar Beam
 - Hidden Power
 
-Zigzagoon @ Leftovers
+Zigzagoon @ Choice Band
 Level: 33
 Ability: Pickup
-EVs: 124 HP / 84 Atk / 84 SpA / 216 Spe
+EVs: 4 HP / 252 Atk / 252 Spe
 Adamant Nature
+- Return
+- Shadow Ball
 - Hidden Power
-- Body Slam
-- Surf
-- Toxic
+- Blizzard
 
 === TRAINER_JEFFREY_1 ===
 Name: JEFFREY
@@ -4849,12 +4885,12 @@ Hasty Nature
 Wailord @ Leftovers
 Level: 40
 Ability: Water Veil
-EVs: 4 HP / 252 SpA / 252 Spe
-Timid Nature
+EVs: 252 SpA / 172 SpD / 84 Spe
+Modest Nature
 - Surf
-- Water Pulse
+- Ice Beam
 - Hidden Power
-- Toxic
+- Hyper Beam
 
 Swalot @ Leftovers
 Level: 40
@@ -4866,14 +4902,14 @@ Careful Nature
 - Shadow Ball
 - Counter
 
-Mightyena @ Choice Band
+Mightyena @ Leftovers
 Level: 40
 Ability: Intimidate
-EVs: 4 HP / 252 Atk / 252 Spe
-Adamant Nature
-- Thief
-- Hidden Power
-- Shadow Ball
+EVs: 252 HP / 252 Def / 4 SpD
+Bold Nature
+- Hyper Beam
+- Roar
+- Bite
 - Toxic
 
 === TRAINER_HANNAH ===
@@ -6174,9 +6210,21 @@ AI: Check Bad Move
 
 Whismur
 Level: 6
+Ability: Soundproof
+Hardy Nature
+- Return
+- Shadow Ball
+- Earthquake
+- Fire Blast
 
 Seedot
 Level: 6
+Ability: Chlorophyll
+Hardy Nature
+- Explosion
+- Sunny Day
+- Solar Beam
+- Hidden Power
 
 === TRAINER_COLTON ===
 Name: COLTON
@@ -6356,12 +6404,12 @@ Timid Nature
 Minun @ Leftovers
 Level: 38
 Ability: Minus
-EVs: 124 HP / 84 Atk / 84 SpA / 216 Spe
-Adamant Nature
+EVs: 252 HP / 4 SpA / 252 Spe
+Timid Nature
+- Mega Kick
+- Encore
+- Thunder
 - Thunderbolt
-- Thunder Punch
-- Hidden Power
-- Toxic
 
 === TRAINER_ISABEL_2 ===
 Name: ISABEL
@@ -6710,15 +6758,15 @@ Music: Male
 Double Battle: No
 AI: Check Bad Move
 
-Nidorina @ Leftovers
+Nidorina @ Choice Band
 Level: 20
 Ability: Poison Point
-EVs: 124 HP / 84 Atk / 84 SpA / 216 Spe
-Adamant Nature
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Earthquake
+- Shadow Ball
 - Sludge Bomb
-- Poison Sting
-- Hidden Power
-- Toxic
+- Blizzard
 
 Seaking @ Leftovers
 Level: 20
@@ -6948,14 +6996,14 @@ Music: Male
 Double Battle: No
 AI: Check Bad Move
 
-Mightyena @ Choice Band
+Mightyena @ Leftovers
 Level: 38
 Ability: Intimidate
-EVs: 4 HP / 252 Atk / 252 Spe
-Adamant Nature
-- Thief
-- Hidden Power
-- Shadow Ball
+EVs: 252 HP / 252 Def / 4 SpD
+Bold Nature
+- Hyper Beam
+- Roar
+- Bite
 - Toxic
 
 Manectric @ Petaya Berry
@@ -7038,12 +7086,30 @@ AI: Check Bad Move
 
 Barboach
 Level: 6
+Ability: Oblivious
+Hardy Nature
+- Earthquake
+- Ice Beam
+- Toxic
+- Protect
 
 Tentacool
 Level: 6
+Ability: Liquid Ooze
+Hardy Nature
+- Blizzard
+- Surf
+- Toxic
+- Hidden Power
 
 Carvanha
 Level: 7
+Ability: Rough Skin
+Hardy Nature
+- Surf
+- Bite
+- Hidden Power
+- Ice Beam
 
 === TRAINER_IVAN ===
 Name: IVAN
@@ -7056,12 +7122,30 @@ AI: Check Bad Move
 
 Poliwag
 Level: 9
+Ability: Water Absorb
+Hardy Nature
+- Surf
+- Hypnosis
+- Ice Beam
+- Hidden Power
 
 Barboach
 Level: 9
+Ability: Oblivious
+Hardy Nature
+- Earthquake
+- Hidden Power
+- Ice Beam
+- Toxic
 
 Corphish
 Level: 9
+Ability: Hyper Cutter
+Hardy Nature
+- Double-Edge
+- Hidden Power
+- Brick Break
+- Surf
 
 === TRAINER_CLAUDE ===
 Name: CLAUDE
@@ -7178,12 +7262,12 @@ AI: Check Bad Move
 Wailord @ Leftovers
 Level: 37
 Ability: Water Veil
-EVs: 4 HP / 252 SpA / 252 Spe
-Timid Nature
+EVs: 252 SpA / 172 SpD / 84 Spe
+Modest Nature
 - Surf
-- Water Pulse
+- Ice Beam
 - Hidden Power
-- Toxic
+- Hyper Beam
 
 Tentacruel @ Leftovers
 Level: 37
@@ -9235,12 +9319,12 @@ Modest Nature
 Wailord @ Leftovers
 Level: 40
 Ability: Water Veil
-EVs: 4 HP / 252 SpA / 252 Spe
-Timid Nature
+EVs: 252 SpA / 172 SpD / 84 Spe
+Modest Nature
 - Surf
-- Water Pulse
+- Ice Beam
 - Hidden Power
-- Toxic
+- Hyper Beam
 
 === TRAINER_JENNY_1 ===
 Name: JENNY
@@ -9833,9 +9917,21 @@ AI: Check Bad Move
 
 Gulpin
 Level: 6
+Ability: Liquid Ooze
+Hardy Nature
+- Sludge Bomb
+- Hidden Power
+- Shadow Ball
+- Counter
 
 Electrike
 Level: 6
+Ability: Static
+Hardy Nature
+- Thunderbolt
+- Iron Tail
+- Thunder
+- Hidden Power
 
 === TRAINER_AMY_AND_LIV_2 ===
 Name: AMY & LIV
@@ -9865,9 +9961,21 @@ AI: Check Bad Move
 
 Seedot
 Level: 9
+Ability: Chlorophyll
+Hardy Nature
+- Explosion
+- Sunny Day
+- Solar Beam
+- Hidden Power
 
 Lotad
 Level: 9
+Ability: Swift Swim
+Hardy Nature
+- Rain Dance
+- Surf
+- Ice Beam
+- Solar Beam
 
 === TRAINER_MIU_AND_YUKI ===
 Name: MIU & YUKI
@@ -10437,7 +10545,7 @@ Adamant Nature
 - Return
 - Shadow Ball
 - Focus Punch
-- Fire Blast
+- Solar Beam
 
 === TRAINER_TABITHA_MOSSDEEP ===
 Name: TABITHA
@@ -10810,9 +10918,21 @@ AI: Basic Trainer
 
 Wingull
 Level: 5
+Ability: Keen Eye
+Hardy Nature
+- Surf
+- Ice Beam
+- Rest
+- Sleep Talk
 
 Torchic
 Level: 6
+Ability: Blaze
+Hardy Nature
+- Fire Blast
+- Hidden Power
+- Overheat
+- Substitute
 
 === TRAINER_MAY_ROUTE_110_TREECKO ===
 Name: MAY
@@ -11344,11 +11464,11 @@ Gloom @ Leftovers
 Level: 32
 Ability: Chlorophyll
 EVs: 4 HP / 252 SpA / 252 Spe
-Timid Nature
-- Giga Drain
-- Sludge Bomb
+Modest Nature
+- Sunny Day
+- Sleep Powder
+- Solar Beam
 - Hidden Power
-- Toxic
 
 === TRAINER_LORENZO ===
 Name: LORENZO
@@ -13205,21 +13325,21 @@ Gloom @ Leftovers
 Level: 31
 Ability: Chlorophyll
 EVs: 4 HP / 252 SpA / 252 Spe
-Timid Nature
-- Giga Drain
-- Sludge Bomb
+Modest Nature
+- Sunny Day
+- Sleep Powder
+- Solar Beam
 - Hidden Power
-- Toxic
 
-Zigzagoon @ Leftovers
+Zigzagoon @ Choice Band
 Level: 31
 Ability: Pickup
-EVs: 124 HP / 84 Atk / 84 SpA / 216 Spe
+EVs: 4 HP / 252 Atk / 252 Spe
 Adamant Nature
+- Return
+- Shadow Ball
 - Hidden Power
-- Body Slam
-- Surf
-- Toxic
+- Blizzard
 
 Sharpedo @ Choice Band
 Level: 31
@@ -14403,12 +14523,30 @@ AI: Check Bad Move
 
 Electrike
 Level: 6
+Ability: Static
+Hardy Nature
+- Thunderbolt
+- Iron Tail
+- Thunder
+- Hidden Power
 
 Poochyena
 Level: 6
+Ability: Run Away
+Hardy Nature
+- Iron Tail
+- Roar
+- Double-Edge
+- Toxic
 
 Whismur
 Level: 7
+Ability: Soundproof
+Hardy Nature
+- Return
+- Shadow Ball
+- Earthquake
+- Fire Blast
 
 === TRAINER_RHETT ===
 Name: RHETT
@@ -14421,12 +14559,30 @@ AI: Check Bad Move
 
 Poliwag
 Level: 6
+Ability: Water Absorb
+Hardy Nature
+- Surf
+- Blizzard
+- Ice Beam
+- Hidden Power
 
 Krabby
 Level: 6
+Ability: Hyper Cutter
+Hardy Nature
+- Double-Edge
+- Hidden Power
+- Surf
+- Blizzard
 
 Corphish
 Level: 7
+Ability: Hyper Cutter
+Hardy Nature
+- Double-Edge
+- Hidden Power
+- Brick Break
+- Surf
 
 === TRAINER_TYRON ===
 Name: TYRON
@@ -14926,12 +15082,30 @@ AI: Check Bad Move
 
 Tentacool
 Level: 6
+Ability: Liquid Ooze
+Hardy Nature
+- Blizzard
+- Surf
+- Toxic
+- Hidden Power
 
 Goldeen
 Level: 6
+Ability: Swift Swim
+Hardy Nature
+- Rain Dance
+- Surf
+- Blizzard
+- Hidden Power
 
 Wailmer
 Level: 7
+Ability: Water Veil
+Hardy Nature
+- Surf
+- Earthquake
+- Hidden Power
+- Blizzard
 
 === TRAINER_ISABELLE ===
 Name: ISABELLE
@@ -14944,12 +15118,30 @@ AI: Check Bad Move
 
 Wingull
 Level: 6
+Ability: Keen Eye
+Hardy Nature
+- Surf
+- Ice Beam
+- Rest
+- Sleep Talk
 
 Tentacool
 Level: 6
+Ability: Liquid Ooze
+Hardy Nature
+- Blizzard
+- Surf
+- Toxic
+- Hidden Power
 
 Carvanha
 Level: 7
+Ability: Rough Skin
+Hardy Nature
+- Surf
+- Bite
+- Hidden Power
+- Ice Beam
 
 === TRAINER_ANDRES_1 ===
 Name: ANDRES
@@ -19075,12 +19267,12 @@ Jolly Nature
 Aron @ Choice Band
 Level: 15
 Ability: Sturdy
-EVs: 4 HP / 252 Atk / 252 Spe
+EVs: 252 HP / 252 Atk / 4 Spe
 Adamant Nature
-- Rock Slide
-- Rock Tomb
 - Hidden Power
-- Toxic
+- Iron Tail
+- Earthquake
+- Double-Edge
 
 === TRAINER_PLASTIC_OX_MOONGRUNT2 ===
 Name: GRUNT
@@ -19112,15 +19304,15 @@ Jolly Nature
 - Double-Edge
 - Explosion
 
-Rhyhorn @ Choice Band
+Rhyhorn @ Leftovers
 Level: 16
 Ability: Lightning Rod
-EVs: 4 HP / 252 Atk / 252 Spe
+EVs: 212 HP / 122 Atk / 176 Spe
 Adamant Nature
 - Earthquake
+- Swords Dance
 - Rock Slide
 - Hidden Power
-- Toxic
 
 === TRAINER_PLASTIC_OX_KIMONOVAPOREON ===
 Name: NAOKO
@@ -19514,15 +19706,15 @@ Adamant Nature
 - Counter
 - Rock Slide
 
-Rhyhorn @ Choice Band
+Rhyhorn @ Leftovers
 Level: 38
 Ability: Lightning Rod
-EVs: 4 HP / 252 Atk / 252 Spe
+EVs: 212 HP / 122 Atk / 176 Spe
 Adamant Nature
 - Earthquake
+- Swords Dance
 - Rock Slide
 - Hidden Power
-- Toxic
 
 Persian @ Liechi Berry
 Level: 38
@@ -19613,15 +19805,15 @@ Careful Nature
 - Sleep Talk
 - Will-O-Wisp
 
-Kadabra @ Leftovers
+Kadabra @ Choice Band
 Level: 52
 Ability: Synchronize
 EVs: 4 HP / 252 SpA / 252 Spe
 Timid Nature
 - Psychic
-- Future Sight
 - Hidden Power
-- Toxic
+- Fire Punch
+- Trick
 
 === TRAINER_PLASTIC_OX_SILPHGRUNT2 ===
 Name: JESSIE
@@ -19721,15 +19913,15 @@ Modest Nature
 - Ice Beam
 - Hidden Power
 
-Armaldo @ Choice Band
+Armaldo @ Leftovers
 Level: 51
 Ability: Battle Armor
-EVs: 4 HP / 252 Atk / 252 Spe
+EVs: 188 HP / 252 Atk / 68 Def
 Adamant Nature
-- Rock Slide
-- Rock Tomb
 - Hidden Power
-- Toxic
+- Hyper Beam
+- Earthquake
+- Swords Dance
 
 Ursaring @ Leftovers
 Level: 51
@@ -20298,9 +20490,21 @@ AI: Basic Trainer
 
 Taillow
 Level: 4
+Ability: Guts
+Hardy Nature
+- Aerial Ace
+- Return
+- Hidden Power
+- Facade
 
 Poochyena
 Level: 4
+Ability: Run Away
+Hardy Nature
+- Iron Tail
+- Roar
+- Double-Edge
+- Toxic
 
 === TRAINER_PLASTIC_OX_ROUTE103 ===
 Name: DAISY
@@ -20313,15 +20517,39 @@ AI: Basic Trainer
 
 Wingull
 Level: 6
+Ability: Keen Eye
+Hardy Nature
+- Surf
+- Ice Beam
+- Rest
+- Sleep Talk
 
 Whismur
 Level: 6
+Ability: Soundproof
+Hardy Nature
+- Return
+- Shadow Ball
+- Earthquake
+- Fire Blast
 
 Electrike
 Level: 6
+Ability: Static
+Hardy Nature
+- Thunderbolt
+- Iron Tail
+- Thunder
+- Hidden Power
 
 Cacnea
 Level: 7
+Ability: Sand Veil
+Hardy Nature
+- Endure
+- Focus Punch
+- Hidden Power
+- Toxic
 
 === TRAINER_PLASTIC_OX_ROUTE29 ===
 Name: JOEY
@@ -20334,21 +20562,57 @@ AI: Basic Trainer
 
 Sentret
 Level: 5
+Ability: Run Away
+Hardy Nature
+- Endure
+- Return
+- Shadow Ball
+- Focus Punch
 
 Pidgey
 Level: 5
+Ability: Keen Eye
+Hardy Nature
+- Double-Edge
+- Secret Power
+- Aerial Ace
+- Hidden Power
 
 Nidoran♀
 Level: 5
+Ability: Poison Point
+Hardy Nature
+- Earthquake
+- Shadow Ball
+- Sludge Bomb
+- Blizzard
 
 Nidoran♂
 Level: 5
+Ability: Poison Point
+Hardy Nature
+- Hidden Power
+- Focus Punch
+- Thunderbolt
+- Ice Beam
 
 Mareep
 Level: 5
+Ability: Static
+Hardy Nature
+- Focus Punch
+- Thunderbolt
+- Hidden Power
+- Thunder Wave
 
 Spinarak
 Level: 5
+Ability: Swarm
+Hardy Nature
+- Sludge Bomb
+- Poison Sting
+- Hidden Power
+- Toxic
 
 === TRAINER_PLASTIC_OX_ROUTE46 ===
 Name: TED
@@ -20361,21 +20625,57 @@ AI: Basic Trainer
 
 Machop
 Level: 10
+Ability: Guts
+Hardy Nature
+- Bulk Up
+- Focus Punch
+- Hidden Power
+- Endure
 
 Geodude
 Level: 10
+Ability: Rock Head
+Hardy Nature
+- Rock Slide
+- Earthquake
+- Double-Edge
+- Hidden Power
 
 Sandshrew
 Level: 10
+Ability: Sand Veil
+Hardy Nature
+- Earthquake
+- Rock Slide
+- Hidden Power
+- Swords Dance
 
 Bagon
 Level: 10
+Ability: Rock Head
+Hardy Nature
+- Double-Edge
+- Brick Break
+- Hidden Power
+- Fire Blast
 
 Numel
 Level: 10
+Ability: Oblivious
+Hardy Nature
+- Earthquake
+- Fire Blast
+- Toxic
+- Protect
 
 Phanpy
 Level: 10
+Ability: Pickup
+Hardy Nature
+- Earthquake
+- Hidden Power
+- Rest
+- Iron Tail
 
 === TRAINER_PLASTIC_OX_ROUTE46_ERIN ===
 Name: ERIN
@@ -20388,12 +20688,30 @@ AI: Basic Trainer
 
 Cubone
 Level: 10
+Ability: Rock Head
+Hardy Nature
+- Focus Punch
+- Double-Edge
+- Hidden Power
+- Protect
 
 Slugma
 Level: 10
+Ability: Magma Armor
+Hardy Nature
+- Flamethrower
+- Toxic
+- Rest
+- Sleep Talk
 
 Rhyhorn
 Level: 10
+Ability: Lightning Rod
+Hardy Nature
+- Earthquake
+- Swords Dance
+- Rock Slide
+- Hidden Power
 
 === TRAINER_PLASTIC_OX_ROUTE1 ===
 Name: BEN
@@ -20406,21 +20724,57 @@ AI: Basic Trainer
 
 Mankey
 Level: 6
+Ability: Vital Spirit
+Hardy Nature
+- Focus Punch
+- Hidden Power
+- Rock Slide
+- Endure
 
 Ekans
 Level: 6
+Ability: Intimidate
+Hardy Nature
+- Sludge Bomb
+- Earthquake
+- Rock Slide
+- Sleep Talk
 
 Growlithe
 Level: 6
+Ability: Intimidate
+Hardy Nature
+- Overheat
+- Iron Tail
+- Hidden Power
+- Toxic
 
 Vulpix
 Level: 6
+Ability: Flash Fire
+Hardy Nature
+- Fire Blast
+- Overheat
+- Hidden Power
+- Iron Tail
 
 Meowth
 Level: 6
+Ability: Pickup
+Hardy Nature
+- Thunder
+- Double-Edge
+- Shadow Ball
+- Taunt
 
 Spearow
 Level: 6
+Ability: Keen Eye
+Hardy Nature
+- Double-Edge
+- Secret Power
+- Return
+- Hidden Power
 
 === TRAINER_PLASTIC_OX_ROUTE31 ===
 Name: WADE
@@ -20433,21 +20787,57 @@ AI: Basic Trainer
 
 Bellsprout
 Level: 9
+Ability: Chlorophyll
+Hardy Nature
+- Sunny Day
+- Solar Beam
+- Hidden Power
+- Sludge Bomb
 
 Hoppip
 Level: 9
+Ability: Chlorophyll
+Hardy Nature
+- Hidden Power
+- Swords Dance
+- Solar Beam
+- Double-Edge
 
 Skitty
 Level: 9
+Ability: Cute Charm
+Hardy Nature
+- Solar Beam
+- Tackle
+- Blizzard
+- Attract
 
 Taillow
 Level: 9
+Ability: Guts
+Hardy Nature
+- Aerial Ace
+- Return
+- Hidden Power
+- Facade
 
 Electrike
 Level: 9
+Ability: Static
+Hardy Nature
+- Thunderbolt
+- Iron Tail
+- Thunder
+- Hidden Power
 
 Gulpin
 Level: 9
+Ability: Liquid Ooze
+Hardy Nature
+- Sludge Bomb
+- Hidden Power
+- Shadow Ball
+- Counter
 
 === TRAINER_PLASTIC_OX_ROUTE104 ===
 Name: HALEY
@@ -20460,21 +20850,57 @@ AI: Basic Trainer
 
 Onix
 Level: 10
+Ability: Rock Head
+Hardy Nature
+- Rock Slide
+- Earthquake
+- Double-Edge
+- Explosion
 
 Geodude
 Level: 10
+Ability: Rock Head
+Hardy Nature
+- Rock Slide
+- Earthquake
+- Double-Edge
+- Hidden Power
 
 Rhyhorn
 Level: 10
+Ability: Lightning Rod
+Hardy Nature
+- Earthquake
+- Swords Dance
+- Rock Slide
+- Hidden Power
 
 Aron
 Level: 10
+Ability: Sturdy
+Hardy Nature
+- Hidden Power
+- Iron Tail
+- Earthquake
+- Double-Edge
 
 Snorunt
 Level: 10
+Ability: Inner Focus
+Hardy Nature
+- Blizzard
+- Ice Beam
+- Hidden Power
+- Toxic
 
 Zubat
 Level: 10
+Ability: Inner Focus
+Hardy Nature
+- Sludge Bomb
+- Aerial Ace
+- Hidden Power
+- Double-Edge
 
 === TRAINER_PLASTIC_OX_ROUTE24 ===
 Name: ETHAN
@@ -20488,22 +20914,22 @@ AI: Basic Trainer
 Mareep @ Leftovers
 Level: 11
 Ability: Static
-EVs: 4 HP / 252 SpA / 252 Spe
-Timid Nature
+EVs: 252 HP / 156 Atk / 100 SpA
+Quiet Nature
+- Focus Punch
 - Thunderbolt
-- Thunder
-- Hidden Power
-- Toxic
+- Reflect
+- Thunder Wave
 
 Togepi @ Leftovers
 Level: 11
 Ability: Hustle
-EVs: 252 HP / 252 Def
-Bold Nature
-- Hidden Power
-- Flamethrower
-- Toxic
-- Psychic
+EVs: 252 HP / 160 Def / 96 SpD
+Calm Nature
+- Mega Kick
+- Counter
+- Soft-Boiled
+- Thunder Wave
 
 Elekid @ Sitrus Berry
 Level: 11
@@ -20538,42 +20964,42 @@ Hasty Nature
 Swablu @ Leftovers
 Level: 12
 Ability: Natural Cure
-EVs: 124 HP / 84 Atk / 84 SpA / 216 Spe
-Adamant Nature
-- Hidden Power
-- Aerial Ace
-- Ice Beam
+EVs: 248 HP / 44 Def / 216 SpD
+Calm Nature
 - Toxic
+- Fire Blast
+- Solar Beam
+- Rest
 
 Drowzee @ Leftovers
 Level: 12
 Ability: Insomnia
-EVs: 4 HP / 252 SpA / 252 Spe
-Timid Nature
-- Psychic
-- Dream Eater
-- Hidden Power
-- Toxic
+EVs: 252 HP / 192 Def / 64 Spe
+Bold Nature
+- Seismic Toss
+- Thunder Wave
+- Focus Punch
+- Reflect
 
-Growlithe @ Leftovers
+Growlithe @ Choice Band
 Level: 12
 Ability: Intimidate
-EVs: 4 HP / 252 SpA / 252 Spe
-Timid Nature
-- Flamethrower
-- Fire Blast
+EVs: 184 HP / 252 Atk / 72 Spe
+Adamant Nature
+- Overheat
+- Iron Tail
 - Hidden Power
 - Toxic
 
-Tyrogue @ Choice Band
+Tyrogue @ Leftovers
 Level: 12
 Ability: Guts
-EVs: 4 HP / 252 Atk / 252 Spe
+EVs: 88 HP / 252 Atk / 168 Spe
 Adamant Nature
-- Rock Smash
-- Brick Break
+- Mega Kick
+- Earthquake
 - Hidden Power
-- Toxic
+- Rock Slide
 
 Meowth @ Sitrus Berry
 Level: 12
@@ -20594,65 +21020,66 @@ Music: Male
 Double Battle: No
 AI: Basic Trainer / Smart Switching / PP Stall Prevention
 
-Corphish @ Leftovers
+Corphish @ Choice Band
 Level: 13
 Ability: Hyper Cutter
-EVs: 4 HP / 252 SpA / 252 Spe
-Timid Nature
-- Surf
-- Water Pulse
+EVs: 252 Atk / 132 SpA / 124 Spe
+Naughty Nature
+- Double-Edge
 - Hidden Power
-- Toxic
+- Brick Break
+- Surf
 
 Wooper @ Leftovers
 Level: 13
 Ability: Damp
-EVs: 124 HP / 84 Atk / 84 SpA / 216 Spe
-Adamant Nature
-- Surf
+EVs: 252 HP / 216 Def / 40 SpD
+Relaxed Nature
+- Rest
+- Blizzard
 - Earthquake
-- Hidden Power
-- Toxic
+- Ice Beam
 
 Barboach @ Leftovers
 Level: 13
 Ability: Oblivious
-EVs: 124 HP / 84 Atk / 84 SpA / 216 Spe
-Adamant Nature
-- Surf
+EVs: 172 HP / 160 Atk / 176 Spe
+Naughty Nature
 - Earthquake
 - Hidden Power
+- Ice Beam
 - Toxic
 
-Remoraid @ Leftovers
+Lotad @ Leftovers
 Level: 13
-Ability: Hustle
-EVs: 4 HP / 252 SpA / 252 Spe
-Timid Nature
-- Surf
-- Water Pulse
-- Hidden Power
-- Toxic
-
-Clamperl @ Deep Sea Tooth
-Level: 13
-Ability: Shell Armor
-EVs: 252 SpA / 4 SpD / 252 Spe
+Ability: Swift Swim
+EVs: 152 HP / 252 SpA / 104 Spe
 Modest Nature
+- Rain Dance
 - Surf
 - Ice Beam
+- Solar Beam
+
+Horsea @ Sitrus Berry
+Level: 13
+Ability: Swift Swim
+IVs: 31 HP / 2 Atk / 31 Def / 30 SpA / 31 SpD / 31 Spe
+EVs: 36 HP / 36 Def / 200 SpA / 196 Spe
+Modest Nature
+- Surf
 - Hidden Power
+- Rain Dance
 - Toxic
 
 Poliwag @ Leftovers
 Level: 13
 Ability: Water Absorb
-EVs: 4 HP / 252 SpA / 252 Spe
-Timid Nature
+EVs: 252 HP / 156 SpA / 100 Spe
+Bold Nature
 - Surf
-- Water Pulse
+- Hypnosis
+- Ice Beam
 - Hidden Power
-- Toxic
 
 === TRAINER_PLASTIC_OX_ROUTE44_EDGAR ===
 Name: EDGAR
@@ -20673,18 +21100,18 @@ Adamant Nature
 - Hidden Power
 - Protect
 
-Rhyhorn @ Choice Band
+Rhyhorn @ Leftovers
 Level: 13
 Ability: Lightning Rod
-EVs: 4 HP / 252 Atk / 252 Spe
+EVs: 212 HP / 122 Atk / 176 Spe
 Adamant Nature
 - Earthquake
+- Swords Dance
 - Rock Slide
 - Hidden Power
-- Toxic
 
 Magnemite @ Sitrus Berry
-Level: 13
+Level: 12
 Ability: Sturdy
 IVs: 31 HP / 2 Atk / 31 Def / 30 SpA / 31 SpD / 31 Spe
 EVs: 36 Def / 240 SpA / 76 SpD / 156 Spe
@@ -20714,7 +21141,7 @@ Hasty Nature
 - Thunder Punch
 
 Numel @ Leftovers
-Level: 13
+Level: 12
 Ability: Oblivious
 EVs: 128 HP / 120 Atk / 152 SpA / 4 SpD / 104 Spe
 Mild Nature
@@ -20724,7 +21151,7 @@ Mild Nature
 - Protect
 
 Cubone @ Thick Club
-Level: 13
+Level: 12
 Ability: Rock Head
 EVs: 36 HP / 196 Atk / 40 SpD / 236 Spe
 Adamant Nature
@@ -20753,7 +21180,7 @@ Jolly Nature
 - Explosion
 
 Machop @ Sitrus Berry
-Level: 13
+Level: 12
 Ability: Guts
 EVs: 36 HP / 116 Atk / 40 Def / 240 SpD / 76 Spe
 Adamant Nature
@@ -20771,36 +21198,35 @@ Music: Male
 Double Battle: No
 AI: Basic Trainer / Smart Switching / PP Stall Prevention
 
-Kingler @ Leftovers
+Krabby @ Choice Band
 Level: 13
 Ability: Hyper Cutter
-EVs: 252 Atk / 4 Def / 252 Spe
-Adamant Nature
-- Swords Dance
+EVs: 252 Atk / 4 SpA / 252 Spe
+Naughty Nature
 - Double-Edge
 - Hidden Power
-- Hyper Beam
+- Surf
+- Blizzard
 
-Seaking @ Leftovers
+Goldeen @ Leftovers
 Level: 13
 Ability: Swift Swim
-EVs: 4 HP / 252 SpA / 252 Spe
-Timid Nature
+EVs: 184 Atk / 252 SpA / 72 Spe
+Mild Nature
+- Rain Dance
 - Surf
-- Water Pulse
+- Blizzard
 - Hidden Power
-- Toxic
 
-Dragonair @ Leftovers
+Dratini @ Leftovers
 Level: 13
 Ability: Shed Skin
-IVs: 31 HP / 0 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 252 HP / 160 SpD / 96 Spe
-Calm Nature
+EVs: 252 SpA / 4 SpD / 252 Spe
+Modest Nature
 - Thunder Wave
-- Rest
 - Thunderbolt
 - Ice Beam
+- Hidden Power
 
 === TRAINER_PLASTIC_OX_ROUTE44_CYBIL ===
 Name: CYBIL
@@ -20811,6 +21237,16 @@ Music: Male
 Double Battle: No
 AI: Basic Trainer / Smart Switching / PP Stall Prevention
 
+Psyduck @ Salac Berry
+Level: 13
+Ability: Damp
+EVs: 4 Def / 252 SpA / 252 Spe
+Modest Nature
+- Calm Mind
+- Surf
+- Ice Beam
+- Endure
+
 Machop @ Sitrus Berry
 Level: 13
 Ability: Guts
@@ -20820,16 +21256,6 @@ Adamant Nature
 - Focus Punch
 - Hidden Power
 - Endure
-
-Voltorb @ Sitrus Berry
-Level: 13
-Ability: Static
-EVs: 116 HP / 36 Def / 160 SpA / 196 Spe
-Timid Nature
-- Thunderbolt
-- Hidden Power
-- Thief
-- Explosion
 
 === TRAINER_PLASTIC_OX_ROUTE44_VANCE ===
 Name: VANCE
@@ -20851,16 +21277,16 @@ Timid Nature
 - Ice Beam
 - Hidden Power
 
-Horsea @ Sitrus Berry
-Level: 13
-Ability: Swift Swim
+Spheal @ Leftovers
+Level: 12
+Ability: Thick Fat
 IVs: 31 HP / 2 Atk / 31 Def / 30 SpA / 31 SpD / 31 Spe
-EVs: 36 HP / 36 Def / 200 SpA / 196 Spe
-Modest Nature
+EVs: 236 SpA / 48 SpD / 224 Spe
+Timid Nature
 - Surf
+- Ice Beam
 - Hidden Power
-- Rain Dance
-- Toxic
+- Earthquake
 
 === TRAINER_PLASTIC_OX_ROUTE_ILEX ===
 Name: WAYNE
@@ -20873,21 +21299,57 @@ AI: Basic Trainer / Smart Switching / PP Stall Prevention
 
 Paras
 Level: 9
+Ability: Effect Spore
+Hardy Nature
+- Solar Beam
+- Swords Dance
+- Sludge Bomb
+- Hidden Power
 
 Venonat
 Level: 9
+Ability: Compound Eyes
+Hardy Nature
+- Solar Beam
+- Double-Edge
+- Hidden Power
+- Sludge Bomb
 
 Nincada
 Level: 9
+Ability: Compound Eyes
+Hardy Nature
+- Solar Beam
+- Aerial Ace
+- Hidden Power
+- Shadow Ball
 
 Oddish
 Level: 9
+Ability: Chlorophyll
+Hardy Nature
+- Sunny Day
+- Solar Beam
+- Hidden Power
+- Bullet Seed
 
 Exeggcute
 Level: 9
+Ability: Chlorophyll
+Hardy Nature
+- Explosion
+- Sunny Day
+- Solar Beam
+- Psychic
 
 Pineco
 Level: 9
+Ability: Sturdy
+Hardy Nature
+- Explosion
+- Self-Destruct
+- Toxic
+- Hidden Power
 
 === TRAINER_PLASTIC_OX_ROUTE25_DUDLEY ===
 Name: DUDLEY
@@ -20908,25 +21370,26 @@ Hasty Nature
 - Body Slam
 - Toxic
 
-Houndour @ Leftovers
+Houndour @ Sitrus Berry
 Level: 12
 Ability: Early Bird
-EVs: 4 HP / 252 SpA / 252 Spe
-Timid Nature
-- Flamethrower
+IVs: 31 HP / 2 Atk / 31 Def / 30 SpA / 31 SpD / 31 Spe
+EVs: 36 Def / 200 SpA / 116 SpD / 156 Spe
+Modest Nature
 - Fire Blast
+- Overheat
 - Hidden Power
-- Toxic
+- Solar Beam
 
 Smoochum @ Leftovers
 Level: 11
 Ability: Oblivious
-EVs: 4 HP / 252 SpA / 252 Spe
+EVs: 252 SpA / 4 SpD / 252 Spe
 Timid Nature
+- Calm Mind
 - Ice Beam
-- Psychic
+- Mega Kick
 - Hidden Power
-- Toxic
 
 === TRAINER_PLASTIC_OX_ROUTE25_JOE ===
 Name: JOE
@@ -20937,15 +21400,15 @@ Music: Male
 Double Battle: No
 AI: Basic Trainer / Smart Switching / PP Stall Prevention
 
-Doduo @ Leftovers
+Doduo @ Choice Band
 Level: 11
-Ability: Run Away
-EVs: 124 HP / 84 Atk / 84 SpA / 216 Spe
+Ability: Early Bird
+EVs: 252 Atk / 4 SpD / 252 Spe
 Adamant Nature
+- Double-Edge
+- Body Slam
+- Secret Power
 - Hidden Power
-- Aerial Ace
-- Mud-Slap
-- Toxic
 
 Snubbull @ Sitrus Berry
 Level: 11
@@ -20979,22 +21442,22 @@ AI: Basic Trainer / Smart Switching / PP Stall Prevention
 Smoochum @ Leftovers
 Level: 11
 Ability: Oblivious
-EVs: 4 HP / 252 SpA / 252 Spe
+EVs: 252 SpA / 4 SpD / 252 Spe
 Timid Nature
+- Calm Mind
 - Ice Beam
-- Psychic
+- Mega Kick
 - Hidden Power
-- Toxic
 
 Igglybuff @ Leftovers
 Level: 12
 Ability: Cute Charm
-EVs: 252 HP / 252 Def
-Bold Nature
-- Hidden Power
-- Flamethrower
-- Toxic
-- Psychic
+EVs: 4 HP / 252 Def / 252 SpD
+Impish Nature
+- Reflect
+- Body Slam
+- Mega Kick
+- Thunder Wave
 
 === TRAINER_PLASTIC_OX_ROUTE25_LLOYD ===
 Name: LLOYD
@@ -21008,31 +21471,32 @@ AI: Basic Trainer / Smart Switching / PP Stall Prevention
 Seel @ Leftovers
 Level: 11
 Ability: Thick Fat
-EVs: 4 HP / 252 SpA / 252 Spe
-Timid Nature
+EVs: 252 HP / 252 SpD / 4 Spe
+Calm Nature
+- Ice Beam
 - Surf
-- Water Pulse
-- Hidden Power
-- Toxic
+- Rest
+- Sleep Talk
 
 Spheal @ Leftovers
 Level: 11
 Ability: Thick Fat
-EVs: 4 HP / 252 SpA / 252 Spe
+IVs: 31 HP / 2 Atk / 31 Def / 30 SpA / 31 SpD / 31 Spe
+EVs: 236 SpA / 48 SpD / 224 Spe
 Timid Nature
 - Surf
 - Ice Beam
 - Hidden Power
-- Toxic
+- Earthquake
 
 Corsola @ Leftovers
 Level: 12
-Ability: Hustle
-EVs: 124 HP / 84 Atk / 84 SpA / 216 Spe
-Adamant Nature
+Ability: Natural Cure
+EVs: 136 Def / 252 SpA / 120 SpD
+Modest Nature
+- Explosion
 - Surf
-- Rock Slide
-- Hidden Power
+- Ice Beam
 - Toxic
 
 === TRAINER_PLASTIC_OX_ROUTE25_ELLEN ===
@@ -21047,12 +21511,12 @@ AI: Basic Trainer / Smart Switching / PP Stall Prevention
 Dratini @ Leftovers
 Level: 12
 Ability: Shed Skin
-EVs: 252 HP / 252 Def
-Bold Nature
-- Hidden Power
-- Surf
-- Toxic
+EVs: 252 SpA / 4 SpD / 252 Spe
+Modest Nature
+- Thunder Wave
 - Thunderbolt
+- Ice Beam
+- Hidden Power
 
 Horsea @ Sitrus Berry
 Level: 12
@@ -21077,22 +21541,23 @@ AI: Basic Trainer / Smart Switching / PP Stall Prevention
 Spheal @ Leftovers
 Level: 12
 Ability: Thick Fat
-EVs: 4 HP / 252 SpA / 252 Spe
+IVs: 31 HP / 2 Atk / 31 Def / 30 SpA / 31 SpD / 31 Spe
+EVs: 236 SpA / 48 SpD / 224 Spe
 Timid Nature
 - Surf
 - Ice Beam
 - Hidden Power
-- Toxic
+- Earthquake
 
 Seel @ Leftovers
 Level: 12
 Ability: Thick Fat
-EVs: 4 HP / 252 SpA / 252 Spe
-Timid Nature
+EVs: 252 HP / 252 SpD / 4 Spe
+Calm Nature
+- Ice Beam
 - Surf
-- Water Pulse
-- Hidden Power
-- Toxic
+- Rest
+- Sleep Talk
 
 === TRAINER_PLASTIC_OX_ROUTE2_BEN ===
 Name: BEN
@@ -21105,12 +21570,30 @@ AI: Basic Trainer
 
 Mankey
 Level: 6
+Ability: Vital Spirit
+Hardy Nature
+- Focus Punch
+- Hidden Power
+- Rock Slide
+- Endure
 
 Ekans
 Level: 6
+Ability: Intimidate
+Hardy Nature
+- Sludge Bomb
+- Earthquake
+- Rock Slide
+- Sleep Talk
 
 Growlithe
 Level: 6
+Ability: Intimidate
+Hardy Nature
+- Overheat
+- Iron Tail
+- Hidden Power
+- Toxic
 
 === TRAINER_PLASTIC_OX_ROUTE2_WADE ===
 Name: WADE
@@ -21123,21 +21606,57 @@ AI: Basic Trainer
 
 Spoink
 Level: 10
+Ability: Thick Fat
+Hardy Nature
+- Thief
+- Psychic
+- Icy Wind
+- Taunt
 
 Ralts
 Level: 10
+Ability: Synchronize
+Hardy Nature
+- Calm Mind
+- Psychic
+- Thunderbolt
+- Dream Eater
 
 Voltorb
 Level: 10
+Ability: Static
+Hardy Nature
+- Thunderbolt
+- Hidden Power
+- Thief
+- Explosion
 
 Magnemite
 Level: 10
+Ability: Sturdy
+Hardy Nature
+- Thunderbolt
+- Hidden Power
+- Toxic
+- Thunder Wave
 
 Gastly
 Level: 10
+Ability: Levitate
+Hardy Nature
+- Thunderbolt
+- Giga Drain
+- Thief
+- Explosion
 
 Trapinch
 Level: 10
+Ability: Arena Trap
+Hardy Nature
+- Earthquake
+- Hidden Power
+- Hyper Beam
+- Protect
 
 === TRAINER_PLASTIC_OX_ROUTE29_ELLA ===
 Name: ELLA
@@ -21150,12 +21669,30 @@ AI: Basic Trainer
 
 Hoothoot
 Level: 5
+Ability: Insomnia
+Hardy Nature
+- Return
+- Aerial Ace
+- Shadow Ball
+- Hidden Power
 
 Hoppip
 Level: 4
+Ability: Chlorophyll
+Hardy Nature
+- Hidden Power
+- Swords Dance
+- Solar Beam
+- Double-Edge
 
 Rattata
 Level: 4
+Ability: Run Away
+Hardy Nature
+- Hidden Power
+- Blizzard
+- Return
+- Shadow Ball
 
 === TRAINER_PLASTIC_OX_ROUTE_ILEX_FINN ===
 Name: FINN
@@ -21168,9 +21705,21 @@ AI: Basic Trainer
 
 Spinarak
 Level: 8
+Ability: Swarm
+Hardy Nature
+- Sludge Bomb
+- Poison Sting
+- Hidden Power
+- Toxic
 
 Shuppet
 Level: 8
+Ability: Insomnia
+Hardy Nature
+- Hidden Power
+- Knock Off
+- Shadow Ball
+- Thunder
 
 === TRAINER_PLASTIC_OX_ROUTE_ILEX_MAYA ===
 Name: MAYA
@@ -21183,9 +21732,21 @@ AI: Basic Trainer
 
 Hoothoot
 Level: 9
+Ability: Insomnia
+Hardy Nature
+- Return
+- Aerial Ace
+- Shadow Ball
+- Hidden Power
 
 Sunkern
 Level: 8
+Ability: Chlorophyll
+Hardy Nature
+- Sunny Day
+- Solar Beam
+- Hidden Power
+- Double-Edge
 
 === TRAINER_PLASTIC_OX_PU_ROUTE33 ===
 Name: ANTHONY
@@ -21196,15 +21757,15 @@ Music: Male
 Double Battle: No
 AI: Basic Trainer / Smart Switching / PP Stall Prevention
 
-Spinda @ Leftovers
+Spinda @ Choice Band
 Level: 17
 Ability: Own Tempo
-EVs: 124 HP / 84 Atk / 84 SpA / 216 Spe
-Adamant Nature
-- Hidden Power
-- Body Slam
-- Rock Slide
-- Toxic
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Double-Edge
+- Shadow Ball
+- Focus Punch
+- Mega Kick
 
 Seviper @ Leftovers
 Level: 17
@@ -21216,45 +21777,45 @@ Lonely Nature
 - Giga Drain
 - Bite
 
-Zigzagoon @ Leftovers
+Zigzagoon @ Choice Band
 Level: 17
 Ability: Pickup
-EVs: 124 HP / 84 Atk / 84 SpA / 216 Spe
+EVs: 4 HP / 252 Atk / 252 Spe
 Adamant Nature
+- Return
+- Shadow Ball
 - Hidden Power
-- Body Slam
-- Surf
-- Toxic
+- Blizzard
 
 Hoppip @ Leftovers
 Level: 17
 Ability: Chlorophyll
-EVs: 124 HP / 84 Atk / 84 SpA / 216 Spe
-Adamant Nature
-- Giga Drain
-- Aerial Ace
+EVs: 148 HP / 140 Atk / 220 Spe
+Jolly Nature
 - Hidden Power
-- Toxic
+- Swords Dance
+- Solar Beam
+- Sleep Powder
 
-Aipom @ Leftovers
+Aipom @ Choice Band
 Level: 17
-Ability: Run Away
-EVs: 124 HP / 84 Atk / 84 SpA / 216 Spe
+Ability: Pickup
+EVs: 4 HP / 252 Atk / 252 Spe
 Adamant Nature
-- Hidden Power
-- Body Slam
-- Thunderbolt
-- Toxic
+- Double-Edge
+- Shadow Ball
+- Thunder Wave
+- Focus Punch
 
 Geodude @ Choice Band
 Level: 17
 Ability: Rock Head
-EVs: 4 HP / 252 Atk / 252 Spe
+EVs: 212 HP / 252 Atk / 44 Spe
 Adamant Nature
-- Earthquake
 - Rock Slide
+- Earthquake
+- Double-Edge
 - Hidden Power
-- Toxic
 
 === TRAINER_PLASTIC_OX_PU_ROUTE35 ===
 Name: BROOKE
@@ -21513,25 +22074,25 @@ Timid Nature
 - Thief
 - Explosion
 
-Ekans @ Leftovers
+Ekans @ Choice Band
 Level: 12
 Ability: Intimidate
-EVs: 124 HP / 84 Atk / 84 SpA / 216 Spe
-Adamant Nature
+EVs: 252 Atk / 4 Def / 252 Spe
+Jolly Nature
 - Sludge Bomb
-- Poison Sting
-- Hidden Power
-- Toxic
+- Earthquake
+- Rock Slide
+- Sleep Talk
 
 Drowzee @ Leftovers
 Level: 12
 Ability: Insomnia
-EVs: 4 HP / 252 SpA / 252 Spe
-Timid Nature
-- Psychic
-- Dream Eater
-- Hidden Power
-- Toxic
+EVs: 252 HP / 192 Def / 64 Spe
+Bold Nature
+- Seismic Toss
+- Thunder Wave
+- Focus Punch
+- Reflect
 
 === TRAINER_PLASTIC_OX_MOON_BUG_CATCHER_KENT ===
 Name: KENT
@@ -21545,32 +22106,32 @@ AI: Check Bad Move
 Paras @ Leftovers
 Level: 13
 Ability: Effect Spore
-EVs: 4 HP / 252 SpA / 252 Spe
-Timid Nature
-- Giga Drain
+EVs: 252 HP / 252 Atk / 4 Spe
+Adamant Nature
 - Solar Beam
+- Swords Dance
+- Sludge Bomb
 - Hidden Power
-- Toxic
 
 Venonat @ Leftovers
 Level: 13
 Ability: Compound Eyes
-EVs: 4 HP / 252 SpA / 252 Spe
-Timid Nature
-- Sludge Bomb
+EVs: 252 HP / 4 Def / 252 Spe
+Jolly Nature
+- Solar Beam
+- Double-Edge
 - Hidden Power
-- Giga Drain
-- Toxic
+- Sludge Bomb
 
-Nincada @ Leftovers
+Nincada @ Choice Band
 Level: 13
 Ability: Compound Eyes
-EVs: 124 HP / 84 Atk / 84 SpA / 216 Spe
+EVs: 60 HP / 252 Atk / 196 Spe
 Adamant Nature
-- Leech Life
-- Mud-Slap
+- Solar Beam
+- Aerial Ace
 - Hidden Power
-- Toxic
+- Shadow Ball
 
 === TRAINER_PLASTIC_OX_MOON_BUG_CATCHER_ROBBY ===
 Name: ROBBY
@@ -21581,25 +22142,25 @@ Music: Male
 Double Battle: No
 AI: Check Bad Move
 
-Nincada @ Leftovers
+Nincada @ Choice Band
 Level: 14
 Ability: Compound Eyes
-EVs: 124 HP / 84 Atk / 84 SpA / 216 Spe
+EVs: 60 HP / 252 Atk / 196 Spe
 Adamant Nature
-- Leech Life
-- Mud-Slap
+- Solar Beam
+- Aerial Ace
 - Hidden Power
-- Toxic
+- Shadow Ball
 
 Paras @ Leftovers
 Level: 14
 Ability: Effect Spore
-EVs: 4 HP / 252 SpA / 252 Spe
-Timid Nature
-- Giga Drain
+EVs: 252 HP / 252 Atk / 4 Spe
+Adamant Nature
 - Solar Beam
+- Swords Dance
+- Sludge Bomb
 - Hidden Power
-- Toxic
 
 === TRAINER_PLASTIC_OX_MOON_HIKER_MARCOS ===
 Name: MARCOS
@@ -21613,12 +22174,12 @@ AI: Check Bad Move
 Geodude @ Choice Band
 Level: 13
 Ability: Rock Head
-EVs: 4 HP / 252 Atk / 252 Spe
+EVs: 212 HP / 252 Atk / 44 Spe
 Adamant Nature
-- Earthquake
 - Rock Slide
+- Earthquake
+- Double-Edge
 - Hidden Power
-- Toxic
 
 Onix @ Sitrus Berry
 Level: 13
@@ -21630,15 +22191,15 @@ Jolly Nature
 - Double-Edge
 - Explosion
 
-Aron @ Choice Band
+Aron @ Leftovers
 Level: 13
 Ability: Sturdy
-EVs: 4 HP / 252 Atk / 252 Spe
-Adamant Nature
-- Rock Slide
-- Rock Tomb
+EVs: 252 HP / 4 Atk / 252 SpD
+Careful Nature
 - Hidden Power
 - Toxic
+- Roar
+- Protect
 
 === TRAINER_PLASTIC_OX_MOON_LASS_IRIS ===
 Name: IRIS
@@ -21691,12 +22252,12 @@ AI: Check Bad Move
 Cleffa @ Leftovers
 Level: 13
 Ability: Cute Charm
-EVs: 252 HP / 252 Def
-Bold Nature
-- Hidden Power
-- Flamethrower
-- Toxic
-- Psychic
+EVs: 252 HP / 240 Def / 16 SpD
+Calm Nature
+- Thunder Wave
+- Encore
+- Seismic Toss
+- Soft-Boiled
 
 Meowth @ Sitrus Berry
 Level: 13
@@ -21840,15 +22401,15 @@ Bold Nature
 - Blizzard
 - Night Shade
 
-Ekans @ Leftovers
+Ekans @ Choice Band
 Level: 16
 Ability: Intimidate
-EVs: 124 HP / 84 Atk / 84 SpA / 216 Spe
-Adamant Nature
+EVs: 252 Atk / 4 Def / 252 Spe
+Jolly Nature
 - Sludge Bomb
-- Poison Sting
-- Hidden Power
-- Toxic
+- Earthquake
+- Rock Slide
+- Sleep Talk
 
 === TRAINER_PLASTIC_OX_MOON_TEAM_ROCKET_GRUNT_2 ===
 Name: GRUNT
@@ -21873,12 +22434,12 @@ Modest Nature
 Drowzee @ Leftovers
 Level: 13
 Ability: Insomnia
-EVs: 4 HP / 252 SpA / 252 Spe
-Timid Nature
-- Psychic
-- Dream Eater
-- Hidden Power
-- Toxic
+EVs: 252 HP / 192 Def / 64 Spe
+Bold Nature
+- Seismic Toss
+- Thunder Wave
+- Focus Punch
+- Reflect
 
 Gastly @ Leftovers
 Level: 13
@@ -21899,25 +22460,25 @@ Music: Aqua
 Double Battle: No
 AI: Check Bad Move
 
-Rhyhorn @ Choice Band
+Rhyhorn @ Leftovers
 Level: 15
 Ability: Lightning Rod
-EVs: 4 HP / 252 Atk / 252 Spe
+EVs: 212 HP / 122 Atk / 176 Spe
 Adamant Nature
 - Earthquake
+- Swords Dance
 - Rock Slide
 - Hidden Power
-- Toxic
 
-Aron @ Choice Band
+Aron @ Leftovers
 Level: 14
 Ability: Sturdy
-EVs: 4 HP / 252 Atk / 252 Spe
-Adamant Nature
-- Rock Slide
-- Rock Tomb
+EVs: 252 HP / 4 Atk / 252 SpD
+Careful Nature
 - Hidden Power
 - Toxic
+- Roar
+- Protect
 
 === TRAINER_PLASTIC_OX_MOON_TEAM_ROCKET_GRUNT_4 ===
 Name: JAMES
@@ -21952,12 +22513,12 @@ Jolly Nature
 Drowzee @ Leftovers
 Level: 15
 Ability: Insomnia
-EVs: 4 HP / 252 SpA / 252 Spe
-Timid Nature
-- Psychic
-- Dream Eater
-- Hidden Power
-- Toxic
+EVs: 252 HP / 192 Def / 64 Spe
+Bold Nature
+- Seismic Toss
+- Thunder Wave
+- Focus Punch
+- Reflect
 
 === TRAINER_PLASTIC_OX_MOON_YOUNGSTER_JOSH ===
 Name: JOSH
@@ -22020,12 +22581,12 @@ Timid Nature
 Skiploom @ Leftovers
 Level: 21
 Ability: Chlorophyll
-EVs: 124 HP / 84 Atk / 84 SpA / 216 Spe
-Adamant Nature
-- Giga Drain
-- Aerial Ace
+EVs: 148 HP / 140 Atk / 220 Spe
+Jolly Nature
 - Hidden Power
-- Toxic
+- Swords Dance
+- Solar Beam
+- Sleep Powder
 
 === TRAINER_PLASTIC_OX_JOHTO_ANN_ANNE ===
 Name: ANN & ANNE
@@ -22059,12 +22620,12 @@ Adamant Nature
 Vulpix @ Leftovers
 Level: 22
 Ability: Flash Fire
-EVs: 4 HP / 252 SpA / 252 Spe
+EVs: 100 HP / 252 SpA / 156 Spe
 Timid Nature
-- Flamethrower
 - Fire Blast
+- Overheat
 - Hidden Power
-- Toxic
+- Will-O-Wisp
 
 === TRAINER_PLASTIC_OX_JOHTO_GREG ===
 Name: GREG
@@ -22088,20 +22649,20 @@ Jolly Nature
 Roselia @ Leftovers
 Level: 23
 Ability: Natural Cure
-EVs: 4 HP / 252 SpA / 252 Spe
-Timid Nature
+EVs: 252 HP / 4 Def / 252 SpD
+Calm Nature
+- Solar Beam
 - Giga Drain
-- Sludge Bomb
-- Hidden Power
-- Toxic
+- Stun Spore
+- Double-Edge
 
-Growlithe @ Leftovers
+Growlithe @ Choice Band
 Level: 23
 Ability: Intimidate
-EVs: 4 HP / 252 SpA / 252 Spe
-Timid Nature
-- Flamethrower
-- Fire Blast
+EVs: 184 HP / 252 Atk / 72 Spe
+Adamant Nature
+- Overheat
+- Iron Tail
 - Hidden Power
 - Toxic
 
@@ -22118,12 +22679,12 @@ Adamant Nature
 Skiploom @ Leftovers
 Level: 23
 Ability: Chlorophyll
-EVs: 124 HP / 84 Atk / 84 SpA / 216 Spe
-Adamant Nature
-- Giga Drain
-- Aerial Ace
+EVs: 148 HP / 140 Atk / 220 Spe
+Jolly Nature
 - Hidden Power
-- Toxic
+- Swords Dance
+- Leech Seed
+- Sleep Powder
 
 Plusle @ Leftovers
 Level: 23
@@ -22157,22 +22718,22 @@ Adamant Nature
 Nidorino @ Leftovers
 Level: 20
 Ability: Poison Point
-EVs: 124 HP / 84 Atk / 84 SpA / 216 Spe
-Adamant Nature
-- Sludge Bomb
-- Poison Sting
+EVs: 200 HP / 56 Atk / 252 SpA
+Mild Nature
 - Hidden Power
-- Toxic
+- Focus Punch
+- Thunderbolt
+- Ice Beam
 
-Pidgeotto @ Leftovers
+Pidgeotto @ Choice Band
 Level: 20
 Ability: Keen Eye
-EVs: 124 HP / 84 Atk / 84 SpA / 216 Spe
-Adamant Nature
-- Hidden Power
+EVs: 252 Atk / 4 Def / 252 Spe
+Jolly Nature
+- Double-Edge
+- Quick Attack
 - Aerial Ace
-- Mud-Slap
-- Toxic
+- Hidden Power
 
 === TRAINER_PLASTIC_OX_JOHTO_JACK ===
 Name: JACK
@@ -22186,12 +22747,12 @@ AI: Basic Trainer / Smart Switching / PP Stall Prevention
 Nidorino @ Leftovers
 Level: 20
 Ability: Poison Point
-EVs: 124 HP / 84 Atk / 84 SpA / 216 Spe
-Adamant Nature
-- Sludge Bomb
-- Poison Sting
+EVs: 200 HP / 56 Atk / 252 SpA
+Mild Nature
 - Hidden Power
-- Toxic
+- Focus Punch
+- Thunderbolt
+- Ice Beam
 
 Ariados @ Leftovers
 Level: 20
@@ -22232,15 +22793,15 @@ Adamant Nature
 - Hidden Power
 - Toxic
 
-Pidgeotto @ Leftovers
+Pidgeotto @ Choice Band
 Level: 20
 Ability: Keen Eye
-EVs: 124 HP / 84 Atk / 84 SpA / 216 Spe
-Adamant Nature
-- Hidden Power
+EVs: 252 Atk / 4 Def / 252 Spe
+Jolly Nature
+- Double-Edge
+- Quick Attack
 - Aerial Ace
-- Mud-Slap
-- Toxic
+- Hidden Power
 
 === TRAINER_PLASTIC_OX_ENTEI_SAGE ===
 Name: OHTSU

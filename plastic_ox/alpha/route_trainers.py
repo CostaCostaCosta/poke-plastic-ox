@@ -5,7 +5,8 @@ Route 119 (17 -> 6), Route 110 (14 -> 6), Route 115 (10 -> 6).
   Hidden objects keep their slot (FLAG_POX_HIDE_UNUSED_ACTOR is set at new
   game), so local object ids do not shift.
 * Gives near-empty routes a couple of talk-to battles by turning existing
-  roadside NPCs into trainers: Route 101, Route 24, Route 34, Route 35.
+  roadside NPCs into trainers: Route 24, Route 34, Route 35. (Route 101's
+  Youngster stays an ordinary NPC.)
   Their battle scripts live in data/scripts/plastic_ox_route_trainers.inc.
 
 Parties belong to plastic_ox/tools/apply_trainer_teams_v2.py.
@@ -33,7 +34,6 @@ HIDE = {
 
 # map -> {old NPC script: new trainer script}
 CONVERT = {
-    'Route101': {'Route101_EventScript_Youngster': 'PoxRouteTrainer_Route101'},
     'Route24_hns': {'Route24_EventScript_Npc2': 'PoxRouteTrainer_Route24'},
     'Route34_hns': {'Route34_EventScript_Npc3': 'PoxRouteTrainer_Route34Larry',
                     'Route34_EventScript_Npc11': 'PoxRouteTrainer_Route34Carol'},
