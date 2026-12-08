@@ -95,9 +95,9 @@ def message(name, text):
     return (f"Pox_Text_{name}", text)
 
 
-def beat(name, text, completion, prerequisites=(), extra=""):
+def beat(name, text, completion, prerequisites=(), extra="", done="Pox_Done"):
     start(name, prerequisites)
-    emit(f"\tgoto_if_set {completion}, Pox_Done")
+    emit(f"\tgoto_if_set {completion}, {done}")
     msg = message(name, text)
     emit(extra)
     emit(f"\tsetflag {completion}")
@@ -550,7 +550,8 @@ pallet['coord_events'] = [c for c in pallet['coord_events'] if c['script'] != 'P
 pallet['coord_events'] += [dict(type='trigger', x=x, y=1, elevation=0, var='VAR_TEMP_0', var_value=0, script='Pox_StarterGate') for x in range(24)]
 save_map("PalletTown_Frlg", pallet)
 
-beat("Cherrygrove", "GUIDE: The red roof is a POKéMON CENTER. The MART sells supplies.|These shoes are made for running. Hold B on the road!|A KANTO road on a JOHTO coast... My grandfather would have fainted! Head north through ROUTE 2 to ILEX FOREST.", flag("STORY_CHERRYGROVE"), [starter], "\tsetflag FLAG_SYS_B_DASH")
+beat("Cherrygrove", "GUIDE: The red roof is a POKéMON CENTER. The MART sells supplies.|These shoes are made for running. Hold B on the road!|In my younger days, I sailed the seas of KANTO and JOHTO.|Things are out there that even the best TRAINERS haven't seen!|Perhaps I'll tell you about them someday.|A KANTO road on a JOHTO coast... My grandfather would have fainted! Head north through ROUTE 2 to ILEX FOREST.", flag("STORY_CHERRYGROVE"), [starter], "\tsetflag FLAG_SYS_B_DASH",
+     done="PoxPgLugia_Guide")  # after the shoes he is the Lugia quest's old sailor (postgame_lugia.py)
 replace_npc("CherrygroveCity_hns", 0, "Cherrygrove")
 beat("Ilex", "I walk this trail to warm up. Watch your footing on the roots.|The north path meets ROUTE 2. Beyond it is RUSTBORO, in HOENN.", ilex, [starter])
 replace_npc("IlexForest_hns", 0, "Ilex")

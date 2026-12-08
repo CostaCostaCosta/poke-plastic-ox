@@ -87,7 +87,7 @@ Pox_Cherrygrove::
 
 goto_if_unset FLAG_POX_STORY_STARTER, Pox_NotReady
 
-goto_if_set FLAG_POX_STORY_CHERRYGROVE, Pox_Done
+goto_if_set FLAG_POX_STORY_CHERRYGROVE, PoxPgLugia_Guide
 
 msgbox Pox_Text_Cherrygrove, MSGBOX_DEFAULT
 
@@ -99,7 +99,7 @@ releaseall
 	end
 
 Pox_Text_Cherrygrove::
-	.string "GUIDE: The red roof is a POKéMON\nCENTER. The MART sells supplies.\pThese shoes are made for\nrunning. Hold B on the road!\pA KANTO road on a JOHTO coast...\nMy grandfather would have\pfainted! Head north through\nROUTE 2 to ILEX FOREST.$"
+	.string "GUIDE: The red roof is a POKéMON\nCENTER. The MART sells supplies.\pThese shoes are made for\nrunning. Hold B on the road!\pIn my younger days, I sailed the\nseas of KANTO and JOHTO.\pThings are out there that even\nthe best TRAINERS haven't seen!\pPerhaps I'll tell you about them\nsomeday.\pA KANTO road on a JOHTO coast...\nMy grandfather would have\pfainted! Head north through\nROUTE 2 to ILEX FOREST.$"
 
 Pox_Ilex::
 	goto_if_unset FLAG_POX_TRIGGERS_ENABLED, Pox_End

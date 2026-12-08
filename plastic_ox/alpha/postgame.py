@@ -3,10 +3,11 @@
 Owns:
 
 * data/scripts/plastic_ox_postgame.inc: PoxPostgame_Respawn (called from the
-  Hall of Fame), MORTY's wing hub outside the Ecruteak sage office and his
-  gym epilogue;
+  Hall of Fame), MORTY's RAINBOW WING hub outside the Ecruteak sage office and
+  his gym epilogue (the SILVER WING is the Cherrygrove guide's,
+  postgame_lugia.py);
 * EcruteakCity_hns: the postgame MORTY beside the sage office door. He stands
-  there from the Hall of Fame until both wings are handed over, except from
+  there from the Hall of Fame until the RAINBOW WING is handed over, except from
   badge 3 until SUICUNE is caught, while clear_bell.py's MORTY is at the
   Burned Tower (door or B1F); the gym MORTY is away for that whole span;
 * the five island sailors' return sailing to Lavender's pier (the outbound
@@ -59,8 +60,8 @@ EXT_FLAGS = [
     ('FLAG_POX_PG_KIMONO_WON_ESPEON', 216, "Postgame Kimono Girl (ESPEON) beaten."),
     ('FLAG_POX_PG_KIMONO_WON_UMBREON', 217, "Postgame Kimono Girl (UMBREON) beaten."),
     ('FLAG_POX_PG_GOT_RAINBOW_WING', 218, "MORTY gave the RAINBOW WING."),
-    ('FLAG_POX_PG_GOT_SILVER_WING', 219, "MORTY gave the SILVER WING."),
-    ('FLAG_POX_PG_GOT_MYSTIC_TICKET', 220, "MORTY gave the MYSTIC TICKET (with the first wing)."),
+    ('FLAG_POX_PG_GOT_SILVER_WING', 219, "The Cherrygrove guide gave the SILVER WING (saves before 2026-12-08: MORTY did)."),
+    ('FLAG_POX_PG_GOT_MYSTIC_TICKET', 220, "The MYSTIC TICKET came with the first wing (from MORTY or the Cherrygrove guide)."),
     ('FLAG_POX_PG_MEW_QUEST', 221, "Retired (first Mew questline: MR. FUJI asked for the Mansion records). Do not reuse."),
     ('FLAG_POX_PG_GOT_MEW_RECORDS', 222, "Retired (first Mew questline: Mansion records picked up). Do not reuse."),
     ('FLAG_POX_PG_GOT_OLD_SEA_MAP', 223, "BLAINE handed over the OLD SEA MAP outside the Pokemon Mansion; MR. FUJI leaves Lavender."),
@@ -99,20 +100,15 @@ DOCKS = [
 ]
 
 LINES = {
-    'MortyIntro': "MORTY: You came back as CHAMPION. I thought the street felt different.|I'm out here because the sages' records don't agree with what I saw under the tower, and I read better in daylight.|Two great birds once kept this city. HO-OH watched from the TIN TOWER. LUGIA roosted where the BURNED TOWER stands, before the fire.|When the tower burned, HO-OH gave three lives back, ENTEI, RAIKOU and SUICUNE, and left. LUGIA went down into the sea. The records say ARTICUNO, ZAPDOS and MOLTRES still answer to it.|Each left a feather with the sages. A RAINBOW WING for whoever earns the three beasts' trust. A SILVER WING for whoever settles the three birds.|Catch all three of either and come and find me. I'd like to hand these to someone who won't frame them.",
+    'MortyIntro': "MORTY: You came back as CHAMPION. I thought the street felt different.|I'm out here because the sages' records don't agree with what I saw under the tower, and I read better in daylight.|HO-OH once watched this city from the TIN TOWER. When the other tower burned, it gave three lives back, ENTEI, RAIKOU and SUICUNE, and left.|It left a feather with the sages. A RAINBOW WING, for whoever earns the three beasts' trust.|Catch all three and come and find me. I'd like to hand it to someone who won't frame it.",
     'MortyKimono': "MORTY: ENTEI, RAIKOU and SUICUNE, all three with you. HO-OH made them, so it will have noticed.|The RAINBOW WING isn't mine alone to give. The KIMONO GIRLS at the DANCE THEATER kept HO-OH's rites long before the sages kept records.|Five of them battle. Beat all five and the wing is yours. They won't go easy on a CHAMPION.",
-    'MortySilver': "MORTY: ARTICUNO, ZAPDOS and MOLTRES, and the weather hasn't come apart. LUGIA would call that settled.|This is the SILVER WING. It has sat in a drawer in there for longer than the GYM has stood.",
-    'MortySilverAfter': "It should let you down to where LUGIA rests, in the deep caves of NAVEL ROCK.",
     'MortyRainbow': "MORTY: All five. NAOKO sent word before you reached the door.|This is the RAINBOW WING. I have wanted to see HO-OH my whole life. I think it's right that you go instead.",
     'MortyRainbowAfter': "Carry it to the summit of NAVEL ROCK. HO-OH will know it.",
     'MortyTicket': "And you'll want this. The captain at LAVENDER's pier sails to NAVEL ROCK for anyone holding a MYSTIC TICKET.",
-    'MortyNeither': "MORTY: The RAINBOW WING wants ENTEI, RAIKOU and SUICUNE caught. The SILVER WING wants ARTICUNO, ZAPDOS and MOLTRES.|Either order. They never waited on each other, and neither should you.",
-    'MortyKimonoAndBirds': "MORTY: The KIMONO GIRLS are waiting at the DANCE THEATER. All five, then back to me.|The SILVER WING is a separate matter: ARTICUNO, ZAPDOS and MOLTRES, whenever you like.",
-    'MortyKimonoOnly': "MORTY: That leaves HO-OH. The KIMONO GIRLS are waiting at the DANCE THEATER. All five, then back to me.",
-    'MortyBeastsOnly': "MORTY: That leaves HO-OH. Catch ENTEI, RAIKOU and SUICUNE and we'll talk about the RAINBOW WING.",
-    'MortyBirdsOnly': "MORTY: That leaves LUGIA. Catch ARTICUNO, ZAPDOS and MOLTRES and the SILVER WING is yours.",
-    'MortyFinal': "MORTY: Both wings, and both in the right hands.|NAVEL ROCK is a ferry ride from LAVENDER. HO-OH keeps the summit and LUGIA the deep.|I'm going back to my GYM. It's dark enough in there to think.",
-    'MortyGymDone': "MORTY: The wings were the last thing the sages were holding for anyone.|If you meet HO-OH on NAVEL ROCK, don't tell me what it looked like. I'd like to keep guessing.",
+    'MortyKimonoOnly': "MORTY: The KIMONO GIRLS are waiting at the DANCE THEATER. All five, then back to me.",
+    'MortyBeastsOnly': "MORTY: The RAINBOW WING wants ENTEI, RAIKOU and SUICUNE caught. All three, then we'll talk.",
+    'MortyFinal': "MORTY: The RAINBOW WING, and in the right hands.|NAVEL ROCK is a ferry ride from LAVENDER. HO-OH keeps the summit.|I'm going back to my GYM. It's dark enough in there to think.",
+    'MortyGymDone': "MORTY: The wing was the last thing the sages were holding for anyone.|If you meet HO-OH on NAVEL ROCK, don't tell me what it looked like. I'd like to keep guessing.",
     'DockBoard': "Mind your step, then. We cast off as soon as you're aboard.",
     'DockStay': "Take your time. The boat stays as long as you do.",
 }
@@ -139,8 +135,8 @@ def scripts():
 	special PoxEon_ReleaseRoamers
 	return
 
-@ Ecruteak: MORTY stands by the sage office from the Hall of Fame until both
-@ wings are handed over. {HIDE} hides him otherwise. From badge 3 until SUICUNE
+@ Ecruteak: MORTY stands by the sage office from the Hall of Fame until the
+@ RAINBOW WING is handed over. {HIDE} hides him otherwise. From badge 3 until SUICUNE
 @ is caught MORTY is busy with the Clear Bell (under the Burned Tower, or at
 @ its door while the player holds the bell), so the street MORTY waits too:
 @ only one MORTY at a time.
@@ -151,7 +147,6 @@ def scripts():
 	goto_if_unset FLAG_POX_CAUGHT_SUICUNE, {P}EcruteakArrive
 {P}EcruteakWings::
 	goto_if_unset FLAG_POX_PG_GOT_RAINBOW_WING, {P}EcruteakShowMorty
-	goto_if_unset FLAG_POX_PG_GOT_SILVER_WING, {P}EcruteakShowMorty
 	goto {P}EcruteakArrive
 {P}EcruteakShowMorty::
 	clearflag {HIDE}
@@ -162,7 +157,6 @@ def scripts():
 {P}GymOnTransition::
 	goto_if_unset FLAG_SYS_GAME_CLEAR, {P}GymEnd
 	goto_if_unset FLAG_POX_PG_GOT_RAINBOW_WING, {P}GymHideMorty
-	goto_if_unset FLAG_POX_PG_GOT_SILVER_WING, {P}GymHideMorty
 {P}GymEnd::
 	end
 {P}GymHideMorty::
@@ -172,23 +166,20 @@ def scripts():
 {P}GymMorty::
 	goto_if_unset FLAG_SYS_GAME_CLEAR, Pox_Morty
 	goto_if_unset FLAG_POX_PG_GOT_RAINBOW_WING, Pox_Morty
-	goto_if_unset FLAG_POX_PG_GOT_SILVER_WING, Pox_Morty
 	msgbox {P}Text_MortyGymDone, MSGBOX_NPC
 	end
 
-@ VAR_0x8008 counts what this conversation moved forward. Each wing is checked
-@ on its own, so both can be handed over in one visit and neither waits on
-@ the other.
+@ VAR_0x8008 counts what this conversation moved forward. MORTY only keeps
+@ HO-OH's RAINBOW WING; LUGIA's SILVER WING is the Cherrygrove guide's
+@ (plastic_ox_postgame_lugia.inc) and is never read here.
 {P}Morty::
 	lock
 	faceplayer
 	setvar VAR_0x8008, 0
 	call_if_unset FLAG_POX_PG_MORTY_MET, {P}MortyIntro
-	call {P}MortyLugia
 	call {P}MortyHoOh
 	goto_if_eq VAR_0x8008, 0, {P}MortyStatus
 	goto_if_unset FLAG_POX_PG_GOT_RAINBOW_WING, {P}MortyRelease
-	goto_if_unset FLAG_POX_PG_GOT_SILVER_WING, {P}MortyRelease
 	msgbox {P}Text_MortyFinal, MSGBOX_DEFAULT
 {P}MortyRelease::
 	release
@@ -199,16 +190,6 @@ def scripts():
 	setflag FLAG_POX_PG_MORTY_MET
 	setvar VAR_0x8008, 1
 	return
-
-{P}MortyLugia::
-	goto_if_set FLAG_POX_PG_GOT_SILVER_WING, {P}Return
-{caught(('ARTICUNO', 'ZAPDOS', 'MOLTRES'), P + 'Return')}	msgbox {P}Text_MortySilver, MSGBOX_DEFAULT
-	giveitem ITEM_SILVER_WING
-	goto_if_eq VAR_RESULT, FALSE, {P}Return
-	setflag FLAG_POX_PG_GOT_SILVER_WING
-	setvar VAR_0x8008, 1
-	msgbox {P}Text_MortySilverAfter, MSGBOX_DEFAULT
-	goto {P}MortyTicket
 
 {P}MortyHoOh::
 	goto_if_set FLAG_POX_PG_GOT_RAINBOW_WING, {P}Return
@@ -226,7 +207,8 @@ def scripts():
 	msgbox {P}Text_MortyRainbowAfter, MSGBOX_DEFAULT
 	goto {P}MortyTicket
 
-@ The MYSTIC TICKET rides along with whichever wing comes first.
+@ The MYSTIC TICKET rides along with whichever wing comes first; the guide's
+@ SILVER WING hands it over under the same flag.
 {P}MortyTicket::
 	goto_if_set FLAG_POX_PG_GOT_MYSTIC_TICKET, {P}Return
 	msgbox {P}Text_MortyTicket, MSGBOX_DEFAULT
@@ -237,22 +219,7 @@ def scripts():
 	return
 
 {P}MortyStatus::
-	goto_if_set FLAG_POX_PG_GOT_RAINBOW_WING, {P}MortyStatusBirds
-	goto_if_set FLAG_POX_PG_GOT_SILVER_WING, {P}MortyStatusHoOh
-	goto_if_set FLAG_POX_PG_KIMONO_CHALLENGE, {P}MortyStatusKimonoAndBirds
-	msgbox {P}Text_MortyNeither, MSGBOX_DEFAULT
-	release
-	end
-{P}MortyStatusKimonoAndBirds::
-	msgbox {P}Text_MortyKimonoAndBirds, MSGBOX_DEFAULT
-	release
-	end
-{P}MortyStatusBirds::
-	goto_if_set FLAG_POX_PG_GOT_SILVER_WING, {P}MortyStatusFinal
-	msgbox {P}Text_MortyBirdsOnly, MSGBOX_DEFAULT
-	release
-	end
-{P}MortyStatusHoOh::
+	goto_if_set FLAG_POX_PG_GOT_RAINBOW_WING, {P}MortyStatusFinal
 	goto_if_set FLAG_POX_PG_KIMONO_CHALLENGE, {P}MortyStatusKimono
 	msgbox {P}Text_MortyBeastsOnly, MSGBOX_DEFAULT
 	release

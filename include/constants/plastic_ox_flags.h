@@ -568,9 +568,9 @@
 #define FLAG_POX_PG_KIMONO_WON_UMBREON (POX_EXT_FLAGS_START + 217)
 // MORTY gave the RAINBOW WING.
 #define FLAG_POX_PG_GOT_RAINBOW_WING (POX_EXT_FLAGS_START + 218)
-// MORTY gave the SILVER WING.
+// The Cherrygrove guide gave the SILVER WING (saves before 2026-12-08: MORTY did).
 #define FLAG_POX_PG_GOT_SILVER_WING (POX_EXT_FLAGS_START + 219)
-// MORTY gave the MYSTIC TICKET (with the first wing).
+// The MYSTIC TICKET came with the first wing (from MORTY or the Cherrygrove guide).
 #define FLAG_POX_PG_GOT_MYSTIC_TICKET (POX_EXT_FLAGS_START + 220)
 // Retired (first Mew questline: MR. FUJI asked for the Mansion records). Do not reuse.
 #define FLAG_POX_PG_MEW_QUEST (POX_EXT_FLAGS_START + 221)

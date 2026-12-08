@@ -826,12 +826,12 @@ After the Hall of Fame the captain at Lavender's pier sails to five islands besi
 | Groudon | MR. POKéMON's RED ORB (Underground tournament, round 4) goes past MR. STONE to the Weather Institute, which authorises the sailing | One Island, Kindle Road, Mt. Ember |
 | Kyogre | The Weather Institute tracks an unnatural storm to the BLUE ORB on a Seafoam ledge and authorises the sailing | Five Island, the sea road, Marine Cave |
 | Ho-Oh | Entei, Raikou and Suicune caught; five Kimono Girls beaten one by one; Morty gives the RAINBOW WING | Navel Rock, summit |
-| Lugia | Articuno, Zapdos and Moltres caught; Morty gives the SILVER WING | Navel Rock, depths |
+| Lugia | Articuno, Zapdos and Moltres caught; the old guide in Cherrygrove, a retired sailor, gives the SILVER WING | Navel Rock, depths |
 | Mew | BLAINE, waiting outside the Pokémon Mansion, tells how he and FUJI made MEWTWO and passes on FUJI's OLD SEA MAP; FUJI has sailed ahead and, as DR. FUJI, battles the Champion on the island before letting them through | Faraway Island |
 
 All six are met at Lv. 100 as ordinary wild legendaries: no sage and no guaranteed capture. One that is beaten or runs is gone until the player next enters the Hall of Fame; one that is caught never returns. The six quests do not depend on each other.
 
-Morty stands outside the Ecruteak sage office from the Hall of Fame until both wings are handed over, and is away from his Gym for exactly that long. The MYSTIC TICKET comes with whichever wing is first. On Navel Rock each wing opens only its own branch.
+Morty stands outside the Ecruteak sage office from the Hall of Fame until the RAINBOW WING is handed over, and is away from his Gym for exactly that long. He has nothing to do with Lugia. The SILVER WING is a feather the old guide in Cherrygrove found on his deck after a storm off Navel Rock, when an enormous white Pokémon he could never name rose out of the sea; he gives it to a Champion who has caught all three birds, and learns the name only when the player comes back with Lugia caught. Professor Oak, the pier captain and a boy in Cherrygrove each point toward him, and none of them has to be spoken to. The MYSTIC TICKET comes with whichever wing is first. On Navel Rock each wing opens only its own branch.
 
 The Kimono Girls' postgame rite is five single battles against Lv. 100 teams built around Jolteon, Flareon, Vaporeon, Espeon and Umbreon. The troupe's mistress keeps count and never battles.
 

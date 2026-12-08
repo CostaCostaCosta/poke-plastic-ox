@@ -11,7 +11,7 @@ The story bible still wins on tone; this adds the island content the bible's
 | Groudon | RED ORB (tournament round 4) + Weather Institute | RED ORB | One Island | Mt. Ember (Ruby Path) |
 | Kyogre | Weather Institute storm, BLUE ORB in Seafoam | BLUE ORB | Five Island | Marine Cave via the Lost Cave entrance |
 | Ho-Oh | Beasts caught, five Kimono Girls, Morty | RAINBOW WING + MYSTIC TICKET | Navel Rock | `NavelRock_Top` |
-| Lugia | Birds caught, Morty | SILVER WING + MYSTIC TICKET | Navel Rock | `NavelRock_Bottom` |
+| Lugia | Birds caught, the old guide in Cherrygrove | SILVER WING + MYSTIC TICKET | Navel Rock | `NavelRock_Bottom` |
 | Mew | Blaine at the Mansion door, then Dr. Fuji (trainer battle) on the island | OLD SEA MAP | Faraway Island | `FarawayIsland_Interior` |
 
 ## Rules every questline follows
@@ -64,17 +64,21 @@ The story bible still wins on tone; this adds the island content the bible's
 | `NavelRock_Exterior/Entrance/B1F/Fork/Down01..11/Bottom` | Lugia |
 | Blaine (Cinnabar), Fuji (Lavender, Faraway Island), Cerulean Cave guard | Mew |
 
-## Morty and the wings
+## Morty and the Rainbow Wing
 
 After the Hall of Fame Morty stands at (41,23) in `EcruteakCity_hns`, beside the
-sage office door at (39,22), until both wings are handed over; the gym Morty is
+sage office door at (39,22), until the RAINBOW WING is handed over; the gym Morty is
 away for exactly that long and has an epilogue line afterwards. `PoxPostgame_Morty`
-checks each wing on its own in one conversation:
+is Ho-Oh's quest only:
 
-- Silver Wing: Articuno, Zapdos and Moltres registered as caught.
-- Rainbow Wing: Entei, Raikou and Suicune registered as caught sets
-  `FLAG_POX_PG_KIMONO_CHALLENGE`; all five `FLAG_POX_PG_KIMONO_WON_*` then earn the wing.
-- The Mystic Ticket comes with whichever wing is first, once.
+- Entei, Raikou and Suicune registered as caught sets `FLAG_POX_PG_KIMONO_CHALLENGE`;
+  all five `FLAG_POX_PG_KIMONO_WON_*` then earn the RAINBOW WING.
+- The Mystic Ticket comes with whichever wing is first, once: from Morty, or from the
+  Cherrygrove guide with the SILVER WING (same `FLAG_POX_PG_GOT_MYSTIC_TICKET`).
+- He never mentions Lugia, the SILVER WING or the three birds, and never reads them.
+  The SILVER WING is the Cherrygrove guide's (see Lugia below). Until 2026-12-08 Morty
+  gave both wings; a save from then that already holds the RAINBOW WING finds him back
+  in his gym, and one that holds only his SILVER WING still finds him on the street.
 
 Before the Hall of Fame the gym Morty is untouched (`PoxPostgame_GymMorty` falls
 through to `Pox_Morty`). Verified by `plastic_ox/demo/test_postgame_morty.py`.
@@ -82,26 +86,58 @@ through to `Pox_Morty`). Verified by `plastic_ox/demo/test_postgame_morty.py`.
 One Morty at a time: from badge 3 until Suicune is caught (`FLAG_POX_CAUGHT_SUICUNE`)
 Morty belongs to the Clear Bell chain (`clear_bell.py`). He waits in
 `PlasticOx_BurnedTowerB1F`, or at the Burned Tower door while the player holds the
-CLEAR BELL. For that span the street Morty stays hidden, and so both wings wait on
-Suicune. `PoxPostgame_EcruteakOnTransition` runs first and then chains to
+CLEAR BELL. For that span the street Morty stays hidden.
+`PoxPostgame_EcruteakOnTransition` runs first and then chains to
 `PoxClearBell_EcruteakOnTransition`. Verified by `test_postgame_morty.py one_morty`.
 
 At Navel Rock the Ho-Oh branch checks `ITEM_RAINBOW_WING` in `NavelRock_Up1` and
 the Lugia branch checks `ITEM_SILVER_WING` in `NavelRock_Down01`. Neither edits the fork.
+Either wing's MYSTIC TICKET reaches the island; each wing opens only its own ladder.
 
 ## Lugia: The Guardian of the Deep
 
 Module `plastic_ox/alpha/postgame_lugia.py`, scripts `data/scripts/plastic_ox_postgame_lugia.inc`
-(prefix `PoxPgLugia_`), harness `plastic_ox/demo/test_postgame_lugia.py`. The MORTY hub is
-covered by `plastic_ox/demo/test_postgame_morty.py`.
+(prefix `PoxPgLugia_`). Harnesses: `plastic_ox/demo/test_postgame_guide.py` (the guide, OAK,
+the boy, the CAPTAIN's rumour) and `plastic_ox/demo/test_postgame_lugia.py` (the island).
+MORTY has no part in this quest.
+
+**The guide.** The old guide at (57,8) in `CherrygroveCity_hns` is a retired sailor. In his
+youth a storm caught his ship off Navel Rock, an enormous white Pokémon rose out of the sea,
+the storm passed, and he found a silver feather on deck. He has never known the Pokémon's
+name. His opening running-shoes speech (`Pox_Cherrygrove`, `build_story.py`) mentions his
+sailing days and nothing else; once the shoes are given, `Pox_Cherrygrove` jumps to
+`PoxPgLugia_Guide`, which reads state in this order:
+
+| State | He says / does |
+|---|---|
+| `FLAG_POX_PG_CAUGHT_LUGIA` | closing line: he finally knows its name |
+| `FLAG_POX_PG_GOT_SILVER_WING` | points at Lavender's pier (and retries the MYSTIC TICKET if it did not fit) |
+| no `FLAG_SYS_GAME_CLEAR` | a short waiting line; nothing is handed over, whatever is caught |
+| Champion, not all of ARTICUNO / ZAPDOS / MOLTRES registered as caught | the short storm story |
+| Champion, all three registered as caught | the full story, `giveitem ITEM_SILVER_WING`, the send-off, then the MYSTIC TICKET unless `FLAG_POX_PG_GOT_MYSTIC_TICKET` is set |
+
+The birds are read from the Pokédex (`getcaughtmon`), never from the party or PC. Nothing but
+the guide has to be spoken to. No new flag: 219 and 220 are the ones MORTY used to set.
+
+**Pointers (all optional).** `PoxPgLugia_QuestOpen` returns TRUE while the wing is waiting
+(Champion, three birds caught, wing not given).
+
+- PROF. OAK (`PoxFrontier_Oak` calls `PoxPgLugia_OakHint` after his S.S. TICKET lines and
+  before the starter reward talk): the birds "share a connection with another powerful
+  POKéMON" until all three are caught, then the old sailor in CHERRYGROVE CITY; silent once
+  the wing is given.
+- The boy at (48,12) in Cherrygrove says the old man is talking about the sea again while
+  `QuestOpen` is TRUE.
+- The pier CAPTAIN (`ferry.py`) mentions NAVEL ROCK and an old sailor from CHERRYGROVE CITY
+  before his chart while `QuestOpen` is TRUE.
+- There is no quest-marker system in the engine, so there is no icon over the guide.
 
 **Steps**
 
-1. After the Hall of Fame, MORTY stands outside the Ecruteak sage office. With ARTICUNO,
-   ZAPDOS and MOLTRES registered as caught he hands over the SILVER WING and, if it has not
-   been given with the RAINBOW WING already, the MYSTIC TICKET, and names the deep caves of
-   NAVEL ROCK.
-2. The CAPTAIN on Lavender's pier lists NAVEL ROCK while the MYSTIC TICKET is in the BAG.
+1. Hall of Fame; ARTICUNO, ZAPDOS and MOLTRES registered as caught.
+2. The guide in Cherrygrove hands over the SILVER WING and, unless the RAINBOW WING already
+   brought it, the MYSTIC TICKET. The CAPTAIN on Lavender's pier lists NAVEL ROCK while the
+   MYSTIC TICKET is in the BAG.
 3. Harbor, exterior, entrance, B1F and the fork are walked as in Emerald. No field move is
    needed anywhere on the island.
 4. `NavelRock_Down01`: the two tiles beside the ladder down, (4,5) and (5,4), are coordinate
@@ -110,8 +146,8 @@ covered by `plastic_ox/demo/test_postgame_morty.py`.
    passes (and disarms for that visit); a line about the wind dropping is shown the first
    time only. The wing is not taken. The RAINBOW WING is not looked at.
 5. An inscription on the wall at (4,2) of the same room is the lore touch: LUGIA left its
-   tower in Ecruteak for the sea, the three birds answer to it, its feather stayed with the
-   sages.
+   tower in Ecruteak for the sea, the three birds answer to it, and it let one feather fall
+   on the water.
 6. Eleven ladder rooms down to `NavelRock_Bottom`: the original Emerald scene (two tremors,
    the cry), then LUGIA at Lv. 100 through `BattleSetup_StartLegendaryBattle` and
    `pox_pg_battle_result`. Won, ran or fled: LUGIA dives, one closing line, GONE is set.
@@ -121,7 +157,8 @@ covered by `plastic_ox/demo/test_postgame_morty.py`.
 
 | Flag | Meaning |
 |---|---|
-| `FLAG_POX_PG_GOT_SILVER_WING`, `FLAG_POX_PG_GOT_MYSTIC_TICKET` | set by MORTY (postgame.py) |
+| `FLAG_POX_PG_GOT_SILVER_WING` | set by the Cherrygrove guide (saves from before 2026-12-08: by MORTY; same id, same meaning) |
+| `FLAG_POX_PG_GOT_MYSTIC_TICKET` | set with the first wing, by the guide or by MORTY |
 | `FLAG_POX_PG_CAUGHT_LUGIA` / `FLAG_POX_PG_GONE_LUGIA` | contract outcome flags |
 | `FLAG_POX_PG_NAVEL_DESCENT_OPENED` | the wind dropped for the SILVER WING in Down01 (one-time line shown) |
 | `FLAG_POX_PG_SPARE_LUGIA_1`, `_2` | unused |
@@ -135,6 +172,7 @@ The vanilla `FLAG_ARRIVED_AT_NAVEL_ROCK`, `FLAG_CAUGHT_LUGIA`, `FLAG_DEFEATED_LU
 
 | Map | Change |
 |---|---|
+| `CherrygroveCity_hns` | the boy's script calls `PoxPgLugia_QuestOpen`; the guide's object and position are unchanged |
 | `NavelRock_Harbor` | none here (sailor script is postgame.py's `PoxPostgame_Dock1`) |
 | `NavelRock_Exterior` | arrival flag script removed |
 | `NavelRock_Entrance`, `NavelRock_B1F`, `NavelRock_Fork`, `NavelRock_Down02..Down11` | none: they only hold warps |
@@ -154,7 +192,11 @@ have been SWIFT, AEROBLAST, ANCIENT POWER, FUTURE SIGHT.
   up is open to anyone on the island.
 - The closing line after a win or a run does not name the Hall of Fame as the respawn
   condition; it only says LUGIA keeps the deep's own calendar.
-- The gate reads the BAG, so a save that somehow holds the SILVER WING without MORTY's flag
+- The guide's SILVER WING speech does not show a "glowing" line at LUGIA itself; the wing's
+  reaction is the existing one-time line at the Down01 ladder (it goes cold as the wind drops).
+- A save in which MORTY had already handed over the SILVER WING keeps it: the guide sees
+  flag 219 and goes straight to his after-line.
+- The gate reads the BAG, so a save that somehow holds the SILVER WING without the GOT flag
   still gets down. Key items cannot be tossed or stored, so the reverse cannot happen.
 
 ## Mew: Dr. Fuji, the Last Guardian
@@ -290,7 +332,7 @@ Source: `plastic_ox/alpha/postgame_hooh.py` (scripts in
      champion who skipped the optional troupe dance still gets it from NAOKO
      once her own postgame figure is beaten.
 3. **MORTY** again: all five WON flags earn the RAINBOW WING (and the MYSTIC
-   TICKET if it has not come with the SILVER WING).
+   TICKET if the Cherrygrove guide's SILVER WING has not brought it already).
 4. **Ferry** to Navel Rock (`ferry.py`: Hall of Fame + MYSTIC TICKET), then on
    foot: harbor, exterior, entrance, B1F, fork (all Lugia's, vanilla Emerald
    here), `NavelRock_Up1..Up4`, `NavelRock_Top`. No field move is needed.

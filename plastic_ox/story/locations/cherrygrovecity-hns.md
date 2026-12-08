@@ -8,8 +8,8 @@ depth: full
 wiki: cherrygrovecity-hns
 maps: [CherrygroveCity_hns]
 also_maps: [CherrygroveCity_SoutheastHouse_hns]
-flags: [FLAG_POX_STORY_STARTER, FLAG_POX_STORY_CHERRYGROVE, FLAG_POX_TRIGGERS_ENABLED]
-items: [ITEM_NUGGET, ITEM_GOOD_ROD]
+flags: [FLAG_POX_STORY_STARTER, FLAG_POX_STORY_CHERRYGROVE, FLAG_POX_TRIGGERS_ENABLED, FLAG_POX_PG_GOT_SILVER_WING, FLAG_POX_PG_GOT_MYSTIC_TICKET, FLAG_POX_PG_CAUGHT_LUGIA]
+items: [ITEM_NUGGET, ITEM_GOOD_ROD, ITEM_SILVER_WING, ITEM_MYSTIC_TICKET]
 status: drafted
 ---
 
@@ -27,16 +27,18 @@ Five doors, a beach, a service row and a guide who has outlived his own directio
 4. **Two anonymous doors.** `(42,14)` and `(50,17)` open into `House_GenericA_hns` and `House_GenericB_hns`. Their tenants are in the right register — the old man who decided not to ask questions — except B's boy, who says "merged region" and states the premise the bible keeps unspoken.
 5. **The service row.** Mart `(41,7)` and Center `(47,7)` are the shared Johto interiors: the same nurse and clerk who serve `BlackthornCity_hns`. The player's first impression of civilisation is a set that will not change for eight badges.
 6. **Beachcombing.** Hidden nuggets at `(55,3)` (`FLAG_POX_HIDDEN_CHERRYGROVE_NUGGET_1`) and `(26,12)` (`FLAG_POX_HIDDEN_CHERRYGROVE_NUGGET_2`), and a sign at `(51,12)` calling the town "The Town of Fiery, Now-Confusing Sunsets".
+7. **The old sailor (postgame).** The guide spent his youth at sea. His shoes speech now says so in three lines and stops there. After the shoes, `Pox_Cherrygrove` hands him to `PoxPgLugia_Guide` (`plastic_ox/alpha/postgame_lugia.py`): a waiting line before the Hall of Fame; the short storm story for a Champion; and, once ARTICUNO, ZAPDOS and MOLTRES are registered as caught, the whole story, `ITEM_SILVER_WING` and (unless MORTY's RAINBOW WING already brought it) `ITEM_MYSTIC_TICKET`. He does not know the Pokémon's name until the player returns with LUGIA caught. While the wing is waiting the boy at `(48,12)` says the old man is talking about the sea again. Full contract: `plastic_ox/alpha/POSTGAME_LEGENDARIES.md`, "Lugia".
 
-**Must not:** name Bill, Silph, Rocket, Saffron or the adaptive system; let anyone say "convergence", "merged" or "two regions" as an explanation; turn the guide into a professor; promise a ferry, a Gym or a rival; explain why the north road exists.
+**Must not:** name Bill, Silph, Rocket, Saffron or the adaptive system; let anyone say "convergence", "merged" or "two regions" as an explanation; turn the guide into a professor; promise a ferry, a Gym or a rival (the guide's postgame send-off to LAVENDER's captain is the one exception); name LUGIA, NAVEL ROCK or the SILVER WING before the Hall of Fame; explain why the north road exists.
 
 ## Key interactions
 
 | Interaction | Where | Trigger / state | Current behavior | Target behavior |
 | --- | --- | --- | --- | --- |
 | Guide (shoes) | `CherrygroveCity_hns` `(57,8)`, `Pox_Cherrygrove` | `FLAG_POX_STORY_STARTER`; one-shot `FLAG_POX_STORY_CHERRYGROVE` | generated four-part "GUIDE:" errand text; sets `FLAG_SYS_B_DASH` | keep the gift and flags; cut the speech to voice plus one direction |
+| Guide (old sailor) | same object, `PoxPgLugia_Guide` | after the shoes; `FLAG_SYS_GAME_CLEAR`, Pokédex caught bits for the three birds, `FLAG_POX_PG_GOT_SILVER_WING`, `FLAG_POX_PG_CAUGHT_LUGIA` | waiting line → storm story → SILVER WING + MYSTIC TICKET → pier pointer → closing line | implemented; keep |
 | Dead guide script | no object | `CherrygroveCity_EventScript_GuideGent` | unreachable, and better written than the live guide ("ask me anything — except what region this is") | fold its voice into the live guide, then delete the label |
-| Boy | `(48,12)`, `CherrygroveCity_EventScript_Boy` | always | north road "goes UPHILL into mountains that weren't there"; "gonna bike it one day" | keep; give him a delivery route and a bike he is too short for |
+| Boy | `(48,12)`, `CherrygroveCity_EventScript_Boy` | always; while `PoxPgLugia_QuestOpen` is TRUE he points at the guide instead | north road "goes UPHILL into mountains that weren't there"; "gonna bike it one day" | keep; give him a delivery route and a bike he is too short for |
 | Lass | `(39,11)`, `CherrygroveCity_EventScript_Lass` | always | smallest town you could sail to; crossroads; both regions' roads end at the beach | keep one concrete detail (the ticket window), drop the geography summary |
 | Sign | `(51,12)`, `CherrygroveCity_EventScript_Sign` | always | "CHERRYGROVE CITY - The Town of Fiery, Now-Confusing Sunsets" | choose one epithet; local pride, no wink |
 | Fisherman | SE house `(3,5)`, `CherrygroveCity_EventScript_Fisherman` | `FLAG_RECEIVED_GOOD_ROD`; `ITEM_GOOD_ROD`; bag-full retry | Corsola in Johto water; rod gift; retry line | keep; he is the only person allowed to name the change plainly |
@@ -76,6 +78,7 @@ Five doors, a beach, a service row and a guide who has outlived his own directio
 - Wiki page: `cherrygrovecity-hns.html`
 - Maps: `CherrygroveCity_hns` (`MAP_CHERRYGROVE_CITY_HNS`, `LAYOUT_CHERRYGROVE_CITY_HNS`, 65×42); `CherrygroveCity_SoutheastHouse_hns` (`MAP_CHERRYGROVE_CITY_SOUTHEAST_HOUSE_HNS`)
 - Scripts: `data/maps/CherrygroveCity_hns/scripts.inc`, `data/maps/CherrygroveCity_SoutheastHouse_hns/scripts.inc`. `Pox_Cherrygrove` is in `data/scripts/plastic_ox_story.inc` but generated from `plastic_ox/alpha/build_story.py` (beat line 339) — edit the manifest, not the `.inc`.
+- Postgame guide: `PoxPgLugia_Guide`, `PoxPgLugia_Neighbor` and `PoxPgLugia_QuestOpen` in `data/scripts/plastic_ox_postgame_lugia.inc`, generated from `plastic_ox/alpha/postgame_lugia.py`; harness `plastic_ox/demo/test_postgame_guide.py`.
 - Gates and flags: `FLAG_POX_STORY_STARTER` (guide refuses without the starter), `FLAG_POX_STORY_CHERRYGROVE` (one-shot), `FLAG_POX_TRIGGERS_ENABLED` (walkable-build bypass), `FLAG_SYS_B_DASH` (shoes), `FLAG_RECEIVED_GOOD_ROD`
 - Items and encounters: `ITEM_GOOD_ROD`, `ITEM_NUGGET` twice; fishing table `gPoxCherrygroveCityHns`
 - Known gaps: `CherrygroveCity_EventScript_GuideGent` is dead code with the better text; `PoxRegion_Arrival_CherrygroveCity_hns` is an empty `end`; city music is `MUS_RG_VIRIDIAN_FOREST`; the sign's "Now-Confusing" and house B's "merged region" are the two lines that break the restraint rule; Center and Mart are shared with `BlackthornCity_hns`, so town-specific lines there will be heard in both; two of five doors are unsigned houses; the map has no trainers and no coord events.

@@ -61,7 +61,7 @@ DESTINATIONS = [
      'MAP_ONE_ISLAND_HARBOR', 8, 5, 'ITEM_RED_ORB', 'FLAG_POX_PG_ONE_ISLAND_AUTH'),
     ('FIVE ISLAND', "FIVE ISLAND, on the INSTITUTE's say-so. Oilskins are in the locker. You'll want them.",
      'MAP_FIVE_ISLAND_HARBOR', 8, 5, 'ITEM_BLUE_ORB', 'FLAG_POX_PG_FIVE_ISLAND_AUTH'),
-    ('NAVEL ROCK', "A MYSTIC TICKET, and ECRUTEAK's seal on it. NAVEL ROCK, then. She's a long pull south.",
+    ('NAVEL ROCK', "A MYSTIC TICKET, and older than my boat by the look of it. NAVEL ROCK, then. She's a long pull south.",
      'MAP_NAVEL_ROCK_HARBOR', 8, 4, 'ITEM_MYSTIC_TICKET', None),
     ('FARAWAY ISLAND', "What's this? An old sea chart?|Well, I'll be! An elderly gentleman had me take him to these very same coordinates not long ago.|It's a remote island, far beyond our usual routes. He asked me to bring along anyone carrying this map.",
      'MAP_FARAWAY_ISLAND_ENTRANCE', 13, 38, 'ITEM_OLD_SEA_MAP', None),
@@ -90,6 +90,9 @@ LINES = {
     'PierFisherman': "That big sleeper has finally rolled off the road, so I'm back where I belong.|Cast off the west side. The ferry scares everything on the east.",
     'CaptainNoTicket': "CAPTAIN: No ticket, no gangway. That's the whole of the rule.|PROF. OAK in PALLET TOWN vouches for my passengers. Talk to him.",
     'CaptainWhereTo': "CAPTAIN: An S.S. TICKET, and OAK's own hand on it. That'll do.|Where are you bound?",
+    # Optional pointer at the Cherrygrove guide (postgame_lugia.py): said while the
+    # three birds are caught and the SILVER WING is not yet handed over.
+    'CaptainRumor': "CAPTAIN: There's an island called NAVEL ROCK that few sailors have ever visited.|I once met an old sailor from CHERRYGROVE CITY who claimed to have seen something extraordinary there.",
     'CaptainStay': "CAPTAIN: Then she stays tied up. The tide's in no hurry and neither am I.",
     'CaptainMore': "The FRONTIER is the only run on my chart today. Find me a chart for somewhere else and we'll talk.",
     'CaptainMoreIslands': "My chart has room on it yet. Bring me a ticket or a heading I don't have and we'll talk.",
@@ -124,6 +127,8 @@ def captain():
 	checkitem ITEM_SS_TICKET
 	goto_if_eq VAR_RESULT, FALSE, {P}CaptainNoTicket
 {P}CaptainAsk::
+	call PoxPgLugia_QuestOpen
+	call_if_eq VAR_RESULT, TRUE, {P}CaptainRumor
 	message {P}Text_CaptainWhereTo
 	waitmessage
 	setvar VAR_0x8009, 0
@@ -143,6 +148,9 @@ def captain():
 	msgbox {P}Text_CaptainNoTicket, MSGBOX_DEFAULT
 	release
 	end
+{P}CaptainRumor::
+	msgbox {P}Text_CaptainRumor, MSGBOX_DEFAULT
+	return
 '''
     # VAR_0x8009 counts the islands on today's menu.
     for i, (_, _, _, _, _, item, flag) in enumerate(DESTINATIONS):

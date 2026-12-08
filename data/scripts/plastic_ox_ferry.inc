@@ -44,6 +44,8 @@ PoxFerry_Captain::
 	checkitem ITEM_SS_TICKET
 	goto_if_eq VAR_RESULT, FALSE, PoxFerry_CaptainNoTicket
 PoxFerry_CaptainAsk::
+	call PoxPgLugia_QuestOpen
+	call_if_eq VAR_RESULT, TRUE, PoxFerry_CaptainRumor
 	message PoxFerry_Text_CaptainWhereTo
 	waitmessage
 	setvar VAR_0x8009, 0
@@ -75,6 +77,9 @@ PoxFerry_CaptainNoTicket::
 	msgbox PoxFerry_Text_CaptainNoTicket, MSGBOX_DEFAULT
 	release
 	end
+PoxFerry_CaptainRumor::
+	msgbox PoxFerry_Text_CaptainRumor, MSGBOX_DEFAULT
+	return
 PoxFerry_Push1::
 	goto_if_unset FLAG_SYS_GAME_CLEAR, PoxFerry_PushEnd
 	checkitem ITEM_AURORA_TICKET
@@ -264,6 +269,9 @@ PoxFerry_Text_CaptainNoTicket::
 PoxFerry_Text_CaptainWhereTo::
 	.string "CAPTAIN: An S.S. TICKET, and OAK's\nown hand on it. That'll do.\pWhere are you bound?$"
 
+PoxFerry_Text_CaptainRumor::
+	.string "CAPTAIN: There's an island called\nNAVEL ROCK that few sailors have\lever visited.\pI once met an old sailor from\nCHERRYGROVE CITY who claimed to\lhave seen something extraordinary\lthere.$"
+
 PoxFerry_Text_CaptainStay::
 	.string "CAPTAIN: Then she stays tied up.\nThe tide's in no hurry and neither\lam I.$"
 
@@ -316,7 +324,7 @@ PoxFerry_Text_Option4::
 	.string "NAVEL ROCK$"
 
 PoxFerry_Text_Sail4::
-	.string "CAPTAIN: A MYSTIC TICKET, and\nECRUTEAK's seal on it. NAVEL ROCK,\lthen. She's a long pull south.$"
+	.string "CAPTAIN: A MYSTIC TICKET, and\nolder than my boat by the look of\lit. NAVEL ROCK, then. She's a long\lpull south.$"
 
 PoxFerry_Text_Option5::
 	.string "FARAWAY ISLAND$"
