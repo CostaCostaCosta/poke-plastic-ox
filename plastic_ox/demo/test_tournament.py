@@ -25,7 +25,9 @@ from region_geometry import Geometry
 TUNNEL = 'UndergroundPath_EastWestTunnel_Frlg'
 HALL = 'GoldenrodCity_UndergroundSwitches_hns'
 ROUNDS = ['PU', 'NU', 'RU', '1', '2', '3', '4']
-ITEMS = ['LUCKY_EGG', 'LEFTOVERS', 'TM26', 'GOLD_TEETH', 'WATERFALL_KEY', 'ANCIENT_STEEL_TABLET', 'RED_ORB']
+# The final match has no prize: the RED ORB it used to give is MR. STONE's now
+# (test_groudon_souldew_quests.py). Its replacement is an open design decision.
+ITEMS = ['LUCKY_EGG', 'LEFTOVERS', 'TM26', 'GOLD_TEETH', 'WATERFALL_KEY', 'ANCIENT_STEEL_TABLET', None]
 GATES = ['FLAG_BADGE01_GET', 'FLAG_BADGE02_GET', 'FLAG_BADGE03_GET', 'FLAG_BADGE04_GET',
          'FLAG_BADGE05_GET', 'FLAG_BADGE06_GET', 'FLAG_POX_LEAGUE_BILL']
 POSITIONS = [18, 19, 21, 22, 23, 24, 17]   # actors on row 13; the player talks from row 14
@@ -134,21 +136,24 @@ def runtime():
         finish_battle(g, 2); settle(g)
         assert not g.flag('FLAG_POX_TOURNAMENT_REWARD_'+str(i))
         assert not trainer_flag(g, 'TOURNAMENT_'+str(i))
-        assert bag(g, const('ITEM_'+reward, 'items.h')) == 0
+        assert reward is None or bag(g, const('ITEM_'+reward, 'items.h')) == 0
         start(x, size)
         assert g.u16(g.syms['gTrainerBattleParameter']+2) == g.const('TRAINER_PLASTIC_OX_TOURNAMENT_'+str(i))
         shot(g, 'round'+str(i))
         finish_battle(g, 1); settle(g)
-        item = const('ITEM_'+reward, 'items.h')
-        assert g.flag('FLAG_POX_TOURNAMENT_REWARD_'+str(i)) and bag(g, item)==1
+        assert g.flag('FLAG_POX_TOURNAMENT_REWARD_'+str(i))
+        if reward is not None:
+            item = const('ITEM_'+reward, 'items.h')
+            assert bag(g, item)==1
         no_battle(x)
-        assert bag(g, item)==1
+        assert reward is None or bag(g, item)==1
+        assert bag(g, const('ITEM_RED_ORB', 'items.h')) == 0, 'the tournament gave a RED ORB'
         assert not g.flag('FLAG_POX_STORY_SPACE_CENTER')
         print('PASS: round',i,'gates, battle, reward and revisit',flush=True)
     save_continue(g)
     for i, reward in zip(ROUNDS, ITEMS):
         assert g.flag('FLAG_POX_TOURNAMENT_REWARD_'+str(i))
-        assert bag(g,const('ITEM_'+reward,'items.h'))==1
+        assert reward is None or bag(g,const('ITEM_'+reward,'items.h'))==1
         assert trainer_flag(g,'TOURNAMENT_'+str(i))
     shot(g,'saved_rewards')
     print('PASS: loss does not advance; real save/reset/Continue retains all rewards and victories',flush=True)
@@ -163,13 +168,14 @@ def runtime():
     # round; what matters here is that the guest pass no longer blocks entry.
     assert call(g,'PlasticOxContest_CheckEntry')!=7
     print('PASS: tournament Gold Teeth returned to the Warden open Thursday contest',flush=True)
-    # Mr. Stone consumes nothing and exposes a persistent research hook.
+    # Winning the tournament no longer puts a RED ORB anywhere: MR. STONE keeps
+    # his until REGIROCK, REGICE and REGISTEEL are in the party together.
     g.warp('RustboroCity_DevonCorp_3F',8,4);g.frame(150)
     g.tap(K.KEY_UP,hold=2,wait=12);g.tap(K.KEY_A,wait=20);settle(g)
-    assert g.flag('FLAG_POX_GROUDON_RESEARCH')
-    assert bag(g,const('ITEM_RED_ORB','items.h'))==1
+    assert not g.flag('FLAG_POX_GROUDON_RESEARCH')
+    assert bag(g,const('ITEM_RED_ORB','items.h'))==0
     shot(g,'stone')
-    print('PASS: Red Orb activates Mr. Stone research without granting Groudon',flush=True)
+    print('PASS: all seven rounds won and no RED ORB: Mr. Stone still holds it',flush=True)
     return g
 
 

@@ -823,7 +823,7 @@ After the Hall of Fame the captain at Lavender's pier sails to five islands besi
 | Pokémon | How the player earns the sailing | Island |
 |---|---|---|
 | Deoxys | A Space Center scientist tracks a pulse to a fresh meteorite in Meteor Falls; the fragment gives a bearing and he hands over the AURORA TICKET | Birth Island |
-| Groudon | MR. POKéMON's RED ORB (Underground tournament, round 4) goes past MR. STONE to the Weather Institute, which authorises the sailing | One Island, Kindle Road, Mt. Ember |
+| Groudon | MR. STONE's unidentified crimson stone answers REGIROCK, REGICE and REGISTEEL when a Champion brings all three to his office; it is the RED ORB, and he gives it | One Island, Kindle Road, Mt. Ember |
 | Kyogre | The Weather Institute tracks an unnatural storm to the BLUE ORB on a Seafoam ledge and authorises the sailing | Five Island, the sea road, Marine Cave |
 | Ho-Oh | Entei, Raikou and Suicune caught; five Kimono Girls beaten one by one; Morty gives the RAINBOW WING | Navel Rock, summit |
 | Lugia | Articuno, Zapdos and Moltres caught; the old guide in Cherrygrove, a retired sailor, gives the SILVER WING | Navel Rock, depths |

@@ -3,8 +3,8 @@
 
 Static part: flags are distinct ext ids; RAYQUAZA only resolves on a catch or
 a knockout; the roamer location table is current and every set has 3+ maps;
-MR. STONE stands only on Devon 3F; the SOUL DEW is given only by him (the
-vanilla Southern Island Lati events are unreachable).
+MR. STONE stands only on Devon 3F; the SOUL DEW is given only by the OLDALE
+footprint researcher (the vanilla Southern Island Lati events are unreachable).
 
 Emulator part (mGBA, one Champion save):
   1. no scene and no roamers before RAYQUAZA is resolved;
@@ -15,8 +15,9 @@ Emulator part (mGBA, one Champion save):
      and across a save/reload; catching LATIAS leaves LATIOS roaming;
   4. knocking LATIOS out stops it; the Hall of Fame respawn brings it back,
      never the caught LATIAS; a second respawn adds no duplicate;
-  5. MR. STONE (3F) hints until both are owned; with a full BAG he keeps the
-     SOUL DEW for later; then gives exactly one, once.
+  5. the OLDALE footprint researcher gives nothing for two caught roamers
+     that are not in the party, and exactly one SOUL DEW when both are
+     (test_groudon_souldew_quests.py covers the rest of his dialogue).
 
   plastic_ox/bin/pox-mgba-python plastic_ox/demo/test_eon_duo.py [--static]
 """
@@ -71,14 +72,15 @@ def static_checks() -> None:
     one, three = load_map(DEVON1), load_map(DEVON3)
     assert not any("MrStone" in o["script"] for o in one["object_events"])
     stones = [o for o in three["object_events"] if o.get("local_id") == "LOCALID_POX_STONE"]
-    assert len(stones) == 1 and stones[0]["script"] == "PoxEon_Stone" and stones[0]["flag"] == "0"
+    assert len(stones) == 1 and stones[0]["script"] == "PoxTournament_Stone" and stones[0]["flag"] == "0"
     hits = [str(p.relative_to(ROOT)) for d in ("data/maps", "data/scripts") for p in (ROOT / d).rglob("*.inc")
             if "ITEM_SOUL_DEW" in p.read_text(errors="replace")]
     assert sorted(hits) == ["data/maps/SouthernIsland_Interior/scripts.inc", "data/scripts/plastic_ox_eon.inc"], hits
     live = json.loads(subprocess.run([sys.executable, str(ROOT / "plastic_ox/tools/audit_cleanup_artifacts.py")],
                                      capture_output=True, text=True, check=True).stdout)["protected"]
     assert "SouthernIsland_Interior" not in live and "SouthernIsland_Exterior" not in live
-    print("  ok  MR. STONE only on Devon 3F; SOUL DEW only from him (Southern Island unreachable)")
+    assert (ROOT / "data/scripts/plastic_ox_eon.inc").read_text().count("giveitem ITEM_SOUL_DEW") == 1
+    print("  ok  MR. STONE only on Devon 3F; SOUL DEW only from the OLDALE researcher (Southern Island unreachable)")
 
 
 def emulator_checks() -> None:
@@ -183,7 +185,7 @@ def emulator_checks() -> None:
     out_of_the_den()
     seen, frames = drive_scene()
     text = " ".join(seen)
-    for words in ("CLAIR: So you", "ELDER: Long ago", "CLAIR: LATIAS and LATIOS", "STONE of the DEVON"):
+    for words in ("CLAIR: So you", "ELDER: Long ago", "CLAIR: LATIAS and LATIOS", "researcher down in OLDALE"):
         assert words in text, (words, seen)
     assert frames > 600, frames
     shot(g, "eon_after_scene")
@@ -206,14 +208,14 @@ def emulator_checks() -> None:
     assert not script_running(g) and len(roamers()) == 2, "scene replayed or roamers duplicated"
     print("  ok  stepping out again plays nothing")
 
-    # MR. STONE before either is caught: the hint, no item.
-    g.warp(DEVON3, 8, 4)
+    # The OLDALE researcher before either is caught: he asks for both, no item.
+    g.warp("OldaleTown", 9, 9)
     g.frame(60)
-    r = talk(g, K.KEY_UP, max_taps=400)
-    assert "EON" in " ".join(r["text"]) and "catch both" in " ".join(r["text"]), r["text"]
+    r = talk(g, K.KEY_LEFT, max_taps=400)
+    assert "unusual gemstone" in " ".join(r["text"]) and "One is red" in " ".join(r["text"]), r["text"]
     settle(g)
     assert not g.flag("FLAG_POX_GOT_SOUL_DEW") and bag(g, soul_dew, POCKET_ITEMS) == 0
-    print("  ok  MR. STONE in his office hints at the gemstone until both are caught")
+    print("  ok  the OLDALE researcher asks for the red one and the blue one; no item yet")
 
     # 3. Meet LATIAS on a route: forced to the current map, walk in grass.
     _, _, walk, _ = grid(ROUTE)
@@ -334,38 +336,42 @@ def emulator_checks() -> None:
     assert g.flag("FLAG_POX_CAUGHT_LATIOS") and not any(r["active"] for r in roamers()), roamers()
     print("  ok  LATIOS caught; no roamer left")
 
-    # 5. MR. STONE.
-    g.warp(DEVON1, 6, 6)
-    g.frame(90)
-    settle(g)
-    shot(g, "eon_devon_1f")
+    # 5. The OLDALE researcher. Both are caught and still in the party.
+    def soul_dews():
+        n = 0
+        for qty in (1, 2):
+            assert run_code(g, opcode(g, "checkitem") + struct.pack("<HH", soul_dew, qty))
+            n += g.u16(g.syms["gSpecialVar_Result"])
+        return n
+
     g.warp(DEVON3, 8, 4)
     g.frame(60)
-    slots, cap = pocket(g, POCKET_ITEMS)
-    ids = [g.u16(slots + 4 * i) for i in range(cap)]
-    key = g.u16(slots + 4 * ids.index(0) + 2)
-    saved = [(g.u16(slots + 4 * i), g.u16(slots + 4 * i + 2)) for i in range(cap)]
-    for i in range(cap):
-        g.write(slots + 4 * i, 1 + i if 1 + i != soul_dew else 200, 2)
-        g.write(slots + 4 * i + 2, 999 ^ key, 2)
     r = talk(g, K.KEY_UP, max_taps=400)
+    assert "SOUL DEW" not in " ".join(r["text"]) and "EON" not in " ".join(r["text"]), r["text"]
+    settle(g)
+    assert soul_dews() == 0 and not g.flag("FLAG_POX_GOT_SOUL_DEW")
+    g.warp("OldaleTown", 9, 9)
+    g.frame(60)
+    # Caught is not enough: he asks until both are in the party.
+    from test_postgame_deoxys import party
+    machop = const("SPECIES_MACHOP", "species.h")
+    party(g, [(machop, 20)])
+    r = talk(g, K.KEY_LEFT, max_taps=400)
+    assert "One is red" in " ".join(r["text"]), r["text"]
+    settle(g)
+    assert soul_dews() == 0 and not g.flag("FLAG_POX_GOT_SOUL_DEW")
+    party(g, [(machop, 20), (latios, 60), (latias, 60)])
+    r = talk(g, K.KEY_LEFT, max_taps=600)
     text = " ".join(r["text"])
-    assert "Remarkable" in text and "keep it" in text, r["text"]
-    assert not g.flag("FLAG_POX_GOT_SOUL_DEW")
+    assert "red one AND the blue one" in text and "These must be LATIOS and LATIAS" in text, r["text"]
     settle(g)
-    for i, (item, qty) in enumerate(saved):
-        g.write(slots + 4 * i, item, 2)
-        g.write(slots + 4 * i + 2, qty, 2)
-    r = talk(g, K.KEY_UP, max_taps=400)
-    assert "Remarkable" in " ".join(r["text"]), r["text"]
+    assert g.flag("FLAG_POX_GOT_SOUL_DEW") and soul_dews() == 1
+    r = talk(g, K.KEY_LEFT, max_taps=400)
+    assert "set of footprints" in " ".join(r["text"]), r["text"]
     settle(g)
-    assert g.flag("FLAG_POX_GOT_SOUL_DEW") and bag(g, soul_dew, POCKET_ITEMS) == 1
-    r = talk(g, K.KEY_UP, max_taps=400)
-    assert "bond between" in " ".join(r["text"]), r["text"]
-    settle(g)
-    assert bag(g, soul_dew, POCKET_ITEMS) == 1
-    shot(g, "eon_stone_after")
-    print("  ok  MR. STONE: full BAG keeps it for later; then exactly one SOUL DEW, once")
+    assert soul_dews() == 1
+    shot(g, "eon_researcher_after")
+    print("  ok  MR. STONE has no SOUL DEW; the researcher gives exactly one for both roamers in the party, once")
     print("\nPASS: Eon duo")
 
 

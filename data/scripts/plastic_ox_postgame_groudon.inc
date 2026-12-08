@@ -293,7 +293,7 @@ PoxPgGroudon_Text_Asleep::
 	.string "A vast shape lies folded into the\nrock, asleep. The heat coming off\lit is steady, like a kiln.\pNothing in the BAG seems able to\nwake it.$"
 
 PoxPgGroudon_Text_OrbGlows::
-	.string "The RED ORB is hot through the\nBAG. Its light climbs the chamber\lwalls.$"
+	.string "The RED ORB is glowing intensely!\pThe ground begins to tremble…$"
 
 PoxPgGroudon_Text_Wakes::
 	.string "The rock is breathing. GROUDON has\nopened its eyes.$"

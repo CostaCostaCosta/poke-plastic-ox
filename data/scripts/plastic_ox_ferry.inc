@@ -91,7 +91,6 @@ PoxFerry_Push2::
 	goto_if_unset FLAG_SYS_GAME_CLEAR, PoxFerry_PushEnd
 	checkitem ITEM_RED_ORB
 	goto_if_eq VAR_RESULT, FALSE, PoxFerry_PushEnd
-	goto_if_unset FLAG_POX_PG_ONE_ISLAND_AUTH, PoxFerry_PushEnd
 	dynmultipush PoxFerry_Text_Option2, 2
 	addvar VAR_0x8009, 1
 	return
@@ -312,7 +311,7 @@ PoxFerry_Text_Option2::
 	.string "ONE ISLAND$"
 
 PoxFerry_Text_Sail2::
-	.string "CAPTAIN: ONE ISLAND, on the\nINSTITUTE's say-so. Keep that orb\lin your BAG and off my compass.$"
+	.string "CAPTAIN: ONE ISLAND. MR. STONE of\nDEVON wrote ahead about you. Keep\lthat orb in your BAG and off my\lcompass.$"
 
 PoxFerry_Text_Option3::
 	.string "FIVE ISLAND$"

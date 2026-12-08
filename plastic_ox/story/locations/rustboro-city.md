@@ -44,6 +44,12 @@ normality is the point.
    notice the mismatch in practical terms (deliveries, ferry schedules), never
    in lore terms.
 
+6. **Postgame: MR. STONE's crimson stone.** On Devon 3F (`RustboroCity_DevonCorp_3F`, not
+   covered by this note's maps) MR. STONE keeps a gemstone he and STEVEN could never identify.
+   A Champion who brings REGIROCK, REGICE and REGISTEEL to his office together sees it answer
+   them; it is the RED ORB, and he gives it (`PoxTournament_Stone`,
+   `plastic_ox/alpha/POSTGAME_LEGENDARIES.md`). He no longer has anything to do with the SOUL DEW.
+
 **Must not:** have anyone in Rustboro explain the convergence, mention Bill's
 Champion status, or treat Devon as sinister.
 

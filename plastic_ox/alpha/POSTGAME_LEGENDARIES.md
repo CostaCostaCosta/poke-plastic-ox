@@ -8,7 +8,7 @@ The story bible still wins on tone; this adds the island content the bible's
 | Pokémon | Quest | Key item | Ferry destination | Encounter map |
 |---|---|---|---|---|
 | Deoxys | Space Center signal, Meteor Falls fragment | AURORA TICKET | Birth Island | `BirthIsland_Exterior` |
-| Groudon | RED ORB (tournament round 4) + Weather Institute | RED ORB | One Island | Mt. Ember (Ruby Path) |
+| Groudon | REGIROCK, REGICE and REGISTEEL shown together to MR. STONE, who gives the RED ORB | RED ORB | One Island | Mt. Ember (Ruby Path) |
 | Kyogre | Weather Institute storm, BLUE ORB in Seafoam | BLUE ORB | Five Island | Marine Cave via the Lost Cave entrance |
 | Ho-Oh | Beasts caught, five Kimono Girls, Morty | RAINBOW WING + MYSTIC TICKET | Navel Rock | `NavelRock_Top` |
 | Lugia | Birds caught, the old guide in Cherrygrove | SILVER WING + MYSTIC TICKET | Navel Rock | `NavelRock_Bottom` |
@@ -35,7 +35,7 @@ The story bible still wins on tone; this adds the island content the bible's
 - **Respawn:** `PoxPostgame_Respawn` (called in `PoxLeague_Hall`) clears the
   six GONE flags at every Hall of Fame entry. CAUGHT is never cleared.
 - **Ferry:** `ferry.py DESTINATIONS` lists an island only after the Hall of
-  Fame, with its key item in the BAG (and, for the orbs, the Institute's
+  Fame, with its key item in the BAG (and, for the BLUE ORB, the Institute's
   authorisation flag). Nothing is consumed. Each island's sailor
   (`PoxPostgame_Dock<n>`) sails back to the pier without asking for anything.
   A blackout returns to the last mainland heal location.
@@ -59,7 +59,7 @@ The story bible still wins on tone; this adds the island content the bible's
 | `postgame_<quest>.py` + `data/scripts/plastic_ox_postgame_<quest>.inc` | that quest |
 | Space Center, Meteor Falls, Birth Island | Deoxys |
 | `tournament.py` (Mr. Stone), One Island, Kindle Road, Mt. Ember | Groudon |
-| `weather_institute.py` (both orb authorisations), Seafoam, Five Island, Lost Cave entrance, Marine Cave | Kyogre |
+| `weather_institute.py` (the BLUE ORB authorisation), Seafoam, Five Island, Lost Cave entrance, Marine Cave | Kyogre |
 | Dance Theater, Kimono trainers (ids 999-1003), `NavelRock_Up1..4`, `NavelRock_Top` | Ho-Oh |
 | `NavelRock_Exterior/Entrance/B1F/Fork/Down01..11/Bottom` | Lugia |
 | Blaine (Cinnabar), Fuji (Lavender, Faraway Island), Cerulean Cave guard | Mew |
@@ -511,10 +511,9 @@ Owner files: `plastic_ox/alpha/postgame_kyogre.py` (field), `plastic_ox/alpha/we
    `FLAG_POX_PG_FIVE_ISLAND_AUTH`; "the CAPTAIN at the pier will take you to FIVE ISLAND", then
    north by sea from its harbor and east along the resort coast. A save that already holds the
    orb is briefed and authorised in one conversation.
-   The same conversation authorises ONE ISLAND (`FLAG_POX_PG_ONE_ISLAND_AUTH`) whenever
-   `ITEM_RED_ORB` is in the BAG, before, after or together with the BLUE ORB. With nothing to do
-   he gives one status line per orb (`Pox_WI_PG_BlueStatus`, `Pox_WI_PG_RedStatus`); the
-   Groudon quest only reads ONE_ISLAND_AUTH and sets `FLAG_POX_PG_CAUGHT_GROUDON`.
+   With nothing to do he gives the storm's status line (`Pox_WI_PG_BlueStatus`). He no longer
+   reads the RED ORB: since 2026-12-08 the Groudon quest runs through MR. STONE alone and
+   `FLAG_POX_PG_ONE_ISLAND_AUTH` is retired (never set, never read).
 5. **The island.** Ferry to `FiveIsland_Harbor_Frlg` (8,5). Without the SURF KEY the town is all
    there is: Pokémon Center (heals; no `setrespawn`, so a blackout goes back to the mainland),
    two houses, the harbor and its sailor. With it: surf north from the town's west shore into
@@ -590,25 +589,45 @@ chamber's pool have the rod table only.
 ## Groudon: The Awakening of the Land
 
 Module `plastic_ox/alpha/postgame_groudon.py` (scripts: `data/scripts/plastic_ox_postgame_groudon.inc`),
-the orb hand-off in `plastic_ox/alpha/tournament/events.inc`, harness
-`plastic_ox/demo/test_postgame_groudon.py`.
+MR. STONE's hand-off in `plastic_ox/alpha/tournament/events.inc`, the Ruins of Alph pointers in
+`plastic_ox/alpha/ruins_of_alph/`, harnesses `plastic_ox/demo/test_postgame_groudon.py` (the island)
+and `plastic_ox/demo/test_groudon_souldew_quests.py` (MR. STONE, the ruins).
 
 ### Steps
 
-1. **RED ORB.** MR. POKéMON, tournament round 4 (`TRAINER_PLASTIC_OX_TOURNAMENT_4`, needs
-   `FLAG_POX_LEAGUE_BILL`) still hands over `ITEM_RED_ORB` once (`FLAG_POX_TOURNAMENT_REWARD_4`);
-   battle and reward are unchanged. He and the host's closing line point at MR. STONE.
-2. **MR. STONE** (Devon 3F, `PoxTournament_Stone`) reads the orb, sets `FLAG_POX_GROUDON_RESEARCH`
-   as before and sends the player to the WEATHER INSTITUTE on ROUTE 119. His line follows the
-   state: no orb / first reading / "go to the Institute" / authorised ("the ferry at LAVENDER's
-   pier") / GROUDON caught. He only checks the BAG, so a save that already holds the orb progresses.
-3. **Weather Institute** (`weather_institute.py`, Kyogre's module) sets `FLAG_POX_PG_ONE_ISLAND_AUTH`.
-4. **Ferry.** `ferry.py` lists ONE ISLAND after the Hall of Fame with the orb in the BAG and the
-   authorisation; arrival `MAP_ONE_ISLAND_HARBOR` (8,5). The harbor sailor (`PoxPostgame_Dock3`) sails back.
+1. **The legend.** Long ago a people who studied how the land was made found three POKéMON of
+   stone, ice and metal that answered a crimson gemstone, feared what the stone could wake, and
+   hid the three in what became the RUINS OF ALPH. The stone was lost, found again by an
+   expedition, and ended up in MR. STONE's collection, unidentified. The game tells it in pieces:
+   - each Regi chamber's tile panel shows one line while that chamber's tablet is carried
+     (ROCK: "THE STONE REMEMBERS THE LAND BEFORE MAN." ICE: "THE ICE PRESERVES THE MEMORY OF THE
+     WORLD." STEEL: "THE METAL CONCEALS THE FIRE BENEATH."); the west chamber's panel carries
+     the last line once any tablet is ("WHEN THE THREE GUARDIANS STAND TOGETHER, THE CRIMSON
+     STONE SHALL REVEAL THE ORIGIN OF LAND.");
+   - the research centre's epigrapher (`PoxRuins_Epigrapher`): carvings she cannot read ->
+     the inscriptions and MR. STONE's gemstones (any tablet) -> "take them to MR. STONE in
+     RUSTBORO CITY" (all three Regis registered) -> the orb -> GROUDON.
+   None of it has to be read or heard. The tournament still gives the tablets; that is unchanged.
+2. **MR. STONE** (Devon 3F, `PoxTournament_Stone`). In order: GROUDON caught -> closing line; RED
+   ORB in the BAG -> "the ferry captain at LAVENDER TOWN's pier has my letter"; before the Hall of
+   Fame -> the hint (or, with a Regi in the party, "not for anyone less than a CHAMPION"); as
+   Champion he counts REGIROCK, REGICE and REGISTEEL **in the party** (`checkspecies`):
+   none, and not all three registered -> the hint; none, all three registered -> "I cannot
+   examine a POKéDEX entry"; one or two -> a present / missing roll-call and "all three at the
+   same time"; three -> the stone flares (`DoOrbEffect`, `SE_ORB`, `ShakeCamera`), he names
+   GROUDON, MT. EMBER and the RED ORB and gives it (`giveitem ITEM_RED_ORB`).
+   The orb is a key item, so "in the BAG" is "already given": a save that got it from the
+   tournament's old final prize is never offered a second one. The Regis are not needed again.
+3. **The tournament's final match** (`TRAINER_PLASTIC_OX_TOURNAMENT_4`, needs `FLAG_POX_LEAGUE_BILL`)
+   keeps its battle and `FLAG_POX_TOURNAMENT_REWARD_4` and gives nothing. A replacement prize
+   is an open decision. The Weather Institute has no part in this quest any more.
+4. **Ferry.** `ferry.py` lists ONE ISLAND after the Hall of Fame with the orb in the BAG and
+   nothing else; arrival `MAP_ONE_ISLAND_HARBOR` (8,5). The harbor sailor (`PoxPostgame_Dock3`) sails back.
 5. **One Island -> Kindle Road -> Mt. Ember.** The town's old man names KINDLE ROAD and SURF, the
    Center's hiker and the hiker at the foot of MT. EMBER name the east-face cave (Ruby Path, (42,39)).
 6. **Ruby Path** 1F -> B1F -> B2F -> B3F -> B4F -> B5F. GROUDON sleeps on the dais where the RUBY
-   sat, `MtEmber_RubyPath_B5F_Frlg` (7,7). `checkitem ITEM_RED_ORB` (never consumed) wakes it:
+   sat, `MtEmber_RubyPath_B5F_Frlg` (7,7). `checkitem ITEM_RED_ORB` (never consumed) wakes it
+   ("The RED ORB is glowing intensely! The ground begins to tremble…"; no party check):
    `setwildbattle SPECIES_GROUDON, 100`, `BattleSetup_StartLegendaryBattle`,
    `pox_pg_battle_result FLAG_POX_PG_CAUGHT_GROUDON, FLAG_POX_PG_GONE_GROUDON`.
 
@@ -616,10 +635,11 @@ the orb hand-off in `plastic_ox/alpha/tournament/events.inc`, harness
 
 | Flag | Meaning |
 |---|---|
-| `FLAG_POX_PG_ONE_ISLAND_AUTH` | set by the Weather Institute; read by the ferry and MR. STONE |
+| `ITEM_RED_ORB` in the BAG | the quest's "orb given" state: a key item, so it never leaves. No flag was added |
+| `FLAG_POX_PG_ONE_ISLAND_AUTH` | retired 2026-12-08 (was: set by the Weather Institute). Nothing sets or reads it |
 | `FLAG_POX_PG_CAUGHT_GROUDON` | caught: chamber empty for good, harsh sunlight ends, islanders' second lines |
 | `FLAG_POX_PG_GONE_GROUDON` | won / ran: chamber empty until `PoxPostgame_Respawn` |
-| `FLAG_POX_GROUDON_RESEARCH` (existing) | MR. STONE has read the orb once |
+| `FLAG_POX_GROUDON_RESEARCH` | retired 2026-12-08 (was: MR. STONE has read the orb once) |
 | `FLAG_TEMP_1`, `FLAG_TEMP_2` (B5F only) | hide the sleeping / the woken GROUDON object |
 
 `FLAG_POX_PG_SPARE_GROUDON_0..2` are unused.
@@ -673,10 +693,33 @@ key item that cannot be held.
 
 ### Limitations
 
-- The Weather Institute scene is Kyogre's; this quest only reads its flag.
+- The tournament's final match (round 4) gives no prize since the RED ORB moved to MR. STONE.
+  Its replacement is an open design decision (`PoxTournament_Reward4`).
 - No fly spot, no respawn point and no mart on the island.
 - The summit maps stay in the ROM, sealed and empty.
 - The rockfall uses the breakable-rock sprite with its own message; ROCK SMASH does nothing to it.
+
+## Soul Dew: the Oldale footprint researcher
+
+Not one of the six, and not a way to reach LATIAS or LATIOS: a reward for having both. Scripts in
+`data/scripts/plastic_ox_eon.inc` (hand-written), harness `plastic_ox/demo/test_groudon_souldew_quests.py`.
+
+- **Who.** The footprints man in OLDALE (`LOCALID_FOOTPRINTS_MAN`, (8,9)). Until the adventure
+  starts he blocks the road as before. Afterwards, before the Hall of Fame, he admits the prints
+  were his own and adds that he is now after two POKéMON that turn invisible.
+- **Postgame.** He has found a gemstone he thinks belongs to them and speaks by what is in the
+  party right then (`checkspecies`, never the Pokédex, nothing remembered between visits):
+  neither -> "I need to see both the red and blue ones"; LATIOS only -> "the red one as well";
+  LATIAS only -> "the blue one as well"; both -> the gemstone glows (`SE_SHINY`, a white flash),
+  he names LATIOS, LATIAS and the SOUL DEW and gives it. He uses colours, not names, until then.
+- **State.** `FLAG_POX_GOT_SOUL_DEW` (ext 57, unchanged id), set only after `giveitem` succeeds;
+  a full BAG leaves it clear and he keeps the stone. It is the same flag MR. STONE used to set,
+  so a save that had the SOUL DEW from him gets the closing line and no second one, wherever
+  the item is now. Once set, the closing line wins over every party state.
+- **Pointers, all optional and silent once the flag is set:** PROF. BIRCH in FORTREE after his
+  starter business (`PoxEon_BirchHint`; a more direct line once both are registered), the girl
+  across the square in OLDALE, and the Blackthorn elder's last line in the Eon scene.
+- MR. STONE no longer mentions the Eon duo or the SOUL DEW.
 
 ## Verification
 

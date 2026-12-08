@@ -312,7 +312,7 @@
 #define FLAG_POX_CAUGHT_REGIROCK (POX_EVENT_FLAGS_START + 32)
 #define FLAG_POX_CAUGHT_REGICE (POX_EVENT_FLAGS_START + 33)
 #define FLAG_POX_CAUGHT_REGISTEEL (POX_EVENT_FLAGS_START + 34)
-#define FLAG_POX_GROUDON_RESEARCH (POX_EVENT_FLAGS_START + 35)
+#define FLAG_POX_GROUDON_RESEARCH (POX_EVENT_FLAGS_START + 35) // retired: MR. STONE had read the RED ORB (nothing sets or reads it now)
 
 // Ecruteak Gym staff victories (trainer IDs 953-956). The 0x4A0 trainer-flag
 // run is exactly full at ID 952 and the Sage block stays reserved for Sage
@@ -435,7 +435,7 @@
 // Roamer battle ended in a catch (src/battle_main.c). A caught one never respawns.
 #define FLAG_POX_CAUGHT_LATIAS (POX_EXT_FLAGS_START + 55)
 #define FLAG_POX_CAUGHT_LATIOS (POX_EXT_FLAGS_START + 56)
-// Devon 3F: MR. STONE handed over the SOUL DEW.
+// SOUL DEW handed over: by the OLDALE footprint researcher (by MR. STONE on older saves).
 #define FLAG_POX_GOT_SOUL_DEW (POX_EXT_FLAGS_START + 57)
 // End Dragon's Den flags.
 
@@ -544,7 +544,7 @@
 #define FLAG_POX_PG_GOT_METEOR_FRAGMENT (POX_EXT_FLAGS_START + 205)
 // Space Center handed over the AURORA TICKET.
 #define FLAG_POX_PG_GOT_AURORA_TICKET (POX_EXT_FLAGS_START + 206)
-// Weather Institute authorised the One Island sailing (RED ORB shown).
+// Retired: the Weather Institute used to authorise the One Island sailing. The RED ORB alone does now.
 #define FLAG_POX_PG_ONE_ISLAND_AUTH (POX_EXT_FLAGS_START + 207)
 // Weather Institute briefed the player on the storm and the BLUE ORB.
 #define FLAG_POX_PG_KYOGRE_QUEST (POX_EXT_FLAGS_START + 208)

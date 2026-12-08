@@ -39,6 +39,7 @@ A working dig site behind Route 36, reached only through the south gatehouse. Fo
 | Crawlway | `(13,25)` ↔ `(14,36)` | always | cave mouth to cave mouth on this map | replace with a short cave interior if Union Cave is ever imported |
 | Signs | `(31,24)`, `(37,16)`/`(38,16)`, `(30,11)`, `(38,27)` | always | site board, research centre plaque, north chamber, shuttered east gatehouse | keep |
 | Research centre | door `(36,16)` → `RuinsOfAlph_Lab_hns` `(2,7)` | always | archivist `(1,3)`, copyist `(8,5)`, cast table `(5-7,4)` | keep; filing complaints, no lore |
+| Copyist and the RED ORB quest | `(8,5)` `PoxRuins_Epigrapher` | any tablet / three Regis registered / `ITEM_RED_ORB` / `FLAG_POX_PG_CAUGHT_GROUDON` | carvings she can't read → the inscriptions and MR. STONE's gemstones → "take them to MR. STONE in RUSTBORO CITY" → the orb → GROUDON | keep; optional pointer, never a gate |
 | Stair down | `(21,21)` → `RuinsOfAlph_B1F_hns` `(15,16)` | always | two-way stair to the hall | keep |
 | Wild Pokémon | tall grass `(13-17,9-13)` and the west terrace; pond and lake | always | Xatu, Natu, Girafarig, Baltoy Lv. 36-39; Quagsire, Wooper on water | keep within the Cinnabar (UU) pool |
 

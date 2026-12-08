@@ -8,6 +8,8 @@ RuinsOfAlph_PuzzleAndRewardChambers_hns_MapScripts::
 @ Behind each Regi is a floor hole down to a Words Room; it is solid in the
 @ layout and opens here once that Regi is caught. The west chamber has no
 @ Regi: its wall and its hole are always open.
+@ Each Regi chamber's tile panel shows a line of inscription while its tablet
+@ is carried; the west panel carries the last line once any tablet is.
 PoxRuins_Chambers_OnLoad:
 	checkitem ITEM_ANCIENT_ROCK_TABLET
 	call_if_eq VAR_RESULT, TRUE, PoxRuins_Chambers_OpenRock
@@ -120,7 +122,13 @@ PoxRuins_Text_IceOpen:
 	.string "has drawn back from the doorway.$"
 
 PoxRuins_PanelNorth::
+	checkitem ITEM_ANCIENT_ROCK_TABLET
+	goto_if_eq VAR_RESULT, TRUE, PoxRuins_PanelNorthRead
 	msgbox PoxRuins_Text_PanelNorth, MSGBOX_SIGN
+	end
+
+PoxRuins_PanelNorthRead::
+	msgbox PoxRuins_Text_PanelNorthRead, MSGBOX_SIGN
 	end
 
 PoxRuins_Text_PanelNorth:
@@ -129,7 +137,13 @@ PoxRuins_Text_PanelNorth:
 	.string "no longer move.$"
 
 PoxRuins_PanelWest::
+	call PoxRuins_AnyTablet
+	goto_if_eq VAR_RESULT, TRUE, PoxRuins_PanelWestRead
 	msgbox PoxRuins_Text_PanelWest, MSGBOX_SIGN
+	end
+
+PoxRuins_PanelWestRead::
+	msgbox PoxRuins_Text_PanelWestRead, MSGBOX_SIGN
 	end
 
 PoxRuins_Text_PanelWest:
@@ -137,7 +151,13 @@ PoxRuins_Text_PanelWest:
 	.string "The tag on it reads DO NOT SLIDE.$"
 
 PoxRuins_PanelSouthWest::
+	checkitem ITEM_ANCIENT_STEEL_TABLET
+	goto_if_eq VAR_RESULT, TRUE, PoxRuins_PanelSouthWestRead
 	msgbox PoxRuins_Text_PanelSouthWest, MSGBOX_SIGN
+	end
+
+PoxRuins_PanelSouthWestRead::
+	msgbox PoxRuins_Text_PanelSouthWestRead, MSGBOX_SIGN
 	end
 
 PoxRuins_Text_PanelSouthWest:
@@ -145,9 +165,55 @@ PoxRuins_Text_PanelSouthWest:
 	.string "a survey number on every piece.$"
 
 PoxRuins_PanelSouthEast::
+	checkitem ITEM_ANCIENT_ICE_TABLET
+	goto_if_eq VAR_RESULT, TRUE, PoxRuins_PanelSouthEastRead
 	msgbox PoxRuins_Text_PanelSouthEast, MSGBOX_SIGN
+	end
+
+PoxRuins_PanelSouthEastRead::
+	msgbox PoxRuins_Text_PanelSouthEastRead, MSGBOX_SIGN
 	end
 
 PoxRuins_Text_PanelSouthEast:
 	.string "Stone tiles set in a frame. Most\n"
 	.string "of the picture has flaked away.$"
+
+PoxRuins_Text_PanelNorthRead:
+	.string "A panel of sliding stone tiles.\n"
+	.string "With the tablet near, the worn\l"
+	.string "pieces have settled into words:\p"
+	.string "THE STONE REMEMBERS THE LAND\n"
+	.string "BEFORE MAN.$"
+
+PoxRuins_Text_PanelWestRead:
+	.string "The dust sheet has slipped off the\n"
+	.string "tile panel. Its pieces have slid\l"
+	.string "into place by themselves:\p"
+	.string "WHEN THE THREE GUARDIANS STAND\n"
+	.string "TOGETHER, THE CRIMSON STONE SHALL\l"
+	.string "REVEAL THE ORIGIN OF LAND.$"
+
+PoxRuins_Text_PanelSouthWestRead:
+	.string "A tile panel. The chalked survey\n"
+	.string "numbers are out of order now, and\l"
+	.string "the pieces spell a line:\p"
+	.string "THE METAL CONCEALS THE FIRE\n"
+	.string "BENEATH.$"
+
+PoxRuins_Text_PanelSouthEastRead:
+	.string "Stone tiles set in a frame. Frost\n"
+	.string "has filled in the flaked picture\l"
+	.string "and left letters standing:\p"
+	.string "THE ICE PRESERVES THE MEMORY OF\n"
+	.string "THE WORLD.$"
+
+@ VAR_RESULT is TRUE once any of the three tablets is carried, which is when
+@ the first Regi chamber stands open. The research centre reads it too.
+PoxRuins_AnyTablet::
+	checkitem ITEM_ANCIENT_ROCK_TABLET
+	goto_if_eq VAR_RESULT, TRUE, PoxRuins_AnyTabletDone
+	checkitem ITEM_ANCIENT_ICE_TABLET
+	goto_if_eq VAR_RESULT, TRUE, PoxRuins_AnyTabletDone
+	checkitem ITEM_ANCIENT_STEEL_TABLET
+PoxRuins_AnyTabletDone:
+	return

@@ -14,7 +14,7 @@ Emulator part, one Champion's save, D-pad and A/B only between setup warps:
   SEAFOAM B4F's ledge and is walked to from the 1F west entrance (ladder,
   boulder hole, two ladders), picked up once, and the Director authorises
   FIVE ISLAND; a save that already holds an orb is briefed and authorised in
-  one conversation; the RED ORB is authorised on its own, in either order;
+  one conversation; a RED ORB in the BAG changes nothing here (MR. STONE's quest);
 * the CAPTAIN lists FIVE ISLAND only with flag + orb, sails there, and the
   island sailor sails back;
 * without the SURF KEY the town, its Center and the harbor are all there is,
@@ -117,7 +117,7 @@ def static_checks():
     wi = (ROOT / 'data/scripts/plastic_ox_weather_institute.inc').read_text()
     strings += re.findall(r'^(Pox_Text_WI_PG_\w+)::\n\t\.string "(.*)\$"', wi, re.M)
     bodies = [b for _, b in strings]
-    assert len(bodies) == len(set(bodies)) and len(bodies) >= 29, len(bodies)
+    assert len(bodies) == len(set(bodies)) and len(bodies) >= 25, len(bodies)
     for label, body in strings:
         for line in re.split(r'\\[npl]', body):
             assert len(line) <= 36, (label, line)
@@ -291,7 +291,7 @@ def emulator_checks(only):
         assert g.flag(QUEST) and not g.flag(AUTH) and not g.flag(RED_AUTH)
         shot(g, 'postgame_kyogre_director')
         text = director()
-        assert 'has not moved' in text and 'fast current' in text and 'embers' in text, text
+        assert 'has not moved' in text and 'fast current' in text and 'embers' not in text, text
         assert not g.flag(AUTH) and not g.flag(RED_AUTH)
         assert captain_chart() == 0
         close_chart()
@@ -342,35 +342,22 @@ def emulator_checks(only):
         assert 'nineteen days' in text and 'FIVE ISLAND' in text and 'LAVENDER TOWN' in text, text
         assert g.flag(QUEST) and g.flag(AUTH) and not g.flag(RED_AUTH)
         text = director()
-        assert 'still sits over FIVE ISLAND' in text and 'embers' in text, text
-        # The RED ORB alone, before any briefing.
-        g.flag(QUEST, False)
-        g.flag(AUTH, False)
-        take(BLUE)
+        assert 'still sits over FIVE ISLAND' in text and 'ONE ISLAND' not in text, text
+        # A RED ORB is none of the Institute's business any more: nothing is said, nothing is set.
         give_item(g, RED, 1)
         text = director()
-        assert 'nineteen days' in text and 'ONE ISLAND' in text and 'MT. EMBER' in text, text
-        assert g.flag(QUEST) and g.flag(RED_AUTH) and not g.flag(AUTH)
-        # ... and then the BLUE ORB.
-        give_item(g, BLUE, 1)
+        assert 'still sits over FIVE ISLAND' in text and 'RED ORB' not in text and 'MT. EMBER' not in text, text
+        assert not g.flag(RED_AUTH)
+        g.flag(QUEST, False)
+        g.flag(AUTH, False)
         text = director()
-        assert 'answering that storm' in text and 'nineteen days' not in text and 'second orb' not in text, text
-        assert g.flag(AUTH)
-        text = director()
-        assert 'still sits over FIVE ISLAND' in text and 'still running hot' in text, text
-        # Both orbs at once on a save that has done neither.
-        for f in (QUEST, AUTH, RED_AUTH):
-            g.flag(f, False)
-        text = director()
-        assert 'nineteen days' in text and 'answering that storm' in text and 'second orb' in text, text
-        assert g.flag(QUEST) and g.flag(AUTH) and g.flag(RED_AUTH)
+        assert 'nineteen days' in text and 'answering that storm' in text and 'second orb' not in text, text
+        assert g.flag(QUEST) and g.flag(AUTH) and not g.flag(RED_AUTH)
         take(RED)
-        g.flag(RED_AUTH, False)
         assert orbs() == 1
         print('ok  Director: orb in the BAG -> FIVE ISLAND authorised (old save: briefed and authorised at once); '
-              'RED ORB -> ONE ISLAND on its own, before, after or together', flush=True)
+              'a RED ORB in the BAG is ignored and its retired flag stays clear', flush=True)
 
-    # ---- 3. the ferry ----
     def ferry():
         g.flag('FLAG_SYS_GAME_CLEAR', True)
         g.flag(QUEST, True)

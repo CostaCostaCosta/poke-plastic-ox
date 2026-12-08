@@ -1,10 +1,9 @@
 """Postgame Groudon questline: The Awakening of the Land
 (plastic_ox/alpha/POSTGAME_LEGENDARIES.md).
 
-MR. POKeMON's RED ORB (tournament.py, round 4) goes to MR. STONE and then to
-the Weather Institute, whose authorisation (FLAG_POX_PG_ONE_ISLAND_AUTH,
-weather_institute.py) puts ONE ISLAND on the ferry chart (ferry.py). This
-module owns the island itself:
+MR. STONE gives the RED ORB to a Champion who brings REGIROCK, REGICE and
+REGISTEEL to his office together (tournament/events.inc); carrying it puts
+ONE ISLAND on the ferry chart (ferry.py). This module owns the island itself:
 
 * One Island, its harbor, houses, Pokemon Center and Treasure Beach, Kindle
   Road, Ember Spa and Mt. Ember (all FRLG donor maps) are stripped of the
@@ -77,7 +76,7 @@ SIGNS = {
 LINES = {
     'SpaHeal': "The water is one degree short of scalding. {PLAYER} and the POKéMON came out fully rested.",
     'Asleep': "A vast shape lies folded into the rock, asleep. The heat coming off it is steady, like a kiln.|Nothing in the BAG seems able to wake it.",
-    'OrbGlows': "The RED ORB is hot through the BAG. Its light climbs the chamber walls.",
+    'OrbGlows': "The RED ORB is glowing intensely!|The ground begins to tremble…",
     'Wakes': "The rock is breathing. GROUDON has opened its eyes.",
     'Caught': "The chamber is cooling. Somewhere above, the wind has turned to come off the sea.",
     'Gone': "GROUDON sank back into the rock and the RED ORB went dull.|They say old things stir again each time a CHAMPION enters the HALL OF FAME.",

@@ -48,7 +48,7 @@ EXT_FLAGS = [
     ('FLAG_POX_PG_DEOXYS_QUEST', 204, "Space Center scientist asked for the Meteor Falls fragment."),
     ('FLAG_POX_PG_GOT_METEOR_FRAGMENT', 205, "Meteorite fragment picked up."),
     ('FLAG_POX_PG_GOT_AURORA_TICKET', 206, "Space Center handed over the AURORA TICKET."),
-    ('FLAG_POX_PG_ONE_ISLAND_AUTH', 207, "Weather Institute authorised the One Island sailing (RED ORB shown)."),
+    ('FLAG_POX_PG_ONE_ISLAND_AUTH', 207, "Retired: the Weather Institute used to authorise the One Island sailing. The RED ORB alone does now."),
     ('FLAG_POX_PG_KYOGRE_QUEST', 208, "Weather Institute briefed the player on the storm and the BLUE ORB."),
     ('FLAG_POX_PG_GOT_BLUE_ORB', 209, "BLUE ORB picked up in the Seafoam Islands."),
     ('FLAG_POX_PG_FIVE_ISLAND_AUTH', 210, "Weather Institute authorised the Five Island sailing (BLUE ORB shown)."),
