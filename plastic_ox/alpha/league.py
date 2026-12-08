@@ -180,6 +180,8 @@ def install(read, put):
         room['object_events']=[obj(n,6,5,'LANCE' if n=='LeagueLance' else n.upper())]
         room['coord_events']=[];room['bg_events']=[];room['connections']=[]
         room['allow_running']=True
+        # Bill's theme starts the moment the player walks in, not when he speaks.
+        if i==4: room['music']='MUS_ENCOUNTER_CHAMPION_CYNTHIA'
         room['warp_events']=[] if i==4 else [warp(6,2,load('PlasticOx_'+MEMBERS[i+1]+'Room')['id'],0)]
         # Destination warp 0 is not used for room landings: the open door has a
         # coordinate script so rooms can retain their original, stable map IDs.
@@ -194,7 +196,7 @@ def install(read, put):
         champion='Champion' if i==4 else ''
         emit(f'PoxLeague_{n}Open::\n\tsetmetatile 6, 1, METATILE_EliteFour_OpenDoor{champion}_Frame, FALSE\n\tsetmetatile 6, 2, METATILE_EliteFour_OpenDoor{champion}_Opening, FALSE\n\treturn')
         prereq=BADGES+FLAGS[:i]
-        emit(f'PoxLeague_{n}::\n\tlock\n\tfaceplayer\n'+checks(prereq)+f'\tgoto_if_set {FLAGS[i]}, PoxLeague_{n}After\n\tplaybgm '+('MUS_ENCOUNTER_CHAMPION_CYNTHIA' if i==4 else 'MUS_ENCOUNTER_ELITE_FOUR')+f', FALSE\n\tmsgbox PoxLeague_Text_{n}, MSGBOX_DEFAULT\n\ttrainerbattle_no_intro TRAINER_PLASTIC_OX_{n.upper()}, PoxLeague_Text_{n}Defeat\nPoxLeague_{n}Won::\n\tsetflag {FLAGS[i]}\n\tcall PoxLeague_{n}Open\n\tspecial DrawWholeMapView\nPoxLeague_{n}After::\n'+('\tgoto_if_set FLAG_SYS_GAME_CLEAR, PoxLeague_BillAgain\n' if i==4 else '')+f'\tmsgbox PoxLeague_Text_{n}After, MSGBOX_DEFAULT\n'+('PoxLeague_BillToHall::\n' if i==4 else '')+ ('\tclearflag FLAG_POX_LEAGUE_CHALLENGE\n\twarp MAP_PLASTIC_OX_HALL_OF_FAME, 7, 12\n\twaitstate\n' if i==4 else '')+'\treleaseall\n\tend')
+        emit(f'PoxLeague_{n}::\n\tlock\n\tfaceplayer\n'+checks(prereq)+f'\tgoto_if_set {FLAGS[i]}, PoxLeague_{n}After\n'+('' if i==4 else '\tplaybgm MUS_ENCOUNTER_ELITE_FOUR, FALSE\n')+f'\tmsgbox PoxLeague_Text_{n}, MSGBOX_DEFAULT\n\ttrainerbattle_no_intro TRAINER_PLASTIC_OX_{n.upper()}, PoxLeague_Text_{n}Defeat\nPoxLeague_{n}Won::\n\tsetflag {FLAGS[i]}\n\tcall PoxLeague_{n}Open\n\tspecial DrawWholeMapView\nPoxLeague_{n}After::\n'+('\tgoto_if_set FLAG_SYS_GAME_CLEAR, PoxLeague_BillAgain\n' if i==4 else '')+f'\tmsgbox PoxLeague_Text_{n}After, MSGBOX_DEFAULT\n'+('PoxLeague_BillToHall::\n' if i==4 else '')+ ('\tclearflag FLAG_POX_LEAGUE_CHALLENGE\n\twarp MAP_PLASTIC_OX_HALL_OF_FAME, 7, 12\n\twaitstate\n' if i==4 else '')+'\treleaseall\n\tend')
         text(n,speeches[i]);text(n+'Defeat',DEFEAT_LINES.get(n,'That was a battle to remember!'))
         text(n+'After',E4_AFTER.get(n,'The next room is yours. Take a moment to prepare.') if i<4 else 'BILL: I owe you an explanation. I built the foundations of the transfer network, and the tools that learn from battles.|The system was meant to improve training conditions. Then it began moving ground I never touched. I never asked for that, but I made it possible.|I thought better predictions would make me a better TRAINER. You learned from places, people, and your POKéMON instead.|That journey is yours. Come on, CHAMPION. Let us put it on record.')
         if i<4: portal(n+'Next',load('PlasticOx_'+MEMBERS[i+1]+'Room')['id'],6,11,prereq+[FLAGS[i]])

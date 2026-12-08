@@ -164,6 +164,9 @@ def travel():
 
 
 def start_battle(g,n,xy=(6,5)):
+    # Bill's encounter theme is his room's music: it plays before he is spoken to.
+    encounter=g.u32(g.syms['gSongTable']+8*611)
+    assert (g.u32(g.syms['gMPlayInfo_BGM'])==encounter)==(n=='Bill'),(n,'room BGM on entry')
     # Interact with the visible opponent at their actual authored coordinate.
     navigate(g,lambda x,y:(x,y)==(xy[0],xy[1]+1));g.tap(K.KEY_UP,hold=2,wait=12)
     encounter=g.u32(g.syms['gSongTable']+8*611);heard=False
