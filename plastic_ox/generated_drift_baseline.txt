@@ -25,3 +25,4 @@ data/maps/Route36_hns/scripts.inc
 data/scripts/plastic_ox_region.inc
 data/scripts/plastic_ox_story.inc
 plastic_ox/alpha/story_manifest.json
+src/data/wild_encounters.json
