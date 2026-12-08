@@ -48,7 +48,7 @@ SPEC_FISHING = {
     "MAP_ROUTE103": ("gPoxRoute103", (3, 6), [
         ("old", [("Magikarp", 70), ("Tentacool", 30)]),
         ("good", [("Tentacool", 60), ("Carvanha", 20), ("Wailmer", 20)]),
-        ("super", [("Tentacool", 40), ("Sharpedo", 40), ("Crawdaunt", 15), ("Huntail", 4), ("Wailord", 1)]),
+        ("super", [("Tentacool", 40), ("Sharpedo", 40), ("Crawdaunt", 15), ("Huntail", 4), ("Wailmer", 1)]),
     ]),
     "MAP_CHERRYGROVE_CITY_HNS": ("gPoxCherrygroveCityHns", (4, 6), [
         ("old", [("Magikarp", 70), ("Slowpoke", 30)]),
@@ -71,7 +71,7 @@ SPEC_FISHING = {
     "MAP_ROUTE25_HNS": ("gPoxRoute25Hns", (9, 12), [
         ("old", [("Magikarp", 70), ("Seel", 30)]),
         ("good", [("Spheal", 60), ("Horsea", 20), ("Dratini", 20)]),
-        ("super", [("Sealeo", 40), ("Seadra", 40), ("Dragonair", 15), ("Wailord", 4), ("Corsola", 1)]),
+        ("super", [("Sealeo", 40), ("Seadra", 40), ("Dragonair", 15), ("Wailmer", 4), ("Corsola", 1)]),
     ]),
     "MAP_ROUTE44_HNS": ("gPoxRoute44Hns", (10, 13), [
         ("old", [("Magikarp", 70), ("Poliwag", 30)]),

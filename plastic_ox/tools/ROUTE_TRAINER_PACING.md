@@ -34,15 +34,15 @@ Mt. Moon follows the same policy across all floors. The final Rocket on the main
 
 Every route trainer now draws from its own route's encounter table, evolved as
 far as the checkpoint's tier and level cap allow, at that segment's level band.
-Route 44 is the exception: its grass is Surf-gated, so its trainers keep the
-neighbouring Route 46 / Mt. Moon species. Surplus trainers are hidden, and a
+Route 44 is the exception: its grass is Surf-gated (UU, Lv 36-39), so its
+trainers are LC at LC levels (12-13), drawn from its rod water and the
+neighbouring Route 46 / Mt. Moon species, never from its grass. Surplus trainers are hidden, and a
 few roadside NPCs on near-empty routes now battle when talked to
 (`plastic_ox/alpha/route_trainers.py`). Trainer Pokémon with no `Happiness:`
 line fight at 255 friendship (`src/battle_main.c`).
 
 | Area | Segment | Trainers | Levels |
 | --- | --- | --- | --- |
-| Route101 | LC | 1 (Youngster, talk to battle) | 4 |
 | Route103 | LC | 6 (Andrew, Rhett, Pete hidden) | 5–7 |
 | Route104 (north) | LC | boss + Ivan, Gina & Mia, Winston | 9–10 |
 | Route24_hns | LC | Rocket boss + Worker (talk to battle) | 11–12 |
@@ -56,3 +56,22 @@ line fight at 255 friendship (`src/battle_main.c`).
 
 Route 8 and Route 19 reuse unused Emerald trainer ids (south_isles.SEA_TRAINERS);
 the battle shows the Emerald trainer's name and class with the FRLG dialogue.
+Route 101's Youngster is an ordinary NPC, not a trainer.
+
+## Movesets
+
+Every generated trainer runs a competitive set (`apply_trainer_teams_v2.build_mon`):
+the tier dex set first, then the species' set in any tier dex, then a later
+stage's set (Poliwag runs a Politoed set), legalised at the trainer's level.
+Opening-route trainers (before Rustboro) get the moves only, with no held item,
+EVs or nature.
+
+## Wild level pass
+
+- Super Rod slots on Routes 103, 25 and 44 sit at Lv 30-36: the Super Rod is the
+  RU giveaway in Fortree, so species up to RU are fine there. Wailord became
+  Wailmer (it evolves at 40). Old and Good Rod slots keep the area's band.
+- Route 110 (UU): grass, Surf and rods at Lv 36-42, evolved within UU
+  (Mightyena, Manectric, Swalot, Gloom, Pelipper, Tentacruel, Wailord).
+- Route 119 (RU): Lv 30-36. Zigzagoon and Tentacool stay unevolved (Linoone is
+  UUBL, Tentacruel UU); Oddish is Gloom, Wingull is Pelipper, Carvanha is Sharpedo.
