@@ -2,7 +2,7 @@
   "id": "MAP_PLASTIC_OX_BILL_ROOM",
   "name": "PlasticOx_BillRoom",
   "layout": "LAYOUT_EVER_GRANDE_CITY_CHAMPIONS_ROOM",
-  "music": "MUS_VICTORY_ROAD",
+  "music": "MUS_ENCOUNTER_CHAMPION_CYNTHIA",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_INDIGO_PLATEAU",
   "requires_flash": false,
