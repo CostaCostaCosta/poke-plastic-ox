@@ -129,12 +129,12 @@ def closed_road(g):
     g.warp(TOWN, 14, 21)
     settle(g)
     for x in (13, 14, 15):   # the walker ignores SNORLAX's invisible flanks, so walk for real
-        g.warp(TOWN, x, 23)
+        g.warp(TOWN, x, 25)
         settle(g)
         for _ in range(4):
             g.tap(K.KEY_DOWN, hold=17, wait=4)
-        assert here(g)[1] == 23, ('south road open with SNORLAX asleep', g.describe())
-    walk_to(g, 14, 23)
+        assert here(g)[1] == 25, ('south road open with SNORLAX asleep', g.describe())
+    walk_to(g, 14, 25)
     texts = talk(g, K.KEY_DOWN)
     assert said(texts, 'asleep across the road') and not in_battle(g), texts
     shot(g, 'ferry_road_closed')

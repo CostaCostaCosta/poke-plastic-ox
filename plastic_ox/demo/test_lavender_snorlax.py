@@ -31,13 +31,13 @@ BUSKER = (15, 16)
 
 
 def blocked(g):
-    """Try to walk south past y 24 in each lane; the walker ignores invisible objects, so walk for real."""
+    """Try to walk south past y 26 in each lane; the walker ignores invisible objects, so walk for real."""
     for x in (13, 14, 15):
-        g.warp(TOWN, x, 23)
+        g.warp(TOWN, x, 25)
         settle(g)
         for _ in range(4):
             g.tap(K.KEY_DOWN, hold=17, wait=4)
-        if g.state()['y'] > 23:
+        if g.state()['y'] > 25:
             return False
     return True
 
@@ -50,14 +50,14 @@ def static_checks():
     assert 'route103_cinnabar' not in (ROOT / 'data/scripts/plastic_ox_region.inc').read_text()
     town = load(TOWN)
     road = [o for o in town['object_events'] if o['script'] == 'PoxFerry_Snorlax']
-    assert sorted((o['x'], o['y']) for o in road) == [(13, 24), (14, 24), (15, 24)], road
+    assert sorted((o['x'], o['y']) for o in road) == [(13, 26), (14, 26), (15, 26)], road
     assert all(o['flag'] == 'FLAG_POX_HIDE_LAVENDER_SNORLAX' for o in road)
     assert not [o for o in town['object_events'] if 'Clerk' in o['script'] or 'Kid' in o['script']]
     strings = []
     for inc in ('plastic_ox_ferry.inc', 'plastic_ox_saffron.inc', 'plastic_ox_lavender.inc'):
         strings += re.findall(r'^\w+::\n\t\.string "(.*)\$"', (ROOT / 'data/scripts' / inc).read_text(), re.M)
     assert len(strings) == len(set(strings)), 'two lines share their text'
-    print('ok  static: no Route 103 -> Cinnabar crossing; SNORLAX + flanks on (13..15,24); unique lines', flush=True)
+    print('ok  static: no Route 103 -> Cinnabar crossing; SNORLAX + flanks on (13..15,26); unique lines', flush=True)
 
 
 def busker_before_league():
@@ -77,7 +77,7 @@ def journey():
     little_cup_party(g)
 
     assert blocked(g), ('south road open with SNORLAX asleep', g.describe())
-    g.warp(TOWN, 14, 23)
+    g.warp(TOWN, 14, 25)
     settle(g)
     texts = talk(g, K.KEY_DOWN)
     assert said(texts, 'asleep across the road') and not in_battle(g), texts
@@ -94,11 +94,13 @@ def journey():
     shot(g, 'snorlax_busker')
     print('ok  Champion: the SAFFRON busker hands over the POKe FLUTE, once', flush=True)
 
-    g.warp(TOWN, 14, 23)
+    g.warp(TOWN, 14, 25)
     settle(g)
     g.clear_text()
     g.tap(K.KEY_DOWN, hold=2, wait=10)
-    assert wait_for_battle(g), g.describe()
+    # 400 A-taps is ~27 s: the flute fanfare plus three boxes. A `waitse` after the
+    # flute (its song plays on SE2) once held the script for ~50 s.
+    assert wait_for_battle(g, timeout=400), ('no battle soon after the flute', g.describe())
     shot(g, 'snorlax_battle')
     fight(g, 'run')
     return_to_field(g)

@@ -16,7 +16,6 @@ PoxFerry_Snorlax::
 	msgbox PoxFerry_Text_SnorlaxWoke, MSGBOX_DEFAULT
 	closemessage
 	setwildbattle SPECIES_SNORLAX, 50
-	waitse
 	playmoncry SPECIES_SNORLAX, CRY_MODE_ENCOUNTER
 	delay 40
 	waitmoncry

@@ -3,7 +3,7 @@ Lavender South Opens).
 
 The route is walked, not teleported:
 
-* A sleeping SNORLAX lies across Lavender's south road (13..15,24). The POKe
+* A sleeping SNORLAX lies across Lavender's south road (13..15,26). The POKe
   FLUTE (a SAFFRON busker hands it over after the LEAGUE, saffron.py) wakes
   it for a battle; FLAG_POX_HIDE_LAVENDER_SNORLAX keeps it gone after that.
 * The road leaves the bottom of LavenderTown_hns on a map connection into
@@ -72,11 +72,11 @@ LATER = {'MAP_FARAWAY_ISLAND_ENTRANCE': ('FLAG_POX_PG_BEAT_DR_FUJI',
                                          "That map's older than my boat. Hold it where I can see it and I'll steer by it.")}
 STAY = 99   # menu id of STAY ASHORE; B gives MULTI_B_PRESSED, which also stays
 
-# The south road is x 13..15 at y 24. SNORLAX lies in the middle; an object
+# The south road is x 13..15 at y 26. SNORLAX lies in the middle; an object
 # only blocks its own tile, so two invisible stand-ins under its bulk close the
 # lanes either side. All three share the hide flag.
-SNORLAX = ('LOCALID_POX_LAVENDER_SNORLAX', 14, 24)
-SNORLAX_FLANKS = (('LOCALID_POX_LAVENDER_SNORLAX_W', 13, 24), ('LOCALID_POX_LAVENDER_SNORLAX_E', 15, 24))
+SNORLAX = ('LOCALID_POX_LAVENDER_SNORLAX', 14, 26)
+SNORLAX_FLANKS = (('LOCALID_POX_LAVENDER_SNORLAX_W', 13, 26), ('LOCALID_POX_LAVENDER_SNORLAX_E', 15, 26))
 SNORLAX_LEVEL = 50
 SNORLAX_FLAG = 'FLAG_POX_HIDE_LAVENDER_SNORLAX'   # saffron.py EXT_FLAGS
 
@@ -204,7 +204,6 @@ def scripts():
 	msgbox {P}Text_SnorlaxWoke, MSGBOX_DEFAULT
 	closemessage
 	setwildbattle SPECIES_SNORLAX, {SNORLAX_LEVEL}
-	waitse
 	playmoncry SPECIES_SNORLAX, CRY_MODE_ENCOUNTER
 	delay 40
 	waitmoncry
