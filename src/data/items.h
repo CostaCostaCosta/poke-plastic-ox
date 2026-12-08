@@ -15909,6 +15909,22 @@ const struct ItemInfo gItemsInfo[] =
         .iconPalette = gItemIconPalette_RainbowPass,
     },
 
+    [ITEM_OUTFIT_BOX] =
+    {
+        .name = ITEM_NAME("Outfit Box"),
+        .price = 0,
+        .description = COMPOUND_STRING(
+            "Holds every outfit\n"
+            "you own. Change\n"
+            "your look anytime."),
+        .importance = 1,
+        .pocket = POCKET_KEY_ITEMS,
+        .type = ITEM_USE_PBLOCK_CASE,
+        .fieldUseFunc = ItemUseOutOfBattle_OutfitBox,
+        .iconPic = gItemIcon_PokemonBoxLink,
+        .iconPalette = gItemIconPalette_PokemonBoxLink,
+    },
+
     [ITEM_TRAINING_KIT] =
     {
         .name = ITEM_NAME("Training Kit"),

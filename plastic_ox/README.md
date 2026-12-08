@@ -30,6 +30,7 @@ or file a follow-up.
 | `artifact_cleanup.md` | Cleanup inventory (dated snapshot) |
 | `demo/TESTING.md` | Emulator test fixtures |
 | `docs/build_test_setup.md` | How the toolchain was installed on the dev machine |
+| `docs/customization.md` | Player customisation and secret bases: Phase 1 reference (outfits, Outfit Box, script commands) and the plan for phases 2-5 |
 | `docs/legendary_battle_music.md` | Legendary/Sage/RED battle themes: mapping, imported HGSS songs, fallbacks |
 | `generated_manifest.json` | Which generator owns which files |
 

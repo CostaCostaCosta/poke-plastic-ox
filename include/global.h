@@ -23,6 +23,7 @@
 #include "constants/trainer_hill.h"
 #include "constants/trainer_tower.h"
 #include "constants/items.h"
+#include "constants/outfits.h"
 #include "constants/moves.h"
 #include "config/save.h"
 
@@ -272,6 +273,15 @@ struct Roamer
     /*0x16*/ u8 filler[0x6];
 };
 
+// Plastic Ox outfit system. Fixed size so new outfits never move save data.
+struct PoxCustomization
+{
+    u8 owned[ROUND_BITS_TO_BYTES(OUTFIT_SAVE_CAPACITY)]; // one bit per OUTFIT_* id
+    u8 outfitId;                                         // equipped outfit
+    u8 colors[OUTFIT_LAYER_COUNT];                       // colour index per layer, 0 = the outfit's own
+    u8 reserved[3];
+};
+
 struct SaveBlock3
 {
 #if OW_USE_FAKE_RTC
@@ -300,6 +310,9 @@ struct SaveBlock3
     // Appended: roamer slots ROAMER_COUNT_SB1.. (src/roamer.c GetRoamer).
     u32 poxRoamersMagic;
     struct Roamer poxRoamers[ROAMER_COUNT - ROAMER_COUNT_SB1];
+    // Appended: player customisation (src/plastic_ox_outfit.c). Saves from before it have no magic.
+    u32 poxOutfitMagic;
+    struct PoxCustomization poxOutfit;
 #endif
 }; /* max size 1624 bytes */
 

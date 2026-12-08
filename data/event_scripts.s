@@ -67,6 +67,7 @@
 #include "constants/sound.h"
 #include "constants/species.h"
 #include "constants/trade.h"
+#include "constants/outfits.h"
 #include "constants/trainer_hill.h"
 #include "constants/trainer_tower.h"
 #include "constants/trainers.h"
@@ -79,6 +80,7 @@
 	.include "asm/macros.inc"
 	.include "asm/macros/event.inc"
 	.include "asm/macros/plastic_ox_postgame.inc"
+	.include "asm/macros/plastic_ox_outfit.inc"
 	.include "constants/constants.inc"
 
 	.section script_data, "aw", %progbits
@@ -2045,3 +2047,4 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 	.include "data/maps/SaffronCity_TrainStation_hns/scripts.inc"
 
 	.include "data/scripts/plastic_ox_magnet_train.inc"
+	.include "data/scripts/plastic_ox_outfit.inc"

@@ -20,6 +20,7 @@ Start here instead.
 | Shared Plastic Ox scripts | `data/scripts/plastic_ox_*.inc` |
 | Flags | `include/constants/plastic_ox_flags.h`, ids reserved in `plastic_ox/alpha/story_flags.json`; free IDs from `plastic_ox/tools/audit_flags.py` (skill `plastic-ox-flags`) |
 | Trainers | `src/data/trainers.party` |
+| Player outfits | `include/constants/outfits.h`, `src/data/plastic_ox_outfits.h`, `src/plastic_ox_outfit*.c` (see `plastic_ox/docs/customization.md`) |
 | Engine code | `src/plastic_ox_*.c`, `src/metamon_*.c` (battle AI, see `plastic_ox/battle/metamon/`) |
 | Agent skills | `.agents/skills/` (also visible to Claude Code as `.claude/skills/`) |
 | History, not instructions | `plastic_ox/archive/`: do not run or follow anything there |

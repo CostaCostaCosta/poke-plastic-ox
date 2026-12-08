@@ -1,4 +1,5 @@
 #include "global.h"
+#include "plastic_ox_outfit.h"
 #include "bg.h"
 #include "decompress.h"
 #include "event_data.h"
@@ -771,10 +772,6 @@ static void CreateCableCarSprites(void)
     u8 spriteId;
     u8 i;
 
-    u16 playerGraphicsIds[2] = {
-        [MALE]   = OBJ_EVENT_GFX_RIVAL_BRENDAN_NORMAL,
-        [FEMALE] = OBJ_EVENT_GFX_RIVAL_MAY_NORMAL
-    };
     u16 rval = Random();
     u16 hikerGraphicsIds[4] = {
         OBJ_EVENT_GFX_HIKER,
@@ -797,7 +794,7 @@ static void CreateCableCarSprites(void)
     case FALSE:
     default:
         // Create player sprite
-        spriteId = CreateObjectGraphicsSprite(playerGraphicsIds[gSaveBlock2Ptr->playerGender], SpriteCB_Player, 200, 73, 102);
+        spriteId = CreateObjectGraphicsSprite(PoxOutfit_GetAvatarGfx(PLAYER_AVATAR_STATE_NORMAL), SpriteCB_Player, 200, 73, 102);
         if (spriteId != MAX_SPRITES)
         {
             gSprites[spriteId].oam.priority = 2;
@@ -825,7 +822,7 @@ static void CreateCableCarSprites(void)
     case TRUE:
         CopyToBgTilemapBufferRect_ChangePalette(0, sCableCar->groundTilemap + 0x24, 24, 26, 12, 3, 17);
         // Create player sprite
-        spriteId = CreateObjectGraphicsSprite(playerGraphicsIds[gSaveBlock2Ptr->playerGender], SpriteCB_Player, 128, 39, 102);
+        spriteId = CreateObjectGraphicsSprite(PoxOutfit_GetAvatarGfx(PLAYER_AVATAR_STATE_NORMAL), SpriteCB_Player, 128, 39, 102);
         if (spriteId != MAX_SPRITES)
         {
             gSprites[spriteId].oam.priority = 2;

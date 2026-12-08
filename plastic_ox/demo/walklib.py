@@ -340,7 +340,11 @@ POX_EXT_FLAGS_BYTES = 128
 # Bytes appended to struct SaveBlock3 after poxExtFlags: poxRoamersMagic (4)
 # + poxRoamers[ROAMER_COUNT - ROAMER_COUNT_SB1] (one 0x1C-byte struct Roamer).
 # test_eon_duo.py checks this against the ROM.
-POX_SB3_TAIL_BYTES = 4 + 0x1C
+# After the roamers comes the outfit block: poxOutfitMagic (4) + struct PoxCustomization
+# (16: owned[8], outfitId, colors[4], reserved[3]). test_outfits.py checks it against the ROM.
+POX_SB3_ROAMER_BYTES = 4 + 0x1C
+POX_SB3_OUTFIT_BYTES = 4 + 16
+POX_SB3_TAIL_BYTES = POX_SB3_ROAMER_BYTES + POX_SB3_OUTFIT_BYTES
 
 
 def pox_virtual_flag_addr(sb3_ptr, sb3_size, flag):

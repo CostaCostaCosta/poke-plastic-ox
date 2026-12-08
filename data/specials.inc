@@ -696,3 +696,4 @@ gSpecials::
 	def_special PoxDeoxys_IsSelectedDeoxys
 	def_special PoxDeoxys_ChangeForme
 	def_special PoxDeoxys_SetWildMoves
+	def_special OpenOutfitMenuFromScript, waitstate=1

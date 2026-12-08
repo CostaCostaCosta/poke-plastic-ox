@@ -87,7 +87,7 @@ def emulator_checks() -> None:
                                    throw_ball, give_item, run_code, opcode, const, script_running,
                                    fight, return_to_field, pocket, bag, POCKET_ITEMS, POCKET_BALLS)
     from test_dragons_den import grid
-    from walklib import K, POX_SB3_TAIL_BYTES
+    from walklib import K, POX_SB3_ROAMER_BYTES, POX_SB3_OUTFIT_BYTES
 
     g = game()
     latias, latios = const("SPECIES_LATIAS", "species.h"), const("SPECIES_LATIOS", "species.h")
@@ -95,11 +95,11 @@ def emulator_checks() -> None:
     g.flag("FLAG_SYS_GAME_CLEAR", True)
 
     # Roamer slots: 0 in SaveBlock1 (found by content), 1 appended to SaveBlock3.
-    assert POX_SB3_TAIL_BYTES == 4 + ROAMER_SIZE
+    assert POX_SB3_ROAMER_BYTES == 4 + ROAMER_SIZE
     sb3_end = lambda: g.u32(g.syms["gSaveBlock3Ptr"]) + g.sizes["gSaveblock3"]
 
     def slot1():
-        return sb3_end() - ROAMER_SIZE
+        return sb3_end() - POX_SB3_OUTFIT_BYTES - ROAMER_SIZE  # the outfit block follows the roamers
 
     def read_roamer(a):
         return dict(addr=a, personality=g.u32(a + 4), species=g.u16(a + 8), hp=g.u16(a + 10),
