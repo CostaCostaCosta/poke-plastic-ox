@@ -92,6 +92,7 @@ A town built at canopy height: plank walkways between trunk platforms, rope and 
 ## Professor Birch's field station (2026-11-23)
 
 - `FortreeCity_House3` (door `(25,3)`) is now PROF. BIRCH's field station. Littleroot isn't in the playable world, and the wilderness around Fortree suits his fieldwork. He gives a Hoenn starter for every 25 Gen 3 species owned (`PoxProf_Birch`, `data/scripts/plastic_ox_professor_starters.inc`).
+- Postgame (2026-12-08): after his starter business he adds a pointer at the footprint researcher in OLDALE TOWN, who is studying LATIOS and LATIAS and has found a gemstone (`PoxEon_BirchHint`, `data/scripts/plastic_ox_eon.inc`); a more direct line once both are registered as caught. Optional, and silent before the Hall of Fame and once `FLAG_POX_GOT_SOUL_DEW` is set.
 - The collector and the school kid who lived there were removed; their lines were flavor only, with no items or flags. The riggers in `FortreeCity_House2` are untouched.
 
 ## Open questions

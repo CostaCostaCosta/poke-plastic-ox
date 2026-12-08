@@ -6,8 +6,16 @@ OldaleTown_EventScript_TownSign::
 	msgbox OldaleTown_Text_TownSign, MSGBOX_SIGN
 	end
 
+@ After the Hall of Fame she points at the footprint researcher until he has
+@ given his gemstone away (plastic_ox_eon.inc).
 OldaleTown_EventScript_Girl::
+	call PoxEon_NeighborHasNews
+	goto_if_eq VAR_RESULT, TRUE, OldaleTown_EventScript_GirlResearcher
 	msgbox OldaleTown_Text_SavingMyProgress, MSGBOX_NPC
+	end
+
+OldaleTown_EventScript_GirlResearcher::
+	msgbox PoxEon_Text_OldaleGirl, MSGBOX_NPC
 	end
 
 OldaleTown_EventScript_Lance::
@@ -58,10 +66,15 @@ OldaleTown_EventScript_FootprintsMan::
 	release
 	end
 
+@ Once the road is clear he is the SOUL DEW quest's researcher: his old
+@ punchline first, until the Hall of Fame, then the two POKéMON he can't see.
 OldaleTown_EventScript_NotBlockingPath::
+	call_if_unset FLAG_SYS_GAME_CLEAR, OldaleTown_EventScript_OwnFootprints
+	goto PoxEon_Researcher
+
+OldaleTown_EventScript_OwnFootprints::
 	msgbox OldaleTown_Text_FinishedSketchingFootprints, MSGBOX_DEFAULT
-	release
-	end
+	return
 
 OldaleTown_EventScript_Rival::
 	lockall

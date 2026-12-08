@@ -8,7 +8,7 @@ depth: full
 wiki: route119
 maps: [Route119]
 also_maps: [Route119_WeatherInstitute_1F, Route119_WeatherInstitute_2F]
-flags: [FLAG_POX_STORY_WEATHER, FLAG_POX_TRAINER_WEATHER_DEVON, FLAG_POX_PG_KYOGRE_QUEST, FLAG_POX_PG_FIVE_ISLAND_AUTH, FLAG_POX_PG_ONE_ISLAND_AUTH]
+flags: [FLAG_POX_STORY_WEATHER, FLAG_POX_TRAINER_WEATHER_DEVON, FLAG_POX_PG_KYOGRE_QUEST, FLAG_POX_PG_FIVE_ISLAND_AUTH]
 items: [ITEM_CALCIUM, ITEM_ULTRA_BALL, ITEM_FULL_HEAL, ITEM_MAX_ETHER]
 trainers: [TRAINER_PLASTIC_OX_WEATHER_DEVON, TRAINER_PLASTIC_OX_WEATHER]
 status: implemented
@@ -29,11 +29,11 @@ A river gorge climbing through wet forest, crossed by three wooden decks, with a
 5. **Conclusion.** With both trainer flags set, the Director sets `FLAG_POX_STORY_WEATHER`. Nothing downstream changed: the crossing, `PoxRegion_Arrival_FortreeCity` (`FLAG_POX_REACHED_FORTREE`) and `Pox_Winona` already key on that flag. Gabby/Ty, the Kecleon and badge 4 still hold Fortree's east exit.
 6. **Reveal-ladder step 6, reconciled with the brief.** The researchers' disagreement is scientific: Devon reads the fast resettling of habitats as adaptability; Silph notes the patterns were present too soon for adaptation; the Institute collects evidence. The Director's post-event line keeps the canonical step — the habitat lines keep moving — and adds that each move lands somewhere suitable.
 7. **Optional research files.** Six `Pox_WI_File00x` signs (two to five boxes each) on the 1F/2F racks and desks; none changes state. File 005 now also cites the Institute's oldest logbooks: POKéMON "said to move the climate itself: one that brought the rains, one that dried the seas", filed as folklore. That is the main story's only word about KYOGRE and GROUDON.
-8. **Postgame: the two orbs** (`plastic_ox/alpha/POSTGAME_LEGENDARIES.md`). After the Hall of Fame the Director (`Pox_WI_Director_Postgame`) is where both orb quests turn, in one conversation that does whatever is actionable:
+8. **Postgame: the two orbs** (`plastic_ox/alpha/POSTGAME_LEGENDARIES.md`). After the Hall of Fame the Director (`Pox_WI_Director_Postgame`) is where the BLUE ORB quest turns, in one conversation that does whatever is actionable:
    - **Storm briefing** (first talk, needs nothing else): a storm has sat over one small island for nineteen days; the old logbooks blame a POKéMON of the deep sea and name the BLUE ORB, last recorded in the SEAFOAM ISLANDS, "lowest floor, on the ledge above the fast current". Sets `FLAG_POX_PG_KYOGRE_QUEST`, which puts the orb on `SeafoamIslands_B4F_Frlg` `(24,2)`.
    - **BLUE ORB in the BAG:** the barometer drops, the storm pulses; sets `FLAG_POX_PG_FIVE_ISLAND_AUTH` and sends the player to the CAPTAIN at LAVENDER's pier, then north by sea from FIVE ISLAND's harbor and east along the resort coast.
-   - **RED ORB in the BAG** (from the tournament; independent of the storm, either order, same conversation if both are held): the thermometers climb with MT. EMBER; sets `FLAG_POX_PG_ONE_ISLAND_AUTH` and sends the player to ONE ISLAND.
-   - **Otherwise** he reports where each stands: orb still in SEAFOAM / sail to FIVE ISLAND / KYOGRE went deep and "rose again each time a CHAMPION entered the HALL OF FAME" / storm broken; and for the heat: bring any ember-coloured orb / sail to ONE ISLAND / MT. EMBER quiet.
+   - **RED ORB:** no longer handled here (2026-12-08). MR. STONE gives it and the ferry asks for nothing else; the Director says nothing about it and the old ONE ISLAND authorisation flag is retired.
+   - **Otherwise** he reports where each stands: orb still in SEAFOAM / sail to FIVE ISLAND / KYOGRE went deep and "rose again each time a CHAMPION entered the HALL OF FAME" / storm broken.
 
 **Must not:** say "convergence" aloud; explain the cause; name Bill; make Devon or Silph villains; introduce Steven, Aqua, Magma or Rocket; mention tiers or encounter tables; let the player reach Fortree before `FLAG_POX_STORY_WEATHER`.
 
@@ -45,7 +45,7 @@ A river gorge climbing through wet forest, crossed by three wooden decks, with a
 | Silph engineer | Route119 `(38,7)` `Pox_WI_Engineer` | visible until `FLAG_POX_STORY_WEATHER` | explains the closure, points to the Institute |
 | Engineer, indoors | 1F `(1,11)` `Pox_WI_EngineerInside` | hidden via `FLAG_TEMP_1` (1F `ON_TRANSITION`) until `FLAG_POX_STORY_WEATHER` | "sensor line pulled off the crossing" |
 | Director | 1F `(10,5)` `Pox_WI_Director` | intro → halfway (trial 1 won) → conclude (both won; sets flag) → after | concise; only the conclusion writes state |
-| Director, postgame | same object, `Pox_WI_Director_Postgame` | `FLAG_SYS_GAME_CLEAR` | storm briefing (`FLAG_POX_PG_KYOGRE_QUEST`); `ITEM_BLUE_ORB` → `FLAG_POX_PG_FIVE_ISLAND_AUTH`; `ITEM_RED_ORB` → `FLAG_POX_PG_ONE_ISLAND_AUTH`; else a status line per orb |
+| Director, postgame | same object, `Pox_WI_Director_Postgame` | `FLAG_SYS_GAME_CLEAR` | storm briefing (`FLAG_POX_PG_KYOGRE_QUEST`); `ITEM_BLUE_ORB` → `FLAG_POX_PG_FIVE_ISLAND_AUTH`; else the storm's status line |
 | LINDEN (Devon) | 2F `(11,6)` `Pox_WI_Devon` | badge 3; talk-triggered | battle → post line; after event: adaptability speech |
 | VALE (Silph) | 2F `(18,6)` `Pox_WI_Vale` | trial 1 won; talk-triggered | battle → post line (Saffron) → SILPH SCOPE; after event: "adaptation takes time" (gives the scope if missing) |
 | Research files 001/003/004 | 2F racks `(5-7,2)`, `(10-14,2)`; desk `(8-9,3-5)` | always | `MSGBOX_SIGN` |
@@ -68,7 +68,7 @@ Authored in `src/data/trainers.party` and listed in `KEEP_AS_IS` in `plastic_ox/
 - **LINDEN** can return in Rustboro's Devon office as the field researcher back from Route 119.
 - **New Mauville:** research file 003 (data-like signals during storms) is the hook; an engineer there could cite the Institute's log.
 - **Mossdeep Space Center:** done; the report opens with the Institute's survey.
-- **Legendary research:** **implemented** for KYOGRE and GROUDON as the postgame orb quests (plot point 8); file 005 is their foreshadowing. The Underground Battle Ring rewards are untouched.
+- **Legendary research:** **implemented** for KYOGRE as the postgame BLUE ORB quest (plot point 8; GROUDON's runs through MR. STONE); file 005 is their foreshadowing. The Underground Battle Ring rewards are untouched.
 
 ## Dialogue guidance
 
@@ -104,7 +104,7 @@ Authored in `src/data/trainers.party` and listed in `KEEP_AS_IS` in `plastic_ox/
 - Scripts: `data/scripts/plastic_ox_weather_institute.inc` (`Pox_WI_*`), `data/scripts/plastic_ox_region.inc` (`PoxRegion_route119_fortree_a/b`; the `_a` refusal text is overridden in `region_v7.py`)
 - Flags: `FLAG_POX_STORY_WEATHER` (event complete; set only by `Pox_WI_Director`), `FLAG_POX_TRAINER_WEATHER_DEVON` (`POX_EVENT_FLAGS_START + 40`, trial 1), trainer flag of id 872 (`0x4AF`, trial 2), `FLAG_TEMP_1` (1F engineer visibility, recomputed on entry)
 - Trainers: `TRAINER_PLASTIC_OX_WEATHER_DEVON` (957, LINDEN), `TRAINER_PLASTIC_OX_WEATHER` (872, VALE)
-- Postgame flags: `FLAG_POX_PG_KYOGRE_QUEST`, `FLAG_POX_PG_FIVE_ISLAND_AUTH`, `FLAG_POX_PG_ONE_ISLAND_AUTH` (all set only by the Director); he reads `FLAG_POX_PG_CAUGHT_KYOGRE`, `FLAG_POX_PG_GONE_KYOGRE` and `FLAG_POX_PG_CAUGHT_GROUDON` for his status lines
+- Postgame flags: `FLAG_POX_PG_KYOGRE_QUEST`, `FLAG_POX_PG_FIVE_ISLAND_AUTH` (both set only by the Director); he reads `FLAG_POX_PG_CAUGHT_KYOGRE` and `FLAG_POX_PG_GONE_KYOGRE` for his status line
 - Test: `plastic_ox/demo/test_weather_institute.py`; the postgame conversation is covered by `plastic_ox/demo/test_postgame_kyogre.py`
 - Known gaps: the remaining `Pox_FacilityWorker` staff share one generic line; three route objects still have script `0x0`.
 

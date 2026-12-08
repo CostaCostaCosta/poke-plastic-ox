@@ -6,11 +6,12 @@ MOLTRES; the generator is idempotent; text is unique and fits the box.
 
 Emulator part, on one Champion save driven with the D-pad and A only:
 
-* MR. STONE reads the RED ORB and sends the player to the Weather Institute,
-  then to the pier, without handing anything out twice;
-* the CAPTAIN lists ONE ISLAND only after the Hall of Fame, with the RED ORB
-  in the BAG and the Institute's authorisation, and sails there; the island
-  sailor sails back without asking for anything;
+* MR. STONE only hints while the player has no RED ORB and no Regis (how he
+  hands the orb over is test_groudon_souldew_quests.py's); with the orb he
+  points at the pier, without handing anything out twice;
+* the CAPTAIN lists ONE ISLAND only after the Hall of Fame and with the RED
+  ORB in the BAG (no Weather Institute step any more), and sails there; the
+  island sailor sails back without asking for anything;
 * the outdoor maps are under WEATHER_DROUGHT until GROUDON is caught;
 * without SURF the player is turned back at Kindle Road and without STRENGTH
   at the first Ruby Path boulder, and both times walks back to the harbor;
@@ -88,15 +89,16 @@ def static_checks():
     # Text: unique lines, 36 columns at most, here and in the tournament hand-off.
     tournament = (ROOT / 'data/scripts/plastic_ox_tournament.inc').read_text()
     assert tournament == (ROOT / 'plastic_ox/alpha/tournament/events.inc').read_text()
-    assert 'giveitem ITEM_RED_ORB' in tournament and tournament.count('ITEM_RED_ORB') == 2
+    assert tournament.count('giveitem ITEM_RED_ORB') == 1, 'MR. STONE is the only one who gives the RED ORB'
     assert 'trainerbattle_single TRAINER_PLASTIC_OX_TOURNAMENT_4, PoxTournament_Text_Intro4, PoxTournament_Text_Defeat4, PoxTournament_Reward4' in tournament
     strings = re.findall(r'^\w+::\n((?:\t\.string ".*"\n)+)', inc, re.M)
     bodies = [''.join(re.findall(r'"(.*)"', s)) for s in strings]
     assert len(bodies) == len(set(bodies)) and len(bodies) > 25, 'two lines share their text'
-    for body in bodies + re.findall(r'\.string "(.*)"', tournament):
+    stone = ''.join(re.findall(r'^PoxTournament_Text_Stone\w*::\n((?:\t\.string ".*"\n)+)', tournament, re.M))
+    for body in bodies + re.findall(r'\.string "(.*)"', stone):
         for line in re.split(r'\\[npl]', body.rstrip('$')):
-            assert len(line.replace('{PLAYER}', 'PLAYERX')) <= 36, line
-    assert 'WEATHER INSTITUTE' in tournament and 'ROUTE 119' in tournament
+            assert len(re.sub(r'\{STR_VAR_\d\}', 'missing', line.replace('{PLAYER}', 'PLAYERX'))) <= 36, line
+    assert 'WEATHER INSTITUTE' not in tournament and 'LAVENDER TOWN' in tournament
     # Wild tables: Gen 1-3 fire, ground and rock species at Lv. 55-68, only on our maps.
     wild = json.loads((ROOT / 'src/data/wild_encounters.json').read_text())
     # (fishing.py adds rod-only siblings for the coast maps; those are not ours.)
@@ -191,45 +193,34 @@ def emulator(stages):
 
     if 'quest' in stages:
         texts = stone()
-        assert said(texts, 'An orb from its legend would help greatly') and not g.flag('FLAG_POX_GROUDON_RESEARCH'), texts
+        assert said(texts, 'one stone that has always puzzled us') and bag(g, RED_ORB) == 0, texts
         texts, islands = captain()
         assert islands == 0 and at(g, PIER), (texts, islands)
-        print('ok  before the Hall of Fame and without the orb: MR. STONE only wishes for one, the chart has no islands', flush=True)
+        print('ok  before the Hall of Fame and without the orb: MR. STONE only hints, the chart has no islands', flush=True)
 
-        # Everything but the Hall of Fame: still nothing.
+        # The orb without the Hall of Fame: still nothing.
         item('RED_ORB')
-        g.flag(AUTH, True)
         g.flag('FLAG_SYS_GAME_CLEAR', False)
         texts, islands = captain()
         assert islands == 0, 'ONE ISLAND listed before the Hall of Fame'
-        g.flag(AUTH, False)
         g.flag('FLAG_SYS_GAME_CLEAR', True)
-        print('ok  RED ORB + authorisation without FLAG_SYS_GAME_CLEAR: ONE ISLAND is not on the chart', flush=True)
+        print('ok  RED ORB without FLAG_SYS_GAME_CLEAR: ONE ISLAND is not on the chart', flush=True)
 
+        assert not g.flag(AUTH), 'the retired Institute authorisation is set'
         texts = stone()
-        assert said(texts, 'raised the land out of the sea') and said(texts, 'WEATHER INSTITUTE on ROUTE 119'), texts
-        assert g.flag('FLAG_POX_GROUDON_RESEARCH') and bag(g, RED_ORB) == 1
+        assert said(texts, 'MT. EMBER, on ONE ISLAND') and said(texts, "LAVENDER TOWN's pier"), texts
+        assert bag(g, RED_ORB) == 1 and not g.flag('FLAG_POX_GROUDON_RESEARCH')
         shot('stone')
-        texts = stone()
-        assert said(texts, 'Show them the RED ORB before it gets any warmer'), texts
-        texts, islands = captain()
-        assert islands == 0, 'ONE ISLAND listed without the Institute'
-        print('ok  Champion with the RED ORB: MR. STONE sends the player to the WEATHER INSTITUTE on ROUTE 119 '
-              '(repeat line differs); no sailing without its authorisation', flush=True)
-
-        g.flag(AUTH, True)      # weather_institute.py (Kyogre quest's module) sets this
-        texts = stone()
-        assert said(texts, "The ferry at LAVENDER's pier") and said(texts, 'MT. EMBER, on ONE ISLAND'), texts
         take('RED_ORB')
         texts, islands = captain()
         assert islands == 0, 'ONE ISLAND listed without the RED ORB'
         item('RED_ORB')
         texts, islands = captain()
         assert islands == 1 and bag(g, RED_ORB) == 1, (texts, islands)
-        print('ok  authorised: MR. STONE points at the pier; the chart lists ONE ISLAND only with the orb in the BAG', flush=True)
+        print('ok  Champion with the RED ORB: MR. STONE points at the pier and gives no second orb; the chart lists '
+              'ONE ISLAND for the orb alone, with no Weather Institute step', flush=True)
     else:
         item('RED_ORB')
-        g.flag(AUTH, True)
         g.flag('FLAG_SYS_GAME_CLEAR', True)
 
     def sail_out():
@@ -252,7 +243,7 @@ def emulator(stages):
         g.tap(K.KEY_DOWN, hold=2, wait=20)      # BATTLE FRONTIER, ONE ISLAND, STAY ASHORE
         seen += drive(g, lambda g: at(g, HARBOR) and idle(g), taps=1200)
         g.frame(120)
-        assert said(seen, 'CAPTAIN: ONE ISLAND, on the INSTITUTE') and said(seen, 'Keep that orb in your BAG'), seen
+        assert said(seen, 'MR. STONE of DEVON wrote ahead about you') and said(seen, 'Keep that orb in your BAG'), seen
         assert here(g) == (8, 5) and bag(g, RED_ORB) == 1, g.describe()
 
     def sail_back():
@@ -619,7 +610,7 @@ def emulator(stages):
         party = g.u8(g.syms['gPartiesCount'])
         assert party == 5, party
         result = wake()
-        assert result['battle'] and said(result['text'], 'The RED ORB is hot through the BAG') and said(result['text'], 'opened its eyes'), result
+        assert result['battle'] and said(result['text'], 'The RED ORB is glowing intensely') and said(result['text'], 'opened its eyes'), result
         mon = foe()
         assert mon['species'] == GROUDON and mon['level'] == 100, mon
         names = ('REST', 'FISSURE', 'SOLAR_BEAM', 'ERUPTION')     # the Gen 3 Lv. 100 level-up set
@@ -749,7 +740,7 @@ def emulator(stages):
         town_to_harbor()
         sail_back()
         texts = stone()
-        assert said(texts, 'GROUDON, asleep in a POKé BALL') or said(texts, 'My records will need a new last page'), texts
+        assert said(texts, 'So the legend was true') and said(texts, 'GROUDON really does exist'), texts
         print('ok  way home by the B3F stairs loop; with GROUDON caught the harsh sunlight is gone from MT. EMBER, '
               'KINDLE ROAD and ONE ISLAND, the islanders and MR. STONE say so, and the ferry sails back', flush=True)
 

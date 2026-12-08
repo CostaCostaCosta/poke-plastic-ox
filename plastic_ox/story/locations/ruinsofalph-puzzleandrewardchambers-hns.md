@@ -26,7 +26,8 @@ Four brick rooms on one map, each entered from its own door on the dig site. Thr
 2. **The sage decides, not the door.** In the back room the sage and the Regi share one script. Without the tablet, or below the badge gate (5 for Regirock and Regice, 6 for Registeel), the answer is "the ancient power remains sealed". With both, the sage battles; beating the sage earns the catch, and `FLAG_POX_CAUGHT_REGIROCK` / `_REGICE` / `_REGISTEEL` removes both for good and sends the sage home to Ecruteak.
 3. **The fourth room is the open one.** The west chamber has the same panel but no Regi. Its back wall `(5,1)` stands open and the floor hole in its back room `(4,36)`/`(5,36)` is the unguarded way down to the hall. It is there so the site is not a checklist.
 4. **A Regi rests beside its hole.** The holes in the three Regi rooms (north `(20,36)`/`(21,36)`, south-west `(4,53)`/`(5,53)`, south-east `(20,53)`/`(21,53)`) are solid while the Regi is there and open when the room next loads after that Regi's caught flag is set. Each hole drops into its own Words Room, whose only way on is a second hole into the hall. The drop is one-way; the hall's stair leads back to the dig site.
-5. **Must not:** start a sliding puzzle, mention a report or a Pokédex upgrade, or explain what the Regis or the carvings are.
+5. **The panels speak once a tablet is near.** Each Regi chamber's tile panel shows one line of inscription while that chamber's tablet is carried (north: "THE STONE REMEMBERS THE LAND BEFORE MAN."; south-east: "THE ICE PRESERVES THE MEMORY OF THE WORLD."; south-west: "THE METAL CONCEALS THE FIRE BENEATH."). The west panel carries the last line once any tablet is: "WHEN THE THREE GUARDIANS STAND TOGETHER, THE CRIMSON STONE SHALL REVEAL THE ORIGIN OF LAND." This is the Groudon quest's foreshadowing (`plastic_ox/alpha/POSTGAME_LEGENDARIES.md`); reading it is never required.
+6. **Must not:** start a sliding puzzle, mention a report or a Pokédex upgrade, or name GROUDON, the RED ORB or MR. STONE on a wall.
 
 ## Key interactions
 
@@ -41,11 +42,11 @@ Four brick rooms on one map, each entered from its own door on the dig site. Thr
 | West back wall | `(5,1)` → back room `(4,43)` | always | open doorway | keep |
 | West floor hole | `(4,36)`/`(5,36)` | always | falls to `RuinsOfAlph_WordsRoom1_hns`, then its hole `(17,14)` to the hall | keep |
 | Regi floor holes | north `(20,36)`/`(21,36)`, south-west `(4,53)`/`(5,53)`, south-east `(20,53)`/`(21,53)` | that room's caught flag | solid until caught; then falls to Words Room 4 / 3 / 2 and on to the hall | keep |
-| Tile panels | `(20,5)`/`(21,5)`, `(4,5)`/`(5,5)`, `(4,22)`/`(5,22)`, `(20,22)`/`(21,22)` | always | solid; one line each, no puzzle | keep |
+| Tile panels | `(20,5)`/`(21,5)`, `(4,5)`/`(5,5)`, `(4,22)`/`(5,22)`, `(20,22)`/`(21,22)` | that chamber's tablet (west: any tablet) | solid; a description without the tablet, the inscription with it; no puzzle | keep |
 
 ## Dialogue guidance
 
-- The walls and panels are described the way a careful visitor would: what the surface looks like, what has been done to it. No voice from the stone.
+- The walls and panels are described the way a careful visitor would: what the surface looks like, what has been done to it. The four inscriptions are the only voice from the stone, in capitals, one line each.
 - The sages keep the lines they had on Route 127; "these inscriptions led me here" suits the ruins better than it suited the caves.
 
 ## Inspiration
@@ -61,5 +62,5 @@ Four brick rooms on one map, each entered from its own door on the dig site. Thr
 ## Open questions
 
 - Should the three tablets be spent when their wall opens, or stay key items as now?
-- The four panels are flavour only. Is that enough?
+- Resolved 2026-12-08: the four panels carry the guardians' inscriptions.
 - A Regi's floor hole opens when the room next loads, not the moment it is caught. Good enough, or should the catch script redraw it?

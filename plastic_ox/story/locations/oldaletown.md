@@ -29,6 +29,11 @@ note is *first services* — the first hint that this map is a network, not a li
 3. **The footprints man.** `(8,9)` `LOCALID_FOOTPRINTS_MAN` is gated on `FLAG_ADVENTURE_STARTED`:
    before it he blocks the path insisting he has found a rare Pokémon's prints; after it he admits
    they were his own. The town's single joke, and it works because he is entirely serious.
+   He then adds that he is now after two POKéMON said to turn invisible ("at least they can't
+   leave misleading footprints"). After the Hall of Fame he is the **SOUL DEW quest**
+   (`PoxEon_Researcher`, `plastic_ox/alpha/POSTGAME_LEGENDARIES.md`): he has found a gemstone,
+   asks for "the red one" and "the blue one" by what is in the party, and gives the SOUL DEW when
+   LATIAS and LATIOS are both there (`FLAG_POX_GOT_SOUL_DEW`).
 4. **The girl at `(16,11)` is a menu.** `OldaleTown_EventScript_Girl` explains saving progress — an RSE
    leftover. The Center already teaches saving; she should be a person waiting for someone.
 5. **The north road is a promise the town cannot keep yet.** The up-connection opens onto `Route103`, an
@@ -50,7 +55,8 @@ or the Cinnabar chain; explain the convergence; make the town motto ironic.
 | --- | --- | --- | --- | --- |
 | Potion gift | `(13,7)` `OldaleTown_EventScript_MartEmployee` | `FLAG_RECEIVED_POTION_OLDALE` unset | gives `ITEM_POTION`; bag-full retry; reminder after | keep the in-place gift; a shopkeeper who also lives here |
 | Footprints man | `(8,9)` `OldaleTown_EventScript_FootprintsMan` | `FLAG_ADVENTURE_STARTED` unset / set | blocks the path boasting of rare prints; later admits they were his own | keep the block and the punchline; make the evidence specific — stride, claws, wet mud |
-| Girl | `(16,11)` `OldaleTown_EventScript_Girl` | always | "I want to take a rest, so I'm saving my progress" | someone waiting for a delivery, sitting because the bench is there |
+| Footprints man, postgame | same object, `PoxEon_Researcher` | `FLAG_SYS_GAME_CLEAR`; party; `FLAG_POX_GOT_SOUL_DEW` | neither / only LATIOS / only LATIAS lines, both → `ITEM_SOUL_DEW` once, then a closing line | keep |
+| Girl | `(16,11)` `OldaleTown_EventScript_Girl` | always; postgame until the SOUL DEW is given | "I want to take a rest, so I'm saving my progress"; postgame: "That researcher has been awfully excited lately" | someone waiting for a delivery, sitting because the bench is there |
 | Town sign | `(11,9)` `OldaleTown_EventScript_TownSign` | always | "OLDALE TOWN — Where things start off scarce." | keep; it is the town's whole thesis |
 | Legacy actors | `(11,19)` `OldaleTown_EventScript_Rival`, `(10,11)` `OldaleTown_EventScript_Lance` | `FLAG_HIDE_OLDALE_TOWN_RIVAL`, `FLAG_POX_HIDE_BATTLE_LANCE` | hidden at new game; live scenes if cleared | delete the rival; keep Lance's trainer id, never the object |
 
@@ -90,10 +96,10 @@ or the Cinnabar chain; explain the convergence; make the town motto ironic.
 - Wiki page: `oldaletown.html`
 - Maps: `OldaleTown` (`MAP_OLDALE_TOWN`, `LAYOUT_OLDALE_TOWN`, `MUS_OLDALE`); interior warps at
   `(14,6)` Mart, `(6,16)` Center, `(5,7)` and `(15,16)` houses — not covered here, and with no notes
-- Scripts: `data/maps/OldaleTown/scripts.inc`; arrival hook `PoxRegion_Arrival_OldaleTown` in
+- Scripts: `data/maps/OldaleTown/scripts.inc`; the researcher's postgame in `data/scripts/plastic_ox_eon.inc`; arrival hook `PoxRegion_Arrival_OldaleTown` in
   `data/scripts/plastic_ox_region.inc`
 - Flags: `FLAG_RECEIVED_POTION_OLDALE`, `FLAG_ADVENTURE_STARTED`, `FLAG_HIDE_OLDALE_TOWN_RIVAL`,
-  `FLAG_POX_HIDE_BATTLE_LANCE`; items: `ITEM_POTION`; trainer: `TRAINER_PLASTIC_OX_LANCE`
+  `FLAG_POX_HIDE_BATTLE_LANCE`, `FLAG_POX_GOT_SOUL_DEW`; items: `ITEM_POTION`, `ITEM_SOUL_DEW`; trainer: `TRAINER_PLASTIC_OX_LANCE`
 - Known gaps: dead rival and Lance objects (suppressed at new game, still scripted); the orphan string
   `OldaleTown_Text_WaitDontComeInHere` from the removed escort walk; a ten-slot fishing table (Wailord,
   Crawdaunt, Whiscash at Lv. 3–5) on a Stage-0 town square; double signs on the Center and Mart; human

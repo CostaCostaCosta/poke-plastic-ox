@@ -243,9 +243,9 @@ PoxTournament_Check4::
 	goto_if_eq VAR_RESULT, NO, PoxTournament_End
 	trainerbattle_single TRAINER_PLASTIC_OX_TOURNAMENT_4, PoxTournament_Text_Intro4, PoxTournament_Text_Defeat4, PoxTournament_Reward4
 	goto PoxTournament_Reward4
+@ The final match has no prize of its own yet: the RED ORB it used to give is
+@ MR. STONE's to give now. The flag still records the win.
 PoxTournament_Reward4::
-	giveitem ITEM_RED_ORB
-	goto_if_eq VAR_RESULT, FALSE, PoxTournament_End
 	setflag FLAG_POX_TOURNAMENT_REWARD_4
 	msgbox PoxTournament_Text_Reward4, MSGBOX_DEFAULT
 	goto PoxTournament_End
@@ -484,11 +484,11 @@ PoxTournament_Text_Reward3::
 	.string "for my own challenge!$"
 
 PoxTournament_Text_Reward4::
-	.string "This RED ORB is quite a curiosity!\n"
-	.string "It has never once felt cold.\p"
-	.string "Show it to MR. STONE at DEVON in\n"
-	.string "RUSTBORO CITY. He studies the\l"
-	.string "legends of GROUDON.$"
+	.string "A CHAMPION's battle, start to\n"
+	.string "finish! I shall remember it.\p"
+	.string "I have no curiosity left that is\n"
+	.string "worthy of it. Your name heads my\l"
+	.string "records. That will have to do.$"
 
 PoxTournament_Text_Order::
 	.string "Finish the preceding round first.\n"
@@ -501,9 +501,9 @@ PoxTournament_Text_Won::
 PoxTournament_Text_Done::
 	.string "MR. POKéMON: All seven rounds!\n"
 	.string "Your record is a treasure.\p"
-	.string "Has MR. STONE at DEVON in RUSTBORO\n"
-	.string "seen that RED ORB yet? He will\l"
-	.string "know who ought to read it next.$"
+	.string "My shelves are open to you\n"
+	.string "whenever you pass through\l"
+	.string "GOLDENROD.$"
 
 @ The STATIONMASTER's key opens the plant. The sage explains who is keeping the
 @ lights on, then battles; beating them lets the red switch wake the generator
@@ -543,22 +543,94 @@ PoxTournament_Registeel::
 	goto PoxTournament_RegisteelBattle
 pox_legendary_sage PoxTournament_RegisteelBattle, TRAINER_PLASTIC_OX_REGISTEEL_SAGE, SPECIES_REGISTEEL, 55, FLAG_POX_CAUGHT_REGISTEEL, LOCALID_POX_REGISTEEL_SAGE, LOCALID_POX_REGISTEEL, PoxTournament_Text_Regi, PoxTournament_Text_SageDefeat
 
+@ MR. STONE, Devon 3F. The crimson stone in his collection is the RED ORB; it
+@ answers REGIROCK, REGICE and REGISTEEL. He hands it over once, to a Champion
+@ whose party holds all three at the same time (checkspecies reads the party,
+@ not the Pokedex). The RED ORB is a key item that never leaves the BAG, so
+@ holding it is the "already given" state: a save that got the orb from the
+@ tournament's old final prize is never offered a second one.
 PoxTournament_Stone::
 	lockall
 	faceplayer
-	checkitem ITEM_RED_ORB
-	goto_if_eq VAR_RESULT, FALSE, PoxTournament_StoneWait
 	goto_if_set FLAG_POX_PG_CAUGHT_GROUDON, PoxTournament_StoneCaught
-	goto_if_set FLAG_POX_PG_ONE_ISLAND_AUTH, PoxTournament_StoneSail
-	goto_if_set FLAG_POX_GROUDON_RESEARCH, PoxTournament_StoneInstitute
-	setflag FLAG_POX_GROUDON_RESEARCH
-	msgbox PoxTournament_Text_StoneOrb, MSGBOX_DEFAULT
+	checkitem ITEM_RED_ORB
+	goto_if_eq VAR_RESULT, TRUE, PoxTournament_StoneSail
+	call PoxTournament_StoneCountRegis
+	goto_if_unset FLAG_SYS_GAME_CLEAR, PoxTournament_StoneEarly
+	goto_if_eq VAR_0x8008, 3, PoxTournament_StoneResonance
+	goto_if_ne VAR_0x8008, 0, PoxTournament_StoneSome
+	getcaughtmon SPECIES_REGIROCK
+	goto_if_eq VAR_RESULT, FALSE, PoxTournament_StoneWait
+	getcaughtmon SPECIES_REGICE
+	goto_if_eq VAR_RESULT, FALSE, PoxTournament_StoneWait
+	getcaughtmon SPECIES_REGISTEEL
+	goto_if_eq VAR_RESULT, FALSE, PoxTournament_StoneWait
+	msgbox PoxTournament_Text_StoneBringAll, MSGBOX_DEFAULT
+	goto PoxTournament_End
+
+@ VAR_0x8008 = how many of the three are in the party. STR_VAR_1..3 say, for
+@ REGIROCK, REGICE and REGISTEEL in that order, whether each one is.
+PoxTournament_StoneCountRegis::
+	setvar VAR_0x8008, 0
+	bufferstring STR_VAR_1, PoxTournament_Text_StoneAbsent
+	bufferstring STR_VAR_2, PoxTournament_Text_StoneAbsent
+	bufferstring STR_VAR_3, PoxTournament_Text_StoneAbsent
+	checkspecies SPECIES_REGIROCK
+	call_if_eq VAR_RESULT, TRUE, PoxTournament_StoneHasRegirock
+	checkspecies SPECIES_REGICE
+	call_if_eq VAR_RESULT, TRUE, PoxTournament_StoneHasRegice
+	checkspecies SPECIES_REGISTEEL
+	call_if_eq VAR_RESULT, TRUE, PoxTournament_StoneHasRegisteel
+	return
+PoxTournament_StoneHasRegirock::
+	addvar VAR_0x8008, 1
+	bufferstring STR_VAR_1, PoxTournament_Text_StonePresent
+	return
+PoxTournament_StoneHasRegice::
+	addvar VAR_0x8008, 1
+	bufferstring STR_VAR_2, PoxTournament_Text_StonePresent
+	return
+PoxTournament_StoneHasRegisteel::
+	addvar VAR_0x8008, 1
+	bufferstring STR_VAR_3, PoxTournament_Text_StonePresent
+	return
+
+@ Before the Hall of Fame: the hint, or a word of caution if a Regi is here.
+PoxTournament_StoneEarly::
+	goto_if_eq VAR_0x8008, 0, PoxTournament_StoneWait
+	msgbox PoxTournament_Text_StoneEarly, MSGBOX_DEFAULT
 	goto PoxTournament_End
 PoxTournament_StoneWait::
 	msgbox PoxTournament_Text_Stone, MSGBOX_DEFAULT
 	goto PoxTournament_End
-PoxTournament_StoneInstitute::
-	msgbox PoxTournament_Text_StoneInstitute, MSGBOX_DEFAULT
+PoxTournament_StoneSome::
+	msgbox PoxTournament_Text_StoneSome, MSGBOX_DEFAULT
+	goto PoxTournament_End
+
+@ All three at once: the stone glows red (the orb effect, centred), the room
+@ shakes, and MR. STONE names it.
+PoxTournament_StoneResonance::
+	msgbox PoxTournament_Text_StoneExamine, MSGBOX_DEFAULT
+	closemessage
+	delay 20
+	playse SE_ORB
+	setvar VAR_RESULT, 2
+	special DoOrbEffect
+	waitstate
+	delay 60
+	special FadeOutOrbEffect
+	playse SE_M_EARTHQUAKE
+	setvar VAR_0x8004, 1
+	setvar VAR_0x8005, 1
+	setvar VAR_0x8006, 8
+	setvar VAR_0x8007, 5
+	special ShakeCamera
+	waitstate
+	waitse
+	msgbox PoxTournament_Text_StoneRevelation, MSGBOX_DEFAULT
+	giveitem ITEM_RED_ORB
+	goto_if_eq VAR_RESULT, FALSE, PoxTournament_End
+	msgbox PoxTournament_Text_StoneSendOff, MSGBOX_DEFAULT
 	goto PoxTournament_End
 PoxTournament_StoneSail::
 	msgbox PoxTournament_Text_StoneSail, MSGBOX_DEFAULT
@@ -600,47 +672,120 @@ PoxTournament_Text_Seal::
 	.string "Return when you are ready.$"
 
 PoxTournament_Text_Stone::
-	.string "MR. STONE: Ancient stones tell\n"
-	.string "stories that books have forgotten.\p"
-	.string "I am studying GROUDON. An orb\n"
-	.string "from its legend would help greatly.$"
+	.string "MR. STONE: My son STEVEN and I\n"
+	.string "have collected many unusual stones\l"
+	.string "over the years.\p"
+	.string "But there is one stone that has\n"
+	.string "always puzzled us.\p"
+	.string "It occasionally emits tremendous\n"
+	.string "amounts of energy, yet our\l"
+	.string "researchers cannot explain why.\p"
+	.string "The archaeologists at the RUINS OF\n"
+	.string "ALPH believe their recent\l"
+	.string "discoveries may hold the answer.\p"
+	.string "If you encounter the three\n"
+	.string "legendary guardians, I would very\l"
+	.string "much like to examine them.$"
 
-PoxTournament_Text_StoneOrb::
-	.string "MR. STONE: The RED ORB!\n"
-	.string "Remarkable!\p"
-	.string "These markings match our GROUDON\n"
-	.string "records: the one that raised the\l"
-	.string "land out of the sea.\p"
-	.string "And it is warm. Stones should not\n"
-	.string "be warm.\p"
-	.string "Take it to the WEATHER INSTITUTE\n"
-	.string "on ROUTE 119, east of ECRUTEAK.\l"
-	.string "They log every heat reading in the\l"
-	.string "region.$"
+PoxTournament_Text_StoneEarly::
+	.string "MR. STONE: Good gracious! The\n"
+	.string "crimson stone in my cabinet has\l"
+	.string "not sat still since you walked in.\p"
+	.string "Something in your party is calling\n"
+	.string "to it.\p"
+	.string "I dare not open that cabinet for\n"
+	.string "anyone less than a CHAMPION. Come\l"
+	.string "back when the POKéMON LEAGUE is\l"
+	.string "behind you.$"
 
-PoxTournament_Text_StoneInstitute::
-	.string "MR. STONE: The WEATHER INSTITUTE\n"
-	.string "on ROUTE 119, east of ECRUTEAK\l"
-	.string "CITY.\p"
-	.string "Show them the RED ORB before it\n"
-	.string "gets any warmer.$"
+PoxTournament_Text_StoneSome::
+	.string "MR. STONE: The crimson stone is\n"
+	.string "stirring! One moment, let me look\l"
+	.string "at your party.\p"
+	.string "REGIROCK: {STR_VAR_1}. REGICE:\n"
+	.string "{STR_VAR_2}. REGISTEEL: {STR_VAR_3}.\p"
+	.string "A flicker, and no more. I need to\n"
+	.string "examine all three guardians at the\l"
+	.string "same time.\p"
+	.string "Please bring REGIROCK, REGICE and\n"
+	.string "REGISTEEL here together, in your\l"
+	.string "party.$"
+
+PoxTournament_Text_StonePresent::
+	.string "here$"
+
+PoxTournament_Text_StoneAbsent::
+	.string "missing$"
+
+PoxTournament_Text_StoneBringAll::
+	.string "MR. STONE: You have caught all\n"
+	.string "three of the legendary guardians?\l"
+	.string "Splendid!\p"
+	.string "But I cannot examine a POKéDEX\n"
+	.string "entry. The stone only answers the\l"
+	.string "POKéMON themselves.\p"
+	.string "I need REGIROCK, REGICE and\n"
+	.string "REGISTEEL here in your party, all\l"
+	.string "three at once.$"
+
+PoxTournament_Text_StoneExamine::
+	.string "MR. STONE: REGIROCK, REGICE and\n"
+	.string "REGISTEEL, all three in one room!\p"
+	.string "Let me bring the crimson stone out\n"
+	.string "of its cabinet. Steady, now…$"
+
+PoxTournament_Text_StoneRevelation::
+	.string "MR. STONE: Extraordinary!\p"
+	.string "All three POKéMON are reacting to\n"
+	.string "the stone!\p"
+	.string "I've never seen anything like it!\p"
+	.string "Our instruments are detecting an\n"
+	.string "identical energy signature far\l"
+	.string "beyond the mainland.\p"
+	.string "It appears to originate from MT.\n"
+	.string "EMBER, on ONE ISLAND.\p"
+	.string "Ancient records describe a POKéMON\n"
+	.string "capable of raising entire\l"
+	.string "continents from the sea.\p"
+	.string "Its name was GROUDON.\p"
+	.string "I believe what we have here is the\n"
+	.string "legendary RED ORB!$"
+
+PoxTournament_Text_StoneSendOff::
+	.string "MR. STONE: I'll inform the ferry\n"
+	.string "captain in LAVENDER TOWN of our\l"
+	.string "discovery.\p"
+	.string "You've earned the trust of the\n"
+	.string "three ancient guardians.\p"
+	.string "I can think of no TRAINER better\n"
+	.string "suited to investigate this\l"
+	.string "phenomenon.\p"
+	.string "But be careful. Some forces of\n"
+	.string "nature are beyond even our\l"
+	.string "understanding.$"
 
 PoxTournament_Text_StoneSail::
-	.string "MR. STONE: So the INSTITUTE traced\n"
-	.string "the heat to MT. EMBER, on ONE\l"
-	.string "ISLAND.\p"
-	.string "The ferry at LAVENDER's pier sails\n"
-	.string "there for anyone carrying that\l"
-	.string "orb.\p"
-	.string "I would come along, but my knees\n"
-	.string "retired from fieldwork years ago.$"
+	.string "MR. STONE: The RED ORB answers MT.\n"
+	.string "EMBER, on ONE ISLAND.\p"
+	.string "The ferry captain at LAVENDER\n"
+	.string "TOWN's pier has my letter. He\l"
+	.string "sails there for anyone carrying\l"
+	.string "the orb.\p"
+	.string "The guardians have done their\n"
+	.string "part. They needn't make the\l"
+	.string "crossing with you.$"
 
 PoxTournament_Text_StoneCaught::
-	.string "MR. STONE: GROUDON, asleep in a\n"
-	.string "POKé BALL. My records will need a\l"
-	.string "new last page.\p"
-	.string "Do let the orb cool before you put\n"
-	.string "it on a shelf.$"
+	.string "MR. STONE: So the legend was true!\p"
+	.string "GROUDON really does exist!\p"
+	.string "To think that the stones we've\n"
+	.string "spent our lives studying could\l"
+	.string "reveal such an extraordinary\l"
+	.string "discovery…\p"
+	.string "Thank you, TRAINER.\p"
+	.string "You've helped us uncover a\n"
+	.string "remarkable chapter in the history\l"
+	.string "of our world.$"
 
 PoxTournament_Text_Ready2::
 	.string "MR. POKéMON: BLAINE's BADGE!\n"

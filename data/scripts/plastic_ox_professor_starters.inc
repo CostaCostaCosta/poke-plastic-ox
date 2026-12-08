@@ -23,6 +23,8 @@ PoxProf_Birch::
 	faceplayer
 	setvar VAR_0x8004, 2
 	call PoxProf_Talk
+	@ Postgame pointer at the SOUL DEW quest in OLDALE (plastic_ox_eon.inc).
+	call PoxEon_BirchHint
 	release
 	end
 

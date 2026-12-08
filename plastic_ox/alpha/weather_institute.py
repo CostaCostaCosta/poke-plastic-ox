@@ -17,8 +17,9 @@ arrival script and Winona already require, so nothing downstream changes.
 
 Postgame (plastic_ox/alpha/POSTGAME_LEGENDARIES.md): after the Hall of Fame the
 Director briefs the player on the FIVE ISLAND storm (FLAG_POX_PG_KYOGRE_QUEST)
-and authorises the two orb sailings (FLAG_POX_PG_FIVE_ISLAND_AUTH for the BLUE
-ORB, FLAG_POX_PG_ONE_ISLAND_AUTH for the RED ORB). File 005 foreshadows both.
+and authorises the BLUE ORB sailing (FLAG_POX_PG_FIVE_ISLAND_AUTH). The RED ORB
+is MR. STONE's business now (tournament/events.inc) and needs nothing from the
+Institute. File 005 foreshadows both legends.
 """
 from __future__ import annotations
 
@@ -159,21 +160,20 @@ string("Pox_Text_WI_DirectorMossdeep",
 
 # --------------------------------------------------------------------------
 # Postgame (plastic_ox/alpha/POSTGAME_LEGENDARIES.md): after the Hall of Fame
-# the Director is where both orb quests turn. One conversation handles
-# whatever is actionable, in either order:
+# the Director is where the BLUE ORB quest turns. One conversation handles
+# whatever is actionable:
 #   storm briefing            -> FLAG_POX_PG_KYOGRE_QUEST (the BLUE ORB appears in SEAFOAM)
 #   BLUE ORB in the BAG       -> FLAG_POX_PG_FIVE_ISLAND_AUTH (ferry lists FIVE ISLAND)
-#   RED ORB in the BAG        -> FLAG_POX_PG_ONE_ISLAND_AUTH  (ferry lists ONE ISLAND)
 # VAR_0x8008 counts what moved; when nothing did he reports where things stand.
+# (The RED ORB used to be authorised here too. It no longer is: MR. STONE
+# hands it over and the ferry asks for nothing else.)
 # --------------------------------------------------------------------------
 script("""
     Pox_WI_Director_Postgame::
     	setvar VAR_0x8008, 0
     	call Pox_WI_PG_Blue
-    	call Pox_WI_PG_Red
     	goto_if_ne VAR_0x8008, 0, Pox_WI_PG_Release
     	call Pox_WI_PG_BlueStatus
-    	call Pox_WI_PG_RedStatus
     Pox_WI_PG_Release::
     	release
     	end
@@ -194,13 +194,6 @@ script("""
     	setvar VAR_0x8008, 1
     	return
 
-    Pox_WI_PG_Red::
-    	goto_if_set FLAG_POX_PG_ONE_ISLAND_AUTH, Pox_WI_PG_Return
-    	checkitem ITEM_RED_ORB
-    	goto_if_eq VAR_RESULT, FALSE, Pox_WI_PG_Return
-    	msgbox Pox_Text_WI_PG_RedOrb, MSGBOX_DEFAULT
-    	setflag FLAG_POX_PG_ONE_ISLAND_AUTH
-    	setvar VAR_0x8008, 1
     Pox_WI_PG_Return::
     	return
 
@@ -218,18 +211,6 @@ script("""
     	return
     Pox_WI_PG_BlueDone::
     	msgbox Pox_Text_WI_PG_BlueDone, MSGBOX_DEFAULT
-    	return
-
-    Pox_WI_PG_RedStatus::
-    	goto_if_set FLAG_POX_PG_CAUGHT_GROUDON, Pox_WI_PG_RedDone
-    	goto_if_set FLAG_POX_PG_ONE_ISLAND_AUTH, Pox_WI_PG_RedSail
-    	msgbox Pox_Text_WI_PG_RedNone, MSGBOX_DEFAULT
-    	return
-    Pox_WI_PG_RedSail::
-    	msgbox Pox_Text_WI_PG_RedSail, MSGBOX_DEFAULT
-    	return
-    Pox_WI_PG_RedDone::
-    	msgbox Pox_Text_WI_PG_RedDone, MSGBOX_DEFAULT
     	return
     """)
 string("Pox_Text_WI_PG_Storm",
@@ -250,16 +231,6 @@ string("Pox_Text_WI_PG_BlueOrb",
        "as long as you carry the orb.|"
        "From its harbor, go north by sea, then east along the resort coast. The eye of the "
        "storm sits over a cave there.")
-string("Pox_Text_WI_PG_RedOrb",
-       "Is that a second orb? Keep it away from the barometer.|"
-       "The RED ORB. MR. STONE of DEVON wrote to us about one. He has chased a heat "
-       "reading for months.|"
-       "Every thermometer in this room just climbed. So did the ground under MT. EMBER, "
-       "far to the south. The orb and the mountain are answering each other.|"
-       "New vents, dry riverbeds, a volcano that should be asleep. Something under it is "
-       "waking.|"
-       "I've wired LAVENDER TOWN. The CAPTAIN at the pier will take you to ONE ISLAND for "
-       "as long as you carry the orb. Follow the heat up MT. EMBER.")
 string("Pox_Text_WI_PG_BluePending",
        "The storm has not moved. The BLUE ORB was last recorded in the SEAFOAM ISLANDS: "
        "lowest floor, on the ledge above the fast current.")
@@ -273,16 +244,6 @@ string("Pox_Text_WI_PG_BlueGone",
 string("Pox_Text_WI_PG_BlueDone",
        "The storm over FIVE ISLAND broke the hour you left that cave. Weeks of rain, gone "
        "from the chart in one afternoon.")
-string("Pox_Text_WI_PG_RedNone",
-       "One more reading I can't place: heat, far to the south, where nothing should be "
-       "warm. MR. STONE of DEVON is chasing the same thing.|"
-       "If an orb the colour of embers ever comes your way, bring it here.")
-string("Pox_Text_WI_PG_RedSail",
-       "MT. EMBER is still running hot. The CAPTAIN at LAVENDER's pier will take you to "
-       "ONE ISLAND while you carry the RED ORB.")
-string("Pox_Text_WI_PG_RedDone",
-       "MT. EMBER has gone quiet. The vents closed the day you came down. MR. STONE keeps "
-       "asking for your notes.")
 
 # --------------------------------------------------------------------------
 # 2F: Devon field researcher, trial 1.

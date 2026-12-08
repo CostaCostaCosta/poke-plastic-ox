@@ -6,7 +6,9 @@
 @                             were added as roamers (special PoxEon_ReleaseRoamers)
 @ FLAG_POX_CAUGHT_LATIAS/_LATIOS  set by the engine when a roamer battle ends
 @                             in a catch (src/battle_main.c)
-@ FLAG_POX_GOT_SOUL_DEW       MR. STONE (Devon 3F) handed over the SOUL DEW
+@ FLAG_POX_GOT_SOUL_DEW       the SOUL DEW was handed over: by the footprint
+@                             researcher in OLDALE TOWN, or by MR. STONE on a
+@                             save from before the quest moved (same flag)
 @
 @ A roamer that was knocked out goes inactive; PoxPostgame_Respawn (Hall of
 @ Fame) calls PoxEon_ReleaseRoamers, which re-adds any Eon that is neither
@@ -196,43 +198,87 @@ PoxEon_Movement_LatiosLeave:
 	step_end
 
 @ ---------------------------------------------------------------------------
-@ MR. STONE, Devon Corporation 3F (his office). Before the duo is released,
-@ and while the RED ORB / GROUDON errand is still open, he speaks for that
-@ quest exactly as before (PoxTournament_Stone).
-PoxEon_Stone::
-	goto_if_unset FLAG_POX_EON_DUO_RELEASED, PoxTournament_Stone
-	checkitem ITEM_RED_ORB
-	goto_if_eq VAR_RESULT, FALSE, PoxEon_StoneEon
-	goto_if_unset FLAG_POX_PG_CAUGHT_GROUDON, PoxTournament_Stone
-PoxEon_StoneEon:
-	lockall
-	faceplayer
-	goto_if_set FLAG_POX_GOT_SOUL_DEW, PoxEon_StoneAfter
-	getcaughtmon SPECIES_LATIAS
-	goto_if_eq VAR_RESULT, FALSE, PoxEon_StoneHint
-	getcaughtmon SPECIES_LATIOS
-	goto_if_eq VAR_RESULT, FALSE, PoxEon_StoneHint
-	msgbox PoxEon_Text_StoneReward, MSGBOX_DEFAULT
+@ OLDALE TOWN: the footprint researcher gives the SOUL DEW. Entered from his
+@ map script with the lock held, once the adventure has started. He needs the
+@ Hall of Fame and LATIAS and LATIOS both in the party at that moment
+@ (checkspecies reads the party, not the Pokedex); nothing is remembered from
+@ one visit to the next except the reward itself.
+PoxEon_Researcher::
+	goto_if_set FLAG_POX_GOT_SOUL_DEW, PoxEon_ResearcherAfter
+	goto_if_unset FLAG_SYS_GAME_CLEAR, PoxEon_ResearcherEarly
+	checkspecies SPECIES_LATIAS
+	copyvar VAR_0x8008, VAR_RESULT
+	checkspecies SPECIES_LATIOS
+	copyvar VAR_0x8009, VAR_RESULT
+	goto_if_eq VAR_0x8008, FALSE, PoxEon_ResearcherNoLatias
+	goto_if_eq VAR_0x8009, FALSE, PoxEon_ResearcherOnlyLatias
+	msgbox PoxEon_Text_ResearcherBoth, MSGBOX_DEFAULT
+	closemessage
+	playse SE_SHINY
+	fadescreen FADE_TO_WHITE
+	fadescreen FADE_FROM_WHITE
+	waitse
+	msgbox PoxEon_Text_ResearcherGlow, MSGBOX_DEFAULT
 	giveitem ITEM_SOUL_DEW
-	goto_if_eq VAR_RESULT, FALSE, PoxEon_StoneNoRoom
+	goto_if_eq VAR_RESULT, FALSE, PoxEon_ResearcherNoRoom
 	setflag FLAG_POX_GOT_SOUL_DEW
-	releaseall
+	msgbox PoxEon_Text_ResearcherSolved, MSGBOX_DEFAULT
+	release
 	end
 
-PoxEon_StoneNoRoom:
-	msgbox PoxEon_Text_StoneNoRoom, MSGBOX_DEFAULT
-	releaseall
+PoxEon_ResearcherNoLatias:
+	goto_if_eq VAR_0x8009, TRUE, PoxEon_ResearcherOnlyLatios
+	msgbox PoxEon_Text_ResearcherNeither, MSGBOX_DEFAULT
+	release
 	end
 
-PoxEon_StoneHint:
-	msgbox PoxEon_Text_StoneHint, MSGBOX_DEFAULT
-	releaseall
+PoxEon_ResearcherOnlyLatios:
+	msgbox PoxEon_Text_ResearcherOnlyBlue, MSGBOX_DEFAULT
+	release
 	end
 
-PoxEon_StoneAfter:
-	msgbox PoxEon_Text_StoneAfter, MSGBOX_DEFAULT
-	releaseall
+PoxEon_ResearcherOnlyLatias:
+	msgbox PoxEon_Text_ResearcherOnlyRed, MSGBOX_DEFAULT
+	release
 	end
+
+PoxEon_ResearcherNoRoom:
+	msgbox PoxEon_Text_ResearcherNoRoom, MSGBOX_DEFAULT
+	release
+	end
+
+PoxEon_ResearcherEarly:
+	msgbox PoxEon_Text_ResearcherEarly, MSGBOX_DEFAULT
+	release
+	end
+
+PoxEon_ResearcherAfter:
+	msgbox PoxEon_Text_ResearcherAfter, MSGBOX_DEFAULT
+	release
+	end
+
+@ Optional pointers at him, both silent once the SOUL DEW is given.
+@ PROF. BIRCH in FORTREE, after his own business (callable).
+PoxEon_BirchHint::
+	goto_if_unset FLAG_SYS_GAME_CLEAR, PoxEon_Return
+	goto_if_set FLAG_POX_GOT_SOUL_DEW, PoxEon_Return
+	getcaughtmon SPECIES_LATIAS
+	goto_if_eq VAR_RESULT, FALSE, PoxEon_BirchRumor
+	getcaughtmon SPECIES_LATIOS
+	goto_if_eq VAR_RESULT, FALSE, PoxEon_BirchRumor
+	msgbox PoxEon_Text_BirchBoth, MSGBOX_DEFAULT
+	return
+PoxEon_BirchRumor:
+	msgbox PoxEon_Text_BirchRumor, MSGBOX_DEFAULT
+	return
+
+@ The girl across the square in OLDALE. VAR_RESULT is TRUE while she has news.
+PoxEon_NeighborHasNews::
+	setvar VAR_RESULT, FALSE
+	goto_if_unset FLAG_SYS_GAME_CLEAR, PoxEon_Return
+	goto_if_set FLAG_POX_GOT_SOUL_DEW, PoxEon_Return
+	setvar VAR_RESULT, TRUE
+	return
 
 PoxEon_Text_Clair1:
 	.string "CLAIR: So you've met the dragon\n"
@@ -254,50 +300,122 @@ PoxEon_Text_Clair2:
 	.string "I'd only ever heard the stories!$"
 
 PoxEon_Text_Elder2:
-	.string "ELDER: The EON POKéMON…\n"
-	.string "Perhaps RAYQUAZA drew them here.\p"
+	.string "ELDER: The EON POKéMON… Perhaps\n"
+	.string "RAYQUAZA drew them here.\p"
 	.string "They will roam the whole region\n"
 	.string "now. Whoever hopes to find them\l"
 	.string "will need patience.\p"
-	.string "MR. STONE of the DEVON\n"
-	.string "CORPORATION has studied relics\l"
-	.string "tied to legendary POKéMON.\p"
-	.string "His office is in RUSTBORO.\n"
-	.string "He may know more about these two.$"
+	.string "I hear a researcher down in OLDALE\n"
+	.string "TOWN has spent years chasing two\l"
+	.string "POKéMON that nobody else can see.\p"
+	.string "He may know more about these two\n"
+	.string "than he realizes.$"
 
-PoxEon_Text_StoneHint:
-	.string "MR. STONE: Ah, the EON POKéMON!\n"
-	.string "I've spent years studying relics\l"
-	.string "tied to those two.\p"
-	.string "DEVON recovered a rather unusual\n"
-	.string "gemstone some time ago. I believe\l"
-	.string "it shares a link with LATIAS and\l"
-	.string "LATIOS.\p"
-	.string "If you manage to catch both of\n"
-	.string "them, I'd very much like to hear\l"
-	.string "about it.$"
+PoxEon_Text_ResearcherEarly:
+	.string "I've been investigating reports of\n"
+	.string "two mysterious POKéMON.\p"
+	.string "Apparently, they can become\n"
+	.string "invisible!\p"
+	.string "How am I supposed to study POKéMON\n"
+	.string "I can't even see?\p"
+	.string "At least they can't leave\n"
+	.string "misleading footprints!$"
 
-PoxEon_Text_StoneReward:
-	.string "MR. STONE: Remarkable! You caught\n"
-	.string "both LATIAS and LATIOS!\p"
-	.string "The gemstone I mentioned is called\n"
-	.string "the SOUL DEW. Legend says it holds\l"
-	.string "the crystallized spirit of an EON\l"
-	.string "POKéMON.\p"
-	.string "Entrusted to LATIAS or LATIOS, it\n"
-	.string "draws out extraordinary power.\p"
-	.string "I think you've proven yourself its\n"
-	.string "rightful keeper. Please, take it.$"
+PoxEon_Text_ResearcherNeither:
+	.string "I've made an incredible discovery!\p"
+	.string "While investigating sightings of\n"
+	.string "two mysterious flying POKéMON, I\l"
+	.string "found this unusual gemstone.\p"
+	.string "Sometimes it seems to glow for no\n"
+	.string "apparent reason.\p"
+	.string "I believe it may be connected to\n"
+	.string "those two POKéMON.\p"
+	.string "One is red, and the other is blue.\p"
+	.string "If you ever catch them, please\n"
+	.string "bring them here.\p"
+	.string "I need to see both the red and\n"
+	.string "blue ones to test my theory!$"
 
-PoxEon_Text_StoneNoRoom:
-	.string "MR. STONE: No room in your BAG?\n"
-	.string "I'll keep it in the safe here.\l"
-	.string "Come back for it anytime.$"
+PoxEon_Text_ResearcherOnlyBlue:
+	.string "That's it! The blue one!\p"
+	.string "Look! My gemstone is reacting to\n"
+	.string "your POKéMON!\p"
+	.string "But something is still missing…\p"
+	.string "I need to see the red one as well.\p"
+	.string "Please bring them both here\n"
+	.string "together!$"
 
-PoxEon_Text_StoneAfter:
-	.string "MR. STONE: The bond between a\n"
-	.string "TRAINER and their POKéMON is\l"
-	.string "something even our finest\l"
-	.string "scientists can't fully explain.\p"
-	.string "Take good care of LATIAS and\n"
-	.string "LATIOS.$"
+PoxEon_Text_ResearcherOnlyRed:
+	.string "That's it! The red one!\p"
+	.string "Look! My gemstone is reacting to\n"
+	.string "your POKéMON!\p"
+	.string "But something is still missing…\p"
+	.string "I need to see the blue one as\n"
+	.string "well.\p"
+	.string "Please bring them both here\n"
+	.string "together!$"
+
+PoxEon_Text_ResearcherBoth:
+	.string "The red one AND the blue one!\p"
+	.string "They're both right here in front\n"
+	.string "of me!\p"
+	.string "Wait! Look at the gemstone!$"
+
+PoxEon_Text_ResearcherGlow:
+	.string "It's glowing!\p"
+	.string "I knew it! There really is a\n"
+	.string "connection!\p"
+	.string "I've read about a mysterious\n"
+	.string "gemstone called SOUL DEW that\l"
+	.string "possesses a special power when\l"
+	.string "held by these POKéMON.\p"
+	.string "These must be LATIOS and LATIAS!\p"
+	.string "Here, TRAINER. I'd like you to\n"
+	.string "have it.$"
+
+PoxEon_Text_ResearcherNoRoom:
+	.string "Oh! Your BAG can't fit another\n"
+	.string "thing.\p"
+	.string "I'll keep the gemstone with my\n"
+	.string "sketches. Make some room and come\l"
+	.string "straight back!$"
+
+PoxEon_Text_ResearcherSolved:
+	.string "I've finally solved a real POKéMON\n"
+	.string "mystery!\p"
+	.string "PROFESSOR BIRCH is never going to\n"
+	.string "believe this!$"
+
+PoxEon_Text_ResearcherAfter:
+	.string "To think that my research began\n"
+	.string "with a set of footprints…\p"
+	.string "And now I've studied two of the\n"
+	.string "rarest POKéMON in the world!\p"
+	.string "Thank you for helping me make such\n"
+	.string "an incredible discovery!$"
+
+PoxEon_Text_BirchRumor:
+	.string "BIRCH: A researcher in OLDALE TOWN\n"
+	.string "has been studying LATIOS and\l"
+	.string "LATIAS.\p"
+	.string "He's discovered an unusual\n"
+	.string "gemstone that may be connected to\l"
+	.string "them.\p"
+	.string "If you manage to catch both\n"
+	.string "POKéMON, you should pay him a\l"
+	.string "visit.$"
+
+PoxEon_Text_BirchBoth:
+	.string "BIRCH: You've caught both LATIOS\n"
+	.string "and LATIAS?\p"
+	.string "That researcher in OLDALE TOWN\n"
+	.string "will be delighted!\p"
+	.string "You should take both of them to\n"
+	.string "see him.$"
+
+PoxEon_Text_OldaleGirl:
+	.string "That researcher has been awfully\n"
+	.string "excited lately.\p"
+	.string "He says he's finally discovered\n"
+	.string "something extraordinary!\p"
+	.string "You should go speak with him.$"

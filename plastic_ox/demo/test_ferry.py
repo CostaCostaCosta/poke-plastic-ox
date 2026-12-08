@@ -306,7 +306,9 @@ def legacy_save():
     assert bag(g, SS_TICKET) == 1 and bag(g, LEGACY_INVITE) == 0
     slots, capacity = key_slots(g)
     assert LEGACY_INVITE not in [g.u16(slots + 4 * i) for i in range(capacity)]
-    assert g.var(version) == 3, g.var(version)
+    # The migration runs to the current version (overworld.c), whatever that is by now.
+    latest = int(re.search(r'#define POX_SAVE_MIGRATION_VERSION (\d+)', (ROOT / 'src/overworld.c').read_text())[1])
+    assert g.var(version) == latest >= 3, g.var(version)
     g.test_water = False
     walk_to(g, *ARRIVAL)
     texts = talk(g, K.KEY_DOWN, no_at='Where are you bound')

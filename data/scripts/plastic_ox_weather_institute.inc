@@ -76,10 +76,8 @@ Pox_Text_WI_DirectorMossdeep::
 Pox_WI_Director_Postgame::
 	setvar VAR_0x8008, 0
 	call Pox_WI_PG_Blue
-	call Pox_WI_PG_Red
 	goto_if_ne VAR_0x8008, 0, Pox_WI_PG_Release
 	call Pox_WI_PG_BlueStatus
-	call Pox_WI_PG_RedStatus
 Pox_WI_PG_Release::
 	release
 	end
@@ -100,13 +98,6 @@ Pox_WI_PG_Brief::
 	setvar VAR_0x8008, 1
 	return
 
-Pox_WI_PG_Red::
-	goto_if_set FLAG_POX_PG_ONE_ISLAND_AUTH, Pox_WI_PG_Return
-	checkitem ITEM_RED_ORB
-	goto_if_eq VAR_RESULT, FALSE, Pox_WI_PG_Return
-	msgbox Pox_Text_WI_PG_RedOrb, MSGBOX_DEFAULT
-	setflag FLAG_POX_PG_ONE_ISLAND_AUTH
-	setvar VAR_0x8008, 1
 Pox_WI_PG_Return::
 	return
 
@@ -126,26 +117,11 @@ Pox_WI_PG_BlueDone::
 	msgbox Pox_Text_WI_PG_BlueDone, MSGBOX_DEFAULT
 	return
 
-Pox_WI_PG_RedStatus::
-	goto_if_set FLAG_POX_PG_CAUGHT_GROUDON, Pox_WI_PG_RedDone
-	goto_if_set FLAG_POX_PG_ONE_ISLAND_AUTH, Pox_WI_PG_RedSail
-	msgbox Pox_Text_WI_PG_RedNone, MSGBOX_DEFAULT
-	return
-Pox_WI_PG_RedSail::
-	msgbox Pox_Text_WI_PG_RedSail, MSGBOX_DEFAULT
-	return
-Pox_WI_PG_RedDone::
-	msgbox Pox_Text_WI_PG_RedDone, MSGBOX_DEFAULT
-	return
-
 Pox_Text_WI_PG_Storm::
 	.string "You hold the LEAGUE title now.\nGood. This needs someone the\lpier will listen to.\pA storm has sat over one small\nisland for nineteen days. It\ldoes not drift and it does not\lweaken. Our model says it cannot\lexist.\pThe old logbooks describe\nweather like it. They blame a\lPOKéMON of the deep sea, and\lthey name what stirs it: the\lBLUE ORB.\pThe last record puts that orb in\nthe SEAFOAM ISLANDS: lowest\lfloor, on the ledge above the\lfast current. Nobody on my staff\lcan get down there.\pBring it to me. I want to see\nwhat it does to our instruments.$"
 
 Pox_Text_WI_PG_BlueOrb::
 	.string "That's it. The BLUE ORB. Hold it\nnear the barometer.\pThere. The needle fell, and the\nstorm on our chart pulsed with\lit. The orb is answering that\lstorm.\pThe island under it is FIVE\nISLAND. Whatever sleeps beneath\lit has started to wake.\pI've wired LAVENDER TOWN. The\nCAPTAIN at the pier will take\lyou to FIVE ISLAND for as long\las you carry the orb.\pFrom its harbor, go north by\nsea, then east along the resort\lcoast. The eye of the storm sits\lover a cave there.$"
-
-Pox_Text_WI_PG_RedOrb::
-	.string "Is that a second orb? Keep it\naway from the barometer.\pThe RED ORB. MR. STONE of DEVON\nwrote to us about one. He has\lchased a heat reading for\lmonths.\pEvery thermometer in this room\njust climbed. So did the ground\lunder MT. EMBER, far to the\lsouth. The orb and the mountain\lare answering each other.\pNew vents, dry riverbeds, a\nvolcano that should be asleep.\lSomething under it is waking.\pI've wired LAVENDER TOWN. The\nCAPTAIN at the pier will take\lyou to ONE ISLAND for as long as\lyou carry the orb. Follow the\lheat up MT. EMBER.$"
 
 Pox_Text_WI_PG_BluePending::
 	.string "The storm has not moved. The\nBLUE ORB was last recorded in\lthe SEAFOAM ISLANDS: lowest\lfloor, on the ledge above the\lfast current.$"
@@ -158,15 +134,6 @@ Pox_Text_WI_PG_BlueGone::
 
 Pox_Text_WI_PG_BlueDone::
 	.string "The storm over FIVE ISLAND broke\nthe hour you left that cave.\lWeeks of rain, gone from the\lchart in one afternoon.$"
-
-Pox_Text_WI_PG_RedNone::
-	.string "One more reading I can't place:\nheat, far to the south, where\lnothing should be warm. MR.\lSTONE of DEVON is chasing the\lsame thing.\pIf an orb the colour of embers\never comes your way, bring it\lhere.$"
-
-Pox_Text_WI_PG_RedSail::
-	.string "MT. EMBER is still running hot.\nThe CAPTAIN at LAVENDER's pier\lwill take you to ONE ISLAND\lwhile you carry the RED ORB.$"
-
-Pox_Text_WI_PG_RedDone::
-	.string "MT. EMBER has gone quiet. The\nvents closed the day you came\ldown. MR. STONE keeps asking for\lyour notes.$"
 
 Pox_WI_Devon::
 	goto_if_unset FLAG_POX_TRIGGERS_ENABLED, Pox_End
