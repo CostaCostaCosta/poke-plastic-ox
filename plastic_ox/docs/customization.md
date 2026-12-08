@@ -154,7 +154,7 @@ locked outfit; save + reset; and migration of a pre-outfit save for both genders
 | Emerald Gift (voloved) | `DECOR_MAX_SECRET_BASE` 16 -> 36, paid for by cutting record-mixed bases 20 -> 16. | Phase 3 model for capacity. Plastic Ox has no record mixing, so the other 19 base slots can fund it. |
 | Epsilon Emerald | No public source found. | Design reference only: ranks, Secret Pals, functional furniture. |
 | Unbound, Crystal Clear | Closed or different engine. | Design references for distribution and customisation shops. |
-| Team Aqua's Asset Repo | Not audited yet. | Check before Phase 2 for trainer-class sets with bike and surf frames. |
+| Team Aqua's Asset Repo | Audited by file listing. Complete playable sets exist only for restyled Brendan/May. Trainer classes (hyo, spilledpizza, Galaxeeh) are walking sheets only. **Coffee Cup's kit** (`Trainer Back Sprites/Coffee Cup`) is a paper-doll set: 8 base bodies, hair, hats, tops, bottoms, bags, for overworld walk/run/bike and trainer front/back pics; no surf, fishing or field-move frames. Its thread (pokecommunity t=421381) could not be fetched, so its terms are unread. | Candidate base for a piece-based wardrobe in Phase 2. |
 
 ### 3. Compatibility
 
@@ -264,8 +264,9 @@ battle.
 
 ### 12. Open decisions and blockers
 
-1. **Art for non-protagonist outfits** (section 5). Commission, find in the community
-   repos with clear terms, or cut the reward table down to what has complete sets.
+1. **Art for non-protagonist outfits** (section 5). A search of the community repos found
+   no complete trainer-class set. Options: draw or generate the missing frames, switch to
+   a piece-based wardrobe on Coffee Cup's kit, or cut the reward table down.
 2. **Outfit names.** The starters have descriptive names rather than character names,
    because RED and others are people in the story. Easy to change in the registry.
 3. **Redistribution terms** of the Ethan/Kris sprites (see `plastic_ox/CREDITS.md`).
