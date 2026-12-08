@@ -43,7 +43,7 @@ SPEC_FISHING = {
     "MAP_OLDALE_TOWN": ("gPoxOldaleTown", (3, 5), [
         ("old", [("Magikarp", 70), ("Wooper", 30)]),
         ("good", [("Wooper", 60), ("Barboach", 20), ("Corphish", 20)]),
-        ("super", [("Crawdaunt", 40), ("Whiscash", 40), ("Octillery", 15), ("Wailord", 4), ("Politoed", 1)]),
+        ("super", [("Crawdaunt", 40), ("Whiscash", 40), ("Octillery", 15), ("Wailmer", 4), ("Politoed", 1)]),
     ]),
     "MAP_ROUTE103": ("gPoxRoute103", (3, 6), [
         ("old", [("Magikarp", 70), ("Tentacool", 30)]),

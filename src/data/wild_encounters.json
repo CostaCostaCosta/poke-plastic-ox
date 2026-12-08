@@ -11670,28 +11670,28 @@
                 "species": "SPECIES_KRABBY"
               },
               {
-                "min_level": 2,
-                "max_level": 5,
+                "min_level": 30,
+                "max_level": 35,
                 "species": "SPECIES_KINGLER"
               },
               {
-                "min_level": 2,
-                "max_level": 5,
+                "min_level": 33,
+                "max_level": 35,
                 "species": "SPECIES_SEAKING"
               },
               {
-                "min_level": 2,
-                "max_level": 5,
+                "min_level": 30,
+                "max_level": 35,
                 "species": "SPECIES_POLIWHIRL"
               },
               {
-                "min_level": 2,
-                "max_level": 5,
+                "min_level": 32,
+                "max_level": 35,
                 "species": "SPECIES_SEADRA"
               },
               {
-                "min_level": 2,
-                "max_level": 5,
+                "min_level": 30,
+                "max_level": 35,
                 "species": "SPECIES_CORSOLA"
               }
             ]
@@ -11782,28 +11782,28 @@
                 "species": "SPECIES_CORPHISH"
               },
               {
-                "min_level": 3,
-                "max_level": 5,
+                "min_level": 30,
+                "max_level": 35,
                 "species": "SPECIES_CRAWDAUNT"
               },
               {
-                "min_level": 3,
-                "max_level": 5,
+                "min_level": 30,
+                "max_level": 35,
                 "species": "SPECIES_WHISCASH"
               },
               {
-                "min_level": 3,
-                "max_level": 5,
+                "min_level": 30,
+                "max_level": 35,
                 "species": "SPECIES_OCTILLERY"
               },
               {
-                "min_level": 3,
-                "max_level": 5,
-                "species": "SPECIES_WAILORD"
+                "min_level": 30,
+                "max_level": 35,
+                "species": "SPECIES_WAILMER"
               },
               {
-                "min_level": 3,
-                "max_level": 5,
+                "min_level": 30,
+                "max_level": 35,
                 "species": "SPECIES_POLITOED"
               }
             ]
@@ -12692,28 +12692,28 @@
                 "species": "SPECIES_SHELLDER"
               },
               {
-                "min_level": 4,
-                "max_level": 6,
+                "min_level": 30,
+                "max_level": 35,
                 "species": "SPECIES_SLOWPOKE"
               },
               {
-                "min_level": 4,
-                "max_level": 6,
+                "min_level": 34,
+                "max_level": 36,
                 "species": "SPECIES_DEWGONG"
               },
               {
-                "min_level": 4,
-                "max_level": 6,
+                "min_level": 32,
+                "max_level": 35,
                 "species": "SPECIES_SEADRA"
               },
               {
-                "min_level": 4,
-                "max_level": 6,
+                "min_level": 30,
+                "max_level": 35,
                 "species": "SPECIES_OCTILLERY"
               },
               {
-                "min_level": 4,
-                "max_level": 6,
+                "min_level": 30,
+                "max_level": 35,
                 "species": "SPECIES_CORSOLA"
               }
             ]
@@ -13876,28 +13876,28 @@
                 "species": "SPECIES_CORPHISH"
               },
               {
-                "min_level": 6,
-                "max_level": 8,
+                "min_level": 30,
+                "max_level": 35,
                 "species": "SPECIES_POLIWHIRL"
               },
               {
-                "min_level": 6,
-                "max_level": 8,
+                "min_level": 30,
+                "max_level": 35,
                 "species": "SPECIES_WHISCASH"
               },
               {
-                "min_level": 6,
-                "max_level": 8,
+                "min_level": 30,
+                "max_level": 35,
                 "species": "SPECIES_CRAWDAUNT"
               },
               {
-                "min_level": 6,
-                "max_level": 8,
+                "min_level": 30,
+                "max_level": 35,
                 "species": "SPECIES_AZUMARILL"
               },
               {
-                "min_level": 6,
-                "max_level": 8,
+                "min_level": 30,
+                "max_level": 35,
                 "species": "SPECIES_POLITOED"
               }
             ]
@@ -14000,28 +14000,28 @@
                 "species": "SPECIES_CORPHISH"
               },
               {
-                "min_level": 6,
-                "max_level": 8,
+                "min_level": 30,
+                "max_level": 35,
                 "species": "SPECIES_POLIWHIRL"
               },
               {
-                "min_level": 6,
-                "max_level": 8,
+                "min_level": 30,
+                "max_level": 35,
                 "species": "SPECIES_WHISCASH"
               },
               {
-                "min_level": 6,
-                "max_level": 8,
+                "min_level": 30,
+                "max_level": 35,
                 "species": "SPECIES_CRAWDAUNT"
               },
               {
-                "min_level": 6,
-                "max_level": 8,
+                "min_level": 30,
+                "max_level": 35,
                 "species": "SPECIES_AZUMARILL"
               },
               {
-                "min_level": 6,
-                "max_level": 8,
+                "min_level": 30,
+                "max_level": 35,
                 "species": "SPECIES_POLITOED"
               }
             ]
@@ -14124,28 +14124,28 @@
                 "species": "SPECIES_CORPHISH"
               },
               {
-                "min_level": 6,
-                "max_level": 8,
+                "min_level": 30,
+                "max_level": 35,
                 "species": "SPECIES_POLIWHIRL"
               },
               {
-                "min_level": 6,
-                "max_level": 8,
+                "min_level": 30,
+                "max_level": 35,
                 "species": "SPECIES_WHISCASH"
               },
               {
-                "min_level": 6,
-                "max_level": 8,
+                "min_level": 30,
+                "max_level": 35,
                 "species": "SPECIES_CRAWDAUNT"
               },
               {
-                "min_level": 6,
-                "max_level": 8,
+                "min_level": 30,
+                "max_level": 35,
                 "species": "SPECIES_AZUMARILL"
               },
               {
-                "min_level": 6,
-                "max_level": 8,
+                "min_level": 30,
+                "max_level": 35,
                 "species": "SPECIES_POLITOED"
               }
             ]
@@ -14390,28 +14390,28 @@
                 "species": "SPECIES_STARYU"
               },
               {
-                "min_level": 8,
-                "max_level": 11,
+                "min_level": 30,
+                "max_level": 35,
                 "species": "SPECIES_POLIWHIRL"
               },
               {
-                "min_level": 8,
-                "max_level": 11,
+                "min_level": 33,
+                "max_level": 35,
                 "species": "SPECIES_SEAKING"
               },
               {
-                "min_level": 8,
-                "max_level": 11,
+                "min_level": 30,
+                "max_level": 35,
                 "species": "SPECIES_KINGLER"
               },
               {
-                "min_level": 8,
-                "max_level": 11,
+                "min_level": 30,
+                "max_level": 35,
                 "species": "SPECIES_AZUMARILL"
               },
               {
-                "min_level": 8,
-                "max_level": 11,
+                "min_level": 30,
+                "max_level": 35,
                 "species": "SPECIES_POLITOED"
               }
             ]
