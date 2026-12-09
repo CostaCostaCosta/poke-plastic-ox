@@ -183,7 +183,7 @@ PoxPgMew_Text_GuardOpen::
 	.string "We've received word from DR. FUJI.\nYou're free to enter, CHAMPION.\pAlthough, you're not the first\nTRAINER to venture inside. A young\lman wearing a red cap entered\lrecently. He hardly said a word.\pBe careful in there.$"
 
 PoxPgMew_Text_Blaine1::
-	.string "BLAINE: Hah! CHAMPION! I was\nhoping you would come by.\pMany years ago, this mansion was\nhome to a remarkable research\lproject. An old friend and I\lstudied a POKéMON said to hold the\lsecrets of all POKéMON life.$"
+	.string "BLAINE: Hah! {PLAYER}! I was\nhoping you would come by.\pMany years ago, this mansion was\nhome to a remarkable research\lproject. An old friend and I\lstudied a POKéMON said to hold the\lsecrets of all POKéMON life.$"
 
 PoxPgMew_Text_Blaine2::
 	.string "With GIOVANNI's money behind us,\nwe tried to create the world's\lstrongest POKéMON.\pOur ambition got the better of us.\nYou can see what remains of our\lwork.$"
@@ -231,10 +231,10 @@ PoxPgMew_Text_FujiChallenge1::
 	.string "In my younger days, I traveled\nwith some extraordinary POKéMON.\lTogether, we visited places few\lpeople have ever seen.\pThough I abandoned my research, my\ncompanions never abandoned me.$"
 
 PoxPgMew_Text_FujiChallenge2::
-	.string "There is one last thing I must ask\nof you. I would like to battle\lalongside them one last time.\pShow me what you and your POKéMON\nhave learned on your journey,\lCHAMPION.$"
+	.string "There is one last thing I must ask\nof you. I would like to battle\lalongside them one last time.\pShow me what you and your POKéMON\nhave learned on your journey,\l{PLAYER}.$"
 
 PoxPgMew_Text_FujiRematch::
-	.string "FUJI: You came back. I am glad of\nit.\pMy companions are rested, and I\nhope yours are too. Once more,\lthen, CHAMPION.$"
+	.string "FUJI: You came back. I am glad of\nit.\pMy companions are rested, and I\nhope yours are too. Once more,\lthen, {PLAYER}.$"
 
 PoxPgMew_Text_FujiDefeat::
 	.string "Wonderful. Truly wonderful.$"
@@ -249,7 +249,7 @@ PoxPgMew_Text_FujiAfter3::
 	.string "If you encounter MEWTWO, please\nremember… it never asked to be\lcreated.$"
 
 PoxPgMew_Text_FujiHome::
-	.string "FUJI: It was good to see that\nisland again.\pFor many years, I thought of it as\na place where I had left my past\lbehind. Now, I think of it as a\lplace where I finally made peace\lwith it.\pThe LEAGUE has been informed that\nyou may enter CERULEAN CAVE. Thank\lyou, CHAMPION.$"
+	.string "FUJI: It was good to see that\nisland again.\pFor many years, I thought of it as\na place where I had left my past\lbehind. Now, I think of it as a\lplace where I finally made peace\lwith it.\pThe LEAGUE has been informed that\nyou may enter CERULEAN CAVE. Thank\lyou, {PLAYER}.$"
 
 PoxPgMew_Text_FujiMew::
 	.string "FUJI: Ah… my old friend. After all\nthese years, you haven't changed\lat all.\pI'm glad you've found someone to\nshare your adventures with. Take\lgood care of one another.$"
