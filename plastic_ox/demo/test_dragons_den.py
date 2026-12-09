@@ -301,6 +301,7 @@ def emulator_checks() -> None:
     back_on_the_map()
     assert at(g, CAVERN) and not g.flag("FLAG_POX_CAUGHT_RAYQUAZA")
     assert not g.flag("FLAG_POX_RAYQUAZA_RESOLVED"), "fleeing must not arm the Eon duo scene"
+    assert g.flag("FLAG_TEMP_2") and g.flag("FLAG_TEMP_3"), "the Eon flyby must not play after fleeing"
     print(f"  ok  RAYQUAZA Lv.70 against a Lv.{top} party, ordinary legendary battle; fleeing keeps it on the plaza")
 
     # 5. Return visit: no second scene, RAYQUAZA waiting; Lv.80 party -> Lv.80; catch it.
@@ -331,7 +332,21 @@ def emulator_checks() -> None:
         g.tap(K.KEY_B, hold=1, wait=6)
     assert g.flag("FLAG_POX_CAUGHT_RAYQUAZA"), ("not caught", g.u8(g.syms["gBattleOutcome"]))
     assert g.flag("FLAG_POX_RAYQUAZA_RESOLVED"), "a catch arms the Eon duo scene"
+    # The Eon flyby: LATIAS and LATIOS sweep in, circle and race out (B only).
+    seen, frames = [], 0
+    for frames in range(0, 3000, 5):
+        if in_overworld(g) and g.u8(g.syms["sGlobalScriptContextStatus"]) == 2:
+            break
+        t = g.text()
+        if t and (not seen or seen[-1] != t):
+            seen.append(t)
+        if frames % 30 == 0:
+            shot(g, f"dragons_den_flyby_{frames // 30:02d}")
+        g.tap(K.KEY_B, hold=1, wait=4)
     back_on_the_map()
+    assert any("one red and one blue" in t for t in seen), seen
+    assert g.flag("FLAG_TEMP_2") and g.flag("FLAG_TEMP_3"), "a Lati was left on the plaza"
+    print(f"  ok  after the catch LATIAS and LATIOS fly in, circle and leave ({frames} frames)")
     storage = g.u32(g.syms["gPokemonStoragePtr"])
     box = [g.box_species(storage + 4 + slot * 80) for slot in range(30) if g.u8(storage + 4 + slot * 80 + 19) & 7 == 2]
     assert rayquaza in box, box

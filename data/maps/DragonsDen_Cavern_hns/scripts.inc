@@ -6,10 +6,15 @@ DragonsDen_Cavern_hns_MapScripts::
 @ Post-game Dragon's Den: RAYQUAZA on the shrine plaza.
 @ FLAG_POX_DEN_RAYQUAZA_ARRIVED  the arrival scene has played (it plays once)
 @ FLAG_POX_CAUGHT_RAYQUAZA       caught; it never returns
+@ LATIAS and LATIOS (FLAG_TEMP_2/3) exist only for the flyby after a catch
+@ or a knockout (PoxDragonsDen_EonFlyby); they head out to Blackthorn,
+@ where the den-door scene (plastic_ox_eon.inc) releases them as roamers.
 @ The object is hidden by FLAG_TEMP_1, which this script sets on every entry
 @ until RAYQUAZA has arrived and again once it is caught. VAR_TEMP_1 disarms
 @ the three plaza triggers once the scene has played.
 PoxDragonsDen_OnTransition:
+	setflag FLAG_TEMP_2
+	setflag FLAG_TEMP_3
 	call_if_unset FLAG_POX_DEN_RAYQUAZA_ARRIVED, PoxDragonsDen_HideRayquaza
 	call_if_set FLAG_POX_CAUGHT_RAYQUAZA, PoxDragonsDen_HideRayquaza
 	call_if_set FLAG_POX_DEN_RAYQUAZA_ARRIVED, PoxDragonsDen_DisarmArrival
@@ -164,6 +169,8 @@ PoxDragonsDen_RayquazaFainted:
 	applymovement LOCALID_DRAGONS_DEN_RAYQUAZA, PoxDragonsDen_Movement_RayquazaCoil
 	waitmovement 0
 	msgbox PoxDragonsDen_Text_RayquazaUnbowed, MSGBOX_DEFAULT
+	closemessage
+	call PoxDragonsDen_EonFlyby
 	releaseall
 	end
 
@@ -176,8 +183,96 @@ PoxDragonsDen_RayquazaCaught:
 	special DrawWholeMapView
 	fadescreenswapbuffers FADE_FROM_BLACK
 	msgbox PoxDragonsDen_Text_DenQuiet, MSGBOX_DEFAULT
+	closemessage
+	call PoxDragonsDen_EonFlyby
 	releaseall
 	end
+
+@ After the battle: LATIAS sweeps in from the west, LATIOS from the east.
+@ They cry, circle each other above the plaza and race up the cavern
+@ toward the exit. Scripted moves ignore collision. They are only seen
+@ here; the Pokedex marks them at Blackthorn.
+PoxDragonsDen_EonFlyby:
+	delay 30
+	playse SE_M_FLY
+	clearflag FLAG_TEMP_2
+	clearflag FLAG_TEMP_3
+	addobject LOCALID_DRAGONS_DEN_LATIAS
+	addobject LOCALID_DRAGONS_DEN_LATIOS
+	applymovement LOCALID_DRAGONS_DEN_LATIAS, PoxDragonsDen_Movement_LatiasArrive
+	applymovement LOCALID_DRAGONS_DEN_LATIOS, PoxDragonsDen_Movement_LatiosArrive
+	waitmovement LOCALID_DRAGONS_DEN_LATIAS
+	waitmovement LOCALID_DRAGONS_DEN_LATIOS
+	waitse
+	applymovement LOCALID_PLAYER, Common_Movement_ExclamationMark
+	waitmovement 0
+	playmoncry SPECIES_LATIAS, CRY_MODE_ENCOUNTER
+	waitmoncry
+	playmoncry SPECIES_LATIOS, CRY_MODE_ENCOUNTER
+	waitmoncry
+	applymovement LOCALID_DRAGONS_DEN_LATIAS, PoxDragonsDen_Movement_LatiasCircle
+	applymovement LOCALID_DRAGONS_DEN_LATIOS, PoxDragonsDen_Movement_LatiosCircle
+	waitmovement LOCALID_DRAGONS_DEN_LATIAS
+	waitmovement LOCALID_DRAGONS_DEN_LATIOS
+	playse SE_M_FLY
+	applymovement LOCALID_DRAGONS_DEN_LATIAS, PoxDragonsDen_Movement_LatiLeave
+	applymovement LOCALID_DRAGONS_DEN_LATIOS, PoxDragonsDen_Movement_LatiLeave
+	waitmovement LOCALID_DRAGONS_DEN_LATIAS
+	waitmovement LOCALID_DRAGONS_DEN_LATIOS
+	removeobject LOCALID_DRAGONS_DEN_LATIAS
+	removeobject LOCALID_DRAGONS_DEN_LATIOS
+	setflag FLAG_TEMP_2
+	setflag FLAG_TEMP_3
+	waitse
+	msgbox PoxDragonsDen_Text_EonFlyby, MSGBOX_DEFAULT
+	return
+
+PoxDragonsDen_Lati::
+	end
+
+PoxDragonsDen_Movement_LatiasArrive:
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	face_down
+	step_end
+
+PoxDragonsDen_Movement_LatiosArrive:
+	walk_fast_left
+	walk_fast_left
+	walk_fast_left
+	face_down
+	step_end
+
+PoxDragonsDen_Movement_LatiasCircle:
+	walk_up
+	walk_right
+	walk_down
+	walk_left
+	jump_in_place_down
+	step_end
+
+PoxDragonsDen_Movement_LatiosCircle:
+	walk_down
+	walk_left
+	walk_up
+	walk_right
+	jump_in_place_down
+	step_end
+
+PoxDragonsDen_Movement_LatiLeave:
+	face_up
+	walk_faster_up
+	walk_faster_up
+	walk_faster_up
+	walk_faster_up
+	walk_faster_up
+	walk_faster_up
+	walk_faster_up
+	walk_faster_up
+	walk_faster_up
+	walk_faster_up
+	step_end
 
 @ RAYQUAZA has unusual movement frames (sAnimTable_Rayquaza):
 @ walk_in_place_up = flying, _right = stretched out, _left = coiled, mouth
@@ -251,6 +346,10 @@ PoxDragonsDen_Text_RayquazaUnbowed:
 PoxDragonsDen_Text_DenQuiet:
 	.string "The water went still.\n"
 	.string "The DEN is quiet again.$"
+
+PoxDragonsDen_Text_EonFlyby:
+	.string "Two POKéMON, one red and one blue,\n"
+	.string "flew up toward the DEN's mouth!$"
 
 PoxDragonsDen_Text_Statue:
 	.string "A dragon carved from one stone.\n"
