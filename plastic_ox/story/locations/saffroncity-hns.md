@@ -37,7 +37,7 @@ A grey, dense city centre that has been shut for most of the game and now stands
 | Interaction | Where | Trigger / state | Behavior |
 | --- | --- | --- | --- |
 | Ten residents | `SaffronCity_hns`: queue `(43,13)`, Silph clerk `(35,31)`, north-road walker `(27,12)`, grocer `(49,23)`, courier `(43,34)`, schoolkid `(53,32)`, train kid `(11,15)`, overtime clerk `(20,39)`, old-hall kid `(50,13)`, station busker `(15,16)` | always; the Silph clerk switches on `FLAG_POX_STORY_SILPH` | ten scripts, ten lines (`PoxSaffron_*`, `Pox_BlackthornRoad`). Nobody teleports the player. After Silph the clerk is relieved and cannot say why |
-| POKé FLUTE | busker `(15,16)` | before `FLAG_SYS_GAME_CLEAR`: talks about the sleeper on LAVENDER's harbour road; after: gives `ITEM_POKE_FLUTE` once (`FLAG_POX_GOT_POKE_FLUTE`) | wakes Lavender's south-road SNORLAX (`lavender-town.md`) |
+| POKé FLUTE hint | busker `(15,16)` | always | talks about the sleeper on LAVENDER's harbour road and points at a shepherd's pipe on the slopes below BLACKTHORN. The flute itself moved to the Route 45 shepherd (`route45-hns.md`) on 2026-12-12 |
 | Dojo door | `(45,12)` → `SaffronCity_Dojo_Frlg` | always | open doorway, walks in and out |
 | Silph door | `(33,30)` → `SilphCo_1F_Frlg` | always | walks in and out |
 | Pokémon Center | `(18,38)` → `PokemonCenter_Kanto_hns` | always | the shared Kanto interior with a dynamic exit; the hub can heal |

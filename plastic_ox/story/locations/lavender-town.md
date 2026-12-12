@@ -45,9 +45,9 @@ questions the player has been asking since Ecruteak.
    Bill, or Silph here.
 5. **Saffron stays sealed.** Lavender's west road is the way around the closed
    city, never through it.
-6. **South is postgame.** A sleeping SNORLAX lies across the harbour road.
-   After the LEAGUE a busker in SAFFRON hands over the POKé FLUTE
-   (`saffroncity-hns.md`); the flute wakes SNORLAX for a wild battle and it
+6. **South waits for the POKé FLUTE.** A sleeping SNORLAX lies across the harbour road.
+   The shepherd on ROUTE 45 hands over the POKé FLUTE
+   (`route45-hns.md`; a SAFFRON busker points the way); the flute wakes SNORLAX for a wild battle and it
    leaves for good (`FLAG_POX_HIDE_LAVENDER_SNORLAX`). The road then runs down
    to the ferry pier (`PlasticOx_Harbor`, see `plasticox-harbor.md`), where
    the CAPTAIN still wants OAK's S.S. TICKET (`FLAG_POX_SS_TICKET`). Do not spend the south

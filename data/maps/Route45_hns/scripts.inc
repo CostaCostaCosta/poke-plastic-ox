@@ -28,10 +28,28 @@ Route45_EventScript_Hiker4::
 	release
 	end
 
+@ The shepherd by the water barrel. On first talk they hand over their
+@ POKe FLUTE, which wakes Lavender's south-road SNORLAX (ferry.py).
 Route45_EventScript_Hiker5::
 	lock
 	faceplayer
-	msgbox Route45_EventScript_Hiker5_Text, MSGBOX_NPC
+	goto_if_set FLAG_POX_GOT_POKE_FLUTE, Route45_EventScript_ShepherdAfter
+	msgbox Route45_Text_ShepherdGive, MSGBOX_DEFAULT
+	checkitemspace ITEM_POKE_FLUTE
+	goto_if_eq VAR_RESULT, FALSE, Route45_EventScript_ShepherdFull
+	giveitem ITEM_POKE_FLUTE
+	setflag FLAG_POX_GOT_POKE_FLUTE
+	msgbox Route45_Text_ShepherdExplain, MSGBOX_DEFAULT
+	release
+	end
+
+Route45_EventScript_ShepherdAfter::
+	msgbox Route45_Text_ShepherdAfter, MSGBOX_DEFAULT
+	release
+	end
+
+Route45_EventScript_ShepherdFull::
+	msgbox Route45_Text_ShepherdFull, MSGBOX_DEFAULT
 	release
 	end
 
@@ -64,8 +82,17 @@ Route45_Text_BricePostBattle:
 Route45_EventScript_Hiker4_Text:
 	.string "I paint the cairns. The pass\nis clear today, if that's what\nyou're asking.$"
 
-Route45_EventScript_Hiker5_Text:
-	.string "They come off the plateau\nsmelling of cave and wanting\nwater. Barrel's behind me.$"
+Route45_Text_ShepherdGive:
+	.string "They come off the plateau\nsmelling of cave and wanting\pwater. Barrel's behind me.\pSomebody off the LAVENDER road\nsays a SNORLAX is asleep across\pit. Sheep or SNORLAX, it's the\nsame trick. Take this.$"
+
+Route45_Text_ShepherdExplain:
+	.string "That's my POKé FLUTE. I blow it\nat first light and the whole\pflock is up before the echo\ncomes back.\pPlay it by that SNORLAX's ear.\nIt'll wake cross. Be ready.$"
+
+Route45_Text_ShepherdAfter:
+	.string "The flock comes to a whistle\nnow. Took them a week to stop\pwaiting for the flute.$"
+
+Route45_Text_ShepherdFull:
+	.string "Your BAG's full to the strap.\nMake room and come back.$"
 
 Route45_Text_DaisukePostBattle:
 	.string "The descent is the reward.\nThat's what I tell my knees.$"

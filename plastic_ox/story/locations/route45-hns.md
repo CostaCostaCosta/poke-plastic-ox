@@ -26,7 +26,7 @@ A 46 × 100 southward descent off Blackthorn's plateau, entered at `(25,1)` from
 5. **Wild table `gPoxOURoute45Hns`** (blackthorn checkpoint): Lv 48–52 Graveler, Gligar, Skarmory, Donphan, Ursaring, Sandslash, Golem, Magcargo, Primeape, Steelix; surf Poliwhirl/Quagsire/Golduck/Azumarill/Poliwrath; old/good rod Magikarp, Poliwag, Poliwhirl, Gyarados; super rod Dratini, Dragonair, Gyarados.
 6. **Reveal-ladder step 15, and nothing new.** This trail knows weather, knees and sheep. It does not know why the world is folded.
 
-**Must not:** add a Rocket, a "convergence" line, a shortcut back uphill, a legendary sighting, or an item that outclasses Act 6 gear; do not let anyone explain the merge as geography.
+**Must not:** add a Rocket, a "convergence" line, a shortcut back uphill, a legendary sighting, or an item that outclasses Act 6 gear (the POKé FLUTE is a key item, not gear); do not let anyone explain the merge as geography.
 
 ## Key interactions
 
@@ -36,6 +36,7 @@ A 46 × 100 southward descent off Blackthorn's plateau, entered at `(25,1)` from
 | South sign | `(15,88)` `PoxRegion_route45_route46_a_Sign` | always | "Route46 / Marked passage ahead." | "ROUTE 46 — south. Steep. Mind your knees." |
 | North seam | north edge, x 26–29 | none on this side (Blackthorn's edge holds the gate) | walk-across map connection into Blackthorn | keep |
 | West seam | west edge rows 85–88 ↔ Route 46 east edge rows 10–13 | gate on Route 46's side (`PoxRegion_route46_route45_a`, `FLAG_POX_STORY_SPACE_CENTER`) | walk-across map connection both ways | keep |
+| POKé FLUTE | shepherd `(28,45)` `Route45_EventScript_Hiker5`, stands by the barrel | no story gate (reachable once the player is in Blackthorn, before CLAIR or BRUNO): the water line, then gives `ITEM_POKE_FLUTE` once (`FLAG_POX_GOT_POKE_FLUTE`), then a whistle line | wakes Lavender's south-road SNORLAX (`lavender-town.md`). Moved from the SAFFRON busker 2026-12-12: a shepherd's pipe that rouses a flock fits the role, and the descent is the road back toward Kanto |
 | Trainers | LENNY `(12,73)`, BRICE `(25,28)`, DAISUKE `(33,64)` | sight | OU Lv 53–55 | keep |
 
 ## Dialogue guidance

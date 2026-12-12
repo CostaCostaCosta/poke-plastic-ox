@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Lavender's south-road SNORLAX and the SAFFRON busker's POKe FLUTE, in mGBA.
+"""Lavender's south-road SNORLAX and the Route 45 shepherd's POKe FLUTE, in mGBA.
 
 * static: Route 103 has no Cinnabar crossing left, Lavender's south road is
   SNORLAX plus two invisible flanks under one hide flag, and the busker and
   SNORLAX lines are unique;
-* before the LEAGUE the busker only talks; no flute;
+* the SAFFRON busker only points at the shepherd's pipe, never gives the flute;
+* the Route 45 shepherd gives the POKe FLUTE before the LEAGUE, once;
 * a Champion without the flute finds SNORLAX asleep and the road shut;
-* the Champion talks to the busker in SAFFRON and gets the POKe FLUTE;
 * back in LAVENDER the flute wakes SNORLAX, a wild battle starts, the player
   runs, SNORLAX is gone (flag set) and the road runs onto the pier.
 """
@@ -25,9 +25,10 @@ from walklib import K  # noqa: E402
 
 pox_fixtures.SHOTS = ROOT / 'plastic_ox/demo/shots/lavender_snorlax'
 pox_fixtures.SHOTS.mkdir(parents=True, exist_ok=True)
-TOWN, CITY, PIER = 'LavenderTown_hns', 'SaffronCity_hns', 'PlasticOx_Harbor'
+TOWN, CITY, PIER, ROUTE = 'LavenderTown_hns', 'SaffronCity_hns', 'PlasticOx_Harbor', 'Route45_hns'
 FLUTE = const('ITEM_POKE_FLUTE', 'items.h')
 BUSKER = (15, 16)
+SHEPHERD = (28, 45)
 
 
 def blocked(g):
@@ -60,14 +61,24 @@ def static_checks():
     print('ok  static: no Route 103 -> Cinnabar crossing; SNORLAX + flanks on (13..15,26); unique lines', flush=True)
 
 
-def busker_before_league():
+def before_league():
     g = game()
     g.flag('FLAG_POX_STORY_STARTER', True)
     g.warp(CITY, BUSKER[0], BUSKER[1] + 1)
     settle(g)
     texts = talk(g, K.KEY_UP)
-    assert said(texts, 'station platform') and bag(g, FLUTE) == 0, texts
-    print('ok  before the LEAGUE: the busker talks about LAVENDER, no flute', flush=True)
+    assert said(texts, 'station platform') and said(texts, "shepherd's pipe") and bag(g, FLUTE) == 0, texts
+    print('ok  the SAFFRON busker points at the shepherd, no flute', flush=True)
+    g.warp(ROUTE, SHEPHERD[0], SHEPHERD[1] + 1)
+    settle(g)
+    texts = talk(g, K.KEY_UP)
+    assert said(texts, 'smelling of cave') and said(texts, 'FLUTE'), texts
+    assert bag(g, FLUTE) == 1 and g.flag('FLAG_POX_GOT_POKE_FLUTE'), texts
+    assert not g.flag('FLAG_SYS_GAME_CLEAR')
+    texts = talk(g, K.KEY_UP)
+    assert said(texts, 'whistle') and bag(g, FLUTE) == 1, texts
+    shot(g, 'snorlax_shepherd')
+    print('ok  before the LEAGUE: the Route 45 shepherd hands over the POKe FLUTE, once', flush=True)
 
 
 def journey():
@@ -84,15 +95,11 @@ def journey():
     shot(g, 'snorlax_asleep')
     print('ok  no flute: SNORLAX sleeps across the south road', flush=True)
 
-    g.warp(CITY, BUSKER[0], BUSKER[1] + 1)
+    g.warp(ROUTE, SHEPHERD[0], SHEPHERD[1] + 1)
     settle(g)
     texts = talk(g, K.KEY_UP)
     assert bag(g, FLUTE) == 1 and g.flag('FLAG_POX_GOT_POKE_FLUTE'), texts
-    assert said(texts, 'FLUTE') and said(texts, 'CHAMPION'), texts
-    texts = talk(g, K.KEY_UP)
-    assert said(texts, 'early shift') and bag(g, FLUTE) == 1, texts
-    shot(g, 'snorlax_busker')
-    print('ok  Champion: the SAFFRON busker hands over the POKe FLUTE, once', flush=True)
+    print('ok  the shepherd hands over the POKe FLUTE', flush=True)
 
     g.warp(TOWN, 14, 25)
     settle(g)
@@ -123,6 +130,6 @@ def journey():
 
 if __name__ == '__main__':
     static_checks()
-    busker_before_league()
+    before_league()
     journey()
     print('PASS: Lavender SNORLAX and the POKe FLUTE', flush=True)
