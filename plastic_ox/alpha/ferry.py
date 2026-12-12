@@ -4,7 +4,7 @@ Lavender South Opens).
 The route is walked, not teleported:
 
 * A sleeping SNORLAX lies across Lavender's south road (13..15,26). The POKe
-  FLUTE (a SAFFRON busker hands it over after the LEAGUE, saffron.py) wakes
+  FLUTE (the Route 45 shepherd hands it over) wakes
   it for a battle; FLAG_POX_HIDE_LAVENDER_SNORLAX keeps it gone after that.
 * The road leaves the bottom of LavenderTown_hns on a map connection into
   PlasticOx_Harbor, an outdoor pier built by build_harbor_pier.py from the
