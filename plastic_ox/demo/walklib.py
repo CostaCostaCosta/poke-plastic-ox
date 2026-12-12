@@ -344,7 +344,11 @@ POX_EXT_FLAGS_BYTES = 128
 # (16: owned[8], outfitId, colors[4], reserved[3]). test_outfits.py checks it against the ROM.
 POX_SB3_ROAMER_BYTES = 4 + 0x1C
 POX_SB3_OUTFIT_BYTES = 4 + 16
-POX_SB3_TAIL_BYTES = POX_SB3_ROAMER_BYTES + POX_SB3_OUTFIT_BYTES
+# After the outfit block: poxKeyItemsMagic (4) + poxKeyItems[BAG_KEYITEMS_COUNT] (60 x 4-byte
+# struct ItemSlot). test_key_items.py checks it against the ROM.
+POX_SB3_KEYITEMS_COUNT = 60
+POX_SB3_KEYITEMS_BYTES = 4 + 4 * POX_SB3_KEYITEMS_COUNT
+POX_SB3_TAIL_BYTES = POX_SB3_ROAMER_BYTES + POX_SB3_OUTFIT_BYTES + POX_SB3_KEYITEMS_BYTES
 
 
 def pox_virtual_flag_addr(sb3_ptr, sb3_size, flag):

@@ -22,6 +22,8 @@
 #include "constants/item_effects.h"
 #include "constants/hold_effects.h"
 
+#define POX_KEY_ITEMS_MAGIC 0x4B584F50 // "POXK"
+
 #define DUMMY_PC_BAG_POCKET                 \
 {                                           \
     .id = POCKET_DUMMY,                     \
@@ -148,7 +150,7 @@ void SetBagItemsPointers(void)
     gBagPockets[POCKET_ITEMS].capacity = BAG_ITEMS_COUNT;
     gBagPockets[POCKET_ITEMS].id = POCKET_ITEMS;
 
-    gBagPockets[POCKET_KEY_ITEMS].itemSlots = gSaveBlock1Ptr->bag.keyItems;
+    gBagPockets[POCKET_KEY_ITEMS].itemSlots = gSaveBlock3Ptr->poxKeyItems;
     gBagPockets[POCKET_KEY_ITEMS].capacity = BAG_KEYITEMS_COUNT;
     gBagPockets[POCKET_KEY_ITEMS].id = POCKET_KEY_ITEMS;
 
@@ -560,6 +562,24 @@ void MoveItemSlotInPC(struct ItemSlot *itemSlots, u32 from, u32 to)
 void ClearBag(void)
 {
     CpuFastFill(0, &gSaveBlock1Ptr->bag, sizeof(struct Bag));
+    memset(gSaveBlock3Ptr->poxKeyItems, 0, sizeof(gSaveBlock3Ptr->poxKeyItems));
+    gSaveBlock3Ptr->poxKeyItemsMagic = POX_KEY_ITEMS_MAGIC;
+}
+
+// Saves from before the 60-slot key pocket keep their key items in SaveBlock1.
+// Move them into SaveBlock3 once. The quantities stay encrypted with the same
+// key, so a raw copy is safe.
+void PoxKeyItems_MigrateSave(void)
+{
+    if (gSaveBlock3Ptr->poxKeyItemsMagic == POX_KEY_ITEMS_MAGIC)
+        return;
+    memset(gSaveBlock3Ptr->poxKeyItems, 0, sizeof(gSaveBlock3Ptr->poxKeyItems));
+    memcpy(gSaveBlock3Ptr->poxKeyItems, gSaveBlock1Ptr->bag.keyItems, sizeof(gSaveBlock1Ptr->bag.keyItems));
+    memset(gSaveBlock1Ptr->bag.keyItems, 0, sizeof(gSaveBlock1Ptr->bag.keyItems));
+    // The new slots must hold an encrypted zero, like every other empty slot.
+    for (u32 i = BAG_KEYITEMS_COUNT_SB1; i < BAG_KEYITEMS_COUNT; i++)
+        BagPocket_SetSlotItemIdAndCount(&gBagPockets[POCKET_KEY_ITEMS], i, ITEM_NONE, 0);
+    gSaveBlock3Ptr->poxKeyItemsMagic = POX_KEY_ITEMS_MAGIC;
 }
 
 static inline u16 NONNULL BagPocket_CountTotalItemQuantity(struct BagPocket *pocket, enum Item itemId)
