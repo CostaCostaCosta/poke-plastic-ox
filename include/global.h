@@ -282,6 +282,12 @@ struct PoxCustomization
     u8 reserved[3];
 };
 
+struct ItemSlot
+{
+    enum Item itemId;
+    u16 quantity;
+};
+
 struct SaveBlock3
 {
 #if OW_USE_FAKE_RTC
@@ -313,6 +319,10 @@ struct SaveBlock3
     // Appended: player customisation (src/plastic_ox_outfit.c). Saves from before it have no magic.
     u32 poxOutfitMagic;
     struct PoxCustomization poxOutfit;
+    // Appended: the key-items pocket (src/item.c). Saves from before it keep
+    // their key items in SaveBlock1 bag.keyItems and have no magic.
+    u32 poxKeyItemsMagic;
+    struct ItemSlot poxKeyItems[BAG_KEYITEMS_COUNT];
 #endif
 }; /* max size 1624 bytes */
 
@@ -715,12 +725,6 @@ struct WarpData
     s16 x, y;
 };
 
-struct ItemSlot
-{
-    enum Item itemId;
-    u16 quantity;
-};
-
 struct Pokeblock
 {
     u8 color;
@@ -1110,7 +1114,7 @@ struct ExternalEventFlags
 struct Bag
 {
     struct ItemSlot items[BAG_ITEMS_COUNT];
-    struct ItemSlot keyItems[BAG_KEYITEMS_COUNT];
+    struct ItemSlot keyItems[BAG_KEYITEMS_COUNT_SB1]; // legacy; emptied on load, see SaveBlock3 poxKeyItems
     struct ItemSlot pokeBalls[BAG_POKEBALLS_COUNT];
     struct ItemSlot TMsHMs[BAG_TMHM_COUNT];
     struct ItemSlot berries[BAG_BERRIES_COUNT];

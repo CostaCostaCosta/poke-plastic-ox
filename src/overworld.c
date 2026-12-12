@@ -2253,6 +2253,9 @@ void CB2_ContinueSavedGame(void)
     }
 
     LoadSaveblockMapHeader();
+    // The key-items pocket moved to SaveBlock3 (60 slots). Runs before anything
+    // below touches the bag; guarded by its own magic, not the version var.
+    PoxKeyItems_MigrateSave();
     // Version 2: saves from before the fly map get their visited towns back.
     if (VarGet(VAR_POX_SAVE_MIGRATION_VERSION) < 2)
         PoxFlyMap_BackfillVisited();

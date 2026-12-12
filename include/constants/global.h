@@ -114,7 +114,11 @@ enum Language
 
 // Bag constants
 #define BAG_ITEMS_COUNT 30
-#define BAG_KEYITEMS_COUNT 30
+// Plastic Ox: the key-items pocket lives in SaveBlock3 (poxKeyItems) so it can
+// grow without moving SaveBlock1. BAG_KEYITEMS_COUNT_SB1 is the legacy array that
+// pre-expansion saves used; PoxKeyItems_MigrateSave() moves it on load.
+#define BAG_KEYITEMS_COUNT_SB1 30
+#define BAG_KEYITEMS_COUNT 60
 #define BAG_POKEBALLS_COUNT 16
 #define BAG_TMHM_COUNT 64
 #define BAG_BERRIES_COUNT 46

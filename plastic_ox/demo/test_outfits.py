@@ -25,7 +25,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from walklib import GBA, K, POX_SB3_OUTFIT_BYTES  # noqa: E402
+from walklib import GBA, K, POX_SB3_OUTFIT_BYTES, POX_SB3_KEYITEMS_BYTES  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 SHOTS = ROOT / 'plastic_ox/demo/shots'
@@ -88,8 +88,8 @@ def task_active(g, name):
 # ------------------------------------------------------------------ save data
 
 def outfit_block(g):
-    """Address of struct PoxCustomization: the last 16 bytes of SaveBlock3."""
-    return g.u32(g.syms['gSaveBlock3Ptr']) + g.sizes['gSaveblock3'] - 16
+    """Address of struct PoxCustomization: the 16 bytes before the key-items block at the end of SaveBlock3."""
+    return g.u32(g.syms['gSaveBlock3Ptr']) + g.sizes['gSaveblock3'] - POX_SB3_KEYITEMS_BYTES - 16
 
 
 def outfit_state(g):
